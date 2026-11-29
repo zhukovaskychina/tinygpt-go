@@ -1,0 +1,48 @@
+{
+  "schema": "v4-single-token-unknown-data-audit-v1",
+  "canonical_class": "无法确定",
+  "training_target_alias": "无",
+  "no_new_examples": true,
+  "test_data_used": false,
+  "runtime_solver": false,
+  "files": {
+    "train": {
+      "source": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl",
+      "source_sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+      "derived": "data/reasoning-expansion/v4-single-token-unknown-v1/train.jsonl",
+      "derived_sha256": "656e6baf60253ca6f8fc6dcc089d66be52ae4f7d225338cff06299782b92fe23",
+      "rows": 4032,
+      "unknown_targets_aliased": 1344,
+      "row_order_and_prompts_unchanged": true,
+      "facts_and_questions_unchanged": true,
+      "only_unknown_answer_spelling_changed": true
+    },
+    "size-dev": {
+      "source": "data/reasoning-expansion/v4-all-kinds-v2/size-dev.proof.jsonl",
+      "source_sha256": "cf033e27d574c9d004577d2af78103b549e667d4ef5f69c4f75b0eb18480a442",
+      "derived": "data/reasoning-expansion/v4-single-token-unknown-v1/size-dev.jsonl",
+      "derived_sha256": "4c55717618e5140ddc1b5d9913856551412adacf6b3cfe5bc1deaae7c1e83064",
+      "rows": 384,
+      "unknown_targets_aliased": 128,
+      "row_order_and_prompts_unchanged": true,
+      "facts_and_questions_unchanged": true,
+      "only_unknown_answer_spelling_changed": true
+    },
+    "information-dev": {
+      "source": "data/reasoning-expansion/v4-all-kinds-v2/information-dev.proof.jsonl",
+      "source_sha256": "62d86f29c5443406368088527554516da01f528b796af69403fa2a468f0e02d4",
+      "derived": "data/reasoning-expansion/v4-single-token-unknown-v1/information-dev.jsonl",
+      "derived_sha256": "95f212810a2dd730071793e1f6b440454d974882e1c8d7755b59cf48a2757e52",
+      "rows": 384,
+      "unknown_targets_aliased": 128,
+      "row_order_and_prompts_unchanged": true,
+      "facts_and_questions_unchanged": true,
+      "only_unknown_answer_spelling_changed": true
+    }
+  },
+  "aliases_by_split": {
+    "train": 1344,
+    "size-dev": 128,
+    "information-dev": 128
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "direct-fact-augmentation-and-group-disjoint-diagnostic-v1",
+  "purpose": "one evidence-based data-only treatment: add balanced single-fact examples; no external corpus, no architecture or optimizer change",
+  "inputs": {
+    "size-train.proof.jsonl": "dadee5c8a802ad23bfabbcdb9362216183692e17dd31e0e75fe0852b370ac23e",
+    "information-train.proof.jsonl": "d819b42fc9b77807aa04a1cff5fa77aa45d58b70ea711fd549dd76a72bb4f2bf",
+    "combined-train.proof.jsonl": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd"
+  },
+  "generation": {
+    "size": {
+      "source_ordered_query_pairs": 240,
+      "source_unordered_query_pairs": 120,
+      "training_unordered_pairs": 38,
+      "heldout_unordered_pairs": 24,
+      "train_unordered_pair_sha256": "b8946fa9eceb4d2740d8cc4428db0d1c36e8028e33814f8e755c655899082ad9",
+      "heldout_unordered_pair_sha256": "ce578277fff05e069d917a164c357a12dc217ceca9b6c5fa5c10e418b9018712"
+    },
+    "information": {
+      "source_query_pairs": 48,
+      "training_query_pairs": 38,
+      "heldout_query_pairs": 10,
+      "train_pair_sha256": "a7bbc893364d54c004d9d3ce16e1a375b6b5e297765f3436ce313d346376f0af",
+      "heldout_pair_sha256": "7dc8426c01d87a9cc151c6e4448ec679f8c2f5b60167bd91d9d3df1fd8dda59d"
+    },
+    "labels_per_task": {
+      "size": {
+        "是": 38,
+        "否": 38,
+        "无法确定": 38
+      },
+      "information": {
+        "是": 38,
+        "否": 38,
+        "无法确定": 38
+      }
+    },
+    "base_train_rows": 4032,
+    "augmentation_rows": 228,
+    "merged_train_rows": 4260,
+    "diagnostic_rows": 102,
+    "diagnostic_groups": 34,
+    "same_query_group_overlap_train_vs_diagnostic": 0
+  },
+  "files": {
+    "augmentation.train.jsonl": {
+      "rows": 228,
+      "sha256": "386784e3f07bd56d5b18c2a1537f7284d43268182ac9fb575373f93e366f85da"
+    },
+    "direct-holdout.jsonl": {
+      "rows": 102,
+      "sha256": "0853f8d6dda3849a671ea2bb3a8431bad52d610ff6f35c810698131fdb54e1cb"
+    },
+    "combined-train-augmented.proof.jsonl": {
+      "rows": 4260,
+      "sha256": "9fff74d34e3928124e541da35dd8ee34cae9be1aaf36b952d9a58fbd5038cd4c"
+    }
+  },
+  "limitations": [
+    "The direct-holdout query pairs are disjoint from the added one-fact augmentation, but the v4 base training set contains their multi-fact prompts; this is not a query-pair-blind test.",
+    "The diagnostic prompts are derived from v4 training-split query symbols and are used only to distinguish direct fact retrieval from multi-fact transfer.",
+    "The model runtime never calls the offline relation/assignment construction rules."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "information-or-outside-sampler-weight-v1",
+  "source_manifest_sha256": "d09648022ad83f28f11331bb7e86fb6668bfbc555bd14e39e868a9229b19f61b",
+  "source_train_sha256": "056afc1a6895e46481b69801cbbc999fc6463c091878b7267f15fd2a34ff3ecc",
+  "source_dev_sha256": "03bd778bbdf8ccc833fc3d3be67da8c317c8c060033ad1d34c7b16e8dccb98c4",
+  "generator_sha256": "f296a852220f9cb3dbe6dff4900759e5597794c0c32689f5036083e336874a76",
+  "policy": {
+    "purpose": "Diagnostic resampling only; no new semantic questions or labels",
+    "category_sampler": "C7 uniformly samples category then row",
+    "base_categories": 8,
+    "weighted_categories": 12,
+    "or_outside_category_copies": 3,
+    "or_outside_expected_draw_share": "6/12 = 50% (base 2/8 = 25%)",
+    "question_and_answer_text_changed": false,
+    "dev_copied_byte_identically": true,
+    "holdout_included_or_read": false
+  },
+  "files": {
+    "train.direct.jsonl": {
+      "sha256": "fa783eb6ef3ce38806230c2b2f77a3aa5f1effcda22f9ce859064588ea536245",
+      "rows": 2944,
+      "unique_source_rows": 1792,
+      "category_counts": {
+        "semantic-in-inside": 64,
+        "semantic-in-outside": 448,
+        "semantic-not-inside": 64,
+        "semantic-not-outside": 448,
+        "semantic-or-inside-first": 96,
+        "semantic-or-inside-second": 96,
+        "semantic-or-outside-negative-sampler-copy-0": 288,
+        "semantic-or-outside-negative-sampler-copy-1": 288,
+        "semantic-or-outside-negative-sampler-copy-2": 288,
+        "semantic-or-outside-positive-sampler-copy-0": 288,
+        "semantic-or-outside-positive-sampler-copy-1": 288,
+        "semantic-or-outside-positive-sampler-copy-2": 288
+      }
+    },
+    "dev.direct.jsonl": {
+      "sha256": "03bd778bbdf8ccc833fc3d3be67da8c317c8c060033ad1d34c7b16e8dccb98c4",
+      "rows": 640
+    }
+  },
+  "target_source_rows": {
+    "semantic-or-outside-negative": {
+      "是": 288
+    },
+    "semantic-or-outside-positive": {
+      "否": 288
+    }
+  }
+}

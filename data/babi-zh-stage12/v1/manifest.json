@@ -1,0 +1,606 @@
+{
+  "acquisition": "reused verified existing official archive",
+  "archive_sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c",
+  "archive_url": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+  "buckets": {
+    "information/step1/dev": {
+      "pool": {
+        "labels": {
+          "否": 910,
+          "无法确定": 140,
+          "是": 627
+        },
+        "origins": {
+          "official_translation": 1677
+        },
+        "rows": 1677,
+        "source_stories": 419,
+        "worlds": 1556
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "无法确定": 96,
+          "是": 96
+        },
+        "origins": {
+          "official_translation": 288
+        },
+        "rows": 288,
+        "source_stories": 216,
+        "worlds": 287
+      }
+    },
+    "information/step1/holdout": {
+      "pool": {
+        "labels": {
+          "否": 1126,
+          "无法确定": 123,
+          "是": 759
+        },
+        "origins": {
+          "official_translation": 2008
+        },
+        "rows": 2008,
+        "source_stories": 413,
+        "worlds": 1793
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "无法确定": 96,
+          "是": 96
+        },
+        "origins": {
+          "official_translation": 288
+        },
+        "rows": 288,
+        "source_stories": 206,
+        "worlds": 286
+      }
+    },
+    "information/step1/train": {
+      "pool": {
+        "labels": {
+          "否": 6115,
+          "无法确定": 887,
+          "是": 3735
+        },
+        "origins": {
+          "official_translation": 10737
+        },
+        "rows": 10737,
+        "source_stories": 3148,
+        "worlds": 8422
+      },
+      "selected": {
+        "labels": {
+          "否": 256,
+          "无法确定": 256,
+          "是": 256
+        },
+        "origins": {
+          "official_translation": 768
+        },
+        "rows": 768,
+        "source_stories": 691,
+        "worlds": 761
+      }
+    },
+    "information/step2/dev": {
+      "pool": {
+        "labels": {
+          "否": 722,
+          "无法确定": 5512,
+          "是": 722
+        },
+        "origins": {
+          "derived_candidate_elimination": 1444,
+          "derived_three_candidate_unknown_control": 5512
+        },
+        "rows": 6956,
+        "source_stories": 141,
+        "worlds": 1025
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "无法确定": 96,
+          "是": 96
+        },
+        "origins": {
+          "derived_candidate_elimination": 192,
+          "derived_three_candidate_unknown_control": 96
+        },
+        "rows": 288,
+        "source_stories": 120,
+        "worlds": 265
+      }
+    },
+    "information/step2/holdout": {
+      "pool": {
+        "labels": {
+          "否": 888,
+          "无法确定": 5328,
+          "是": 888
+        },
+        "origins": {
+          "derived_candidate_elimination": 1776,
+          "derived_three_candidate_unknown_control": 5328
+        },
+        "rows": 7104,
+        "source_stories": 134,
+        "worlds": 1077
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "无法确定": 96,
+          "是": 96
+        },
+        "origins": {
+          "derived_candidate_elimination": 192,
+          "derived_three_candidate_unknown_control": 96
+        },
+        "rows": 288,
+        "source_stories": 113,
+        "worlds": 262
+      }
+    },
+    "information/step2/train": {
+      "pool": {
+        "labels": {
+          "否": 3700,
+          "无法确定": 32472,
+          "是": 3700
+        },
+        "origins": {
+          "derived_candidate_elimination": 7400,
+          "derived_three_candidate_unknown_control": 32472
+        },
+        "rows": 39872,
+        "source_stories": 916,
+        "worlds": 5460
+      },
+      "selected": {
+        "labels": {
+          "否": 256,
+          "无法确定": 256,
+          "是": 256
+        },
+        "origins": {
+          "derived_candidate_elimination": 512,
+          "derived_three_candidate_unknown_control": 256
+        },
+        "rows": 768,
+        "source_stories": 482,
+        "worlds": 728
+      }
+    },
+    "size/step1/dev": {
+      "pool": {
+        "labels": {
+          "否": 70,
+          "是": 69
+        },
+        "origins": {
+          "official_translation": 139
+        },
+        "rows": 139,
+        "source_stories": 77,
+        "worlds": 81
+      },
+      "selected": {
+        "labels": {
+          "否": 69,
+          "是": 69
+        },
+        "origins": {
+          "official_translation": 138
+        },
+        "rows": 138,
+        "source_stories": 77,
+        "worlds": 81
+      }
+    },
+    "size/step1/holdout": {
+      "pool": {
+        "labels": {
+          "否": 67,
+          "是": 77
+        },
+        "origins": {
+          "official_translation": 144
+        },
+        "rows": 144,
+        "source_stories": 87,
+        "worlds": 85
+      },
+      "selected": {
+        "labels": {
+          "否": 67,
+          "是": 67
+        },
+        "origins": {
+          "official_translation": 134
+        },
+        "rows": 134,
+        "source_stories": 87,
+        "worlds": 85
+      }
+    },
+    "size/step1/train": {
+      "pool": {
+        "labels": {
+          "否": 485,
+          "是": 484
+        },
+        "origins": {
+          "official_translation": 969
+        },
+        "rows": 969,
+        "source_stories": 561,
+        "worlds": 548
+      },
+      "selected": {
+        "labels": {
+          "否": 256,
+          "是": 256
+        },
+        "origins": {
+          "official_translation": 512
+        },
+        "rows": 512,
+        "source_stories": 400,
+        "worlds": 402
+      }
+    },
+    "size/step2/dev": {
+      "pool": {
+        "labels": {
+          "否": 170,
+          "是": 174
+        },
+        "origins": {
+          "official_translation": 344
+        },
+        "rows": 344,
+        "source_stories": 172,
+        "worlds": 171
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "是": 96
+        },
+        "origins": {
+          "official_translation": 192
+        },
+        "rows": 192,
+        "source_stories": 140,
+        "worlds": 140
+      }
+    },
+    "size/step2/holdout": {
+      "pool": {
+        "labels": {
+          "否": 154,
+          "是": 146
+        },
+        "origins": {
+          "official_translation": 300
+        },
+        "rows": 300,
+        "source_stories": 154,
+        "worlds": 155
+      },
+      "selected": {
+        "labels": {
+          "否": 96,
+          "是": 96
+        },
+        "origins": {
+          "official_translation": 192
+        },
+        "rows": 192,
+        "source_stories": 135,
+        "worlds": 135
+      }
+    },
+    "size/step2/train": {
+      "pool": {
+        "labels": {
+          "否": 1101,
+          "是": 1115
+        },
+        "origins": {
+          "official_translation": 2216
+        },
+        "rows": 2216,
+        "source_stories": 1114,
+        "worlds": 1038
+      },
+      "selected": {
+        "labels": {
+          "否": 256,
+          "是": 256
+        },
+        "origins": {
+          "official_translation": 512
+        },
+        "rows": 512,
+        "source_stories": 457,
+        "worlds": 454
+      }
+    }
+  },
+  "cross_split_family_rows_removed": 8567,
+  "cross_split_original_world_rows_removed": 5034,
+  "depth_policy": "Size: proof_depth=actual shortest directed edge path. Information: curriculum_step counts constraints, unknown has no finite positive proof, proof_depth omitted; min support of determinate step2 rows is validated as exactly 2.",
+  "exact_duplicate_curriculum_rows_removed": 5609,
+  "files": {
+    "curriculum/information-step1.dev.direct.jsonl": {
+      "bytes": 762503,
+      "sha256": "4ef0da4b474542d249e2c325b81319969eeaa9caa0c9769a954766b14be08807"
+    },
+    "curriculum/information-step1.dev.proof.jsonl": {
+      "bytes": 775352,
+      "sha256": "bcb1ab55042f3f520fb0613cc4f8b73903a40756431b91de40c9ec43801fc03a"
+    },
+    "curriculum/information-step1.holdout.direct.jsonl": {
+      "bytes": 747699,
+      "sha256": "6bb48e9b2233da551f89c1715addcefd7e3c486f4a216887ecd065de5c16faed"
+    },
+    "curriculum/information-step1.holdout.proof.jsonl": {
+      "bytes": 760542,
+      "sha256": "19f701d3ed0b6b2bfb6fe41dc4c2cf743017276e1d8bcac42c9e96c0691c26fd"
+    },
+    "curriculum/information-step1.train.direct.jsonl": {
+      "bytes": 2076360,
+      "sha256": "e617e5a5e3a843817af8916b77688b8ce6793bac293dacac9363f30de9a499bf"
+    },
+    "curriculum/information-step1.train.proof.jsonl": {
+      "bytes": 2110800,
+      "sha256": "dc04d80c941211623f1ce2341229d15f23bc8bb40a156fcead1cf5c6623f7e42"
+    },
+    "curriculum/information-step2.dev.direct.jsonl": {
+      "bytes": 731945,
+      "sha256": "44910f55d8510f53ef89ed88134680e1525fc490da23392daa0ba10002b8a46c"
+    },
+    "curriculum/information-step2.dev.proof.jsonl": {
+      "bytes": 756137,
+      "sha256": "d1cd68a969c87e240cf3fe25d9f4877e2320deadae0e92fe2019b51a928195ab"
+    },
+    "curriculum/information-step2.holdout.direct.jsonl": {
+      "bytes": 723549,
+      "sha256": "724b7ff417e9f4a3b795346dbaddfdb306c00a896edfe4498e70d509c967da37"
+    },
+    "curriculum/information-step2.holdout.proof.jsonl": {
+      "bytes": 747741,
+      "sha256": "f8eb8e21622996fd7eb22736225bdb6b274567219d7fd7d7fce2d2515307caad"
+    },
+    "curriculum/information-step2.train.direct.jsonl": {
+      "bytes": 1967180,
+      "sha256": "42bfbf8b3f2da7e6ee511a6e8a0829108b6de6c3d3a03fb0b500bd3935798486"
+    },
+    "curriculum/information-step2.train.proof.jsonl": {
+      "bytes": 2031692,
+      "sha256": "1a02324db3a124e0e17ac8ccc47540d6b13e95a2552bc97182d9d02c9594af22"
+    },
+    "curriculum/size-step1.dev.direct.jsonl": {
+      "bytes": 404778,
+      "sha256": "1e23e4f80bdfd77b038630e8813c9a8e1c9fa41f7f10ad52e101246c1749189e"
+    },
+    "curriculum/size-step1.dev.proof.jsonl": {
+      "bytes": 408780,
+      "sha256": "99cb009572f296be15f39ba94ba2840efa412a4443af9dbe9c86f4b0a0fa7b16"
+    },
+    "curriculum/size-step1.holdout.direct.jsonl": {
+      "bytes": 383983,
+      "sha256": "5193f8df3d835d348d18eeef0de63e8bb8257a5c29e0cce29b245b3f20870568"
+    },
+    "curriculum/size-step1.holdout.proof.jsonl": {
+      "bytes": 387869,
+      "sha256": "95edc7bc61bd4876a4ec0451da53f4c3e4f0da71e14e14a2da556db18f020238"
+    },
+    "curriculum/size-step1.train.direct.jsonl": {
+      "bytes": 1492340,
+      "sha256": "a2fc16dc0c3bfe56fef47726387d1984321b75c7ab2b49ed0748d84379fcf074"
+    },
+    "curriculum/size-step1.train.proof.jsonl": {
+      "bytes": 1507188,
+      "sha256": "7972b5b60dfe920967d0db37222194bbe03ccdc85df9e1d945d41f00f178455f"
+    },
+    "curriculum/size-step2.dev.direct.jsonl": {
+      "bytes": 518594,
+      "sha256": "32f36c8a38d9c0d03db5d7f0479831bf75d571534c1120130b6e2622aed43618"
+    },
+    "curriculum/size-step2.dev.proof.jsonl": {
+      "bytes": 528194,
+      "sha256": "9975f6e227c694a315a4c26391ef8df370c38cd1fd784ddd5a597f80f49a3588"
+    },
+    "curriculum/size-step2.holdout.direct.jsonl": {
+      "bytes": 519030,
+      "sha256": "4bd9dc8bc998f904fcc8587d808c6085c179fb8d11c704a7379892b287a8321e"
+    },
+    "curriculum/size-step2.holdout.proof.jsonl": {
+      "bytes": 528630,
+      "sha256": "ca0b4f286ba6d378c2cda21e7bf2a6a529d404cafcc3e348814bbace81d10313"
+    },
+    "curriculum/size-step2.train.direct.jsonl": {
+      "bytes": 1389609,
+      "sha256": "8b03e2617055621245991d8ac73919b20f39daa84f16c807b771c3994b7991c0"
+    },
+    "curriculum/size-step2.train.proof.jsonl": {
+      "bytes": 1415209,
+      "sha256": "3610a197ef1de0930ebe2aa94d570f3fadc47caf961cfc585229256b2c1db2fc"
+    },
+    "curriculum/stage1.dev.direct.jsonl": {
+      "bytes": 1167281,
+      "sha256": "3505b8e5539140271b19dc0a07f9feefaed601716835df08775afc9c965bc38d"
+    },
+    "curriculum/stage1.dev.proof.jsonl": {
+      "bytes": 1184132,
+      "sha256": "4e0657087a98342e34af7199b211201797bd3e44586fe77ec1fddcf046d43059"
+    },
+    "curriculum/stage1.holdout.direct.jsonl": {
+      "bytes": 1131682,
+      "sha256": "d685513f31964697d3d96f4c4a4fdf59dbe6ddfa7f104afb21d734bca99c8f2e"
+    },
+    "curriculum/stage1.holdout.proof.jsonl": {
+      "bytes": 1148411,
+      "sha256": "1146715e95a3ff6d6b742ab7ef2b5b0fc089346cea63ed40724bcbe4d6de0e17"
+    },
+    "curriculum/stage1.train.direct.jsonl": {
+      "bytes": 3568700,
+      "sha256": "a6d00a827a27b6ceb4a95dce070ccb4bcd10ac7bbffe599a6f2482e5d1ec0316"
+    },
+    "curriculum/stage1.train.proof.jsonl": {
+      "bytes": 3617988,
+      "sha256": "a814909bb090c43d108d7e80a330e841ce803f56a2a894605027d3eb1c03d867"
+    },
+    "curriculum/stage2.dev.direct.jsonl": {
+      "bytes": 1250539,
+      "sha256": "1e9c7a34339ab4654992ce7ae4ae2c58f6db1d8684505ae23ef8e24e98c3c53c"
+    },
+    "curriculum/stage2.dev.proof.jsonl": {
+      "bytes": 1284331,
+      "sha256": "b1de6dfb1cfd394a1c67e1843d64b29493b82624d16f779a299efc4371d9344d"
+    },
+    "curriculum/stage2.holdout.direct.jsonl": {
+      "bytes": 1242579,
+      "sha256": "19997db5ef4b6b433f33717c88ca01f9d41bd6f580e5bf737377fcce9a57656f"
+    },
+    "curriculum/stage2.holdout.proof.jsonl": {
+      "bytes": 1276371,
+      "sha256": "e1f7deb669e1aa93bf601d1b3596508744b68fc0277258101981794b1daeb859"
+    },
+    "curriculum/stage2.train.direct.jsonl": {
+      "bytes": 3356789,
+      "sha256": "b4339fd69cd99bc2849ee310c2cda683e868cc33792de2ff7e947f03b3ff4afc"
+    },
+    "curriculum/stage2.train.proof.jsonl": {
+      "bytes": 3446901,
+      "sha256": "b851c823888f69e0965016dcafdf7f41eb09331d0b6a30d3f22e89e68d81444d"
+    },
+    "dictionary.json": {
+      "bytes": 1450,
+      "sha256": "cb527d336735d868e8e1682aa206ad159ac5d973c4f1b1b70fe300c7f6d681ec"
+    },
+    "persona.json": {
+      "bytes": 111,
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    },
+    "quarantine.json": {
+      "bytes": 109533,
+      "sha256": "2a1e0a0016e899a6a773b4c986324515bc12fc14340faba37bc31cf80a357d10"
+    },
+    "reference/official-test.zh.jsonl.gz": {
+      "bytes": 318313,
+      "sha256": "2785e5816398e6187cbb9b255cef571ca81288e379c63a5a9a41b83c8ab7db91"
+    },
+    "reference/official-train.zh.jsonl.gz": {
+      "bytes": 3163364,
+      "sha256": "06263b3b4eab3a596d23310a64b3cf9a9e56a5c128acccab1174c819b7f43dfd"
+    },
+    "source/CC-BY-3.0.txt": {
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+    },
+    "source/babi_tasks_1-20_v1-2.tar.gz": {
+      "bytes": 11745123,
+      "sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c"
+    },
+    "source/dataset-card.md": {
+      "bytes": 105707,
+      "sha256": "bf7ca1f8db223dc784ad5bad81d1576606a0c1a75b40641ee1f7da85ba7a7b00"
+    },
+    "source/official-test/qa10_indefinite-knowledge_test.txt": {
+      "bytes": 99632,
+      "sha256": "fde8f20ed0b3ba979058ed391a566af34653f23baab5b2793ee37f87ef4e88b7"
+    },
+    "source/official-test/qa18_size-reasoning_test.txt": {
+      "bytes": 103626,
+      "sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef"
+    },
+    "source/official-test/qa9_simple-negation_test.txt": {
+      "bytes": 97208,
+      "sha256": "63590aff3f89993db409f0e9a9eb39c2a5b9d5efff99b255d800a891b0044d9f"
+    },
+    "source/official-train/qa10_indefinite-knowledge_train.txt": {
+      "bytes": 997635,
+      "sha256": "c5c0788b0446095c07a0442784cad2b59c1d58e875ebe8ad852f5e3f628613f4"
+    },
+    "source/official-train/qa18_size-reasoning_train.txt": {
+      "bytes": 1058260,
+      "sha256": "9e7c15107067d2070170ef12579a8bfe34dfc35a7ac9ebd13f2001dc1a7488f9"
+    },
+    "source/official-train/qa9_simple-negation_train.txt": {
+      "bytes": 971173,
+      "sha256": "5f8949f6ef7d64516fc4dd5732b12b5932d057b1a614e8ac94e795fb020d4ff0"
+    },
+    "vocabulary.txt": {
+      "bytes": 1895,
+      "sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+    }
+  },
+  "fixed_vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+  "inference_used": false,
+  "license": "CC-BY-3.0",
+  "max_complete_training_tokens": {
+    "direct": 148,
+    "proof": 185
+  },
+  "official_test_policy": "Preserved and translated only in reference/. Not used in curriculum construction, split selection, training, or future hyperparameter selection. Chinese holdout is not the official bAbI test score.",
+  "official_test_reference_rows": 2982,
+  "prior_project_world_exclusions": "Not applied here. Main task must audit against its previously opened/derived worlds before treating this bundle as a new global blind benchmark.",
+  "quarantined": {
+    "qa10/official-test/official_label_disagrees_with_set_semantics": 18,
+    "qa10/official-train/official_label_disagrees_with_set_semantics": 212
+  },
+  "seed": 20261128,
+  "source_members": [
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_test.txt",
+      "bytes": 103626,
+      "path": "source/official-test/qa18_size-reasoning_test.txt",
+      "sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef"
+    },
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa10_indefinite-knowledge_train.txt",
+      "bytes": 997635,
+      "path": "source/official-train/qa10_indefinite-knowledge_train.txt",
+      "sha256": "c5c0788b0446095c07a0442784cad2b59c1d58e875ebe8ad852f5e3f628613f4"
+    },
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa9_simple-negation_test.txt",
+      "bytes": 97208,
+      "path": "source/official-test/qa9_simple-negation_test.txt",
+      "sha256": "63590aff3f89993db409f0e9a9eb39c2a5b9d5efff99b255d800a891b0044d9f"
+    },
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_train.txt",
+      "bytes": 1058260,
+      "path": "source/official-train/qa18_size-reasoning_train.txt",
+      "sha256": "9e7c15107067d2070170ef12579a8bfe34dfc35a7ac9ebd13f2001dc1a7488f9"
+    },
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa9_simple-negation_train.txt",
+      "bytes": 971173,
+      "path": "source/official-train/qa9_simple-negation_train.txt",
+      "sha256": "5f8949f6ef7d64516fc4dd5732b12b5932d057b1a614e8ac94e795fb020d4ff0"
+    },
+    {
+      "archive_member": "tasks_1-20_v1-2/en-10k/qa10_indefinite-knowledge_test.txt",
+      "bytes": 99632,
+      "path": "source/official-test/qa10_indefinite-knowledge_test.txt",
+      "sha256": "fde8f20ed0b3ba979058ed391a566af34653f23baab5b2793ee37f87ef4e88b7"
+    }
+  ],
+  "source_translation_rows": 29788,
+  "split_policy": "Official train only. Hash whole source story into 80/10/10 train/dev/holdout; identical semantic worlds and root source worlds follow highest-priority holdout>dev>train owner, lower-priority rows removed, never reassigned. All derived rows inherit source story split.",
+  "training_performed": false,
+  "upstream": "https://github.com/facebookarchive/bAbI-tasks",
+  "version": "babi-zh-stage12-v1",
+  "vocab_size_with_bos_eos": 649
+}

@@ -1,0 +1,14 @@
+{
+	"id": 3,
+	"jsonrpc": "2.0",
+	"result": {
+		"content": [
+			{
+				"text": "3",
+				"type": "text"
+			}
+		],
+		"isError": false,
+		"resultType": "complete"
+	}
+}

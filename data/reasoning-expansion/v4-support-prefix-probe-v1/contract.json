@@ -1,0 +1,33 @@
+{
+  "schema": "v4-support-prefix-probe-v1",
+  "hypothesis": "If a verified support-only prefix is supplied without a conclusion, answer selection should improve if the remaining error mainly comes from generating/grounding the derivation.",
+  "checkpoint": "out/reasoning-expansion/v4-compositional-trace-target-v1/step001000.json",
+  "checkpoint_sha256": "ea74023a03cbee947003e0ef48411881db20bbaaf1066d0c53f6dc12b1c00191",
+  "source_dev_sha256": {
+    "size-dev.proof.jsonl": "cf033e27d574c9d004577d2af78103b549e667d4ef5f69c4f75b0eb18480a442",
+    "information-dev.proof.jsonl": "62d86f29c5443406368088527554516da01f528b796af69403fa2a468f0e02d4"
+  },
+  "method": "Append only support facts and declared rules to the assistant prefix, without a conclusion/label; generate the answer field greedily.",
+  "counts": {
+    "size-dev": 384,
+    "information-dev": 384
+  },
+  "files": {
+    "size-dev.support-prefix.jsonl": {
+      "rows": 384,
+      "sha256": "9c2a4ac6a2975d27b9c9303c1086f4b10243db2ba459878809741a54f942a561",
+      "source_sha256": "cf033e27d574c9d004577d2af78103b549e667d4ef5f69c4f75b0eb18480a442"
+    },
+    "information-dev.support-prefix.jsonl": {
+      "rows": 384,
+      "sha256": "c9eb817b9aa6f0e8514c06253d1daf1d0ea41bc0800ed978a0bab1eacacb1903",
+      "source_sha256": "62d86f29c5443406368088527554516da01f528b796af69403fa2a468f0e02d4"
+    }
+  },
+  "limits": [
+    "The model is given facts/rules a second time; this is a diagnostic conditioning intervention, not end-to-end reasoning.",
+    "For unknown labels, all supplied facts/rules are repeated but no statement that evidence is insufficient is injected.",
+    "Development questions have been opened for diagnosis; this is not blind generalization evidence.",
+    "No training, weight changes, runtime solver, or test split use."
+  ]
+}

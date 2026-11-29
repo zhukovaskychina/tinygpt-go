@@ -1,0 +1,69 @@
+{
+  "schema": "v4-fixed-rows-compositional-trace-target-v1",
+  "intervention": "only assistant rationale text is replaced by a support-verified derivation; prompts, gold labels, metadata, row order, sample count and split stay fixed",
+  "source": {
+    "path": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl",
+    "sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+    "rows": 4032
+  },
+  "initial_checkpoint": {
+    "path": "out/reasoning-expansion/v4-all-kinds-coverage-v1/step000500.json",
+    "sha256": "f298e0bd42b182072d40a2edef5633bf4d2c3bffead129cb2f594b5f800a5d6b",
+    "model_vocab_size": 649,
+    "direct_characters": 647
+  },
+  "output": {
+    "path": "data/reasoning-expansion/v4-compositional-trace-target-v1/combined-train.compositional-trace.proof.jsonl",
+    "sha256": "c64e5006ca5abe9fa9cbb71d4c91477d9b5c56f816a4212b022698d298e1fbea",
+    "rows": 4032,
+    "max_target_codepoints": 69,
+    "max_target_utf8_bytes": 207,
+    "mean_target_codepoints": 41.48710317460318,
+    "rationale_counts": {
+      "information/depth-0/无法确定": 672,
+      "information/depth-1/否": 392,
+      "information/depth-1/是": 392,
+      "information/depth-2/否": 164,
+      "information/depth-2/是": 164,
+      "information/depth-3/否": 116,
+      "information/depth-3/是": 116,
+      "size/depth-0/无法确定": 672,
+      "size/depth-1/否": 212,
+      "size/depth-1/是": 212,
+      "size/depth-2/否": 244,
+      "size/depth-2/是": 244,
+      "size/depth-3/否": 216,
+      "size/depth-3/是": 216
+    },
+    "vocabulary_oov_characters": 0
+  },
+  "sample_targets": {
+    "information/depth-0/无法确定": "推导：已知信息没有说明丁兔在客厅，也没有说明丁兔不在客厅。；答案：无法确定。",
+    "information/depth-1/否": "推导：丙兔在花园，所以丙兔在花园，题目问丙兔不在花园不成立。；答案：否。",
+    "information/depth-1/是": "推导：丙兔在花园，所以丙兔在花园。；答案：是。",
+    "information/depth-2/否": "推导：丙兔在卧室；每个人只能在一个地方，所以丙兔不在花园。；答案：否。",
+    "information/depth-2/是": "推导：丙兔在卧室；每个人只能在一个地方，所以丙兔不在花园，题目问丙兔不在花园成立。；答案：是。",
+    "information/depth-3/否": "推导：丙兔只能在卧室或花园或书房；丙兔不在花园；丙兔不在书房；每个人只能在一个地方，所以丙兔在卧室，题目问丙兔不在卧室不成立。；答案：否。",
+    "information/depth-3/是": "推导：丙兔只能在卧室或花园或书房；丙兔不在花园；丙兔不在书房；每个人只能在一个地方，所以丙兔在卧室。；答案：是。",
+    "size/depth-0/无法确定": "推导：已知信息没有说明小戊球与乙球的大小关系，也没有说明乙球与小戊球的关系。；答案：无法确定。",
+    "size/depth-1/否": "推导：小戊球比甲球大，所以小戊球比甲球大，甲球比小戊球大不成立。；答案：否。",
+    "size/depth-1/是": "推导：小戊球比甲球大，所以小戊球比甲球大。；答案：是。",
+    "size/depth-2/否": "推导：乙球比小己球大；小己球比丙球大，所以乙球比丙球大，丙球比乙球大不成立。；答案：否。",
+    "size/depth-2/是": "推导：乙球比小己球大；小己球比丙球大，所以乙球比丙球大。；答案：是。",
+    "size/depth-3/否": "推导：小己球比辛球大；辛球比乙球大；乙球比戊球大，所以小己球比戊球大，戊球比小己球大不成立。；答案：否。",
+    "size/depth-3/是": "推导：小己球比辛球大；辛球比乙球大；乙球比戊球大，所以小己球比戊球大。；答案：是。"
+  },
+  "invariants": {
+    "same_row_ids_and_order": true,
+    "same_questions_and_user_messages": true,
+    "same_answer_labels_and_metadata": true,
+    "only_assistant_target_changed": true,
+    "every_label_recomputed_by_independent_graph_or_constraint_logic": true,
+    "every_known_trace_uses_declared_support_facts": true,
+    "all_unknown_traces_have_no_support_path_or_status_proof": true,
+    "all_target_characters_in_pinned_checkpoint_vocabulary": true,
+    "no_new_examples": true,
+    "test_data_used": false,
+    "runtime_solver": false
+  }
+}

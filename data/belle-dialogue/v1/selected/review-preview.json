@@ -1,0 +1,450 @@
+[
+  {
+    "id": "belle-93ed92bc512b2cb9cf98",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好，我想问一下明天天气怎么样？"
+      },
+      {
+        "role": "assistant",
+        "content": "你好，明天的天气会有所下降，注意保暖哦。"
+      },
+      {
+        "role": "user",
+        "content": "谢谢提醒。你能告诉我最近有什么好看的电影吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，最近很多人都在看《少年的你》，情节非常引人入胜。"
+      },
+      {
+        "role": "user",
+        "content": "听起来不错，我去看看。谢谢你的建议。"
+      },
+      {
+        "role": "assistant",
+        "content": "不用谢，希望你会喜欢这部电影。还有其他需要帮助的吗？"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 134806,
+    "conversation_group": "93ed92bc512b2cb9cf980d8d2faa6cebcf88073d6b83ef8e4c297ed38f9055bb",
+    "turns": 3,
+    "content_runes": 129,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-b332e62f92bd7ab41550",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "进行一次创意火花碰撞，想出新产品创意！"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，我们可以从日常生活中的痛点出发，例如在工作中需要经常旅行但很麻烦带着重重的衣物。我们可以设计一个便携式衣物清洗机，只需用少量清洁液和水，就可以在任何地方轻松清洗衣物。"
+      },
+      {
+        "role": "user",
+        "content": "那样的话，用户需要经常携带清洁液和水。"
+      },
+      {
+        "role": "assistant",
+        "content": "你说得对，我们可以将清洁液和水进行集成，这样用户就不需要再额外携带。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 146580,
+    "conversation_group": "b332e62f92bd7ab4155019aedfa8456543ff21c2571443eec3d68536c7b9502a",
+    "turns": 2,
+    "content_runes": 158,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-4b8d1e543657acf73682",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好！能告诉我接下来该做什么吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！当然可以。您需要先确定想要完成的任务，然后制定一个行动计划并开始执行。您也可以评估和监测您的进展，并进行必要的调整以实现目标。"
+      },
+      {
+        "role": "user",
+        "content": "那么，如何评估我的进展？"
+      },
+      {
+        "role": "assistant",
+        "content": "您可以使用不同的工具和方法来评估您的进展，例如跟踪您的成果、检查项目的进度、向他人请求反馈等等。可以根据您的需求和情况选择最适合您的方法。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 2828,
+    "conversation_group": "4b8d1e543657acf736829d0dac369b66141567eb1f6fad12e8362884aabec0cb",
+    "turns": 2,
+    "content_runes": 163,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-4864c1b99f264aa5ee7c",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个5个人的小组名字。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，请稍等，让我想一下。如何“零拾弍窝”如何？它的意思是“10只鸟巢”。"
+      },
+      {
+        "role": "user",
+        "content": "太复杂了，你能再想一个吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，我再想一个。如何“鲜花五月”？这是一个简单而优美的名字。您觉得如何？"
+      },
+      {
+        "role": "user",
+        "content": "好的，这个名字挺不错的。你能再生成一组吗？我需要更多的选项。"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，我再思考一下。如何“绿叶散步”？这个名字突出了自然与健康的主题。"
+      },
+      {
+        "role": "user",
+        "content": "这个名字也不错，我好像已经做出了决定。感谢你的帮助！"
+      },
+      {
+        "role": "assistant",
+        "content": "不用谢，我很高兴能够帮助您找到一个称号适合您的小组。如果您需要任何其他的帮助，请告诉我。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 544582,
+    "conversation_group": "4864c1b99f264aa5ee7c128837fc5095a5776b2a0807f8525c1c14d0e9b449d2",
+    "turns": 4,
+    "content_runes": 235,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-3779dc1c7d7970ed8286",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一首五言诗。"
+      },
+      {
+        "role": "assistant",
+        "content": "春风吹拂细柳枝，绿草如茵水自西。笑语盈盈花满径，歌声婉转鸟难思。"
+      },
+      {
+        "role": "user",
+        "content": "再来一首七言绝句。"
+      },
+      {
+        "role": "assistant",
+        "content": "翠阴不染乱山青，碧水长流古路斜。千古更凭谁入梦？惟有江南梦里花。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 216817,
+    "conversation_group": "3779dc1c7d7970ed8286d41a3d3baf2740cde390081f7a3131cf602e46607050",
+    "turns": 2,
+    "content_runes": 81,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-a5d18deb16afa0b38395",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好！我需要帮助。"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我可以帮助你解决什么问题吗？"
+      },
+      {
+        "role": "user",
+        "content": "我想知道如何备份我的电脑。"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，你可以创建一个备份驱动器来备份你的计算机。或者，你可以使用云存储服务来备份你的文件和数据。"
+      },
+      {
+        "role": "user",
+        "content": "那应该如何使用备份驱动器呢？"
+      },
+      {
+        "role": "assistant",
+        "content": "你可以将备份驱动器插入计算机，然后打开文件浏览器，右键单击要备份的文件夹，选择“复制”或“剪切”，然后在备份驱动器上粘贴。你也可以使用备份软件来自动备份整个系统。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 29500,
+    "conversation_group": "a5d18deb16afa0b38395d57e8527053e6b907dd0e0a835afb3e2b4d8ba6c91ca",
+    "turns": 3,
+    "content_runes": 182,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-99fdd6e775c80667e0c4",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "打开一首轻松愉悦的音乐。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，请问您想听哪种类型的音乐呢？比如流行音乐、古典音乐、爵士乐等等。"
+      },
+      {
+        "role": "user",
+        "content": "播放一首流行音乐。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，开始播放一首流行音乐。请问您还有其他需要吗？"
+      },
+      {
+        "role": "user",
+        "content": "你能帮我想一个有趣的周末活动吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然可以，您可以去野餐、看电影、逛街等等，不过根据您的兴趣爱好我可以为您推荐更加符合您口味的活动。比如，如果您喜欢户外运动，可以考虑去徒步旅行或者骑行等等。"
+      },
+      {
+        "role": "user",
+        "content": "那你能推荐一下现在热门的电影吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，根据最近的热门电影排行榜，我可以推荐您《黑寡妇》、《速度与激情9》、《窝藏》等等，您有什么其他问题需要咨询吗？"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 233645,
+    "conversation_group": "99fdd6e775c80667e0c48b924da5a4cca21c597ae80be57c9667f4b0cf3b69dd",
+    "turns": 4,
+    "content_runes": 249,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-c7e2694f30d20e3d26b2",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "给我一个设计新品的创意吧！"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，可以考虑利用自然元素，例如风、水、木、火等，给不同的商品赋予不同的属性，例如风力发电机、水晶艺术品、木质收纳盒、火烈鸟印花布料等等，以此来增加商品的使用感和美感。"
+      },
+      {
+        "role": "user",
+        "content": "那么请你回答一个开放性的问题，你认为机器人未来的发展方向是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "从目前来看，机器人未来的发展方向会更注重智能化，更加人性化，同时更多的是协助人类工作和生活，具有更广泛的应用场景，例如医疗卫生、教育、智能物流等。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 818949,
+    "conversation_group": "c7e2694f30d20e3d26b2b25d83584cffa6baf0f4136f693409b9879084bd872c",
+    "turns": 2,
+    "content_runes": 202,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-6ee21ceb39fad23fbf64",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个绕口令。"
+      },
+      {
+        "role": "assistant",
+        "content": "红鲤鱼与绿鲤鱼与驴。"
+      },
+      {
+        "role": "user",
+        "content": "再来一个！"
+      },
+      {
+        "role": "assistant",
+        "content": "八百标兵奔北坡，北坡炮兵并排跑。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 283640,
+    "conversation_group": "6ee21ceb39fad23fbf641aa1e188c78533d0c97eee7261a7f8009ff2cd981569",
+    "turns": 2,
+    "content_runes": 39,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-6f175612f5b34830406c",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请生成一句诗句。"
+      },
+      {
+        "role": "assistant",
+        "content": "风吹草低见牛羊。"
+      },
+      {
+        "role": "user",
+        "content": "再来一句。"
+      },
+      {
+        "role": "assistant",
+        "content": "江水流春去，年华自然凋零。"
+      },
+      {
+        "role": "user",
+        "content": "你想聊些什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "我们可以聊聊天气，最近的热浪真是难受啊。"
+      },
+      {
+        "role": "user",
+        "content": "你有什么好看的电影推荐吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "我最近看了一部叫做《切尔诺贝利》的电视剧，被它深深震撼了，你可以看看。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 541770,
+    "conversation_group": "6f175612f5b34830406cbb0f84db13657d058c610000c0455ce3a6c42a938e89",
+    "turns": 4,
+    "content_runes": 109,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-4ce5547ee68a0bfab998",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好，请问你能为我做些什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，我可以回答你的问题，提供建议，甚至跟你聊天。"
+      },
+      {
+        "role": "user",
+        "content": "那太好了。我最近感到很焦虑，有什么方法能缓解焦虑吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "焦虑是一种常见的情绪。 我建议你试试深呼吸，冥想，做一些放松的活动，如瑜伽或听轻音乐。同时，与亲朋好友分享，沉浸在自己喜欢的活动中，也可以帮助缓解焦虑。"
+      },
+      {
+        "role": "user",
+        "content": "好的，谢谢你的建议！"
+      },
+      {
+        "role": "assistant",
+        "content": "不客气，如果你还有其他的问题或需要帮助，请随时告诉我。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 3636,
+    "conversation_group": "4ce5547ee68a0bfab9983846f9be930f95174e31553965e9da0bdbf3f124bb46",
+    "turns": 3,
+    "content_runes": 178,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-aef531fd4751c4dfadcd",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "开启一个聊天任务吧。"
+      },
+      {
+        "role": "assistant",
+        "content": "非常好，我们聊点什么呢？"
+      },
+      {
+        "role": "user",
+        "content": "最近有什么有趣的新闻吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "最近有一篇报道称，探测到来自地球以外的神秘无线电信号，这个消息在科学界引起了极大的关注。"
+      },
+      {
+        "role": "user",
+        "content": "这听起来真的很有趣！你认为这背后可能有什么有趣的故事吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "科学家们正在深入研究这个无线电信号的来源和性质，这可能是一个新的天文学发现，我们可能将有机会更深入地了解宇宙。"
+      },
+      {
+        "role": "user",
+        "content": "那是真的很有趣，谢谢你分享这个消息！请给我提供一些灵感吧。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，你想要以什么为主题进行头脑风暴？"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 192436,
+    "conversation_group": "aef531fd4751c4dfadcd25f90eb8d433820a972c87e3ffcdda6ba312698f9a90",
+    "turns": 4,
+    "content_runes": 209,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "schema": "minimal-one-edge-counterfactual-diagnostic-v1",
+  "purpose": "evaluation only: keep the final query identical and change only one relation/assignment statement across yes/no/unknown variants",
+  "source_test_files": {
+    "size-test.proof.jsonl": "9ad84b0608139c4be438a0570ffd2afbe6abbe0de75296cdff5fb90cac4893b1",
+    "information-test.proof.jsonl": "eef1ec36ce44029e49ff12c88c77de707fc2881df236ac385178be2d191f82d1"
+  },
+  "files": {
+    "size.direct.jsonl": {
+      "rows": 552,
+      "sha256": "d34f999600a8270fbd997ca96f0106ce638569679a8341801a1736b96ad93996"
+    },
+    "information.direct.jsonl": {
+      "rows": 141,
+      "sha256": "900acb901151a9edd5f8ca1379d34af7f569fec7f6b97382f3b719c8a21940e3"
+    }
+  },
+  "source_query_pairs": {
+    "size": 184,
+    "information": 47
+  },
+  "single_changed_statement_contract": {
+    "size": "three one-edge worlds: A>B, B>A, or A>C; question A>B is byte-for-byte identical",
+    "information": "one-place-per-person rule and question are fixed; only one person's location statement changes across yes/no/unknown"
+  },
+  "limitations": [
+    "This is an evaluation-only minimal direct-retrieval diagnostic derived from query symbols in the already opened v4 test; it is not a blind or independent benchmark.",
+    "Passing direct one-edge cases would not prove multi-step relational reasoning.",
+    "The offline generator encodes stipulated relation/assignment semantics only to define diagnostic labels; it is never called at model runtime."
+  ]
+}

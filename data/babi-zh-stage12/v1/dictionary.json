@@ -1,0 +1,55 @@
+{
+  "human_readable_zh": {
+    "丁兔": "约翰",
+    "丁球": "行李箱",
+    "丙兔": "桑德拉",
+    "丙球": "盒子",
+    "乙兔": "丹尼尔",
+    "乙球": "大箱子",
+    "乙甲地": "电影院",
+    "己兔": "比尔",
+    "己球": "巧克力",
+    "庚兔": "朱莉",
+    "戊兔": "弗雷德",
+    "戊球": "容器",
+    "甲丁地": "走廊",
+    "甲丙地": "花园",
+    "甲乙地": "卧室",
+    "甲兔": "玛丽",
+    "甲己地": "办公室",
+    "甲庚地": "学校",
+    "甲戊地": "厨房",
+    "甲球": "巧克力盒",
+    "甲甲地": "浴室",
+    "甲辛地": "公园"
+  },
+  "note": "Model text uses Chinese symbolic aliases so the existing 649-token vocabulary remains exactly unchanged; literal Chinese names are metadata only.",
+  "objects": {
+    "box": "丙球",
+    "box of chocolates": "甲球",
+    "chest": "乙球",
+    "chocolate": "己球",
+    "container": "戊球",
+    "suitcase": "丁球"
+  },
+  "people": {
+    "Bill": "己兔",
+    "Daniel": "乙兔",
+    "Fred": "戊兔",
+    "John": "丁兔",
+    "Julie": "庚兔",
+    "Mary": "甲兔",
+    "Sandra": "丙兔"
+  },
+  "places": {
+    "bathroom": "甲甲地",
+    "bedroom": "甲乙地",
+    "cinema": "乙甲地",
+    "garden": "甲丙地",
+    "hallway": "甲丁地",
+    "kitchen": "甲戊地",
+    "office": "甲己地",
+    "park": "甲辛地",
+    "school": "甲庚地"
+  }
+}

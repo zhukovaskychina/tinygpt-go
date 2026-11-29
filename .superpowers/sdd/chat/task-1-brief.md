@@ -1,0 +1,9 @@
+# Task 1: production chat frontend
+
+Read docs/chat-ui-design.md and .superdesign/design-system.md for the exact approved requirements. Inspect .superdesign/tmp/tinygpt-chat.html as the visual reference. Build web/index.html, web/styles.css, web/app.js only (frontend tests may live web/*.test.mjs). No backend/model changes. No subagents. No Git repository, so no commits.
+
+Implement the approved classic design, actual GET /v1/models and fetch streaming POST /v1/chat/completions, same-origin /v1 default. No mock model responses or sample history. Include send, multi-turn completed history, new/switch/delete/clear conversations, model selection fixed per conversation, stop, copy, retry, connection settings and real error states. History localStorage; optional bearer key memory only. Text rendering safe textContent. IME composition guard, Enter/Shift+Enter, textarea growth, scroll behavior, mobile drawer, keyboard focus.
+
+SSE parser: streaming TextDecoder, network split UTF-8 and frames, LF/CRLF, multiline data, comments, choices=[] usage, DONE, HTTP errors, stream error and early EOF. Only finish_reason plus DONE marks completed. One in-flight AbortController keyed by conversation+assistant ID; switching/new/deletion abort; stale events ignored. Stopped/error partial turn excluded from future prompt; retry reconstructs prior completed pairs + its question, no consecutive user messages. Never expose raw model HTML. Persist no API key. Default request temperature=0,max_completion_tokens=128,stream_options.include_usage=true. API supports only user/assistant text alternating final user, no system/tools, model alias must be loaded.
+
+Write a report .superpowers/sdd/chat/task-1-report.md with files, validation commands/results, remaining concerns, API assumptions. Return concise status and test summary. You may run Node frontend tests; backend not yet available, do not claim real integration. Do not spawn agents.

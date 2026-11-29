@@ -1,0 +1,142 @@
+{
+  "buckets": {
+    "dev": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00644-q0009",
+        "babi-qa10-s01468-q0015",
+        "babi-qa10-s01643-q0015",
+        "babi-qa9-s00787-q0009",
+        "babi-qa9-s01377-q0015",
+        "babi-qa9-s01539-q0006",
+        "babi-qa9-s01646-q0009",
+        "babi-qa9-s01916-q0012"
+      ],
+      "parents": 8,
+      "rows": 96
+    },
+    "holdout": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00604-q0009",
+        "babi-qa10-s00871-q0009",
+        "babi-qa10-s01602-q0006",
+        "babi-qa10-s01814-q0003",
+        "babi-qa9-s00624-q0012",
+        "babi-qa9-s00752-q0012",
+        "babi-qa9-s01831-q0015",
+        "babi-qa9-s01886-q0006"
+      ],
+      "parents": 8,
+      "rows": 96
+    },
+    "train": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00755-q0003",
+        "babi-qa10-s01143-q0006",
+        "babi-qa10-s01259-q0003",
+        "babi-qa10-s01849-q0009",
+        "babi-qa10-s01860-q0015",
+        "babi-qa9-s00139-q0012",
+        "babi-qa9-s00789-q0009",
+        "babi-qa9-s01000-q0012"
+      ],
+      "parents": 8,
+      "rows": 96
+    }
+  },
+  "byte_fallback": false,
+  "direct_source_row_bytes_preserved": true,
+  "files": {
+    "curriculum/information-step1.dev.direct.jsonl": {
+      "format": "direct",
+      "max_gold_generation_tokens": 9,
+      "max_training_input_tokens": 117,
+      "rows": 96,
+      "sha256": "6670ae2f7f91147750cb42af9a2768c549370c71174bd6478b8c0392bd170008",
+      "split": "dev"
+    },
+    "curriculum/information-step1.dev.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 25,
+      "max_training_input_tokens": 132,
+      "rows": 96,
+      "sha256": "616b227df481fe111b680ce759c8f978a6934b2ef02900ccb5c895640de82378",
+      "split": "dev"
+    },
+    "curriculum/information-step1.holdout.direct.jsonl": {
+      "format": "direct",
+      "max_gold_generation_tokens": 9,
+      "max_training_input_tokens": 118,
+      "rows": 96,
+      "sha256": "dbcf7fce19d52e8d64398f43f6a0f6f00ff238b47a454744c5c74a014a6585cc",
+      "split": "holdout"
+    },
+    "curriculum/information-step1.holdout.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 25,
+      "max_training_input_tokens": 134,
+      "rows": 96,
+      "sha256": "f0aecc50d5642c53fd23c3e52b942e5e395ba2ecdf000ecd993dc67a063d357e",
+      "split": "holdout"
+    },
+    "curriculum/information-step1.train.direct.jsonl": {
+      "format": "direct",
+      "max_gold_generation_tokens": 9,
+      "max_training_input_tokens": 124,
+      "rows": 96,
+      "sha256": "be65b6a3406491f06acdb029c6d489e8f23bb235c58dc0fbcfa59d1df96277c6",
+      "split": "train"
+    },
+    "curriculum/information-step1.train.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 25,
+      "max_training_input_tokens": 135,
+      "rows": 96,
+      "sha256": "6a3e9c8b9e5c5a02775106927a80add6a3a06c438c221d33f4f6be7d89adb084",
+      "split": "train"
+    },
+    "persona.json": {
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    }
+  },
+  "initial_checkpoint_sha256": "3f1f869504750bdf11b2601f4049ca21ae21dffbc2ac847b6367670715c157dc",
+  "logical_questions": 288,
+  "namespace": "proof-supervision-v1/{split}",
+  "new_blind_set": false,
+  "proof_target_transform": "only assistant content: copy sole queried-person fact for ALL labels, then unchanged class; metadata/input unchanged; not a full deductive proof",
+  "script_sha256": "10dccbffc054d6ef4f54cc5c7fff26381c17d6d1382908c995425a5ed39a859c",
+  "selector": "8 complete parent_id groups per fold, SHA256(namespace/parent) ordering",
+  "source": "data\\babi-zh-stage12\\v5-counterfactual",
+  "source_files": {
+    "symbolic/curriculum/information-step1.dev.direct.jsonl": "671d093479f6b6b6b3f2fcb1d0756e81237f516b8810331338e2edba33c181fb",
+    "symbolic/curriculum/information-step1.dev.proof.jsonl": "74d25dc4a4cc0c0a90610b1e1915e4075dadfe612503c9fdc0a1dfef80da7421",
+    "symbolic/curriculum/information-step1.holdout.direct.jsonl": "421dad093887ce42ef491a0182f471db482ea09d6a2df723567e79f70dc8f056",
+    "symbolic/curriculum/information-step1.holdout.proof.jsonl": "caa3d211a9104c20261342d0ad180c9aab0a227f87db6f873b5d2a8ff79661ab",
+    "symbolic/curriculum/information-step1.train.direct.jsonl": "a95e7d411ddaa560ed956a642af09af3a678eeef3a9c121f1b3303161152ce25",
+    "symbolic/curriculum/information-step1.train.proof.jsonl": "44cca5a0203495eba61d73b6af393e1c672d968af93dc2cfbe5994c6b182e94a"
+  },
+  "source_manifest_sha256": "61a70a0136c997bf71a0991bc4e4df6810a61da47776c5d9d599c85a5319d3c8",
+  "training_performed": false,
+  "views_not_additional_questions": [
+    "direct",
+    "proof"
+  ],
+  "vocabulary_size": 649
+}

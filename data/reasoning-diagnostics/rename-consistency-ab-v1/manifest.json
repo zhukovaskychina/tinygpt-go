@@ -1,0 +1,102 @@
+{
+  "version": "rename-consistency-ab-v1",
+  "created_before_training": true,
+  "claim_scope": "entity strings are absent from all currently present data/reasoning*/**/*.jsonl files; not a claim about undocumented or external pretraining",
+  "checkpoint": "out/reasoning-expansion/single-fact-refinement-v1/size-views/size-direct-s42/step000500.json",
+  "checkpoint_sha256": "c65474ca6d0e8622b267286e6d560a2dcd83bdd49b18738140214e3b74e87198",
+  "vocabulary_runes": 647,
+  "training_data": "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl",
+  "training_data_sha256": "a1ff95e6889d8467be6ad99144edde7bd3cd42959338672d33c833d75b221bf6",
+  "persona": "data/reasoning-single-fact-semantic/v2/persona.json",
+  "persona_sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888",
+  "preparation_script": "scripts/prepare_rename_consistency_ab_v1.py",
+  "preparation_script_sha256": "b5aaaf5dde16448888eaaa0b11320c6eddd13e6aa609ca7a75284d479299b274",
+  "history_audit_file_count": 275,
+  "new_entity_pairs": [
+    [
+      "甲雨",
+      "乙雪"
+    ],
+    [
+      "丙风",
+      "丁海"
+    ],
+    [
+      "戊河",
+      "己叶"
+    ],
+    [
+      "庚根",
+      "辛土"
+    ],
+    [
+      "东金",
+      "西银"
+    ],
+    [
+      "春珠",
+      "夏纸"
+    ],
+    [
+      "红河",
+      "蓝根"
+    ],
+    [
+      "绿土",
+      "紫叶"
+    ]
+  ],
+  "new_entity_strings": [
+    "丁海",
+    "丙风",
+    "东金",
+    "乙雪",
+    "夏纸",
+    "己叶",
+    "庚根",
+    "戊河",
+    "春珠",
+    "甲雨",
+    "紫叶",
+    "红河",
+    "绿土",
+    "蓝根",
+    "西银",
+    "辛土"
+  ],
+  "direct_tokenizer_character_check": {
+    "丁海": true,
+    "丙风": true,
+    "东金": true,
+    "乙雪": true,
+    "夏纸": true,
+    "己叶": true,
+    "庚根": true,
+    "戊河": true,
+    "春珠": true,
+    "甲雨": true,
+    "紫叶": true,
+    "红河": true,
+    "绿土": true,
+    "蓝根": true,
+    "西银": true,
+    "辛土": true
+  },
+  "new_name_case_count": 32,
+  "new_name_label_counts": {
+    "是": 16,
+    "否": 16
+  },
+  "new_name_complete_direction_groups": 8,
+  "new_name_cases_sha256": "a71b30aebf2b8cd775c092e8adb6c579c15d6914fdd1ea8de2b82432188485ff",
+  "public_diagnostic_cases": "public-乙丁-directions.direct.jsonl",
+  "public_diagnostic_sha256": "fe8323ed62f72120bf44c7807227d3343fbae96a6758ba47fd8c100ac3a835a9",
+  "information_regression_cases": "information-regression.direct.jsonl",
+  "information_regression_count": 6,
+  "information_regression_sha256": "8887f893472fbfbe49501cb8f4f28b5ac5fded264707c249cb78ba3c26bd9413",
+  "history_exposure_audit": {
+    "files_scanned": 275,
+    "all_candidate_names_absent": true,
+    "checked_exact_full_entity_strings": true
+  }
+}

@@ -1,0 +1,4142 @@
+[
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 35
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 53
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 70
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 82
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 87
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 132
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 138
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 138
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 151
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 168
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 194
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 206
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 233
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 234
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 248
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 256
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 263
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 263
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 268
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 270
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 273
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 276
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 291
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 325
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 330
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 331
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 354
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 359
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 375
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 379
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 398
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 401
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 402
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 414
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 414
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 423
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 423
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 425
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 425
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 429
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 431
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 473
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 498
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 507
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 509
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 517
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 518
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 531
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 554
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 571
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 571
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 571
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 571
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 578
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 585
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 592
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 596
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 614
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 628
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 633
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 643
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 652
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 656
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 659
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 662
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 668
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 668
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 668
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 678
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 687
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 687
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 696
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 700
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 726
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 738
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 741
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 750
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 769
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 774
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 784
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 798
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 804
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 813
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 823
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 830
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 831
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 846
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 892
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 920
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 926
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 933
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 936
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 942
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 944
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 944
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 945
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 945
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 948
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 951
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 955
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 968
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 979
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 983
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1005
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1008
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1012
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1020
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1033
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1034
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1034
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1038
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1044
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1047
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1063
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1066
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1069
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1069
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1073
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1115
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1118
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1123
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1128
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1130
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1130
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1161
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1168
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1179
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1179
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1185
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1185
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1192
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1192
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1204
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1211
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1227
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1248
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1256
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1262
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1268
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1274
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1312
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1339
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1342
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1344
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1350
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1358
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1372
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1374
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1381
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1384
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1394
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1419
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1425
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1427
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1428
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1434
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1455
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1456
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1456
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1457
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1469
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1469
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1476
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1481
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1491
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1536
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1554
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1555
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1555
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1573
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1601
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1604
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1612
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1617
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1623
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        4
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1651
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1652
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1654
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1664
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1666
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1669
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1671
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1671
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1688
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1701
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1703
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1710
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1726
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1747
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1764
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1766
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1782
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1782
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1786
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1788
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1799
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1802
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1811
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1915
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1917
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1921
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1928
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the cinema?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1929
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1951
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1958
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Mary in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1961
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1966
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1966
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-train",
+      "support_line_ids": [
+        11
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1983
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-train",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1991
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-train",
+      "support_line_ids": [
+        13
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1996
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_train.txt",
+      "question_en": "Is Julie in the office?",
+      "split": "official-train",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-train",
+    "source_task": 10,
+    "story": 1999
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the school?",
+      "split": "official-test",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 9
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the bedroom?",
+      "split": "official-test",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 11
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-test",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 37
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-test",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 59
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the cinema?",
+      "split": "official-test",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 59
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 84
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 84
+  },
+  {
+    "line": 9,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Julie in the school?",
+      "split": "official-test",
+      "support_line_ids": [
+        7
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 85
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the office?",
+      "split": "official-test",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 86
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 122
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Mary in the kitchen?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 122
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 133
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the kitchen?",
+      "split": "official-test",
+      "support_line_ids": [
+        8
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 133
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the park?",
+      "split": "official-test",
+      "support_line_ids": [
+        1
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 148
+  },
+  {
+    "line": 12,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Mary in the office?",
+      "split": "official-test",
+      "support_line_ids": [
+        10
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 152
+  },
+  {
+    "line": 15,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the bedroom?",
+      "split": "official-test",
+      "support_line_ids": [
+        14
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 157
+  },
+  {
+    "line": 3,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Fred in the kitchen?",
+      "split": "official-test",
+      "support_line_ids": [
+        2
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 181
+  },
+  {
+    "line": 6,
+    "official_answer": "maybe",
+    "origin": {
+      "answer_en": "maybe",
+      "file": "qa10_indefinite-knowledge_test.txt",
+      "question_en": "Is Bill in the office?",
+      "split": "official-test",
+      "support_line_ids": [
+        5
+      ]
+    },
+    "reason": "official_label_disagrees_with_set_semantics",
+    "recomputed_answer": "是",
+    "source_split": "official-test",
+    "source_task": 10,
+    "story": 193
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "schema": "answer-only-seen-entity-unseen-pair-diagnostic-v1",
+  "status": "frozen-before-inference",
+  "purpose": "compare familiar entity strings with repair-training-unseen pairs against entirely new entity strings; evaluation only, never training or model selection",
+  "source_training_data": "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl",
+  "source_training_sha256": "a1ff95e6889d8467be6ad99144edde7bd3cd42959338672d33c833d75b221bf6",
+  "source_rows": 1600,
+  "entities": [
+    "丁球",
+    "丙球",
+    "乙球",
+    "己球",
+    "庚球",
+    "戊球",
+    "甲球",
+    "辛球"
+  ],
+  "entity_count": 8,
+  "all_unordered_entity_pairs": 28,
+  "pairs_seen_as_fact_or_query": 20,
+  "withheld_pairs": [
+    [
+      "丁球",
+      "丙球"
+    ],
+    [
+      "乙球",
+      "丁球"
+    ],
+    [
+      "丙球",
+      "庚球"
+    ],
+    [
+      "乙球",
+      "庚球"
+    ],
+    [
+      "己球",
+      "戊球"
+    ],
+    [
+      "己球",
+      "甲球"
+    ],
+    [
+      "戊球",
+      "辛球"
+    ],
+    [
+      "甲球",
+      "辛球"
+    ]
+  ],
+  "excluded_public_anchor": [
+    "乙球",
+    "丁球"
+  ],
+  "selected_unseen_pair_groups": [
+    [
+      "丁球",
+      "丙球"
+    ],
+    [
+      "丙球",
+      "庚球"
+    ],
+    [
+      "乙球",
+      "庚球"
+    ],
+    [
+      "己球",
+      "戊球"
+    ],
+    [
+      "己球",
+      "甲球"
+    ],
+    [
+      "戊球",
+      "辛球"
+    ],
+    [
+      "甲球",
+      "辛球"
+    ]
+  ],
+  "group_count": 7,
+  "cases": 28,
+  "per_pair_directions": 4,
+  "labels_per_pair": {
+    "是": 2,
+    "否": 2
+  },
+  "all_entities_seen_in_training": true,
+  "selected_pairs_absent_from_fact_pairs_and_query_pairs": true,
+  "cases_file": "cases.direct.jsonl",
+  "cases_sha256": "9ef28f02600cd1cf8351c8a11a3c96b20070c48a3f1146e49f398a8c472330d3",
+  "candidate_checkpoint_eval_only": [
+    "out/reasoning-expansion/semantic-contrast-v1/size/size-direct-s42/step000500.json",
+    "out/reasoning-expansion/answer-only-values-ab-v2/answer-only-values-step500.json"
+  ],
+  "limitations": [
+    "posthoc diagnostic, not a globally blind benchmark; historical training sets may overlap",
+    "7 correlated direction groups are small; no statistical generalization claim",
+    "only tests one-fact direct-format size relation, not multi-step reasoning or information sufficiency"
+  ]
+}

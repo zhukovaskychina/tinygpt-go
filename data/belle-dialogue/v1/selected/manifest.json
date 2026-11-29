@@ -1,0 +1,60 @@
+{
+  "content_rune_limit": 300,
+  "files": {
+    "dev.jsonl": {
+      "rows": 500,
+      "sha256": "7b0512660869d84a9ff753cb5028d1cd71f5676fa71ba204560c821b7f177acd",
+      "split": "dev"
+    },
+    "source-holdout.jsonl": {
+      "rows": 500,
+      "sha256": "0c865b546edb1e41542bc0e7937a276747c9e35a2f77929d7e68c3abd371521a",
+      "split": "source-holdout"
+    },
+    "train.jsonl": {
+      "rows": 4000,
+      "sha256": "289ee17e513c36b0e98c0956349116296ec54a210a0292d36cbebe458e59f033",
+      "split": "train"
+    }
+  },
+  "filter_counts": {
+    "assistant_identity": 3489,
+    "chinese_ratio": 3175,
+    "dialogue_length": 4517,
+    "encoding_or_markup": 399,
+    "last_user": 434,
+    "live_or_action_claim": 5736,
+    "message_length": 408013,
+    "multiline_answer": 58914,
+    "no_followup_signal": 106465,
+    "qualified_rows": 8910,
+    "repetition": 1550,
+    "role_alternation": 1679,
+    "role_parse": 10,
+    "topic_filter": 169998,
+    "turn_count": 57747
+  },
+  "group_rule": "SHA256 of whitespace-normalized first user/assistant pair; retain longest qualifying prefix per group; hash-order selection; 10% source-holdout, 10% dev, 80% train",
+  "license_metadata": "GPL-3.0; upstream README additionally limits use to research, not commercial",
+  "limitations": [
+    "Automatic candidates; no semantic correctness or child-style guarantee",
+    "Source-holdout is not independently authored gold evaluation",
+    "Content runes are not model token counts; audit tokenizer and full prompt before training",
+    "Grouping catches shared first pairs, not all paraphrases or near duplicates",
+    "No runtime filters or answer routing added"
+  ],
+  "observed_max_content_runes": 300,
+  "qualified_unique_first_pair_groups": 8873,
+  "raw_rows": 831036,
+  "revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+  "selected_groups": 5000,
+  "selection_seed": "select-20261128",
+  "selector_version": "belle-short-v1",
+  "source": "https://huggingface.co/datasets/BelleGroup/multiturn_chat_0.8M",
+  "source_sha256": "45cd6505d320e6ecb09801ffdb7103809c6ab41fed26e2d514d30469614ea2cc",
+  "turn_distribution": {
+    "2": 1763,
+    "3": 2052,
+    "4": 1185
+  }
+}

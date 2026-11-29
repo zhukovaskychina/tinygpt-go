@@ -1,0 +1,1318 @@
+FILE: web/index.html
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202123">
+  <title>TinyGPT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V3h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-sprout" viewBox="0 0 24 24"><path d="M7 20h10m-5 0v-7M12 13c0-5 3-8 8-8-1 5-3 8-8 8Zm0 2c0-4-3-6-7-6 0 4 3 6 7 6Z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol>
+    <symbol id="icon-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <div id="workspace" class="workspace">
+    <button id="drawer-backdrop" class="drawer-backdrop" type="button" tabindex="-1" aria-label="关闭会话栏" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="会话栏">
+      <button id="new-chat" class="sidebar-button new-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>新建会话
+        <kbd id="new-shortcut" class="new-shortcut">Ctrl K</kbd>
+      </button>
+      <nav id="history" class="history" aria-label="会话历史"></nav>
+      <div class="connection-card">
+        <div class="connection-label"><span class="connection-dot" data-connection-dot></span><span id="sidebar-status">正在连接</span></div>
+        <p id="sidebar-detail" class="sidebar-detail"></p>
+      </div>
+      <div class="sidebar-footer">
+        <button id="open-settings" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>连接设置
+        </button>
+        <button id="clear-chats" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>清空会话
+        </button>
+        <div class="local-profile"><span class="avatar local-avatar" aria-hidden="true">我</span>本地工作区</div>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="header">
+        <div class="header-group">
+          <button id="open-drawer" class="icon-button drawer-toggle" type="button" aria-label="打开会话栏" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+          </button>
+          <h1>TinyGPT</h1>
+          <span class="header-divider" aria-hidden="true"></span>
+          <label class="model-control">
+            <span class="visually-hidden">模型</span>
+            <select id="model-select" aria-describedby="composer-status" disabled></select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </label>
+        </div>
+        <div class="header-group header-end">
+          <button id="header-settings" class="connection-label header-status" type="button" title="连接设置">
+            <span class="connection-dot" data-connection-dot></span><span id="header-status">连接中</span>
+          </button>
+          <details id="chat-options" class="chat-options">
+            <summary class="icon-button" aria-label="会话选项" title="会话选项">
+              <svg class="icon" aria-hidden="true"><use href="#icon-more"/></svg>
+            </summary>
+            <div class="options-panel">
+              <button id="options-new" type="button">新建会话</button>
+              <button id="options-delete" type="button">删除当前会话</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section id="chat-log" class="chat-log" aria-label="对话">
+        <div id="messages"></div>
+      </section>
+      <footer class="footer">
+        <div class="composer-wrap">
+          <div class="composer-tools">
+            <button id="retry-last" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-retry"/></svg>重新生成
+            </button>
+            <button id="scroll-bottom" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>回到底部
+            </button>
+          </div>
+          <p id="composer-status" class="composer-status" role="status" hidden></p>
+          <form id="composer" class="composer">
+            <textarea id="prompt" rows="1" aria-label="输入消息" placeholder="发送消息给 TinyGPT…"></textarea>
+            <button id="send-stop" class="send-stop" type="submit" aria-label="发送消息" title="发送消息" disabled>
+              <svg id="send-icon" class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+              <svg id="stop-icon" class="icon" aria-hidden="true" hidden><use href="#icon-square"/></svg>
+            </button>
+          </form>
+          <div class="footer-note">
+            <span class="keyboard-hint">Enter 发送，Shift + Enter 换行</span>
+            <span>回答由本地模型生成，可能有误。</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <h2 id="settings-heading">连接设置</h2>
+      <label class="field">
+        <span>API 地址</span>
+        <input id="api-base" type="text" spellcheck="false" autocomplete="off" autofocus required>
+        <small>同源地址使用 /v1。本地服务也可以填写完整地址。</small>
+      </label>
+      <label class="field">
+        <span>API Key（可选）</span>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        <small>仅在当前页面内存中保存。</small>
+      </label>
+      <p id="settings-result" class="settings-result" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="close-settings" class="small-button" type="button">关闭</button>
+        <button id="test-connection" class="small-button primary" type="submit">测试并连接</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-actions">
+        <button class="small-button" value="cancel" autofocus>取消</button>
+        <button id="confirm-action" class="small-button danger" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announcements" class="visually-hidden" role="status"></div>
+</body>
+</html>
+FILE: web/styles.css
+:root {
+  color-scheme: light;
+  --sidebar: #202123;
+  --text: #343541;
+  --muted: #6b7280;
+  --canvas: #fff;
+  --assistant: #f7f7f8;
+  --border: #e5e7eb;
+  --accent: #10a37f;
+  --accent-hover: #0d8d6d;
+  --error: #b42318;
+  font: 15px/1.8 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+button, textarea, select, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible,
+select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button, summary { -webkit-tap-highlight-color: transparent; }
+button, summary, h1, h2, p { margin: 0; }
+button { background: transparent; border: 0; }
+[hidden] { display: none !important; }
+::selection { background: #d6f3e8; color: var(--text); }
+
+.visually-hidden, .icon-library {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workspace { display: flex; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 260px;
+  width: 260px;
+  min-height: 0;
+  padding: 12px;
+  background: var(--sidebar);
+  color: #ececf1;
+}
+.sidebar-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 0 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.sidebar-button:hover:not(:disabled), .history-row:hover, .history-row.active { background: var(--text); }
+.sidebar-button:disabled { opacity: .45; }
+.new-chat {
+  min-height: 48px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  font-size: 14px;
+}
+.new-shortcut { margin-left: auto; color: #b0b0b7; font: inherit; font-size: 11px; white-space: nowrap; }
+.history { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.history-heading { padding: 26px 12px 8px; color: #b0b0b7; font-size: 12px; }
+.history-row { display: flex; min-height: 44px; margin: 2px 0; border-radius: 6px; }
+.history-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  padding: 0 0 0 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.history-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-row .icon { width: 16px; height: 16px; }
+.history-delete { width: 36px; opacity: .65; }
+.history-delete:hover, .history-delete:focus-visible { opacity: 1; }
+.connection-card { margin: 10px 8px 16px; padding: 10px 12px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 6px; }
+.connection-label { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.connection-dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; background: #9ca3af; }
+.connection-dot[data-state="online"] { background: var(--accent); }
+.connection-dot[data-state="offline"] { background: #d97770; }
+.sidebar-detail { margin-top: 4px; color: #b0b0b7; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+.sidebar-footer { flex: 0 0 auto; border-top: 1px solid rgb(255 255 255 / 15%); padding-top: 8px; }
+.local-profile { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 12px; font-size: 13px; }
+
+.main { display: flex; position: relative; flex: 1; flex-direction: column; min-width: 0; background: var(--canvas); }
+.header {
+  display: flex;
+  flex: 0 0 65px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+.header-group { display: flex; align-items: center; min-width: 0; gap: 12px; }
+.header-end { flex: 0 0 auto; }
+.header h1 { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+.header-divider { flex: 0 0 1px; height: 20px; background: var(--border); }
+.model-control { position: relative; display: flex; align-items: center; min-width: 0; color: var(--muted); }
+.model-control select {
+  appearance: none;
+  width: 100%;
+  max-width: 240px;
+  min-width: 0;
+  padding: 4px 20px 4px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--canvas);
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.model-control select:disabled { opacity: 1; }
+.model-control .icon { position: absolute; right: 4px; width: 14px; height: 14px; pointer-events: none; }
+.model-control:has(select:disabled) .icon { display: none; }
+.model-control select:disabled { padding-right: 4px; }
+.header-status { min-height: 32px; padding: 0 4px; color: var(--muted); white-space: nowrap; }
+.header-status:hover { color: var(--text); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; padding: 0; }
+.icon-button:hover:not(:disabled) { background: rgb(107 114 128 / 10%); }
+.drawer-toggle, .drawer-backdrop { display: none; }
+.chat-options { position: relative; color: var(--muted); }
+.chat-options summary { list-style: none; cursor: pointer; }
+.chat-options summary::-webkit-details-marker { display: none; }
+.options-panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 40px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--canvas);
+}
+.options-panel button { display: block; width: 100%; border-radius: 4px; padding: 6px 12px; text-align: left; font-size: 13px; }
+.options-panel button:hover:not(:disabled) { background: var(--assistant); }
+.options-panel button:disabled { opacity: .5; }
+
+.chat-log { flex: 1 1 auto; min-height: 0; padding-bottom: 32px; overflow: auto; overscroll-behavior: contain; }
+.message { padding: 27px 24px; }
+.message.assistant { border-block: 1px solid var(--border); background: var(--assistant); }
+.message.assistant + .message.assistant { border-top: 0; }
+.message-inner { display: flex; align-items: start; gap: 20px; max-width: 760px; margin: 0 auto; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 5px; font-size: 12px; color: #fff; background: var(--muted); }
+.avatar.local-avatar { width: 28px; height: 28px; }
+.avatar.assistant-avatar { background: var(--accent); }
+.message-body { flex: 1; min-width: 0; padding-top: 2px; }
+.message-author { margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer-status { margin-top: 5px; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer-status.error { color: var(--error); }
+.answer-actions { display: flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--muted); }
+.answer-actions .icon { width: 16px; height: 16px; }
+.answer-actions:empty { display: none; }
+.answer-actions button:disabled { opacity: .45; }
+
+.footer { flex: 0 0 auto; padding: 12px 32px max(16px, env(safe-area-inset-bottom)); background: var(--canvas); }
+.composer-wrap { max-width: 800px; margin: 0 auto; }
+.composer-tools { position: relative; display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.composer-tools:has(> [hidden] + [hidden]) { margin-bottom: 0; }
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--canvas);
+  font-size: 12px;
+}
+.small-button .icon { width: 15px; height: 15px; }
+.small-button:hover:not(:disabled) { background: var(--assistant); }
+.small-button:disabled { opacity: .6; }
+.composer-status { margin-bottom: 8px; text-align: center; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: var(--canvas);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 7%);
+}
+.composer:focus-within { border-color: #8fb0a6; }
+.composer textarea {
+  align-self: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  max-height: 160px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  line-height: 28px;
+  font-size: 15px;
+}
+.composer textarea::placeholder { color: var(--muted); }
+.send-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 5px;
+  padding: 0;
+  color: #fff;
+  background: var(--accent);
+}
+.send-stop:hover:not(:disabled) { background: var(--accent-hover); }
+.send-stop:disabled { background: #e8efed; color: #5e726c; }
+.footer-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 12px; color: var(--muted); font-size: 11px; text-align: center; }
+
+dialog {
+  width: min(420px, calc(100% - 28px));
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--canvas);
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(32 33 35 / 43%); }
+dialog h2 { margin-bottom: 14px; font-size: 19px; font-weight: 600; }
+dialog p { font-size: 14px; overflow-wrap: anywhere; }
+.field { display: grid; gap: 5px; margin-bottom: 14px; font-size: 13px; }
+.field input { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 9px; font-size: 14px; }
+.field small { color: var(--muted); font-size: 11px; }
+.settings-result { margin-block: 2px 12px; color: var(--muted); }
+.settings-result.error { color: var(--error); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.small-button.primary { border-color: #087f63; background: #087f63; color: #fff; }
+.small-button.primary:hover:not(:disabled) { background: #096d56; }
+.small-button.danger { border-color: var(--error); background: var(--error); color: #fff; }
+.small-button.danger:hover:not(:disabled) { background: #912018; }
+
+@media (max-width: 767px) {
+  .sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; width: min(260px, calc(100vw - 48px)); visibility: hidden; }
+  .drawer-open .sidebar { visibility: visible; }
+  .drawer-open .drawer-backdrop { display: block; position: fixed; z-index: 4; inset: 0; background: rgb(32 33 35 / 43%); }
+  .drawer-toggle { display: inline-flex; margin-left: -4px; flex-shrink: 0; }
+  .header { height: 58px; flex-basis: 58px; gap: 6px; padding: 0 16px; }
+  .header-group { gap: 6px; }
+  .header-end { gap: 0; }
+  .header h1 { font-size: 17px; }
+  .model-control select { padding-right: 16px; }
+  .message { padding: 22px 16px; }
+  .message-inner { gap: 12px; }
+  .footer { padding-inline: 16px; }
+  .keyboard-hint { display: none; }
+  .new-shortcut { display: none; }
+}
+
+@media (max-width: 380px) {
+  .header { padding-inline: 12px; }
+  .header-divider { display: none; }
+  .header-status { padding-inline: 2px; }
+  .connection-label.header-status { gap: 4px; }
+  .chat-options .icon-button { width: 28px; }
+}
+FILE: web/app.js
+const namespace = "http://www.w3.org/2000/svg";
+const storageKey = "tinygpt.chat.v1";
+const answerStates = new Set(["generating", "completed", "stopped", "error"]);
+
+class APIConnectionError extends Error {}
+
+export function buildMessages(turns, targetIndex) {
+  const messages = [];
+  for (const turn of turns.slice(0, targetIndex)) {
+    const answer = turn.attempts.at(-1);
+    if (answer?.status === "completed" && answer.text.trim()) {
+      messages.push({ role: "user", content: turn.question }, { role: "assistant", content: answer.text });
+    }
+  }
+  messages.push({ role: "user", content: turns[targetIndex].question });
+  return messages;
+}
+
+function errorMessage(error, fallback) {
+  return typeof error?.message === "string" && error.message ? error.message : fallback;
+}
+
+async function fetchLocal(url, init, request) {
+  try {
+    return await request(url, { ...init, cache: "no-store", redirect: "error" });
+  } catch (error) {
+    if (init.signal?.aborted) throw error;
+    throw new APIConnectionError("无法连接到 API，请检查服务地址、运行状态和跨域配置。");
+  }
+}
+
+function apiHeaders(key, accept) {
+  const headers = { Accept: accept };
+  if (key) headers.Authorization = "Bearer " + key;
+  return headers;
+}
+
+async function requireOK(response) {
+  if (response.ok) return;
+  const payload = await response.json().catch(() => null);
+  const detail = errorMessage(payload?.error, response.statusText);
+  throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
+}
+
+export async function postChat({ baseURL, key, model, messages, signal, onDelta, onUsage }, request = fetch) {
+  const response = await fetchLocal(baseURL + "/chat/completions", {
+    method: "POST",
+    headers: { ...apiHeaders(key, "text/event-stream"), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model, messages, stream: true, temperature: 0, max_completion_tokens: 128,
+      stream_options: { include_usage: true },
+    }),
+    signal,
+  }, request);
+  await requireOK(response);
+  if (!/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
+    throw new Error("服务未返回 SSE 对话流。");
+  }
+  return readChatStream(response.body, { onDelta, onUsage });
+}
+
+export async function readChatStream(body, { onDelta, onUsage } = {}) {
+  if (!body) throw new Error("服务未返回对话流。");
+  const reader = body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let buffered = "";
+  let data = [];
+  let finishReason = "";
+  let done = false;
+  let eof = false;
+
+  function dispatch() {
+    if (!data.length) return;
+    const payload = data.join("\n");
+    data = [];
+    if (payload === "[DONE]") {
+      if (!finishReason) throw new Error("对话流缺少正常结束原因。");
+      done = true;
+      return;
+    }
+
+    let event;
+    try {
+      event = JSON.parse(payload);
+    } catch {
+      throw new Error("对话流包含无效的 JSON 帧。");
+    }
+    if (event?.error) throw new Error(errorMessage(event.error, "服务报告生成失败。"));
+    if (!Array.isArray(event?.choices)) throw new Error("对话流包含无效的响应帧。");
+    const choice = event.choices[0];
+    if (!choice) {
+      if (event.usage) onUsage?.(event.usage);
+      return;
+    }
+
+    const content = choice.delta?.content;
+    if (typeof content === "string" && content) {
+      if (finishReason) throw new Error("对话流在结束后又返回了内容。");
+      onDelta?.(content);
+    }
+    if (choice.finish_reason != null) {
+      if (finishReason || !["stop", "length"].includes(choice.finish_reason)) {
+        throw new Error("对话流包含无效的结束原因。");
+      }
+      finishReason = choice.finish_reason;
+    }
+  }
+
+  function consumeLines(lastChunk) {
+    let offset = 0;
+    const lineBreak = /\r\n|\r|\n/g;
+    for (let next = lineBreak.exec(buffered); next; next = lineBreak.exec(buffered)) {
+      if (next[0] === "\r" && lineBreak.lastIndex === buffered.length && !lastChunk) break;
+      const line = buffered.slice(offset, next.index);
+      offset = lineBreak.lastIndex;
+      if (!line) dispatch();
+      if (line === "data" || line.startsWith("data:")) {
+        let value = line.slice(5);
+        if (value.startsWith(" ")) value = value.slice(1);
+        data.push(value);
+      }
+      if (done) break;
+    }
+    buffered = buffered.slice(offset);
+  }
+
+  try {
+    while (!done && !eof) {
+      const chunk = await reader.read();
+      eof = chunk.done;
+      try {
+        buffered += decoder.decode(chunk.value, { stream: !eof });
+      } catch {
+        throw new Error("对话流包含无效的 UTF-8 文本。");
+      }
+      consumeLines(eof);
+    }
+    if (!done) throw new Error("连接在对话流正常结束前中断。");
+    return finishReason;
+  } finally {
+    if (!eof) void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+function id() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(12)), (value) => value.toString(16).padStart(2, "0")).join("");
+}
+
+function blankConversation(model = "") {
+  return { id: id(), model, updatedAt: Date.now(), turns: [] };
+}
+
+function restoreHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storageKey));
+    if (parsed?.version !== 1 || !Array.isArray(parsed.conversations)) return { conversations: [] };
+    const conversations = parsed.conversations.filter((conversation) =>
+      typeof conversation?.id === "string" && typeof conversation.model === "string" &&
+      Number.isFinite(conversation.updatedAt) && Array.isArray(conversation.turns)
+    ).map((conversation) => ({
+      id: conversation.id,
+      model: conversation.model,
+      updatedAt: conversation.updatedAt,
+      turns: conversation.turns.filter((turn) =>
+        typeof turn?.question === "string" && turn.question.trim() && Array.isArray(turn.attempts)
+      ).map((turn) => ({
+        question: turn.question,
+        attempts: turn.attempts.filter((answer) =>
+          typeof answer?.id === "string" && typeof answer.text === "string" && answerStates.has(answer.status)
+        ).map((answer) => ({
+          id: answer.id,
+          text: answer.text,
+          status: answer.status === "generating" ? "stopped" : answer.status,
+          error: typeof answer.error === "string" ? answer.error : undefined,
+          finishReason: answer.finishReason === "length" ? "length" : undefined,
+        })),
+      })),
+    }));
+    return { conversations, activeId: parsed.activeId };
+  } catch {
+    return { conversations: [] };
+  }
+}
+
+function element(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value != null) node.textContent = value;
+  return node;
+}
+
+function icon(name) {
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", "#icon-" + name);
+  svg.append(use);
+  return svg;
+}
+
+function iconButton(name, label, action) {
+  const button = element("button", "icon-button");
+  button.type = "button";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.append(icon(name));
+  button.addEventListener("click", action);
+  return button;
+}
+
+function endpoint(value) {
+  const raw = value.trim();
+  if (!raw.startsWith("/") && !/^https?:\/\//i.test(raw)) {
+    throw new Error("请输入 /v1 或完整的 HTTP(S) 地址。");
+  }
+  if (raw.includes("\\")) throw new Error("API 地址不能包含反斜杠。");
+  const url = new URL(raw, window.location.origin);
+  if (raw.startsWith("//") || url.username || url.password || url.search || url.hash) {
+    throw new Error("API 地址不能包含凭据、查询参数或片段。");
+  }
+  return (raw.startsWith("/") ? url.pathname : url.origin + url.pathname).replace(/\/+$/, "") || url.origin;
+}
+
+function formatDateGroup(time) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (time >= today.getTime()) return "今天";
+  today.setDate(today.getDate() - 1);
+  return time >= today.getTime() ? "昨天" : "更早";
+}
+
+function displayTitle(conversation) {
+  return conversation.turns[0]?.question.replace(/\s+/g, " ").slice(0, 64) || "新会话";
+}
+
+function startApp() {
+  const byId = (name) => document.getElementById(name);
+  const ui = {
+    workspace: byId("workspace"), sidebar: byId("sidebar"), main: byId("main"),
+    history: byId("history"), drawer: byId("open-drawer"), backdrop: byId("drawer-backdrop"),
+    log: byId("chat-log"), messages: byId("messages"), prompt: byId("prompt"),
+    sendStop: byId("send-stop"), retry: byId("retry-last"), bottom: byId("scroll-bottom"),
+    model: byId("model-select"), settings: byId("settings"), confirm: byId("confirm-dialog"),
+    options: byId("chat-options"), result: byId("settings-result"),
+  };
+  const mobile = matchMedia("(max-width: 767px)");
+  const drafts = new Map();
+  const saved = restoreHistory();
+  let conversations = saved.conversations.sort((a, b) => b.updatedAt - a.updatedAt);
+  let current = conversations.find((conversation) => conversation.id === saved.activeId) ??
+    conversations[0] ?? blankConversation();
+  if (!conversations.length) conversations.push(current);
+  let preferredModel = current.model;
+  let connection = { baseURL: "/v1", key: "", state: "connecting", models: [], error: "" };
+  let activeGeneration = null;
+  let activeCheck = null;
+  let confirmation = null;
+  let composing = false;
+  let drawerOpen = false;
+  let followsOutput = true;
+
+  function announce(message) {
+    byId("announcements").textContent = message;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        version: 1,
+        activeId: current.id,
+        conversations: conversations.filter((conversation) => conversation.turns.length),
+      }));
+    } catch {
+      announce("浏览器无法保存历史，本页中的会话仍可继续使用。");
+    }
+  }
+
+  function moveToBottom() {
+    ui.log.scrollTop = ui.log.scrollHeight;
+    ui.bottom.hidden = true;
+  }
+
+  function updateScroll() {
+    followsOutput = ui.log.scrollHeight - ui.log.scrollTop - ui.log.clientHeight < 40;
+    ui.bottom.hidden = followsOutput;
+  }
+
+  function updateDrawer(open) {
+    const wasOpen = drawerOpen;
+    drawerOpen = mobile.matches && open;
+    ui.workspace.classList.toggle("drawer-open", drawerOpen);
+    ui.sidebar.inert = mobile.matches && !drawerOpen;
+    ui.main.inert = drawerOpen;
+    ui.drawer.setAttribute("aria-expanded", String(drawerOpen));
+    ui.backdrop.hidden = !drawerOpen;
+    if (drawerOpen) byId("new-chat").focus();
+    if (wasOpen && !drawerOpen && mobile.matches) ui.drawer.focus();
+  }
+
+  function renderHistory() {
+    const priorScroll = ui.history.scrollTop;
+    const fragment = document.createDocumentFragment();
+    let group = "";
+    for (const conversation of conversations.filter((item) => item.turns.length).sort((a, b) => b.updatedAt - a.updatedAt)) {
+      const nextGroup = formatDateGroup(conversation.updatedAt);
+      if (group !== nextGroup) {
+        fragment.append(element("h2", "history-heading", nextGroup));
+        group = nextGroup;
+      }
+      const row = element("div", "history-row");
+      const select = element("button", "history-select");
+      const title = displayTitle(conversation);
+      select.title = title;
+      select.type = "button";
+      select.append(icon("message"), element("span", "", title));
+      select.addEventListener("click", () => switchTo(conversation));
+      if (conversation === current) {
+        row.classList.add("active");
+        select.setAttribute("aria-current", "true");
+      }
+      const remove = iconButton("trash", "删除会话 " + title, () => confirmDelete(conversation));
+      remove.classList.add("history-delete");
+      row.append(select, remove);
+      fragment.append(row);
+    }
+    ui.history.replaceChildren(fragment);
+    ui.history.scrollTop = priorScroll;
+    byId("clear-chats").disabled = !conversations.some((item) => item.turns.length);
+    byId("options-delete").disabled = !current.turns.length;
+  }
+
+  function modelAvailable() {
+    return connection.state === "online" && connection.models.includes(current.model);
+  }
+
+  function renderModel() {
+    if (!current.turns.length && !connection.models.includes(current.model) && connection.models.length) {
+      current.model = connection.models.includes(preferredModel) ? preferredModel : connection.models[0];
+    }
+    const models = [...connection.models];
+    if (current.model && !models.includes(current.model)) models.unshift(current.model);
+    if (!models.length) models.push("");
+    ui.model.replaceChildren(...models.map((model) => new Option(model || "选择模型", model)));
+    ui.model.value = current.model;
+    ui.model.disabled = connection.state !== "online" || Boolean(current.turns.length);
+    ui.model.title = current.turns.length ? "会话已固定模型，请新建会话切换" : "选择已加载模型";
+  }
+
+  function renderControls() {
+    const busy = Boolean(activeGeneration);
+    const available = modelAvailable();
+    ui.sendStop.disabled = !busy && (!available || !ui.prompt.value.trim());
+    const label = busy ? "停止生成" : "发送消息";
+    ui.sendStop.setAttribute("aria-label", label);
+    ui.sendStop.title = label;
+    byId("send-icon").toggleAttribute("hidden", busy);
+    byId("stop-icon").toggleAttribute("hidden", !busy);
+    ui.retry.hidden = busy || !current.turns.length;
+    ui.retry.disabled = !available;
+    for (const button of ui.messages.querySelectorAll("[data-retry]")) {
+      button.disabled = busy || !available;
+    }
+    const status = byId("composer-status");
+    let hint = "";
+    if (connection.state === "offline") hint = connection.error + " 可在连接设置中重试。";
+    if (connection.state === "online" && !available) hint = "当前会话的模型尚未加载，可以新建会话选择可用模型。";
+    status.hidden = !hint;
+    status.textContent = hint;
+  }
+
+  function renderConnection() {
+    const labels = { connecting: "正在连接", offline: "未连接", online: "已连接" };
+    byId("header-status").textContent = labels[connection.state];
+    byId("sidebar-status").textContent = { ...labels, online: "已连接模型" }[connection.state];
+    byId("sidebar-detail").textContent = connection.state === "online" ?
+      "可用模型 " + connection.models.length + " 个" : connection.error || connection.baseURL;
+    for (const dot of document.querySelectorAll("[data-connection-dot]")) {
+      dot.dataset.state = connection.state;
+    }
+    renderModel();
+    renderControls();
+  }
+
+  async function connect(baseURL, key) {
+    activeCheck?.abort();
+    const controller = new AbortController();
+    activeCheck = controller;
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    connection = { baseURL, key, state: "connecting", models: [], error: "" };
+    renderConnection();
+
+    try {
+      const response = await fetchLocal(baseURL + "/models", {
+        headers: apiHeaders(key, "application/json"), signal: controller.signal,
+      }, fetch);
+      await requireOK(response);
+      const payload = await response.json().catch(() => null);
+      const models = Array.isArray(payload?.data) ?
+        [...new Set(payload.data.map((model) => model?.id).filter((model) => typeof model === "string" && model))] : [];
+      if (!models.length) throw new Error("API 未返回可用模型。");
+      if (activeCheck !== controller) return;
+      connection.models = models;
+      connection.state = "online";
+    } catch (error) {
+      if (activeCheck !== controller) return;
+      connection.error = controller.signal.aborted ? "连接超时。" : errorMessage(error, "连接失败。");
+      connection.state = "offline";
+    } finally {
+      clearTimeout(timeout);
+    }
+    activeCheck = null;
+    renderConnection();
+    if (ui.settings.open) showConnectionResult();
+  }
+
+  function showConnectionResult() {
+    ui.result.hidden = false;
+    ui.result.classList.toggle("error", connection.state === "offline");
+    const text = { connecting: "正在测试连接…", online: "已连接，加载了 " + connection.models.length + " 个模型。" };
+    ui.result.textContent = text[connection.state] || connection.error;
+  }
+
+  async function copyText(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      announce("已复制回答。");
+    } catch {
+      announce("无法访问剪贴板，请选择回答文本后手动复制。");
+    }
+  }
+
+  function messageRow(role, text) {
+    const row = element("article", "message " + role);
+    const inner = element("div", "message-inner");
+    const body = element("div", "message-body");
+    const assistant = role === "assistant";
+    const avatar = element("span", assistant ? "avatar assistant-avatar" : "avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.append(assistant ? icon("sprout") : "我");
+    const textNode = element("p", "message-text", text);
+    body.append(element("div", "message-author", assistant ? "TinyGPT" : "你"), textNode);
+    inner.append(avatar, body);
+    row.append(inner);
+    return { row, body, textNode };
+  }
+
+  function answerStatus(answer) {
+    if (answer.status === "generating") return "正在生成…";
+    if (answer.status === "stopped") return "已停止生成";
+    if (answer.status === "error") return answer.error || "生成失败";
+    if (!answer.text.trim()) return "模型未生成文本";
+    if (answer.finishReason === "length") return "已达到本轮输出上限";
+    return "";
+  }
+
+  function renderAnswer(answer, turnIndex) {
+    const view = messageRow("assistant", answer.text);
+    view.row.id = "answer-" + answer.id;
+    const status = answerStatus(answer);
+    if (status) view.body.append(element("p", "answer-status " + answer.status, status));
+    if (answer.status === "generating") return view.row;
+
+    const actions = element("div", "answer-actions");
+    if (answer.text) actions.append(iconButton("copy", "复制回答", () => void copyText(answer.text)));
+    const retry = iconButton("retry", "重新生成这条回答", () => retryTurn(turnIndex));
+    retry.dataset.retry = "";
+    actions.append(retry);
+    view.body.append(actions);
+    return view.row;
+  }
+
+  function renderConversation() {
+    const offset = ui.log.scrollTop;
+    const fragment = document.createDocumentFragment();
+    current.turns.forEach((turn, index) => {
+      fragment.append(messageRow("user", turn.question).row);
+      for (const answer of turn.attempts) fragment.append(renderAnswer(answer, index));
+    });
+    ui.messages.replaceChildren(fragment);
+    renderHistory();
+    renderModel();
+    renderControls();
+    if (followsOutput) moveToBottom();
+    else ui.log.scrollTop = offset;
+    updateScroll();
+  }
+
+  function syncPrompt() {
+    const wasFollowing = followsOutput;
+    ui.prompt.style.height = "auto";
+    ui.prompt.style.height = Math.min(ui.prompt.scrollHeight, 160) + "px";
+    if (wasFollowing) moveToBottom();
+    renderControls();
+  }
+
+  function switchTo(conversation) {
+    if (conversation !== current) {
+      stopGeneration();
+      if (current.turns.length) drafts.set(current.id, ui.prompt.value);
+      else conversations = conversations.filter((item) => item !== current);
+      current = conversation;
+      ui.prompt.value = drafts.get(current.id) || "";
+      followsOutput = true;
+      renderConversation();
+      syncPrompt();
+      save();
+    }
+    updateDrawer(false);
+    ui.options.open = false;
+    ui.prompt.focus();
+  }
+
+  function newChat() {
+    const conversation = blankConversation(preferredModel);
+    conversations.push(conversation);
+    switchTo(conversation);
+  }
+
+  function showSettings() {
+    updateDrawer(false);
+    byId("api-base").value = connection.baseURL;
+    byId("api-key").value = connection.key;
+    showConnectionResult();
+    ui.settings.showModal();
+  }
+
+  function confirmAction(title, detail, label, action) {
+    updateDrawer(false);
+    ui.options.open = false;
+    confirmation = action;
+    byId("confirm-heading").textContent = title;
+    byId("confirm-detail").textContent = detail;
+    byId("confirm-action").textContent = label;
+    ui.confirm.returnValue = "";
+    ui.confirm.showModal();
+  }
+
+  function confirmDelete(conversation) {
+    confirmAction("删除会话", "此操作会从当前浏览器删除「" + displayTitle(conversation) + "」。", "删除", () => {
+      const removeCurrent = current === conversation;
+      if (removeCurrent) stopGeneration();
+      conversations = conversations.filter((item) => item !== conversation);
+      drafts.delete(conversation.id);
+      if (removeCurrent) {
+        ui.prompt.value = "";
+        const next = [...conversations].sort((a, b) => b.updatedAt - a.updatedAt)[0];
+        if (next) switchTo(next);
+        else newChat();
+        drafts.delete(conversation.id);
+      } else {
+        renderHistory();
+        byId("new-chat").focus();
+      }
+      save();
+    });
+  }
+
+  function clearChats() {
+    confirmAction("清空会话", "此操作会删除当前浏览器中的所有 TinyGPT 会话。", "清空", () => {
+      stopGeneration();
+      conversations = [];
+      drafts.clear();
+      ui.prompt.value = "";
+      current = blankConversation(preferredModel);
+      conversations.push(current);
+      followsOutput = true;
+      renderConversation();
+      syncPrompt();
+      ui.prompt.focus();
+      save();
+    });
+  }
+
+  function isCurrent(job) {
+    return activeGeneration === job && current.id === job.conversationId &&
+      current.turns[job.turnIndex]?.attempts.at(-1)?.id === job.assistantId;
+  }
+
+  function stopGeneration(render = true) {
+    if (!activeGeneration) return;
+    const job = activeGeneration;
+    activeGeneration = null;
+    job.answer.status = "stopped";
+    job.controller.abort();
+    save();
+    if (render) renderConversation();
+    announce("已停止生成。");
+  }
+
+  async function generate(turnIndex) {
+    if (activeGeneration || !modelAvailable()) return;
+    const conversation = current;
+    const answer = { id: id(), text: "", status: "generating" };
+    const job = {
+      conversationId: conversation.id, turnIndex, assistantId: answer.id, answer, controller: new AbortController(),
+    };
+    conversation.turns[turnIndex].attempts.push(answer);
+    conversation.updatedAt = Date.now();
+    preferredModel = conversation.model;
+    activeGeneration = job;
+    renderConversation();
+    save();
+
+    const row = byId("answer-" + answer.id);
+    const content = row.querySelector(".message-text");
+    const text = document.createTextNode("");
+    content.append(text);
+    const status = row.querySelector(".answer-status");
+
+    try {
+      const reason = await postChat({
+        baseURL: connection.baseURL, key: connection.key, model: conversation.model,
+        messages: buildMessages(conversation.turns, turnIndex), signal: job.controller.signal,
+        onDelta(delta) {
+          if (!isCurrent(job)) return;
+          answer.text += delta;
+          text.appendData(delta);
+          status.hidden = true;
+          if (followsOutput) moveToBottom();
+        },
+        onUsage(usage) {
+          if (isCurrent(job)) answer.usage = usage;
+        },
+      });
+      if (!isCurrent(job)) return;
+      answer.status = "completed";
+      answer.finishReason = reason;
+      announce("回答已生成。");
+    } catch (error) {
+      if (!isCurrent(job)) return;
+      answer.status = "error";
+      answer.error = errorMessage(error, "生成失败，请重试。");
+      if (error instanceof APIConnectionError) {
+        connection.state = "offline";
+        connection.models = [];
+        connection.error = answer.error;
+      }
+      announce(answer.error);
+    } finally {
+      if (isCurrent(job)) {
+        activeGeneration = null;
+        save();
+        renderConversation();
+        renderConnection();
+      }
+    }
+  }
+
+  function retryTurn(index) {
+    if (activeGeneration || !modelAvailable() || !current.turns[index]) return;
+    if (index < current.turns.length - 1) {
+      const branch = blankConversation(current.model);
+      branch.turns = structuredClone(current.turns.slice(0, index));
+      branch.turns.push({ question: current.turns[index].question, attempts: [] });
+      conversations.push(branch);
+      switchTo(branch);
+    }
+    void generate(index);
+  }
+
+  function send() {
+    const question = ui.prompt.value;
+    if (!question.trim() || activeGeneration || !modelAvailable() || composing) return;
+    current.turns.push({ question, attempts: [] });
+    ui.prompt.value = "";
+    syncPrompt();
+    void generate(current.turns.length - 1);
+    ui.prompt.focus();
+  }
+
+  byId("composer").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (activeGeneration) {
+      stopGeneration();
+      ui.prompt.focus();
+    } else send();
+  });
+  ui.prompt.addEventListener("input", syncPrompt);
+  ui.prompt.addEventListener("compositionstart", () => { composing = true; });
+  ui.prompt.addEventListener("compositionend", () => { composing = false; });
+  ui.prompt.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229 || composing) return;
+    event.preventDefault();
+    send();
+  });
+  ui.log.addEventListener("scroll", updateScroll, { passive: true });
+  ui.bottom.addEventListener("click", () => {
+    followsOutput = true;
+    moveToBottom();
+    ui.prompt.focus();
+  });
+  ui.retry.addEventListener("click", () => retryTurn(current.turns.length - 1));
+  byId("new-chat").addEventListener("click", newChat);
+  byId("options-new").addEventListener("click", newChat);
+  byId("options-delete").addEventListener("click", () => confirmDelete(current));
+  byId("clear-chats").addEventListener("click", clearChats);
+  byId("open-settings").addEventListener("click", showSettings);
+  byId("header-settings").addEventListener("click", showSettings);
+  byId("close-settings").addEventListener("click", () => ui.settings.close());
+  ui.settings.addEventListener("close", () => { byId("api-key").value = ""; });
+  byId("settings-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+      const baseURL = endpoint(byId("api-base").value);
+      const key = byId("api-key").value.trim();
+      stopGeneration();
+      void connect(baseURL, key);
+      showConnectionResult();
+    } catch (error) {
+      ui.result.textContent = errorMessage(error, "无法识别 API 地址。");
+      ui.result.classList.add("error");
+      ui.result.hidden = false;
+    }
+  });
+  ui.confirm.addEventListener("close", () => {
+    const action = confirmation;
+    confirmation = null;
+    if (ui.confirm.returnValue === "confirm") action?.();
+  });
+  ui.model.addEventListener("change", () => {
+    if (current.turns.length || !connection.models.includes(ui.model.value)) return;
+    current.model = ui.model.value;
+    preferredModel = current.model;
+    renderControls();
+  });
+  ui.drawer.addEventListener("click", () => updateDrawer(true));
+  ui.backdrop.addEventListener("click", () => updateDrawer(false));
+  mobile.addEventListener("change", () => updateDrawer(false));
+  document.addEventListener("click", (event) => {
+    if (ui.options.open && !ui.options.contains(event.target)) ui.options.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.isComposing || composing || ui.settings.open || ui.confirm.open) return;
+    if (event.key === "Escape" && drawerOpen) updateDrawer(false);
+    if (event.key === "Escape" && ui.options.open) {
+      ui.options.open = false;
+      ui.options.querySelector("summary").focus();
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      newChat();
+    }
+  });
+  window.addEventListener("pagehide", () => stopGeneration(false));
+  if (/Mac/.test(navigator.platform)) byId("new-shortcut").textContent = "⌘ K";
+  updateDrawer(false);
+  renderConversation();
+  void connect(connection.baseURL, connection.key);
+}
+
+if (typeof document !== "undefined") startApp();
+FILE: web/app.test.mjs
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildMessages, postChat, readChatStream } from "./app.js";
+
+const bytes = new TextEncoder();
+const finish = 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n';
+const done = "data: [DONE]\n\n";
+
+function fragmentedStream(input) {
+  const encoded = bytes.encode(input);
+  let offset = 0;
+  return new ReadableStream({
+    pull(controller) {
+      if (offset === encoded.length) {
+        controller.close();
+        return;
+      }
+      controller.enqueue(encoded.slice(offset, ++offset));
+    },
+  });
+}
+
+test("delivers a delta while the stream is still open", async () => {
+  let writer;
+  const stream = new ReadableStream({ start(controller) { writer = controller; } });
+  const firstDelta = Promise.withResolvers();
+  const result = readChatStream(stream, { onDelta: firstDelta.resolve });
+  writer.enqueue(bytes.encode('data: {"choices":[{"delta":{"content":"你好"}}]}\n\n'));
+  assert.equal(await firstDelta.promise, "你好");
+  writer.enqueue(bytes.encode(finish + done));
+  assert.equal(await result, "stop");
+});
+
+test("handles every byte boundary, multi-line JSON, mixed line endings, comments and usage", async () => {
+  const stream = fragmentedStream(
+    ': heartbeat\r\n\r\n' +
+    'data: {"choices":[{"delta":{"role":"assistant"},"finish_reason":null}]}\r\n\r\n' +
+    'event: message\r\n' +
+    'data: {"choices":[\r\n' +
+    'data: {"delta":{"content":"野兔🐇"},"finish_reason":null}]}\r\n\r\n' +
+    'data: {"choices":[{"delta":{"content":"\u3002"}}]}\r\r' +
+    finish +
+    'data: {"choices":[],"usage":{"prompt_tokens":8,"completion_tokens":3,"total_tokens":11}}\r\n\r\n' +
+    done
+  );
+  const chunks = [];
+  const usage = [];
+  assert.equal(await readChatStream(stream, {
+    onDelta: (chunk) => chunks.push(chunk),
+    onUsage: (value) => usage.push(value),
+  }), "stop");
+  assert.deepEqual(chunks, ["野兔🐇", "。"]);
+  assert.deepEqual(usage, [{ prompt_tokens: 8, completion_tokens: 3, total_tokens: 11 }]);
+});
+
+test("preserves received text and rejects a stream error", async () => {
+  let text = "";
+  const stream = fragmentedStream(
+    'data: {"choices":[{"delta":{"content":"部分"}}]}\n\n' +
+    'data: {"error":{"message":"模型故障"}}\n\n'
+  );
+  await assert.rejects(readChatStream(stream, { onDelta: (chunk) => { text += chunk; } }), /模型故障/);
+  assert.equal(text, "部分");
+});
+
+test("requires both a normal finish and a complete DONE frame", async () => {
+  for (const incomplete of [finish, done, finish + done.trimEnd()]) {
+    await assert.rejects(readChatStream(fragmentedStream(incomplete)), /结束/);
+  }
+});
+
+test("requires valid JSON and UTF-8", async () => {
+  await assert.rejects(readChatStream(fragmentedStream("data: broken\n\n")), /JSON/);
+  const invalid = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array([0xff])); controller.close(); },
+  });
+  await assert.rejects(readChatStream(invalid), /UTF-8/);
+});
+
+test("builds retry context from earlier completed pairs and the selected question", () => {
+  const turn = (question, text, status) => ({ question, attempts: [{ text, status }] });
+  const turns = [
+    turn("你是谁？", "我是野兔。", "completed"),
+    turn("你在哪里？", "正在", "stopped"),
+    turn("你几岁？", "不", "error"),
+    turn("你会写作吗？", "会。", "completed"),
+    turn("写一篇作文。", "春", "generating"),
+  ];
+  assert.deepEqual(buildMessages(turns, 4), [
+    { role: "user", content: "你是谁？" },
+    { role: "assistant", content: "我是野兔。" },
+    { role: "user", content: "你会写作吗？" },
+    { role: "assistant", content: "会。" },
+    { role: "user", content: "写一篇作文。" },
+  ]);
+  assert.deepEqual(buildMessages(turns, 2), [
+    { role: "user", content: "你是谁？" },
+    { role: "assistant", content: "我是野兔。" },
+    { role: "user", content: "你几岁？" },
+  ]);
+});
+
+test("sends only supported request fields and reports HTTP protocol errors", async () => {
+  const controller = new AbortController();
+  const messages = [{ role: "user", content: "你好" }];
+  let observed;
+  const request = async (url, init) => {
+    observed = { url, init };
+    return new Response(JSON.stringify({ error: { message: "上下文超限" } }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+  await assert.rejects(postChat({
+    baseURL: "/v1", key: "temporary", model: "local", messages, signal: controller.signal,
+  }, request), /HTTP 400.*上下文超限/);
+  assert.equal(observed.url, "/v1/chat/completions");
+  assert.equal(observed.init.signal, controller.signal);
+  assert.equal(observed.init.headers.Authorization, "Bearer temporary");
+  assert.deepEqual(JSON.parse(observed.init.body), {
+    model: "local", messages, stream: true, temperature: 0, max_completion_tokens: 128,
+    stream_options: { include_usage: true },
+  });
+});
+
+test("a successful response must be SSE", async () => {
+  await assert.rejects(postChat({
+    baseURL: "/v1", model: "local", messages: [],
+  }, async () => new Response("<html>wrong route</html>")), /SSE/);
+});

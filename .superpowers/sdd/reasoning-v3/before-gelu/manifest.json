@@ -1,0 +1,262 @@
+{
+  "created_utc": "2026-11-28T01:55:06.6841140Z",
+  "purpose": "pre-GELU source and exact older slot-probe provenance",
+  "files": [
+    {
+      "path": "alibi_test.go",
+      "sha256": "6805581a99863552246f527e7efa3a655820ba9aab78417ea66ae683f21c7e66"
+    },
+    {
+      "path": "alibi.go",
+      "sha256": "735ff8860849164f63d5c329d280458a44ea89e597838a6388147588bd1a8ff3"
+    },
+    {
+      "path": "autograd_test.go",
+      "sha256": "423f32f75f2146b26bdf2ea9f3bad8a6f69f08b8efdd584f06c37c11ca6d47ec"
+    },
+    {
+      "path": "autograd.go",
+      "sha256": "ec895a41fbd2f6965f4de379832f9751f70efe7eaa6732edaf79e596bf648fb5"
+    },
+    {
+      "path": "batch_test.go",
+      "sha256": "9481a91c57fa046f17ab8c9029fb294589db4b19d4a3c3623917f525a0cc7b34"
+    },
+    {
+      "path": "batch.go",
+      "sha256": "04f446c8d446095144568f7e17b8a29e5789983dbf85f824013d564d6d676f53"
+    },
+    {
+      "path": "chat_cli_test.go",
+      "sha256": "95febc1628dd52ec3079f38fc68364c32bccad34f19d402e9a803f324209ca1e"
+    },
+    {
+      "path": "chat_cli.go",
+      "sha256": "5df2d4ff036d0b6ba703f38cd4e54b010d20a3377f81eab8e0127afcbbf90b94"
+    },
+    {
+      "path": "checkpoint_overflow_test.go",
+      "sha256": "6c4edc82d73114fa31ae02f96dbef30eb96875ef807614008b3ca8bbe688a75f"
+    },
+    {
+      "path": "checkpoint_test.go",
+      "sha256": "e0de83b4d947eafb1bcc9e1a6b441259a4ea9ed6fba51d844843b1fd36e56718"
+    },
+    {
+      "path": "checkpoint.go",
+      "sha256": "f38784b1eefce244d08e24103803f19bc31ddfcc92433d1a304f0fe3b906b50d"
+    },
+    {
+      "path": "context4k_test.go",
+      "sha256": "570534f0f2563d8257f3bdd434a07e4ec8b586644656817dbb2048c1ba8e2267"
+    },
+    {
+      "path": "decision_legacy_test.go",
+      "sha256": "48cc16d18b6196f67e1d7ee5928e070d56214f376c6742a368aa2ea2647076a3"
+    },
+    {
+      "path": "decision_loss_test.go",
+      "sha256": "bf2e8374737db976f3c0ade69393cae4b0432a8361b896d60de2d6ab2804d88d"
+    },
+    {
+      "path": "decision_loss.go",
+      "sha256": "c4e38a311fa425daf3b02e9722e4bf937eae807851ba97d9d92d06afe3ffaa19"
+    },
+    {
+      "path": "defaults.go",
+      "sha256": "bd581b3b914343a2ceca050ad923f69d921f87d79731b8e032a44218d40b9e92"
+    },
+    {
+      "path": "dialog_test.go",
+      "sha256": "cbebedcdb5c6dab7269d301d749e6bb1977dec71bff3983432c8558ed38d83ff"
+    },
+    {
+      "path": "dialog.go",
+      "sha256": "a1630c46154f5a27feb5b6714600935d53f19108bab8bf935b3a3bb9ddb5a4f2"
+    },
+    {
+      "path": "eval_chat.go",
+      "sha256": "ec18d9bcdf74e72b636e0c4ec9576699d332c43343db95539c8ca8db564081e0"
+    },
+    {
+      "path": "eval_reasoning.go",
+      "sha256": "6d31f13a31799cba47ba3e4d753030c7a7d0ce2cac7b4942f8eaa65ab9fafb28"
+    },
+    {
+      "path": "fused_test.go",
+      "sha256": "7a2280b0a8e5b975696c974fd1142b0b7dbfc223cd62cf04797ca5f4c822db73"
+    },
+    {
+      "path": "fused.go",
+      "sha256": "34a41c47ab50d994c5ca84daf11c7a00ce3645fd21db96c7e6d47c44be9679ac"
+    },
+    {
+      "path": "generation_stream_test.go",
+      "sha256": "b07aa91fad29117bb4cca68ea0502d43b01ff973c3dd9578c0bf10b1c8bf080e"
+    },
+    {
+      "path": "generation_stream.go",
+      "sha256": "f6684772ff7ad1824aaba0828f61aaa824b64265a29d511e0c045d3c6dc72725"
+    },
+    {
+      "path": "gpt_test.go",
+      "sha256": "0067ec0f9efb8672d10933cc479ce70cfb7477f8462350d6e6266cebb60ddaf6"
+    },
+    {
+      "path": "gpt.go",
+      "sha256": "e23a5a58d7ed688c89e348b8fa6d8143efdcb65d7b9340069d4a8bf471f5cf98"
+    },
+    {
+      "path": "grow_test.go",
+      "sha256": "6b4ebaf885369771128d1bd9ec5676cc98337529cd2b3e54e0f7731d5f8c0382"
+    },
+    {
+      "path": "grow.go",
+      "sha256": "96b180d071a82112805faf9a06eade86a4cc5520ebe1440796ce6dc50d08b391"
+    },
+    {
+      "path": "inference_test.go",
+      "sha256": "3897476e69f8f2589467cdde9aa388ebdcaa9d2d63943b74e5a21f8441eab568"
+    },
+    {
+      "path": "inference.go",
+      "sha256": "315a730c8e249125da40f615f058764b6434e0a17230d8cf2ede1b35dd49b5d4"
+    },
+    {
+      "path": "information_confidence_test.go",
+      "sha256": "003f1304ad9418ad7c9eb9ebf460e0a825e272b2f7ae04f77f7566df9da77fdc"
+    },
+    {
+      "path": "main.go",
+      "sha256": "d6091947cb6885d7f22d8bf92f1e64b33e6f69367c61531cff1d4b34ca60189d"
+    },
+    {
+      "path": "model_init.go",
+      "sha256": "67ff50fe407bb26031ee789459011b05292f79d72984fead6e9004bc165f15fd"
+    },
+    {
+      "path": "protocol_io_test.go",
+      "sha256": "963dfd7708b2bf5ea410742f87f68b1f8af69d4795004abe7a9b6a0b4f6fb414"
+    },
+    {
+      "path": "protocol_io.go",
+      "sha256": "4d1e63a6a2b7b89509b0b33ab4be6654487ddd1e1a418ecf6c694557778f1593"
+    },
+    {
+      "path": "protocol_vocab_test.go",
+      "sha256": "d2f1e3193e578f6450482f9cf95cd4862ef2d11454bf7de6033877164bfbab92"
+    },
+    {
+      "path": "protocol_vocab.go",
+      "sha256": "55ee01bfbef937ffcb1cb8684cb0ad39c434ca4d5fdda48f80c94cdc9af050fc"
+    },
+    {
+      "path": "reason_answer_eval_test.go",
+      "sha256": "eb9ceb7ef7abe18becf28b6211fcecb4a9dff142b90bf12810709a0ad15f05b3"
+    },
+    {
+      "path": "reason_answer_test.go",
+      "sha256": "51d58c6bd9b04b2430c9c96e27bf974cd45fdbf3f012b727312e1b4b6b5e20e5"
+    },
+    {
+      "path": "reason_answer.go",
+      "sha256": "34e0beefcaf2ab6051a0b0334925f00349e615665b821612fd6592ee7596ab34"
+    },
+    {
+      "path": "reasoning_numerics_test.go",
+      "sha256": "b919d0747692974228a578bd33ab31be7f1256383b1853c933b9ba0b3d33bfc6"
+    },
+    {
+      "path": "reasoning_test.go",
+      "sha256": "e5f39636eb9e1a260048e8374b7ba0bc23062700774f69ff9653007a600398a6"
+    },
+    {
+      "path": "server_cli.go",
+      "sha256": "0fc1397a0fcd735c64347dc7688a9c1e4b8278b5c47d90a79d564cb0a37e37e6"
+    },
+    {
+      "path": "server_http_test.go",
+      "sha256": "60dcbfe95ea19c3a83150a76e7e218b6eab6b4bd7002f23f4885f7bb1cc12b4e"
+    },
+    {
+      "path": "server_http.go",
+      "sha256": "2adf4ceb4760aa661a0041d6c54005e8d844865262bdf59ac151987e8c092ef3"
+    },
+    {
+      "path": "server_sse.go",
+      "sha256": "04ba091a0cbd8860720016652d1f7f9c97caa8723143591f903d1c929986692b"
+    },
+    {
+      "path": "server_types.go",
+      "sha256": "f66006afb98781b12e1e132b2b5fdae5eecc3b334dc7cc81d05d7b0e4af91e80"
+    },
+    {
+      "path": "server_writer.go",
+      "sha256": "a5f04411ec9e66941f919cfade9ff0a4f6afe90363910c182778f8e25e90d9b3"
+    },
+    {
+      "path": "sft_test.go",
+      "sha256": "2ce71ec0ff29555c14e5665eb71bb4b1de3ffd646b4421e15d60559edf24787b"
+    },
+    {
+      "path": "slot_probe_test.go",
+      "sha256": "2ea617da07b2783d52941b6dbd701f2e7b05e2357b6105f3a0ba45e22aa84ec2"
+    },
+    {
+      "path": "strict_json_test.go",
+      "sha256": "b0e3e3857acaab505a90767a2829915df1c49155d1d0163e8b60b536d1bbdbca"
+    },
+    {
+      "path": "strict_json.go",
+      "sha256": "e709489519546f40f7deeb67463825bb07043c3b72c10b586c204eab40004cb8"
+    },
+    {
+      "path": "text_stream.go",
+      "sha256": "566a206626be3ac9e6c79ce010a42e68a05ec9579009bcceb8358f71760f0a72"
+    },
+    {
+      "path": "tokenizer_test.go",
+      "sha256": "8f243e11c8b3801db09d48d62a26bbf0d688f308ee073165000e9b00f6ef2062"
+    },
+    {
+      "path": "tokenizer.go",
+      "sha256": "7f9f996662a0594d1daac4954caf2f1bf0604dc1127dfc13efecfb6694df80a3"
+    },
+    {
+      "path": "trace_loss_test.go",
+      "sha256": "e917792664f93eacbe1d991f4d041a8f8a01aab163fa0aaed9f6b59fdbf87df4"
+    },
+    {
+      "path": "trace_loss.go",
+      "sha256": "a19f100355baa3d70205ed4cbcf493330fd647551f9a96dfcfac321d35de71c8"
+    },
+    {
+      "path": "train.go",
+      "sha256": "39b3fb253978dd63d72873e2985fd9794f9401c43b15e7ee6e1342c4073d4bef"
+    },
+    {
+      "path": "training_state_test.go",
+      "sha256": "6a5d258b46fdcfcd177520a6c2854640f251e751c76782bc14c037978d5f4bf5"
+    },
+    {
+      "path": "training_state.go",
+      "sha256": "49933e28c948fbce0797e5553ec077e867ae386ca2408a76a768ebdeb4169971"
+    },
+    {
+      "path": "utf8_filter.go",
+      "sha256": "c01bfd271b0ce35d792474a9ce5db1c2e4d519821ef6a6b3360040e4176077d0"
+    },
+    {
+      "path": "wrapper_test.go",
+      "sha256": "29fde8d2a363c734141ff822958e0f2e1de0321fefb9a85185eab8af9f81e551"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "3e6372afe2aab7ab8bce0aceeb282590e79c74142abe31bdf765a96bd4376337"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "2653d40976ff6cbc2dec9e0e640974836d35c5e45902d194d56d5b995ace1985"
+    }
+  ]
+}

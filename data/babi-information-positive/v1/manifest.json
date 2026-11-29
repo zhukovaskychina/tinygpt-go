@@ -1,0 +1,100 @@
+{
+  "buckets": {
+    "dev": {
+      "connected_groups": 31,
+      "labels": {
+        "否": 64,
+        "无法确定": 64,
+        "是": 64
+      },
+      "parents": 32,
+      "rows": 192
+    },
+    "holdout": {
+      "connected_groups": 30,
+      "labels": {
+        "否": 64,
+        "无法确定": 64,
+        "是": 64
+      },
+      "parents": 32,
+      "rows": 192
+    },
+    "train": {
+      "connected_groups": 63,
+      "labels": {
+        "否": 128,
+        "无法确定": 128,
+        "是": 128
+      },
+      "parents": 64,
+      "rows": 384
+    }
+  },
+  "files": {
+    "curriculum/information-step1.dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 192,
+      "sha256": "56974c91b7fa4c3cd4e9a17c30deb33c678bfe14569bbc2ae1f3c2b54a779167",
+      "source_file": "symbolic/curriculum/information-step1.dev.direct.jsonl",
+      "source_sha256": "671d093479f6b6b6b3f2fcb1d0756e81237f516b8810331338e2edba33c181fb",
+      "split": "dev"
+    },
+    "curriculum/information-step1.dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 192,
+      "sha256": "c1aefd6360058cd70f8ebbc8b9f6366fe02f81ac31c84b96d45fce8348851a0a",
+      "source_file": "symbolic/curriculum/information-step1.dev.proof.jsonl",
+      "source_sha256": "74d25dc4a4cc0c0a90610b1e1915e4075dadfe612503c9fdc0a1dfef80da7421",
+      "split": "dev"
+    },
+    "curriculum/information-step1.holdout.direct.jsonl": {
+      "format": "direct",
+      "rows": 192,
+      "sha256": "d59833129a7f2f60dcf9f4289b23cc29fda65f3533ea1c47f20c3d5a2339e753",
+      "source_file": "symbolic/curriculum/information-step1.holdout.direct.jsonl",
+      "source_sha256": "421dad093887ce42ef491a0182f471db482ea09d6a2df723567e79f70dc8f056",
+      "split": "holdout"
+    },
+    "curriculum/information-step1.holdout.proof.jsonl": {
+      "format": "proof",
+      "rows": 192,
+      "sha256": "dbd41a77e7e0b73a068143efe4dde1baae6ae27e3cffcf0ad2483fa1fc68bdc8",
+      "source_file": "symbolic/curriculum/information-step1.holdout.proof.jsonl",
+      "source_sha256": "caa3d211a9104c20261342d0ad180c9aab0a227f87db6f873b5d2a8ff79661ab",
+      "split": "holdout"
+    },
+    "curriculum/information-step1.train.direct.jsonl": {
+      "format": "direct",
+      "rows": 384,
+      "sha256": "333164c89c2fb2293f35223c6b91ab72eada69074c1d066c309aa7a7bf3ecb6c",
+      "source_file": "symbolic/curriculum/information-step1.train.direct.jsonl",
+      "source_sha256": "a95e7d411ddaa560ed956a642af09af3a678eeef3a9c121f1b3303161152ce25",
+      "split": "train"
+    },
+    "curriculum/information-step1.train.proof.jsonl": {
+      "format": "proof",
+      "rows": 384,
+      "sha256": "128854cf259a7d4136abbe643f85c0706755afc28dc972b0be0229c684992afd",
+      "source_file": "symbolic/curriculum/information-step1.train.proof.jsonl",
+      "source_sha256": "44cca5a0203495eba61d73b6af393e1c672d968af93dc2cfbe5994c6b182e94a",
+      "split": "train"
+    },
+    "persona.json": {
+      "bytes": 111,
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    },
+    "vocabulary.txt": {
+      "bytes": 1895,
+      "sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+    }
+  },
+  "holdout_policy": "Subset of existing V5 held family; not a new independent test",
+  "inference_used": false,
+  "policy": "Exact byte-for-byte source rows with question_negated=false; same IDs, targets, worlds and source splits",
+  "script_sha256": "80fd7f68d00dc63934bc45e2ce9d7e4ba2f4fb9a21e5b6fa7520509a1580469f",
+  "source": "data\\babi-zh-stage12\\v5-counterfactual",
+  "source_manifest_sha256": "61a70a0136c997bf71a0991bc4e4df6810a61da47776c5d9d599c85a5319d3c8",
+  "training_performed": false,
+  "version": "information-positive-v1"
+}

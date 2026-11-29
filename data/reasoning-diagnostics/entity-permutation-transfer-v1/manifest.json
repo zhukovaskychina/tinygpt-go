@@ -1,0 +1,67 @@
+{
+  "schema": "entity-permutation-transfer-v1",
+  "status": "frozen-before-training",
+  "intervention": "same 1600 source rows, categories, answer labels and update budget; each row receives one deterministic bijective rename of the eight entities; no added or removed rows",
+  "seed": 20261130,
+  "training_source": "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl",
+  "training_source_sha256": "a1ff95e6889d8467be6ad99144edde7bd3cd42959338672d33c833d75b221bf6",
+  "training_source_rows": 1600,
+  "training_alias_pool": [
+    "庚橡",
+    "丙窗",
+    "丙衣",
+    "庚心",
+    "丙猫",
+    "庚星",
+    "丙木",
+    "己石"
+  ],
+  "heldout_names": [
+    "丁兔",
+    "丁木",
+    "丁果",
+    "丁橙",
+    "丁盒",
+    "丙书",
+    "丙心",
+    "丙鸟",
+    "乙花",
+    "乙衣",
+    "己兔",
+    "己杏",
+    "己果",
+    "庚橙",
+    "庚石",
+    "戊杯",
+    "戊桌",
+    "戊草",
+    "甲书",
+    "辛杯",
+    "辛猫",
+    "辛花",
+    "辛蕉",
+    "辛衣"
+  ],
+  "heldout_pairs": 8,
+  "heldout_rows": 48,
+  "heldout_rows_per_pair": 6,
+  "heldout_new_names_absent_from_treatment_train": true,
+  "old_anchor_and_info_regressions": {
+    "same_pair_four_direction_file": "data/reasoning-diagnostics/answer-only-values-v2/exact-anchor-and-same-pair-two-by-two.direct.jsonl",
+    "same_pair_four_direction_sha256": "fe8323ed62f72120bf44c7807227d3343fbae96a6758ba47fd8c100ac3a835a9",
+    "size_unknown_file": "data/reasoning-diagnostics/answer-only-values-v2/old-size-unknown-regression.direct.jsonl",
+    "size_unknown_sha256": "308e7214971420dde8e80d67aa72bc5ca2dde3d3adf81882839ae854787dd0d0"
+  },
+  "init_checkpoint": "out/reasoning-expansion/single-fact-refinement-v1/size-views/size-direct-s42/step000500.json",
+  "init_sha256": "c65474ca6d0e8622b267286e6d560a2dcd83bdd49b18738140214e3b74e87198",
+  "vocabulary_source": "embedded in init checkpoint; treatment alias and holdout names are checked against direct characters",
+  "file_hashes": {
+    "train.entity-permuted.jsonl": "3bcf2372ba0db0f8e425d42bfd0321345a6192882f4a3633366d9d25ab940cf0",
+    "new-name-pair-and-unknown-holdout.direct.jsonl": "edf7d7a25118f0247e24ca0c0e46bfe9cac1569a735b2512d57e19f3d8d039be",
+    "entity-mappings.json": "e87e51d62144e9364a82e98924d17e2833f4315103c0a68846b365ac7b01cfad"
+  },
+  "limitations": [
+    "holdout strings are unseen in this treatment dataset, not claimed globally unseen to historical checkpoints",
+    "one fixed seed and one 500-update treatment cannot establish broad generalization"
+  ]
+}

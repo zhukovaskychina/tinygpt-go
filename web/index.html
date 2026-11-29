@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202123">
+  <title>TinyGPT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V3h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-sprout" viewBox="0 0 24 24"><path d="M7 20h10m-5 0v-7M12 13c0-5 3-8 8-8-1 5-3 8-8 8Zm0 2c0-4-3-6-7-6 0 4 3 6 7 6Z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol>
+    <symbol id="icon-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <div id="workspace" class="workspace">
+    <button id="drawer-backdrop" class="drawer-backdrop" type="button" tabindex="-1" aria-label="关闭会话栏" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="会话栏">
+      <button id="new-chat" class="sidebar-button new-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>新建会话
+        <kbd id="new-shortcut" class="new-shortcut">Ctrl K</kbd>
+      </button>
+      <nav id="history" class="history" aria-label="会话历史"></nav>
+      <div class="connection-card">
+        <div class="connection-label"><span class="connection-dot" data-connection-dot></span><span id="sidebar-status">正在连接</span></div>
+        <p id="sidebar-detail" class="sidebar-detail"></p>
+      </div>
+      <div class="sidebar-footer">
+        <button id="open-settings" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>连接设置
+        </button>
+        <button id="clear-chats" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>清空会话
+        </button>
+        <div class="local-profile"><span class="avatar local-avatar" aria-hidden="true">我</span>本地工作区</div>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="header">
+        <div class="header-group">
+          <button id="open-drawer" class="icon-button drawer-toggle" type="button" aria-label="打开会话栏" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+          </button>
+          <h1>TinyGPT</h1>
+          <span class="header-divider" aria-hidden="true"></span>
+          <label class="model-control">
+            <span class="visually-hidden">模型</span>
+            <select id="model-select" aria-describedby="composer-status" disabled></select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </label>
+        </div>
+        <div class="header-group header-end">
+          <button id="header-settings" class="connection-label header-status" type="button" title="连接设置">
+            <span class="connection-dot" data-connection-dot></span><span id="header-status">连接中</span>
+          </button>
+          <details id="chat-options" class="chat-options">
+            <summary class="icon-button" aria-label="会话选项" title="会话选项">
+              <svg class="icon" aria-hidden="true"><use href="#icon-more"/></svg>
+            </summary>
+            <div class="options-panel">
+              <button id="options-new" type="button">新建会话</button>
+              <button id="options-delete" type="button">删除当前会话</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section id="chat-log" class="chat-log" aria-label="对话">
+        <div id="messages"></div>
+      </section>
+      <footer class="footer">
+        <div class="composer-wrap">
+          <div class="composer-tools">
+            <button id="retry-last" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-retry"/></svg>重新生成
+            </button>
+            <button id="scroll-bottom" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>回到底部
+            </button>
+          </div>
+          <p id="composer-status" class="composer-status" role="status" hidden></p>
+          <form id="composer" class="composer">
+            <textarea id="prompt" rows="1" aria-label="输入消息" placeholder="发送消息给 TinyGPT…"></textarea>
+            <button id="send-stop" class="send-stop" type="submit" aria-label="发送消息" title="发送消息" disabled>
+              <svg id="send-icon" class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+              <svg id="stop-icon" class="icon" aria-hidden="true" hidden><use href="#icon-square"/></svg>
+            </button>
+          </form>
+          <div class="footer-note">
+            <span class="keyboard-hint">Enter 发送，Shift + Enter 换行</span>
+            <span>回答由本地模型生成，可能有误。</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <h2 id="settings-heading">连接设置</h2>
+      <label class="field">
+        <span>API 地址</span>
+        <input id="api-base" type="text" spellcheck="false" autocomplete="off" autofocus required>
+        <small>同源地址使用 /v1。本地服务也可以填写完整地址。</small>
+      </label>
+      <label class="field">
+        <span>API Key（可选）</span>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        <small>仅在当前页面内存中保存。</small>
+      </label>
+      <p id="settings-result" class="settings-result" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="close-settings" class="small-button" type="button">关闭</button>
+        <button id="test-connection" class="small-button primary" type="submit">测试并连接</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-actions">
+        <button class="small-button" value="cancel" autofocus>取消</button>
+        <button id="confirm-action" class="small-button danger" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announcements" class="visually-hidden" role="status"></div>
+</body>
+</html>

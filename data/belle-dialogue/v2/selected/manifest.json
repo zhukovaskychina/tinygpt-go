@@ -1,0 +1,62 @@
+{
+  "content_rune_limit": 300,
+  "files": {
+    "dev.jsonl": {
+      "rows": 373,
+      "sha256": "069f510dd4980e578991dc303d42281d1abc6ef8158888099321b501df864923",
+      "split": "dev"
+    },
+    "source-holdout.jsonl": {
+      "rows": 373,
+      "sha256": "4695a19ebfb0984998f4118bfd938980dc7bebcb5ccff4db8837ad0289bc62d5",
+      "split": "source-holdout"
+    },
+    "train.jsonl": {
+      "rows": 2990,
+      "sha256": "24334f56f37cbc70a77a4457dc3bbab2059ea3f94e67b5a6298cea032df9ca14",
+      "split": "train"
+    }
+  },
+  "filter_counts": {
+    "assistant_identity": 2088,
+    "child_scope_filter": 111335,
+    "chinese_ratio": 2283,
+    "dialogue_length": 2341,
+    "encoding_or_markup": 147,
+    "last_user": 434,
+    "live_or_action_claim": 1243,
+    "message_length": 378171,
+    "multiline_message": 52587,
+    "no_child_topic": 2373,
+    "no_followup_signal": 53454,
+    "qualified_rows": 3748,
+    "repetition": 943,
+    "role_alternation": 1679,
+    "role_parse": 10,
+    "topic_filter": 160453,
+    "turn_count": 57747
+  },
+  "group_rule": "SHA256 of whitespace-normalized first user/assistant pair; retain longest qualifying prefix per group; hash-order selection; 10% source-holdout, 10% dev, 80% train",
+  "license_metadata": "GPL-3.0; upstream README additionally limits use to research, not commercial",
+  "limitations": [
+    "Automatic candidates; no semantic correctness or child-style guarantee",
+    "Source-holdout is not independently authored gold evaluation",
+    "Content runes are not model token counts; audit tokenizer and full prompt before training",
+    "Grouping catches shared first pairs, not all paraphrases or near duplicates",
+    "No runtime filters or answer routing added"
+  ],
+  "observed_max_content_runes": 300,
+  "qualified_unique_first_pair_groups": 3736,
+  "raw_rows": 831036,
+  "revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+  "selected_groups": 3736,
+  "selection_seed": "select-20261128",
+  "selector_version": "belle-short-v2-child-candidates",
+  "source": "https://huggingface.co/datasets/BelleGroup/multiturn_chat_0.8M",
+  "source_sha256": "45cd6505d320e6ecb09801ffdb7103809c6ab41fed26e2d514d30469614ea2cc",
+  "turn_distribution": {
+    "2": 1295,
+    "3": 1514,
+    "4": 927
+  }
+}

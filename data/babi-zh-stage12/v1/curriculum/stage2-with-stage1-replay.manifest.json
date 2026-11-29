@@ -1,0 +1,60 @@
+{
+  "schema": "babi-stage2-with-stage1-replay-v1",
+  "source_manifest_sha256": "60fd8207a8a27966d8fb080ae80753ab1ee54d7d3db24aba0e255c5779a60ed5",
+  "input_files": {
+    "stage1": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage1.train.proof.jsonl",
+      "sha256": "a814909bb090c43d108d7e80a330e841ce803f56a2a894605027d3eb1c03d867"
+    },
+    "stage2": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage2.train.proof.jsonl",
+      "sha256": "b851c823888f69e0965016dcafdf7f41eb09331d0b6a30d3f22e89e68d81444d"
+    },
+    "stage1_dev": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage1.dev.proof.jsonl",
+      "sha256": "4e0657087a98342e34af7199b211201797bd3e44586fe77ec1fddcf046d43059"
+    },
+    "stage2_dev": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage2.dev.proof.jsonl",
+      "sha256": "b1de6dfb1cfd394a1c67e1843d64b29493b82624d16f779a299efc4371d9344d"
+    },
+    "stage1_holdout": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage1.holdout.proof.jsonl",
+      "sha256": "1146715e95a3ff6d6b742ab7ef2b5b0fc089346cea63ed40724bcbe4d6de0e17"
+    },
+    "stage2_holdout": {
+      "path": "data/babi-zh-stage12/v1/curriculum/stage2.holdout.proof.jsonl",
+      "sha256": "e1f7deb669e1aa93bf601d1b3596508744b68fc0277258101981794b1daeb859"
+    },
+    "vocab": {
+      "path": "data/babi-zh-stage12/v1/vocabulary.txt",
+      "sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+    },
+    "source_manifest": {
+      "path": "data/babi-zh-stage12/v1/manifest.json",
+      "sha256": "60fd8207a8a27966d8fb080ae80753ab1ee54d7d3db24aba0e255c5779a60ed5"
+    }
+  },
+  "output": {
+    "path": "data/babi-zh-stage12/v1/curriculum/stage2-with-stage1-replay.train.proof.jsonl",
+    "sha256": "d564140945c6f9f43fa948b16283915a305d85a31efd8996417f1ffeace29631",
+    "rows": 2560
+  },
+  "training_mix": {
+    "stage1_replay_rows": 1280,
+    "stage2_rows": 1280,
+    "stage1_replay_fraction": 0.5
+  },
+  "dev_rows_not_in_training": 906,
+  "holdout_rows_not_in_training": 902,
+  "selected_tasks": [
+    "size",
+    "information"
+  ],
+  "excluded_tasks": [
+    "position"
+  ],
+  "answer_protocol": "grounded proof with source support facts, then final answer",
+  "max_context": 4096,
+  "runtime_solver": false
+}

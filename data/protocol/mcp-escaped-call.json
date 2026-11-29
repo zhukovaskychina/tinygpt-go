@@ -1,0 +1,30 @@
+{
+	"id": 4,
+	"jsonrpc": "2.0",
+	"method": "tools/call",
+	"params": {
+		"_meta": {
+			"io.modelcontextprotocol/clientCapabilities": {},
+			"io.modelcontextprotocol/clientInfo": {
+				"name": "TinyGPT_Go",
+				"version": "0.1.0"
+			},
+			"io.modelcontextprotocol/protocolVersion": "2026-07-28"
+		},
+		"arguments": {
+			"URL": "https://example.test/v1?a=A_Z\u0026b=2#part",
+			"nested": {
+				"Array": [
+					true,
+					false,
+					null,
+					1.25,
+					"AaZz"
+				]
+			},
+			"path": "D:\\workspaces\\A_b-v1.json",
+			"text": "Hello\n\t\"quoted\"\\\r\n上海 𠮷🙂"
+		},
+		"name": "Echo_Text_v2"
+	}
+}

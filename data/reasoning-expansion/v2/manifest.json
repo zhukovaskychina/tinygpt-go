@@ -1,0 +1,412 @@
+{
+  "audits": {
+    "information/dev": {
+      "rows": 96,
+      "independent_cohorts": 8,
+      "distinct_fact_worlds": 16,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 32,
+          "1": 48,
+          "2": 16
+        }
+      },
+      "cohorts_with_matched_query_truth_change": 8
+    },
+    "information/test": {
+      "rows": 816,
+      "independent_cohorts": 68,
+      "distinct_fact_worlds": 136,
+      "labels": {
+        "否": 272,
+        "无法确定": 272,
+        "是": 272
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 36,
+          "1": 54,
+          "2": 18
+        },
+        "three": {
+          "0": 100,
+          "1": 100,
+          "3": 100
+        },
+        "two": {
+          "0": 100,
+          "1": 100,
+          "2": 100
+        },
+        "variation": {
+          "0": 36,
+          "1": 44,
+          "2": 20,
+          "3": 8
+        }
+      },
+      "deep_length_position_labels": {
+        "2/position-1": {
+          "否": 28,
+          "是": 28
+        },
+        "2/position-2": {
+          "否": 28,
+          "是": 28
+        },
+        "3/position-1": {
+          "否": 22,
+          "是": 22
+        },
+        "3/position-2": {
+          "否": 14,
+          "是": 14
+        },
+        "3/position-3": {
+          "否": 18,
+          "是": 18
+        }
+      },
+      "cohorts_with_matched_query_truth_change": 68
+    },
+    "information/train": {
+      "rows": 96,
+      "independent_cohorts": 8,
+      "distinct_fact_worlds": 16,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 32,
+          "1": 48,
+          "2": 16
+        }
+      },
+      "cohorts_with_matched_query_truth_change": 8
+    },
+    "size/dev": {
+      "rows": 96,
+      "independent_cohorts": 8,
+      "distinct_fact_worlds": 16,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 32,
+          "1": 64
+        }
+      },
+      "endpoint_role_labels": {
+        "interior/interior": {
+          "否": 24,
+          "无法确定": 24,
+          "是": 24
+        },
+        "sink/source": {
+          "否": 8,
+          "无法确定": 4
+        },
+        "source/sink": {
+          "无法确定": 4,
+          "是": 8
+        }
+      },
+      "endpoint_majority_correct": 40,
+      "cohorts_with_matched_query_truth_change": 8
+    },
+    "size/test": {
+      "rows": 528,
+      "independent_cohorts": 44,
+      "distinct_fact_worlds": 88,
+      "labels": {
+        "否": 176,
+        "无法确定": 176,
+        "是": 176
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 36,
+          "1": 72
+        },
+        "three": {
+          "0": 52,
+          "3": 104
+        },
+        "two": {
+          "0": 52,
+          "2": 104
+        },
+        "variation": {
+          "0": 36,
+          "1": 24,
+          "2": 24,
+          "3": 24
+        }
+      },
+      "endpoint_role_labels": {
+        "interior/interior": {
+          "否": 120,
+          "无法确定": 120,
+          "是": 120
+        },
+        "sink/source": {
+          "否": 56,
+          "无法确定": 28
+        },
+        "source/sink": {
+          "无法确定": 28,
+          "是": 56
+        }
+      },
+      "endpoint_majority_correct": 232,
+      "cohorts_with_matched_query_truth_change": 44
+    },
+    "size/train": {
+      "rows": 96,
+      "independent_cohorts": 8,
+      "distinct_fact_worlds": 16,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "family_actual_depth_counts": {
+        "basic": {
+          "0": 32,
+          "1": 64
+        }
+      },
+      "endpoint_role_labels": {
+        "interior/interior": {
+          "否": 24,
+          "无法确定": 24,
+          "是": 24
+        },
+        "sink/source": {
+          "否": 8,
+          "无法确定": 4
+        },
+        "source/sink": {
+          "无法确定": 4,
+          "是": 8
+        }
+      },
+      "endpoint_majority_correct": 40,
+      "cohorts_with_matched_query_truth_change": 8
+    }
+  },
+  "checkpoint_sha256": "3f1f869504750bdf11b2601f4049ca21ae21dffbc2ac847b6367670715c157dc",
+  "diagnostic_dev_per_task": 96,
+  "diagnostic_train_per_task": 96,
+  "files": {
+    "information-dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "ffa56684fb322ee39cac077b674666e31ea1867a2c270c26f37c74d9b6c557de",
+      "split": "dev"
+    },
+    "information-dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "96bb58d170e8ca5ef51721f493e91d2a4d5a30d66def14d339eb8f6caa47040c",
+      "split": "dev"
+    },
+    "information-test-no-noise.direct.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "direct",
+      "paired": "no-noise",
+      "rows": 816,
+      "sha256": "c8f3fe536b9b1e3448e0e3c6d5c13a146777a9b348683ca0e76de491a1fbc513",
+      "split": "test"
+    },
+    "information-test-no-noise.proof.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "proof",
+      "paired": "no-noise",
+      "rows": 816,
+      "sha256": "6f7388472ab8fe8c612dc136d73c7c7f18cc7f8d7f42799492c08aac4fa09c06",
+      "split": "test"
+    },
+    "information-test-renamed.direct.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "direct",
+      "paired": "renamed",
+      "rows": 816,
+      "sha256": "126e73d1822780e78418e733330e66a2684d8da6cc77afa4b586a7dae10b5444",
+      "split": "test"
+    },
+    "information-test-renamed.proof.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "proof",
+      "paired": "renamed",
+      "rows": 816,
+      "sha256": "677a5b9237b5bf31fd87b1bb4843df0558689cc2633eb361dc737dd1b0c2054d",
+      "split": "test"
+    },
+    "information-test-reordered.direct.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "direct",
+      "paired": "reordered",
+      "rows": 816,
+      "sha256": "1987558448505eab021bfd963eead5049e09d469312b810aa26b608d8fdddfd5",
+      "split": "test"
+    },
+    "information-test-reordered.proof.jsonl": {
+      "changed_inputs": 816,
+      "exact_controls": 0,
+      "format": "proof",
+      "paired": "reordered",
+      "rows": 816,
+      "sha256": "8ef0900e33f29a6168caeabfe4122a52e3020036481a997ff6e396d82c5c5ffa",
+      "split": "test"
+    },
+    "information-test.direct.jsonl": {
+      "format": "direct",
+      "rows": 816,
+      "sha256": "63c74b68352b51428f4009c242cfd9da7e5114fb56f241cef41416e386e961de",
+      "split": "test"
+    },
+    "information-test.proof.jsonl": {
+      "format": "proof",
+      "rows": 816,
+      "sha256": "c92b701a73fa89bfc762dbf17b186f280ca73511133907070cf10613d7fc6576",
+      "split": "test"
+    },
+    "information-train.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "03964c02bc319da1cf6faacd08ee612cdf0be9ec2815ec5e87f50b16f6e481b7",
+      "split": "train"
+    },
+    "information-train.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "c3e6f173f6322e48d9c9b6d77ff4f5fb58680fda1ca39bddac8b12b2cb1f8e62",
+      "split": "train"
+    },
+    "size-dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "84a367b51fcdc364e7b1e7fd06ef7439aa17974ddcfe716d687f18601fe94363",
+      "split": "dev"
+    },
+    "size-dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "88b3382331b2f76cb3ec5f3ebfd12aa3e9e18b60e9dad7965c5a2a3af614ddb7",
+      "split": "dev"
+    },
+    "size-test-no-noise.direct.jsonl": {
+      "changed_inputs": 352,
+      "exact_controls": 176,
+      "format": "direct",
+      "paired": "no-noise",
+      "rows": 528,
+      "sha256": "139ac7e11efc56c3ddf4f73cbb457d6658f48145eeb9d8a5ed01219d39b14281",
+      "split": "test"
+    },
+    "size-test-no-noise.proof.jsonl": {
+      "changed_inputs": 352,
+      "exact_controls": 176,
+      "format": "proof",
+      "paired": "no-noise",
+      "rows": 528,
+      "sha256": "e7fa51e59f8588e03a4fdc4a5e8969ff82d016c960d03d53be83d92a797d24b2",
+      "split": "test"
+    },
+    "size-test-renamed.direct.jsonl": {
+      "changed_inputs": 528,
+      "exact_controls": 0,
+      "format": "direct",
+      "paired": "renamed",
+      "rows": 528,
+      "sha256": "df922cfa940b21a7fe55f5d670c64f5f362fce0efa6a4ca1e45626ea897d5973",
+      "split": "test"
+    },
+    "size-test-renamed.proof.jsonl": {
+      "changed_inputs": 528,
+      "exact_controls": 0,
+      "format": "proof",
+      "paired": "renamed",
+      "rows": 528,
+      "sha256": "7813aa95e093ef33d982d281a55aa59668861fbf9279373db57ade6db58492f2",
+      "split": "test"
+    },
+    "size-test-reordered.direct.jsonl": {
+      "changed_inputs": 528,
+      "exact_controls": 0,
+      "format": "direct",
+      "paired": "reordered",
+      "rows": 528,
+      "sha256": "9c92b48400939c1ec6f3fb4f543768cc50ac05d361d0b8fb7ac96cbfbe2d115a",
+      "split": "test"
+    },
+    "size-test-reordered.proof.jsonl": {
+      "changed_inputs": 528,
+      "exact_controls": 0,
+      "format": "proof",
+      "paired": "reordered",
+      "rows": 528,
+      "sha256": "73bc6bad549cdd3f38c760002d97362ad381871ccaed504a52409d2bfe2a36fa",
+      "split": "test"
+    },
+    "size-test.direct.jsonl": {
+      "format": "direct",
+      "rows": 528,
+      "sha256": "39b0ddc5f27273c4fbdc1447cd3fead2246461ee32964ee1ae27b2b094f9d953",
+      "split": "test"
+    },
+    "size-test.proof.jsonl": {
+      "format": "proof",
+      "rows": 528,
+      "sha256": "64cb01aaef9ac1eeaad916e72aa8c96411895823142385fbc3e9822b8662eaef",
+      "split": "test"
+    },
+    "size-train.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "520fdcd20363f736d4ad8cc3ac0d3d9df077d1c4fa593ff00705ce836b9ce871",
+      "split": "train"
+    },
+    "size-train.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "645eca3342b92a1d01af708c0263b35ce0ebebd237bc491a279e6277334a1e5c",
+      "split": "train"
+    }
+  },
+  "fixed_vocab_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+  "generator_source_sha256": {
+    "audit.go": "79376a72bd6f28eb2a0e683ed868b17147e4a297c30a94042c661fd5b8741495",
+    "main.go": "952f02e8606473d03ec092e163ddfcf5846a1af81cc14f32f666fc62ae547a63",
+    "tasks.go": "e9d6b73377a1e5725a4ba9b899ce15e708d02f6d559b62699dd983d87bd66171"
+  },
+  "group_rule": "SHA256 of sorted sibling fact-world hashes; normalized facts and disjuncts; globally disjoint actual worlds; all query/variation rows inherit cohort split",
+  "ordinary_vocab_characters": 647,
+  "proof_depth": "size: shortest directed path; information: direct evidence=1, single-place exclusion of other than known place=2, exhaustive clause plus exclusions=number of candidates; no proof/unknown=0; added distractors do not add depth",
+  "proof_format": "neutral wrapper control; not a valid proof",
+  "sealed_per_task": {
+    "information": 816,
+    "size": 528
+  },
+  "sealed_quota": "at least 100 unique inputs per basic/variation family and at least 100 depth-2 in two, 100 depth-3 in three per task",
+  "seed": 20261127,
+  "version": "diagnostics-v2",
+  "vocabulary_source": "out/reasoning-4k.json"
+}

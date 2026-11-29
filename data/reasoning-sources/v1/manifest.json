@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "state": "acquired and inspected; no Chinese conversion, dataset mixing or model training performed",
+  "datasets": [
+    {
+      "name": "bAbI Tasks 1–20",
+      "version": "v1-2",
+      "author_repository": "https://github.com/facebookarchive/bAbI-tasks",
+      "metadata_revision": "021d7aeb7307b7856dd0632f92827bc607dc2f1b",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "license_path": "babi/CC-BY-3.0.txt",
+      "attribution": "Jason Weston, Antoine Bordes, Sumit Chopra, Alexander M. Rush, Bart van Merriënboer, Armand Joulin, and Tomas Mikolov, Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks (https://arxiv.org/abs/1502.05698), and Facebook Research bAbI creators as listed in babi/dataset-card.md.",
+      "local_scope": "Original v1-2 mirror archive plus byte-identical en-10k qa1/2/3/9/10/18 train and official-test excerpts as separate files. Only train stories are sampled in this manifest."
+    },
+    {
+      "name": "PrOntoQA-OOD",
+      "version": "0a6412b6fddf46324a1cb96e066dd7b3d89b87d6",
+      "author_repository": "https://github.com/asaparov/prontoqa",
+      "metadata_revision": "0a6412b6fddf46324a1cb96e066dd7b3d89b87d6",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/asaparov/prontoqa/blob/0a6412b6fddf46324a1cb96e066dd7b3d89b87d6/LICENSE",
+      "license_path": "prontoqa/LICENSE",
+      "attribution": "Abulhair Saparov, Richard Yuanzhe Pang, Vishakh Padmakumar, Nitish Joshi, Seyed Mehran Kazemi, Najoung Kim, and He He, Testing the General Deductive Reasoning Capacity of Large Language Models Using OOD Examples (https://arxiv.org/abs/2305.15269). See prontoqa/README.md for both citations.",
+      "local_scope": "Original generated_ood_data.zip and repository license/README at the same author commit. The README records a 2024-10-17 regeneration. ZIP members were inventoried without writing extracted files."
+    }
+  ],
+  "files": [
+    {
+      "path": "babi/babi_tasks_1-20_v1-2.tar.gz",
+      "url": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+      "bytes": 11745123,
+      "sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c",
+      "retrieved_utc": "2026-11-27T14:38:47.3122925Z"
+    },
+    {
+      "path": "babi/dataset-card.md",
+      "url": "https://huggingface.co/datasets/facebook/babi_qa/raw/021d7aeb7307b7856dd0632f92827bc607dc2f1b/README.md",
+      "bytes": 105707,
+      "sha256": "bf7ca1f8db223dc784ad5bad81d1576606a0c1a75b40641ee1f7da85ba7a7b00",
+      "retrieved_utc": "2026-11-27T14:38:48.0002189Z"
+    },
+    {
+      "path": "babi/CC-BY-3.0.txt",
+      "url": "https://creativecommons.org/licenses/by/3.0/legalcode.txt",
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "retrieved_utc": "2026-11-27T14:38:49.1197795Z"
+    },
+    {
+      "path": "prontoqa/generated_ood_data.zip",
+      "url": "https://raw.githubusercontent.com/asaparov/prontoqa/0a6412b6fddf46324a1cb96e066dd7b3d89b87d6/generated_ood_data.zip",
+      "bytes": 5431791,
+      "sha256": "0becba04e1e1eb80593709c6a3db2a46badd5587a29587ffaeb68ed5068c9de9",
+      "retrieved_utc": "2026-11-27T14:38:50.7808079Z"
+    },
+    {
+      "path": "prontoqa/LICENSE",
+      "url": "https://raw.githubusercontent.com/asaparov/prontoqa/0a6412b6fddf46324a1cb96e066dd7b3d89b87d6/LICENSE",
+      "bytes": 11346,
+      "sha256": "4a79e06d1d3a7e4e27d51ca1e9e2af85e57d8a77b436c205189251b3c1402e3f",
+      "retrieved_utc": "2026-11-27T14:38:50.8795126Z"
+    },
+    {
+      "path": "prontoqa/README.md",
+      "url": "https://raw.githubusercontent.com/asaparov/prontoqa/0a6412b6fddf46324a1cb96e066dd7b3d89b87d6/README.md",
+      "bytes": 4783,
+      "sha256": "dcdc781ddedfae3fce183b817affeeb737f640fa88b3d3dc4ec63ed35d9ff59d",
+      "retrieved_utc": "2026-11-27T14:38:50.9691886Z"
+    }
+  ],
+  "babi_inventory": [
+    {
+      "task": "qa1_single-supporting-fact",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa1_single-supporting-fact_train.txt",
+      "path": "babi/extracted/train/qa1_single-supporting-fact_train.txt",
+      "bytes": 944248,
+      "sha256": "749ea9f7c99070feb2d88c975a254417a0dcc8274add4435ae5ae24c7afc7e9d",
+      "stories": 2000,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 Mary moved to the bathroom.",
+        "2 John went to the hallway.",
+        "3 Where is Mary? \tbathroom\t1",
+        "4 Daniel went back to the hallway.",
+        "5 Sandra moved to the garden.",
+        "6 Where is Daniel? \thallway\t4",
+        "7 John moved to the office.",
+        "8 Sandra journeyed to the bathroom.",
+        "9 Where is Daniel? \thallway\t4",
+        "10 Mary moved to the hallway.",
+        "11 Daniel travelled to the office.",
+        "12 Where is Daniel? \toffice\t11",
+        "13 John went back to the garden.",
+        "14 John moved to the bedroom.",
+        "15 Where is Sandra? \tbathroom\t8"
+      ]
+    },
+    {
+      "task": "qa1_single-supporting-fact",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa1_single-supporting-fact_test.txt",
+      "path": "babi/extracted/official-test/qa1_single-supporting-fact_test.txt",
+      "bytes": 94477,
+      "sha256": "55acf66cef2f6d798e2aa1d056e1ec8f24e910ea9215b639450574321132959b",
+      "stories": 200,
+      "questions": 1000
+    },
+    {
+      "task": "qa2_two-supporting-facts",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa2_two-supporting-facts_train.txt",
+      "path": "babi/extracted/train/qa2_two-supporting-facts_train.txt",
+      "bytes": 1794716,
+      "sha256": "d4074c0c5d54f70ce2f538056ce2b6ef6a313da336da4245f1a24f1298e37ef3",
+      "stories": 2000,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 Mary moved to the bathroom.",
+        "2 Sandra journeyed to the bedroom.",
+        "3 Mary got the football there.",
+        "4 John went to the kitchen.",
+        "5 Mary went back to the kitchen.",
+        "6 Mary went back to the garden.",
+        "7 Where is the football? \tgarden\t3 6",
+        "8 Sandra went back to the office.",
+        "9 John moved to the office.",
+        "10 Sandra journeyed to the hallway.",
+        "11 Daniel went back to the kitchen.",
+        "12 Mary dropped the football.",
+        "13 John got the milk there.",
+        "14 Where is the football? \tgarden\t12 6",
+        "15 Mary took the football there.",
+        "16 Sandra picked up the apple there."
+      ]
+    },
+    {
+      "task": "qa2_two-supporting-facts",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa2_two-supporting-facts_test.txt",
+      "path": "babi/extracted/official-test/qa2_two-supporting-facts_test.txt",
+      "bytes": 179835,
+      "sha256": "eff93fb9cd81ba02eb765772cf7cc269769ed44ec71cbbbc19cfb16ee5eba0f6",
+      "stories": 200,
+      "questions": 1000
+    },
+    {
+      "task": "qa3_three-supporting-facts",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa3_three-supporting-facts_train.txt",
+      "path": "babi/extracted/train/qa3_three-supporting-facts_train.txt",
+      "bytes": 5317883,
+      "sha256": "d125e8d2987ef764d107bf9f23223bfd166400581c1ace418533b540fd19592f",
+      "stories": 2000,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 Mary moved to the bathroom.",
+        "2 Sandra journeyed to the bedroom.",
+        "3 Mary got the football there.",
+        "4 John went back to the bedroom.",
+        "5 Mary journeyed to the office.",
+        "6 John journeyed to the office.",
+        "7 John took the milk.",
+        "8 Daniel went back to the kitchen.",
+        "9 John moved to the bedroom.",
+        "10 Daniel went back to the hallway.",
+        "11 Daniel took the apple.",
+        "12 John left the milk there.",
+        "13 John travelled to the kitchen.",
+        "14 Sandra went back to the bathroom.",
+        "15 Daniel journeyed to the bathroom.",
+        "16 John journeyed to the bathroom."
+      ]
+    },
+    {
+      "task": "qa3_three-supporting-facts",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa3_three-supporting-facts_test.txt",
+      "path": "babi/extracted/official-test/qa3_three-supporting-facts_test.txt",
+      "bytes": 526527,
+      "sha256": "17795c977100baf8188f386522ae301b62d6c1a13efc01b3aea781e588b4d57f",
+      "stories": 200,
+      "questions": 1000
+    },
+    {
+      "task": "qa9_simple-negation",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa9_simple-negation_train.txt",
+      "path": "babi/extracted/train/qa9_simple-negation_train.txt",
+      "bytes": 971173,
+      "sha256": "5f8949f6ef7d64516fc4dd5732b12b5932d057b1a614e8ac94e795fb020d4ff0",
+      "stories": 2000,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 Mary is no longer in the bedroom.",
+        "2 Daniel moved to the hallway.",
+        "3 Is Mary in the bedroom? \tno\t1",
+        "4 Sandra moved to the bedroom.",
+        "5 Sandra is in the bathroom.",
+        "6 Is Daniel in the bathroom? \tno\t2",
+        "7 Daniel is not in the hallway.",
+        "8 Daniel is in the office.",
+        "9 Is Sandra in the office? \tno\t5",
+        "10 Sandra went to the bedroom.",
+        "11 John went to the kitchen.",
+        "12 Is Sandra in the office? \tno\t10",
+        "13 Sandra is not in the bedroom.",
+        "14 Mary is no longer in the bathroom.",
+        "15 Is Sandra in the bedroom? \tno\t13"
+      ]
+    },
+    {
+      "task": "qa9_simple-negation",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa9_simple-negation_test.txt",
+      "path": "babi/extracted/official-test/qa9_simple-negation_test.txt",
+      "bytes": 97208,
+      "sha256": "63590aff3f89993db409f0e9a9eb39c2a5b9d5efff99b255d800a891b0044d9f",
+      "stories": 200,
+      "questions": 1000
+    },
+    {
+      "task": "qa10_indefinite-knowledge",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa10_indefinite-knowledge_train.txt",
+      "path": "babi/extracted/train/qa10_indefinite-knowledge_train.txt",
+      "bytes": 997635,
+      "sha256": "c5c0788b0446095c07a0442784cad2b59c1d58e875ebe8ad852f5e3f628613f4",
+      "stories": 2000,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 Fred is either in the school or the park.",
+        "2 Mary went back to the office.",
+        "3 Is Mary in the office? \tyes\t2",
+        "4 Bill is either in the kitchen or the park.",
+        "5 Fred moved to the cinema.",
+        "6 Is Fred in the park? \tno\t5",
+        "7 Fred is in the office.",
+        "8 Bill moved to the cinema.",
+        "9 Is Bill in the cinema? \tyes\t8",
+        "10 Bill is in the park.",
+        "11 Bill is either in the office or the kitchen.",
+        "12 Is Bill in the office? \tmaybe\t11",
+        "13 Bill is either in the cinema or the park.",
+        "14 Mary moved to the park.",
+        "15 Is Bill in the park? \tmaybe\t13"
+      ]
+    },
+    {
+      "task": "qa10_indefinite-knowledge",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa10_indefinite-knowledge_test.txt",
+      "path": "babi/extracted/official-test/qa10_indefinite-knowledge_test.txt",
+      "bytes": 99632,
+      "sha256": "fde8f20ed0b3ba979058ed391a566af34653f23baab5b2793ee37f87ef4e88b7",
+      "stories": 200,
+      "questions": 1000
+    },
+    {
+      "task": "qa18_size-reasoning",
+      "split": "train",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_train.txt",
+      "path": "babi/extracted/train/qa18_size-reasoning_train.txt",
+      "bytes": 1058260,
+      "sha256": "9e7c15107067d2070170ef12579a8bfe34dfc35a7ac9ebd13f2001dc1a7488f9",
+      "stories": 1978,
+      "questions": 10000,
+      "first_train_story_excerpt": [
+        "1 The box of chocolates fits inside the chest.",
+        "2 The box is bigger than the chest.",
+        "3 The box is bigger than the suitcase.",
+        "4 The suitcase fits inside the box.",
+        "5 The container is bigger than the box of chocolates.",
+        "6 Does the box fit in the box of chocolates?\tno\t1 2",
+        "7 Is the box of chocolates bigger than the box?\tno\t1 2",
+        "8 Is the box bigger than the box of chocolates?\tyes\t2 1",
+        "9 Does the box of chocolates fit in the box?\tyes\t2 1",
+        "10 Does the box fit in the box of chocolates?\tno\t1 2"
+      ]
+    },
+    {
+      "task": "qa18_size-reasoning",
+      "split": "official-test",
+      "archive_path": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_test.txt",
+      "path": "babi/extracted/official-test/qa18_size-reasoning_test.txt",
+      "bytes": 103626,
+      "sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef",
+      "stories": 199,
+      "questions": 1000
+    }
+  ],
+  "prontoqa_inventory": [
+    {
+      "archive_path": "1hop_AndElim_2testhops_random_noadj.json",
+      "bytes": 452851,
+      "compressed_bytes": 50958,
+      "crc32": "c788431b"
+    },
+    {
+      "archive_path": "1hop_AndElim_3testhops_random_noadj.json",
+      "bytes": 465683,
+      "compressed_bytes": 52399,
+      "crc32": "3214784a"
+    },
+    {
+      "archive_path": "1hop_AndElim_random_noadj.json",
+      "bytes": 438696,
+      "compressed_bytes": 49170,
+      "crc32": "0f100e43"
+    },
+    {
+      "archive_path": "1hop_AndIntro_2testhops_random_noadj.json",
+      "bytes": 561286,
+      "compressed_bytes": 55128,
+      "crc32": "683059ed"
+    },
+    {
+      "archive_path": "1hop_AndIntro_3testhops_random_noadj.json",
+      "bytes": 588199,
+      "compressed_bytes": 58311,
+      "crc32": "1bda2c32"
+    },
+    {
+      "archive_path": "1hop_AndIntro_random_noadj.json",
+      "bytes": 534317,
+      "compressed_bytes": 51461,
+      "crc32": "eb6d7339"
+    },
+    {
+      "archive_path": "1hop_OOD_OrElim_3proofwidth_random_noadj.json",
+      "bytes": 940410,
+      "compressed_bytes": 115560,
+      "crc32": "9e7df41e"
+    },
+    {
+      "archive_path": "1hop_OOD_ProofByContra_random_noadj.json",
+      "bytes": 745380,
+      "compressed_bytes": 87096,
+      "crc32": "69bd08bb"
+    },
+    {
+      "archive_path": "1hop_OrElim_3proofwidth_random_noadj.json",
+      "bytes": 724220,
+      "compressed_bytes": 74977,
+      "crc32": "2c966352"
+    },
+    {
+      "archive_path": "1hop_OrElim_3proofwidth_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 723862,
+      "compressed_bytes": 79888,
+      "crc32": "394008fc"
+    },
+    {
+      "archive_path": "1hop_OrElim_3proofwidth_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 551927,
+      "compressed_bytes": 52287,
+      "crc32": "2ca4dd95"
+    },
+    {
+      "archive_path": "1hop_OrElim_3testwidth_random_noadj.json",
+      "bytes": 561414,
+      "compressed_bytes": 58293,
+      "crc32": "4c30f0fa"
+    },
+    {
+      "archive_path": "1hop_OrElim_4proofwidth_random_noadj.json",
+      "bytes": 905169,
+      "compressed_bytes": 92070,
+      "crc32": "4360f753"
+    },
+    {
+      "archive_path": "1hop_OrElim_4testwidth_random_noadj.json",
+      "bytes": 581974,
+      "compressed_bytes": 60424,
+      "crc32": "1bacd93a"
+    },
+    {
+      "archive_path": "1hop_ProofByContra_random_noadj.json",
+      "bytes": 800267,
+      "compressed_bytes": 56073,
+      "crc32": "e8dc7c2c"
+    },
+    {
+      "archive_path": "1hop_ProofByContra_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 801296,
+      "compressed_bytes": 59896,
+      "crc32": "bf71d2bd"
+    },
+    {
+      "archive_path": "1hop_ProofByContra_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 696826,
+      "compressed_bytes": 46558,
+      "crc32": "8f1ada5b"
+    },
+    {
+      "archive_path": "1hop_ProofsOnly_2testhops_random_noadj.json",
+      "bytes": 500962,
+      "compressed_bytes": 65552,
+      "crc32": "230db3b0"
+    },
+    {
+      "archive_path": "1hop_ProofsOnly_3testhops_random_noadj.json",
+      "bytes": 511070,
+      "compressed_bytes": 66792,
+      "crc32": "12eae030"
+    },
+    {
+      "archive_path": "1hop_ProofsOnly_4testhops_random_noadj.json",
+      "bytes": 523021,
+      "compressed_bytes": 68519,
+      "crc32": "67cce443"
+    },
+    {
+      "archive_path": "1hop_ProofsOnly_5testhops_random_noadj.json",
+      "bytes": 534999,
+      "compressed_bytes": 69971,
+      "crc32": "0a0b1533"
+    },
+    {
+      "archive_path": "1hop_ProofsOnly_random_noadj.json",
+      "bytes": 486904,
+      "compressed_bytes": 63483,
+      "crc32": "4c75d174"
+    },
+    {
+      "archive_path": "2hop_AndElim_3proofwidth_random_noadj.json",
+      "bytes": 678657,
+      "compressed_bytes": 89601,
+      "crc32": "f53e22eb"
+    },
+    {
+      "archive_path": "2hop_AndElim_3testhops_random_noadj.json",
+      "bytes": 579113,
+      "compressed_bytes": 64469,
+      "crc32": "081ce843"
+    },
+    {
+      "archive_path": "2hop_AndElim_3testwidth_random_noadj.json",
+      "bytes": 579190,
+      "compressed_bytes": 67561,
+      "crc32": "3a6ec13e"
+    },
+    {
+      "archive_path": "2hop_AndElim_4proofwidth_random_noadj.json",
+      "bytes": 780934,
+      "compressed_bytes": 98825,
+      "crc32": "8e10a603"
+    },
+    {
+      "archive_path": "2hop_AndElim_4shot_3testwidth_random_noadj.json",
+      "bytes": 328225,
+      "compressed_bytes": 39680,
+      "crc32": "f03780a0"
+    },
+    {
+      "archive_path": "2hop_AndElim_4shot_4testwidth_random_noadj.json",
+      "bytes": 339206,
+      "compressed_bytes": 41112,
+      "crc32": "1d87372d"
+    },
+    {
+      "archive_path": "2hop_AndElim_4shot_5testwidth_random_noadj.json",
+      "bytes": 349249,
+      "compressed_bytes": 42233,
+      "crc32": "8bdafac4"
+    },
+    {
+      "archive_path": "2hop_AndElim_4shot_random_noadj.json",
+      "bytes": 315491,
+      "compressed_bytes": 35287,
+      "crc32": "8a00392c"
+    },
+    {
+      "archive_path": "2hop_AndElim_4testwidth_random_noadj.json",
+      "bytes": 589930,
+      "compressed_bytes": 69258,
+      "crc32": "a66420e1"
+    },
+    {
+      "archive_path": "2hop_AndElim_random_noadj.json",
+      "bytes": 567034,
+      "compressed_bytes": 63008,
+      "crc32": "e77eb875"
+    },
+    {
+      "archive_path": "2hop_AndElim_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 579467,
+      "compressed_bytes": 68255,
+      "crc32": "9232bbcf"
+    },
+    {
+      "archive_path": "2hop_AndElim_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 343075,
+      "compressed_bytes": 35690,
+      "crc32": "41fec823"
+    },
+    {
+      "archive_path": "2hop_AndIntro_3proofwidth_random_noadj.json",
+      "bytes": 945118,
+      "compressed_bytes": 105051,
+      "crc32": "3781cd5a"
+    },
+    {
+      "archive_path": "2hop_AndIntro_3testhops_random_noadj.json",
+      "bytes": 787923,
+      "compressed_bytes": 81200,
+      "crc32": "bfcfe55d"
+    },
+    {
+      "archive_path": "2hop_AndIntro_3testwidth_random_noadj.json",
+      "bytes": 785923,
+      "compressed_bytes": 83179,
+      "crc32": "2a139f39"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4proofwidth_random_noadj.json",
+      "bytes": 1092275,
+      "compressed_bytes": 122970,
+      "crc32": "ae310e29"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_3testhops_random_noadj.json",
+      "bytes": 449274,
+      "compressed_bytes": 46686,
+      "crc32": "8eaa32dd"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_3testwidth_random_noadj.json",
+      "bytes": 440808,
+      "compressed_bytes": 47965,
+      "crc32": "414e668d"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_4testhops_random_noadj.json",
+      "bytes": 472638,
+      "compressed_bytes": 49251,
+      "crc32": "56cb7de5"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_4testwidth_random_noadj.json",
+      "bytes": 458305,
+      "compressed_bytes": 50700,
+      "crc32": "e8cb16bf"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_5testhops_random_noadj.json",
+      "bytes": 498655,
+      "compressed_bytes": 52258,
+      "crc32": "2e8f3d05"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_5testwidth_random_noadj.json",
+      "bytes": 471845,
+      "compressed_bytes": 52653,
+      "crc32": "15ff3765"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4shot_random_noadj.json",
+      "bytes": 420611,
+      "compressed_bytes": 43613,
+      "crc32": "8445bcfa"
+    },
+    {
+      "archive_path": "2hop_AndIntro_4testwidth_random_noadj.json",
+      "bytes": 800596,
+      "compressed_bytes": 86258,
+      "crc32": "5272509a"
+    },
+    {
+      "archive_path": "2hop_AndIntro_5proofwidth_random_noadj.json",
+      "bytes": 1182724,
+      "compressed_bytes": 132209,
+      "crc32": "2f025a5c"
+    },
+    {
+      "archive_path": "2hop_AndIntro_5testwidth_random_noadj.json",
+      "bytes": 812712,
+      "compressed_bytes": 88290,
+      "crc32": "675231a8"
+    },
+    {
+      "archive_path": "2hop_AndIntro_random_noadj.json",
+      "bytes": 760474,
+      "compressed_bytes": 78045,
+      "crc32": "5c9dc441"
+    },
+    {
+      "archive_path": "2hop_AndIntro_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 674391,
+      "compressed_bytes": 71498,
+      "crc32": "c473eb53"
+    },
+    {
+      "archive_path": "2hop_AndIntro_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 453456,
+      "compressed_bytes": 46025,
+      "crc32": "a1bddeb2"
+    },
+    {
+      "archive_path": "2hop_Composed_2ruletypes_random_noadj.json",
+      "bytes": 633845,
+      "compressed_bytes": 68268,
+      "crc32": "0dc5836c"
+    },
+    {
+      "archive_path": "2hop_Composed_4ruletypes_random_noadj.json",
+      "bytes": 943491,
+      "compressed_bytes": 99993,
+      "crc32": "84dc93ed"
+    },
+    {
+      "archive_path": "2hop_Composed_random_noadj.json",
+      "bytes": 678954,
+      "compressed_bytes": 72783,
+      "crc32": "e150486f"
+    },
+    {
+      "archive_path": "2hop_OOD_AndElim_3proofwidth_random_noadj.json",
+      "bytes": 825146,
+      "compressed_bytes": 98760,
+      "crc32": "790c4f2e"
+    },
+    {
+      "archive_path": "2hop_OOD_AndIntro_3proofwidth_random_noadj.json",
+      "bytes": 712906,
+      "compressed_bytes": 95016,
+      "crc32": "9765a452"
+    },
+    {
+      "archive_path": "2hop_OOD_Composed_2ruletypes_random_noadj.json",
+      "bytes": 508427,
+      "compressed_bytes": 62787,
+      "crc32": "18767aa0"
+    },
+    {
+      "archive_path": "2hop_OOD_Composed_4ruletypes_random_noadj.json",
+      "bytes": 608446,
+      "compressed_bytes": 69347,
+      "crc32": "96225b61"
+    },
+    {
+      "archive_path": "2hop_OOD_Composed_random_noadj.json",
+      "bytes": 513979,
+      "compressed_bytes": 62162,
+      "crc32": "929006ee"
+    },
+    {
+      "archive_path": "2hop_OOD_ModusPonens_random_noadj.json",
+      "bytes": 634800,
+      "compressed_bytes": 80792,
+      "crc32": "79f8c9b1"
+    },
+    {
+      "archive_path": "2hop_OOD_OrIntro_3proofwidth_random_noadj.json",
+      "bytes": 739725,
+      "compressed_bytes": 98206,
+      "crc32": "08d2c1e6"
+    },
+    {
+      "archive_path": "2hop_OrIntro_3proofwidth_random_noadj.json",
+      "bytes": 764617,
+      "compressed_bytes": 73743,
+      "crc32": "95909668"
+    },
+    {
+      "archive_path": "2hop_OrIntro_random_noadj.json",
+      "bytes": 659091,
+      "compressed_bytes": 61494,
+      "crc32": "d0baeab4"
+    },
+    {
+      "archive_path": "2hop_OrIntro_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 593040,
+      "compressed_bytes": 58818,
+      "crc32": "7a0bf9a0"
+    },
+    {
+      "archive_path": "2hop_OrIntro_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 376642,
+      "compressed_bytes": 33908,
+      "crc32": "67dc61f0"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_4shot_3testhops_random_noadj.json",
+      "bytes": 338445,
+      "compressed_bytes": 44689,
+      "crc32": "16d27c0c"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_4shot_4testhops_random_noadj.json",
+      "bytes": 353515,
+      "compressed_bytes": 46884,
+      "crc32": "fd078df8"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_4shot_5testhops_random_noadj.json",
+      "bytes": 362713,
+      "compressed_bytes": 47675,
+      "crc32": "1eb92395"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_4shot_random_noadj.json",
+      "bytes": 332088,
+      "compressed_bytes": 43910,
+      "crc32": "759d816c"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_random_noadj.json",
+      "bytes": 594564,
+      "compressed_bytes": 78189,
+      "crc32": "22ecfe63"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_testrandom_irrelevantdistractor_testdistractor_noadj.json",
+      "bytes": 581902,
+      "compressed_bytes": 79043,
+      "crc32": "73e3954b"
+    },
+    {
+      "archive_path": "2hop_ProofsOnly_testrandom_nodistractor_testdistractor_noadj.json",
+      "bytes": 326182,
+      "compressed_bytes": 35149,
+      "crc32": "0d1229a9"
+    },
+    {
+      "archive_path": "3hop_AndElim_random_noadj.json",
+      "bytes": 677131,
+      "compressed_bytes": 74343,
+      "crc32": "d2e6bdc4"
+    },
+    {
+      "archive_path": "3hop_AndIntro_random_noadj.json",
+      "bytes": 985458,
+      "compressed_bytes": 103477,
+      "crc32": "3e5c834f"
+    },
+    {
+      "archive_path": "3hop_Composed_random_noadj.json",
+      "bytes": 800830,
+      "compressed_bytes": 86440,
+      "crc32": "0ae5345d"
+    },
+    {
+      "archive_path": "3hop_ProofsOnly_random_noadj.json",
+      "bytes": 696719,
+      "compressed_bytes": 90859,
+      "crc32": "20adb3ce"
+    },
+    {
+      "archive_path": "4hop_Composed_random_noadj.json",
+      "bytes": 893408,
+      "compressed_bytes": 96367,
+      "crc32": "bd6b126c"
+    },
+    {
+      "archive_path": "4hop_OOD_Composed_random_noadj.json",
+      "bytes": 525982,
+      "compressed_bytes": 64648,
+      "crc32": "12357306"
+    },
+    {
+      "archive_path": "4hop_ProofsOnly_random_noadj.json",
+      "bytes": 799198,
+      "compressed_bytes": 103237,
+      "crc32": "d603fc75"
+    }
+  ],
+  "excluded": {
+    "FOLIO": "Deferred pending version, licensing and task-suitability review.",
+    "GSM8K": "Deferred to later arithmetic research.",
+    "ProofWriter": "Independent dataset license has not been confirmed."
+  },
+  "retrieval_time_basis": "UTC modification time of the verified original download, retained when the same local files are reused.",
+  "official_test_rule": "Official test bytes are preserved separately. Their inventory is limited to file sizes, hashes and counts. Exclude them from training and adaptation."
+}

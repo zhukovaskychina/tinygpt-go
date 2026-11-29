@@ -1,0 +1,824 @@
+FILE: generation_stream.go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+type GenerationOptions struct {
+	MaxTokens   int
+	Temperature float64 // zero means deterministic argmax
+	Seed        int64
+	Stop        []string
+	StopTokenID int // -1 disables the profile boundary
+}
+
+type GenerationResult struct {
+	FinishReason     string
+	PromptTokens     int
+	CompletionTokens int
+}
+
+var errTextStop = errors.New("generated stop string")
+
+// GenerateStream emits during the shared decoding loop, with private KV/RNG
+// state. The caller must keep model weights immutable for the request lifetime.
+func GenerateStream(ctx context.Context, m *GPT, tok *Tokenizer, prefix []int, options GenerationOptions, emit func(string) error) (GenerationResult, error) {
+	result := GenerationResult{PromptTokens: len(prefix)}
+	if err := ctx.Err(); err != nil {
+		return result, err
+	}
+	if tok.Size() != m.Config.VocabSize || len(prefix) == 0 {
+		return result, fmt.Errorf("invalid model/tokenizer/prefix")
+	}
+	if options.MaxTokens < 1 || options.MaxTokens > m.Config.Context || len(prefix) > m.Config.Context-options.MaxTokens {
+		return result, fmt.Errorf("prompt and completion exceed context")
+	}
+	if !finite(options.Temperature) || options.Temperature < 0 || options.Temperature > 2 {
+		return result, fmt.Errorf("temperature must be in [0,2]")
+	}
+	if options.StopTokenID < -1 || options.StopTokenID >= tok.Size() || options.StopTokenID == BOS {
+		return result, fmt.Errorf("invalid stop token")
+	}
+	if len(options.Stop) > 4 {
+		return result, fmt.Errorf("at most four stop strings")
+	}
+	for _, stop := range options.Stop {
+		if stop == "" || !utf8.ValidString(stop) {
+			return result, fmt.Errorf("stop must be nonempty UTF-8")
+		}
+	}
+	if _, err := tok.DecodeStrict(prefix); err != nil {
+		return result, err
+	}
+	if emit == nil {
+		return result, fmt.Errorf("emit callback required")
+	}
+	stream := newTextStream(tok, options.Stop, emit)
+	temp := options.Temperature
+	if temp == 0 {
+		temp = 1
+	}
+	var status decodeStatus
+	_, err := decodeRun(ctx, m, append([]int{}, prefix...), options.MaxTokens, temp, options.Seed, options.StopTokenID, options.Temperature == 0, &status, tok, func(id int) error {
+		stopped, err := stream.push(id)
+		if err != nil {
+			return err
+		}
+		if stopped {
+			return errTextStop
+		}
+		return ctx.Err()
+	})
+	result.CompletionTokens = status.Sampled
+	if errors.Is(err, errTextStop) {
+		result.FinishReason = "stop"
+		return result, nil
+	}
+	if err != nil {
+		return result, err
+	}
+	if err := ctx.Err(); err != nil {
+		return result, err
+	}
+	if err := stream.finish(); err != nil {
+		return result, err
+	}
+	result.FinishReason = "length"
+	if status.Reason == "stop" {
+		result.FinishReason = "stop"
+	}
+	return result, nil
+}
+
+// BuildChatPrefix uses the trained CLI template and retains every supplied
+// message. HTTP performs an explicit budget check instead of trimming history.
+func BuildChatPrefix(tok *Tokenizer, p Persona, messages []Message) ([]int, error) {
+	if len(messages) == 0 || len(messages)%2 != 1 {
+		return nil, fmt.Errorf("messages must end with user after complete turns")
+	}
+	var b strings.Builder
+	b.WriteString(p.Prefix())
+	for i, message := range messages {
+		role, label := "user", "问："
+		if i%2 == 1 {
+			role, label = "assistant", "答："
+		}
+		if message.Role != role || strings.TrimSpace(message.Content) == "" || !utf8.ValidString(message.Content) {
+			return nil, fmt.Errorf("invalid message %d", i)
+		}
+		b.WriteString(label)
+		b.WriteString(message.Content)
+		b.WriteByte('\n')
+	}
+	b.WriteString("答：")
+	ids, err := tok.EncodeUnknown(b.String())
+	if err != nil {
+		return nil, err
+	}
+	return append([]int{BOS}, ids...), nil
+}
+FILE: text_stream.go
+package main
+
+import (
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+// textStream buffers only unfinished UTF-8 and possible stop prefixes. It does
+// no semantic processing; every visible character comes from generated tokens.
+type textStream struct {
+	tok   *Tokenizer
+	stops []string
+	emit  func(string) error
+	bytes []byte
+	tail  string
+}
+
+func newTextStream(tok *Tokenizer, stops []string, emit func(string) error) *textStream {
+	return &textStream{tok: tok, stops: stops, emit: emit}
+}
+
+func (s *textStream) push(id int) (bool, error) {
+	switch {
+	case id >= 2 && id < s.tok.byteBase():
+		if len(s.bytes) != 0 {
+			return false, fmt.Errorf("character token inside unfinished UTF-8")
+		}
+		s.bytes = utf8.AppendRune(s.bytes, s.tok.Chars[id-2])
+	case s.tok.ByteFallback && id >= s.tok.byteBase() && id < s.tok.Size():
+		s.bytes = append(s.bytes, byte(id-s.tok.byteBase()))
+	default:
+		return false, fmt.Errorf("invalid generated text token %d", id)
+	}
+	if !utf8.FullRune(s.bytes) {
+		return false, nil
+	}
+	r, n := utf8.DecodeRune(s.bytes)
+	if r == utf8.RuneError && n == 1 || n != len(s.bytes) {
+		return false, fmt.Errorf("invalid generated UTF-8")
+	}
+	s.tail += string(s.bytes)
+	s.bytes = s.bytes[:0]
+	first := -1
+	for _, stop := range s.stops {
+		if i := strings.Index(s.tail, stop); i >= 0 && (first < 0 || i < first) {
+			first = i
+		}
+	}
+	if first >= 0 {
+		if first > 0 {
+			if err := s.emit(s.tail[:first]); err != nil {
+				return false, err
+			}
+		}
+		s.tail = ""
+		return true, nil
+	}
+	// Keep the longest suffix which could still become a complete stop string.
+	keep := 0
+	for i := range s.tail {
+		suffix := s.tail[i:]
+		for _, stop := range s.stops {
+			if strings.HasPrefix(stop, suffix) && len(suffix) > keep {
+				keep = len(suffix)
+			}
+		}
+	}
+	cut := len(s.tail) - keep
+	if cut > 0 {
+		if err := s.emit(s.tail[:cut]); err != nil {
+			return false, err
+		}
+		s.tail = s.tail[cut:]
+	}
+	return false, nil
+}
+
+func (s *textStream) finish() error {
+	if len(s.bytes) != 0 {
+		return fmt.Errorf("generation ended with incomplete UTF-8")
+	}
+	if s.tail != "" {
+		if err := s.emit(s.tail); err != nil {
+			return err
+		}
+		s.tail = ""
+	}
+	return nil
+}
+FILE: generation_stream_test.go
+package main
+
+import (
+	"context"
+	"errors"
+	"strings"
+	"testing"
+	"unicode/utf8"
+)
+
+func TestStreamTextByteBoundariesAndStops(t *testing.T) {
+	tok, _ := protocolTokenizer(NewTokenizer("abc"))
+	var out strings.Builder
+	s := newTextStream(tok, []string{"中文!"}, func(delta string) error {
+		if !utf8.ValidString(delta) {
+			t.Fatalf("invalid UTF-8 delta %q", delta)
+		}
+		out.WriteString(delta)
+		return nil
+	})
+	ids, _ := tok.Encode("a中文!tail")
+	stopped := false
+	for _, id := range ids {
+		var err error
+		stopped, err = s.push(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if stopped {
+			break
+		}
+	}
+	if !stopped || out.String() != "a" {
+		t.Fatalf("stopped=%v text=%q", stopped, out.String())
+	}
+}
+
+func TestStreamTextFlushAndFailure(t *testing.T) {
+	tok, _ := protocolTokenizer(NewTokenizer("ab"))
+	var out strings.Builder
+	s := newTextStream(tok, []string{"abc"}, func(d string) error { out.WriteString(d); return nil })
+	ids, _ := tok.Encode("ab")
+	for _, id := range ids {
+		if _, err := s.push(id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if out.Len() != 0 {
+		t.Fatal("stop prefix leaked")
+	}
+	if err := s.finish(); err != nil || out.String() != "ab" {
+		t.Fatalf("%q %v", out.String(), err)
+	}
+	s = newTextStream(tok, nil, func(string) error { return nil })
+	if _, err := s.push(tok.byteBase() + 0xe4); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.finish(); err == nil {
+		t.Fatal("incomplete bytes accepted")
+	}
+	failure := errors.New("disconnected")
+	s = newTextStream(tok, nil, func(string) error { return failure })
+	if _, err := s.push(ids[0]); !errors.Is(err, failure) {
+		t.Fatalf("%v", err)
+	}
+}
+
+func TestGenerateStreamMatchesDecodeAndCancels(t *testing.T) {
+	tok := NewTokenizer("abc\n")
+	m, err := NewGPT(Config{VocabSize: tok.Size(), Context: 32, Dim: 8, Heads: 2, Layers: 1, Fused: true}, 42)
+	if err != nil {
+		t.Fatal(err)
+	}
+	prefix := []int{BOS, 2}
+	var previous decodeStatus
+	ids, err := decodeWithTokenizer(m, append([]int{}, prefix...), 8, 1, 9, -1, true, &previous, tok)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, _ := tok.DecodeStrict(ids[len(prefix):])
+	var got strings.Builder
+	result, err := GenerateStream(context.Background(), m, tok, prefix, GenerationOptions{MaxTokens: 8, Temperature: 0, Seed: 9, StopTokenID: -1}, func(d string) error { got.WriteString(d); return nil })
+	if err != nil || got.String() != want || result.CompletionTokens != previous.Sampled {
+		t.Fatalf("got=%q want=%q result=%+v err=%v", got.String(), want, result, err)
+	}
+	// Force a normal character so cancellation occurs while generation has more steps.
+	for _, row := range m.head {
+		for _, v := range row {
+			v.Data = 0
+		}
+	}
+	for i := range m.finalGamma {
+		m.finalGamma[i].Data = 0
+		m.finalBeta[i].Data = 0
+	}
+	m.finalBeta[0].Data = 1
+	m.head[0][2].Data = 10
+	ctx, cancel := context.WithCancel(context.Background())
+	calls := 0
+	_, err = GenerateStream(ctx, m, tok, prefix, GenerationOptions{MaxTokens: 8, Temperature: 0, StopTokenID: -1}, func(string) error { calls++; cancel(); return nil })
+	if !errors.Is(err, context.Canceled) || calls != 1 {
+		t.Fatalf("calls=%d err=%v", calls, err)
+	}
+	// Cancellation before prefix must also be observed without any callback.
+	cancel()
+	_, err = GenerateStream(ctx, m, tok, prefix, GenerationOptions{MaxTokens: 8, Temperature: 0, StopTokenID: -1}, func(string) error { t.Fatal("callback after cancellation"); return nil })
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("%v", err)
+	}
+}
+
+func TestBuildChatPrefixDoesNotDropHistory(t *testing.T) {
+	p := Persona{Name: "兔", City: "上海", Grade: "三年级", Father: "dad"}
+	tok, _ := protocolTokenizer(NewTokenizer(p.Prefix() + "问：答："))
+	messages := []Message{{"user", "first"}, {"assistant", "answer"}, {"user", "last🙂"}}
+	ids, err := BuildChatPrefix(tok, p, messages)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text, err := tok.DecodeStrict(ids)
+	if err != nil || text != p.Prefix()+"问：first\n答：answer\n问：last🙂\n答：" {
+		t.Fatalf("%q %v", text, err)
+	}
+}
+FILE: strict_json.go
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"strconv"
+	"unicode/utf8"
+)
+
+// validateJSON refuses duplicate keys and unpaired UTF-16 escapes, which the
+// standard decoder otherwise silently replaces with U+FFFD. Literal � is valid.
+func validateJSON(data []byte) error {
+	if !utf8.Valid(data) {
+		return fmt.Errorf("JSON must be valid UTF-8")
+	}
+	quoted := false
+	for i := 0; i < len(data); i++ {
+		if data[i] == '"' {
+			quoted = !quoted
+			continue
+		}
+		if !quoted || data[i] != '\\' {
+			continue
+		}
+		i++
+		if i >= len(data) {
+			return fmt.Errorf("unfinished JSON escape")
+		}
+		if data[i] != 'u' {
+			continue
+		}
+		if i+4 >= len(data) {
+			return fmt.Errorf("unfinished Unicode escape")
+		}
+		value, err := strconv.ParseUint(string(data[i+1:i+5]), 16, 16)
+		if err != nil {
+			return fmt.Errorf("invalid Unicode escape")
+		}
+		i += 4
+		if value >= 0xdc00 && value <= 0xdfff {
+			return fmt.Errorf("unpaired low surrogate")
+		}
+		if value < 0xd800 || value > 0xdbff {
+			continue
+		}
+		if i+6 >= len(data) || data[i+1] != '\\' || data[i+2] != 'u' {
+			return fmt.Errorf("unpaired high surrogate")
+		}
+		low, err := strconv.ParseUint(string(data[i+3:i+7]), 16, 16)
+		if err != nil || low < 0xdc00 || low > 0xdfff {
+			return fmt.Errorf("invalid surrogate pair")
+		}
+		i += 6
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	var value func(int) error
+	value = func(depth int) error {
+		if depth > 10000 {
+			return fmt.Errorf("JSON nesting too deep")
+		}
+		token, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		delim, ok := token.(json.Delim)
+		if !ok {
+			return nil
+		}
+		switch delim {
+		case '{':
+			keys := map[string]bool{}
+			for decoder.More() {
+				key, err := decoder.Token()
+				if err != nil {
+					return err
+				}
+				name, ok := key.(string)
+				if !ok {
+					return fmt.Errorf("JSON object key required")
+				}
+				if keys[name] {
+					return fmt.Errorf("duplicate JSON key %q", name)
+				}
+				keys[name] = true
+				if err := value(depth + 1); err != nil {
+					return err
+				}
+			}
+		case '[':
+			for decoder.More() {
+				if err := value(depth + 1); err != nil {
+					return err
+				}
+			}
+		default:
+			return fmt.Errorf("unexpected JSON delimiter")
+		}
+		_, err = decoder.Token()
+		return err
+	}
+	if err := value(0); err != nil {
+		return err
+	}
+	if _, err := decoder.Token(); err != io.EOF {
+		return fmt.Errorf("JSON must contain exactly one value")
+	}
+	return nil
+}
+FILE: strict_json_test.go
+package main
+
+import "testing"
+
+func TestStrictJSONPreservesUnicodeAndRejectsLoss(t *testing.T) {
+	for _, input := range []string{`{"text":"�𠮷🙂"}`, `{"text":"\ud83d\ude42"}`, `{"a":[{"a":1},{"a":2}]}`, `{"escaped":"\\ud800"}`} {
+		if err := validateJSON([]byte(input)); err != nil {
+			t.Errorf("%s: %v", input, err)
+		}
+	}
+	for _, input := range []string{`{"text":"\ud800"}`, `{"text":"\udc00"}`, `{"text":"\ud800\u0041"}`, `{"a":1,"\u0061":2}`, `{"a":[{"b":1,"b":2}]}`, `{} {}`, `{"a":`} {
+		if err := validateJSON([]byte(input)); err == nil {
+			t.Errorf("accepted %s", input)
+		}
+	}
+}
+FILE: train.go
+package main
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"math/rand"
+)
+
+func finite(x float64) bool { return !math.IsNaN(x) && !math.IsInf(x, 0) }
+
+// Adam 保存一阶、二阶梯度动量；Parameters 里的 Value 就是真正被修改的权重。
+type Adam struct {
+	params []*Value
+	m, v   []float64
+	step   int
+	lr     float64
+}
+
+func NewAdam(params []*Value, lr float64) *Adam {
+	return &Adam{params: params, m: make([]float64, len(params)), v: make([]float64, len(params)), lr: lr}
+}
+
+func (a *Adam) Step() error {
+	if !finite(a.lr) || a.lr <= 0 {
+		return fmt.Errorf("learning rate must be finite and positive")
+	}
+	norm := 0.0
+	for _, p := range a.params {
+		if !finite(p.Grad) {
+			return fmt.Errorf("non-finite gradient")
+		}
+		if p.Grad != 0 {
+			norm = math.Hypot(norm, p.Grad)
+		}
+	}
+	clip := 1.0
+	if norm > 1 {
+		clip = 1 / norm
+	}
+	a.step++
+	bias1, bias2 := 1-math.Pow(.9, float64(a.step)), 1-math.Pow(.999, float64(a.step))
+	for i, p := range a.params {
+		g := p.Grad * clip
+		if g == 0 && a.m[i] == 0 && a.v[i] == 0 {
+			continue
+		}
+		a.m[i] = .9*a.m[i] + .1*g
+		a.v[i] = .999*a.v[i] + .001*g*g
+		mhat := a.m[i] / bias1
+		vhat := a.v[i] / bias2
+		p.Data -= a.lr * mhat / (math.Sqrt(vhat) + 1e-8)
+	}
+	return nil
+}
+
+// Generate 逐个生成 token；融合模型使用 KV Cache，滚动窗口时重建绝对位置。
+func Generate(m *GPT, tok *Tokenizer, prompt string, count int, temperature float64, seed int64) (string, error) {
+	if tok.Size() != m.Config.VocabSize {
+		return "", fmt.Errorf("tokenizer and model vocabulary sizes differ")
+	}
+	if count < 0 || !finite(temperature) || temperature <= 0 {
+		return "", fmt.Errorf("tokens>=0 and finite temperature>0 required")
+	}
+	prefix, err := tok.Encode(prompt)
+	if err != nil {
+		return "", err
+	}
+	ids := append([]int{BOS}, prefix...)
+	ids, err = decodeWithTokenizer(m, ids, count, temperature, seed, -1, false, nil, tok)
+	if err != nil {
+		return "", err
+	}
+	return tok.DecodeStrict(ids)
+}
+
+// generateIDs 对所有问题使用同一条生成路径，stop 只控制协议中的回合边界。
+func generateIDs(m *GPT, ids []int, count int, temperature float64, seed int64, stop int) ([]int, error) {
+	return decodeIDs(m, ids, count, temperature, seed, stop, false)
+}
+
+func decodeIDs(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool) ([]int, error) {
+	return decodeIDsStatus(m, ids, count, temperature, seed, stop, greedy, nil)
+}
+
+type decodeStatus struct {
+	Reason    string
+	Generated int
+	Sampled   int // includes the selected EOS or profile stop token
+}
+
+func decodeIDsStatus(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus) ([]int, error) {
+	return decodeWithTokenizer(m, ids, count, temperature, seed, stop, greedy, status, nil)
+}
+
+func decodeWithTokenizer(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus, tok *Tokenizer) ([]int, error) {
+	return decodeRun(context.Background(), m, ids, count, temperature, seed, stop, greedy, status, tok, nil)
+}
+
+// decodeRun is shared by CLI and HTTP. onToken is synchronous: a failed write or
+// cancellation stops computation before the next model step.
+func decodeRun(ctx context.Context, m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus, tok *Tokenizer, onToken func(int) error) ([]int, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if status != nil {
+		*status = decodeStatus{Reason: "limit"}
+	}
+	if count < 0 || !finite(temperature) || temperature <= 0 {
+		return nil, fmt.Errorf("tokens>=0 and finite temperature>0 required")
+	}
+	if len(ids) == 0 {
+		return nil, fmt.Errorf("empty decoding prefix")
+	}
+	var filter *utf8TokenFilter
+	if tok != nil && tok.ByteFallback {
+		if tok.Size() != m.Config.VocabSize {
+			return nil, fmt.Errorf("tokenizer/model mismatch")
+		}
+		if _, err := tok.DecodeStrict(ids); err != nil {
+			return nil, err
+		}
+		filter = &utf8TokenFilter{tok: tok}
+	}
+	matchesStop := func(id int) bool {
+		if id == stop {
+			return true
+		}
+		return tok != nil && tok.ByteFallback && stop >= 2 && stop < tok.byteBase() && tok.Chars[stop-2] < 128 && id == tok.byteBase()+int(tok.Chars[stop-2])
+	}
+	rng := rand.New(rand.NewSource(seed))
+	cache := newDecoder(m)
+	processed := 0
+	for step := 0; step < count; step++ {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		allowed := func(id int) bool { return filter == nil || filter.allowed(id, count-step) }
+		window := ids
+		if len(window) > m.Config.Context {
+			window = window[len(window)-m.Config.Context:]
+			// Learned absolute positions reset with the rolling window, so rebuild.
+			cache = newDecoder(m)
+			processed = 0
+		}
+		var last []float64
+		if m.Config.Fused || onToken != nil {
+			for processed < len(window) {
+				if err := ctx.Err(); err != nil {
+					return nil, err
+				}
+				values, err := cache.next(window[processed])
+				if err != nil {
+					return nil, err
+				}
+				last = values
+				processed++
+			}
+		} else {
+			mask := make([]bool, len(window))
+			mask[len(mask)-1] = true
+			logits, err := m.ForwardMasked(&Tape{}, window, mask)
+			if err != nil {
+				return nil, err
+			}
+			last = make([]float64, len(logits[len(logits)-1]))
+			for i, v := range logits[len(logits)-1] {
+				last[i] = v.Data
+			}
+		}
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		if greedy {
+			for id := 1; id < len(last); id++ {
+				if !finite(last[id]) {
+					return nil, fmt.Errorf("non-finite decoding logit")
+				}
+			}
+			next := -1
+			for id := 1; id < len(last); id++ {
+				if allowed(id) && (next < 0 || last[id] > last[next]) {
+					next = id
+				}
+			}
+			if next < 0 {
+				return nil, fmt.Errorf("no valid UTF-8 token")
+			}
+			if status != nil {
+				status.Sampled++
+			}
+			if next == EOS || matchesStop(next) {
+				if status != nil {
+					status.Reason = "stop"
+				}
+				break
+			}
+			ids = append(ids, next)
+			if filter != nil {
+				filter.advance(next)
+			}
+			if status != nil {
+				status.Generated++
+			}
+			if onToken != nil {
+				if err := onToken(next); err != nil {
+					return nil, err
+				}
+			}
+			continue
+		}
+		// 稳定采样；BOS 只作为输入边界，不作为新字符生成。
+		maxValue := math.Inf(-1)
+		for id := 1; id < len(last); id++ {
+			if allowed(id) {
+				maxValue = math.Max(maxValue, last[id])
+			}
+		}
+		prob, total := make([]float64, len(last)), 0.0
+		for id := 1; id < len(last); id++ {
+			if !allowed(id) {
+				continue
+			}
+			prob[id] = math.Exp((last[id] - maxValue) / temperature)
+			total += prob[id]
+		}
+		if !finite(total) || total <= 0 {
+			return nil, fmt.Errorf("invalid sampling distribution")
+		}
+		threshold, next := rng.Float64()*total, EOS
+		for id := 1; id < len(prob); id++ {
+			threshold -= prob[id]
+			if threshold < 0 {
+				next = id
+				break
+			}
+		}
+		if status != nil {
+			status.Sampled++
+		}
+		if next == EOS || matchesStop(next) {
+			if status != nil {
+				status.Reason = "stop"
+			}
+			break
+		}
+		ids = append(ids, next)
+		if filter != nil {
+			filter.advance(next)
+		}
+		if status != nil {
+			status.Generated++
+		}
+		if onToken != nil {
+			if err := onToken(next); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return ids, nil
+}
+FILE: checkpoint.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+// Checkpoint 保存推理所需内容，不包含 Adam 动量或训练随机数状态。
+type checkpoint struct {
+	Version      int       `json:"version"`
+	Config       Config    `json:"config"`
+	Vocabulary   string    `json:"vocabulary"`
+	Weights      []float64 `json:"weights"`
+	ByteFallback bool      `json:"byte_fallback,omitempty"`
+}
+
+func SaveCheckpoint(path string, m *GPT, tok *Tokenizer) error {
+	if tok.Size() != m.Config.VocabSize {
+		return fmt.Errorf("tokenizer and model vocabulary sizes differ")
+	}
+	cp := checkpoint{Version: 1, Config: m.Config, Vocabulary: string(tok.Chars), Weights: make([]float64, len(m.Parameters))}
+	if tok.ByteFallback {
+		cp.Version = 2
+		cp.ByteFallback = true
+	}
+	for i, p := range m.Parameters {
+		if !finite(p.Data) {
+			return fmt.Errorf("non-finite weight at index %d", i)
+		}
+		cp.Weights[i] = p.Data
+	}
+	data, err := json.MarshalIndent(cp, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0644)
+}
+
+func LoadCheckpoint(path string) (*GPT, *Tokenizer, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	var cp checkpoint
+	if err := validateJSON(data); err != nil {
+		return nil, nil, fmt.Errorf("invalid checkpoint JSON: %w", err)
+	}
+	if err := json.Unmarshal(data, &cp); err != nil {
+		return nil, nil, err
+	}
+	if cp.Version != 1 && cp.Version != 2 {
+		return nil, nil, fmt.Errorf("unsupported checkpoint version %d", cp.Version)
+	}
+	if cp.Version == 1 && cp.ByteFallback || cp.Version == 2 && !cp.ByteFallback {
+		return nil, nil, fmt.Errorf("checkpoint version/tokenizer mode mismatch")
+	}
+	tok, err := tokenizerFromVocabulary(cp.Vocabulary)
+	if err != nil {
+		return nil, nil, err
+	}
+	tok.ByteFallback = cp.ByteFallback
+	if tok.Size() != cp.Config.VocabSize {
+		return nil, nil, fmt.Errorf("checkpoint vocabulary size mismatch")
+	}
+	// 在分配模型之前核对权重数量，避免把损坏的配置当作有效模型。
+	c := cp.Config
+	expected, err := c.parameterCount()
+	if err != nil {
+		return nil, nil, err
+	}
+	if expected != len(cp.Weights) {
+		return nil, nil, fmt.Errorf("checkpoint has %d weights, expected %d", len(cp.Weights), expected)
+	}
+	for i, w := range cp.Weights {
+		if !finite(w) {
+			return nil, nil, fmt.Errorf("non-finite checkpoint weight %d", i)
+		}
+	}
+	m, err := NewGPT(c, 0)
+	if err != nil {
+		return nil, nil, err
+	}
+	for i, w := range cp.Weights {
+		m.Parameters[i].Data = w
+	}
+	return m, tok, nil
+}

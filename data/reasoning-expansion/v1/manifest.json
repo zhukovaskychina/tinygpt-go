@@ -1,0 +1,173 @@
+{
+  "checkpoint_sha256": "3f1f869504750bdf11b2601f4049ca21ae21dffbc2ac847b6367670715c157dc",
+  "diagnostic_dev_per_task": 96,
+  "diagnostic_train_per_task": 96,
+  "files": {
+    "information-dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "862f1d7f853278c89318e8e472ca397a1673a0f92f9fb081d1527fdd77942f41",
+      "split": "dev"
+    },
+    "information-dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "135de68d80f29b3df1bfd27b5d3567c5c05a9ed114c2e660bc7403efb44bb6d9",
+      "split": "dev"
+    },
+    "information-test-no-noise.direct.jsonl": {
+      "format": "direct",
+      "paired": "no-noise",
+      "rows": 432,
+      "sha256": "0aa5e4632a5bbc09c35b13de58426b45d0bbe09f5bf82a2b6aa1aec99e910802",
+      "split": "test"
+    },
+    "information-test-no-noise.proof.jsonl": {
+      "format": "proof",
+      "paired": "no-noise",
+      "rows": 432,
+      "sha256": "8a408ed2045bc7c9e54b23c9fca4301dd6d8e8cf0c961475d274a1f62d4315fc",
+      "split": "test"
+    },
+    "information-test-renamed.direct.jsonl": {
+      "format": "direct",
+      "paired": "renamed",
+      "rows": 432,
+      "sha256": "e0505e034eec54f1ebbd398be9a1bc724154cbe78ebd88d44f6feaa312d3e2e1",
+      "split": "test"
+    },
+    "information-test-renamed.proof.jsonl": {
+      "format": "proof",
+      "paired": "renamed",
+      "rows": 432,
+      "sha256": "35f85a74fe0f863b3e793e9c889125527743b86eb285e27f29c33a63914076de",
+      "split": "test"
+    },
+    "information-test-reordered.direct.jsonl": {
+      "format": "direct",
+      "paired": "reordered",
+      "rows": 432,
+      "sha256": "a92587bee2b17f92afd9b48128a54bfe4154fd445cc639ab1c2870c47e8d7494",
+      "split": "test"
+    },
+    "information-test-reordered.proof.jsonl": {
+      "format": "proof",
+      "paired": "reordered",
+      "rows": 432,
+      "sha256": "526a1cb5943c066c1374aca652325784c6a920e2416679538b52bdd3703919ca",
+      "split": "test"
+    },
+    "information-test.direct.jsonl": {
+      "format": "direct",
+      "rows": 432,
+      "sha256": "d2afad9166280f5f743241e30132d523500028e5aa030c1aff58323f9cc89ce7",
+      "split": "test"
+    },
+    "information-test.proof.jsonl": {
+      "format": "proof",
+      "rows": 432,
+      "sha256": "d82e448373c6de3dcf27b5010372dffa3379b4e67de858913079a22b5083c6ad",
+      "split": "test"
+    },
+    "information-train.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "63c30a3234dea4d544cc32bc6f52bfc62b575118f5f67ff91af11ca8e5eaa8e6",
+      "split": "train"
+    },
+    "information-train.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "7eb5b24ec08c16d0db0a9919b086f1707524fabb7939d40eed52be159cac8d0e",
+      "split": "train"
+    },
+    "size-dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "7ea60040e34562641a4a1365bbd21826ba96626646515d6715d9dbdf5c6073e8",
+      "split": "dev"
+    },
+    "size-dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "7884074a5580af25942e4a2ed810a6a326db6b2ec5ffe0a2d9b21a487b34cda6",
+      "split": "dev"
+    },
+    "size-test-no-noise.direct.jsonl": {
+      "format": "direct",
+      "paired": "no-noise",
+      "rows": 432,
+      "sha256": "e6608a7146ac5b7f480718191b7cf00e169cf2584d3dcd98cb4c9dd60aa6a821",
+      "split": "test"
+    },
+    "size-test-no-noise.proof.jsonl": {
+      "format": "proof",
+      "paired": "no-noise",
+      "rows": 432,
+      "sha256": "d5d4c38c3fd527e901aa40f531c4778b9e0d90e2b4babb9aa2bd3636efd6e6db",
+      "split": "test"
+    },
+    "size-test-renamed.direct.jsonl": {
+      "format": "direct",
+      "paired": "renamed",
+      "rows": 432,
+      "sha256": "3a8f5adf2e6877ffb0f9e21bb10ade65c969a4a6782ebef844d9e48483557127",
+      "split": "test"
+    },
+    "size-test-renamed.proof.jsonl": {
+      "format": "proof",
+      "paired": "renamed",
+      "rows": 432,
+      "sha256": "0c243304cdfff9e78e885350e15600db6bb758bac7373f2e9c4dca0085b6af34",
+      "split": "test"
+    },
+    "size-test-reordered.direct.jsonl": {
+      "format": "direct",
+      "paired": "reordered",
+      "rows": 432,
+      "sha256": "ccc36e0a543ca4fa678e809f37b4519eb8d13fa5614b0d59c9096ee95af93272",
+      "split": "test"
+    },
+    "size-test-reordered.proof.jsonl": {
+      "format": "proof",
+      "paired": "reordered",
+      "rows": 432,
+      "sha256": "ff6ab0e8274dd98e4910e7d215d8b8d6ca16dfe65cbd4c6d3af3d85e67dda8a8",
+      "split": "test"
+    },
+    "size-test.direct.jsonl": {
+      "format": "direct",
+      "rows": 432,
+      "sha256": "16aff89017a6ae58daa359af5d8a8f2375d4f6078badd73690455fe78c072b0f",
+      "split": "test"
+    },
+    "size-test.proof.jsonl": {
+      "format": "proof",
+      "rows": 432,
+      "sha256": "10c9b0245295a4fd5c3f207df8be5f9a6b69a1db5bac096725b2fe18663beea1",
+      "split": "test"
+    },
+    "size-train.direct.jsonl": {
+      "format": "direct",
+      "rows": 96,
+      "sha256": "89d99051751eede419bcfd9803946e48c4d20baf2746cc61f9d8da290299782a",
+      "split": "train"
+    },
+    "size-train.proof.jsonl": {
+      "format": "proof",
+      "rows": 96,
+      "sha256": "7dbaa1cc67535a6f4dfbd80ac95b31e5241ea5409db3a62c513dee2e6ab4fc2f",
+      "split": "train"
+    }
+  },
+  "generator_source_sha256": {
+    "main.go": "05ad990507ef5c9716e7e04a8fce1a977d2d13561c0be79da8a81b2140937cc9",
+    "tasks.go": "e9d6b73377a1e5725a4ba9b899ce15e708d02f6d559b62699dd983d87bd66171"
+  },
+  "group_rule": "SHA256 of task and sorted complete facts; every question/paraphrase remains in scene split",
+  "proof_depth": "size shortest directed path; information facts=1, successive clause eliminations increase depth, unknown=0; added distractors do not add depth",
+  "sealed_per_task": 432,
+  "seed": 20261127,
+  "version": "diagnostics-v1",
+  "vocabulary_source": "out/reasoning-4k.json"
+}

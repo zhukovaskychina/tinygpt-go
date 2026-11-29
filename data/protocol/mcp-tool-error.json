@@ -1,0 +1,14 @@
+{
+	"id": 4,
+	"jsonrpc": "2.0",
+	"result": {
+		"content": [
+			{
+				"text": "Input is unavailable",
+				"type": "text"
+			}
+		],
+		"isError": true,
+		"resultType": "complete"
+	}
+}

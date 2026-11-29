@@ -1,0 +1,11 @@
+# Decision-loss objective and training-state compatibility review
+
+**Final verdict: PASS for the reviewed mathematical objective and restart compatibility.** The P2 class-token positioning finding is resolved.
+
+The original opt-in training path accepted `推导：根据已知信息判断；答案： 是。` and assigned the decision share to the space. It now validates the raw suffix against the parsed label and supported punctuation, then checks the target token ID against the label's direct initial. The historical proof evaluator remains compatible. The regression covers leading space, space before the terminal punctuation and leading tab. The canonical-label gradient test independently asserts the expected target ID for each of the three labels in both answer formats.
+
+For a dialog with N supervised targets and k decisions, the implementation assigns weight w = α(N−k)/(k(1−α)) per decision and 1 to every other supervised position. The normalized coefficient is α/k per decision, and the remaining positions receive a combined 1−α. The batch path shifts IDs, masks and weights by exactly one before loss calculation. Newline and EOS count among the other targets. Assistant masks isolate the eligible spans in multi-turn dialogs. All three non-ASCII class initials must have individual rune tokens. Zero share retains the original objective, and the CLI rejects a positive share combined with nondefault final-answer weighting.
+
+The v2 sidecar requires the exact new key. The decoder rejects duplicate, absent, unknown and null fields, verifies the raw payload SHA256, and rejects an unsupported version or out-of-range/nonfinite share. The separate checkpoint digest check precedes restore. Restoration compares the recorded share with the requested run before replacing moments and continuing sampling. A genuine v1 payload omits the new field and defaults to zero. The supplied tiny exact-continuation test compares both weights and state bytes for four updates versus two resumed by two.
+
+The initial three non-training mathematical and guard tests passed (`ok tinygpt 0.363s`). The focused re-review independently ran `go test . -count=1 -run '^TestDecisionLoss(ShareIndependentOfLabelLength|Rejects.*)$' -v`; all three selected tests passed (`ok tinygpt 0.394s`). This review ran no training, model inference or service. Model-quality effects require separate experimental evidence.

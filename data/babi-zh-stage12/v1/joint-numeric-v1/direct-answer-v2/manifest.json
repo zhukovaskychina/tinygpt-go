@@ -1,0 +1,35 @@
+{
+  "version": "direct-answer-v2",
+  "source_train": "data\\babi-zh-stage12\\v1\\joint-numeric-v1\\train.jsonl",
+  "source_dev": "data\\babi-zh-stage12\\v1\\joint-numeric-v1\\combined-dev.jsonl",
+  "source_sha256": {
+    "train": "a4602fc47629c383821e91992c885ee2b449531344f35a4303cfa78a7f8204a1",
+    "dev": "782139123b2377dc5a8a3f22e6fe0f339803133b1c17fffe90ca75315e2123b3"
+  },
+  "vocabulary": "data\\babi-zh-stage12\\v1\\vocabulary.txt",
+  "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+  "target_rule": "preserve user; assistant becomes 答案：{row.answer}。; metadata unchanged",
+  "runtime_solver": false,
+  "splits": {
+    "train": {
+      "rows": 8142,
+      "sha256": "06498a40903f9c1f1b063543f5634d0c6c7d0bc4403379823ba2416d564af275",
+      "answer_counts": {
+        "否": 3324,
+        "无法确定": 1846,
+        "是": 2972
+      },
+      "oov_codepoints": 0
+    },
+    "dev": {
+      "rows": 1640,
+      "sha256": "88344285d7e5166e113de055959bed601cc8d0f08382fb65b0cc0ec7328f2df0",
+      "answer_counts": {
+        "否": 695,
+        "无法确定": 326,
+        "是": 619
+      },
+      "oov_codepoints": 0
+    }
+  }
+}

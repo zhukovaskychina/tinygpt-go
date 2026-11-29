@@ -1,0 +1,150 @@
+{"id":"dev-position-basic-0001","task":"position","difficulty":"basic","question":"想想。辛庚在客厅。帽子在客厅。 现在帽子在哪个地方？","answer":"客厅","group":"position/辛庚/帽子/客厅/[]","template":2}
+{"id":"dev-position-basic-0002","task":"position","difficulty":"basic","question":"仔细看题，然后回答。丁戊在卧室。帽子在卧室。 现在帽子在哪个地方？","answer":"卧室","group":"position/丁戊/帽子/卧室/[]","template":2}
+{"id":"dev-position-basic-0003","task":"position","difficulty":"basic","question":"请根据已知信息回答。己己在厨房。灰球在厨房。  现在灰球在哪个地方？","answer":"厨房","group":"position/己己/灰球/厨房/[]","template":2}
+{"id":"dev-position-basic-0004","task":"position","difficulty":"basic","question":"题目如下：辛戊在卧室。铅笔在卧室。   现在铅笔在哪个地方？","answer":"卧室","group":"position/辛戊/铅笔/卧室/[]","template":2}
+{"id":"dev-position-basic-0005","task":"position","difficulty":"basic","question":"请读题。甲己在厨房。铅笔在厨房。现在铅笔在哪个地方？","answer":"厨房","group":"position/甲己/铅笔/厨房/[]","template":2}
+{"id":"dev-position-basic-0006","task":"position","difficulty":"basic","question":"先看这些话。甲丙在花园。铅笔在花园。现在铅笔在哪个地方？","answer":"花园","group":"position/甲丙/铅笔/花园/[]","template":2}
+{"id":"dev-position-basic-0007","task":"position","difficulty":"basic","question":"请根据已知信息回答。乙庚在书房。橡皮在书房。现在橡皮在哪个地方？","answer":"书房","group":"position/乙庚/橡皮/书房/[]","template":2}
+{"id":"dev-position-basic-0008","task":"position","difficulty":"basic","question":"小兔，想一想。甲甲在客厅。紫球在客厅。   现在紫球在哪个地方？","answer":"客厅","group":"position/甲甲/紫球/客厅/[]","template":2}
+{"id":"dev-position-basic-0009","task":"position","difficulty":"basic","question":"丙庚在花园。灰球在花园。   现在灰球在哪个地方？","answer":"花园","group":"position/丙庚/灰球/花园/[]","template":2}
+{"id":"dev-position-basic-0010","task":"position","difficulty":"basic","question":"我们来看一道题。己戊在花园。书包在花园。   现在书包在哪个地方？","answer":"花园","group":"position/己戊/书包/花园/[]","template":2}
+{"id":"dev-position-basic-0011","task":"position","difficulty":"basic","question":"丙甲在客厅。黄球在客厅。 现在黄球在哪个地方？","answer":"客厅","group":"position/丙甲/黄球/客厅/[]","template":2}
+{"id":"dev-position-basic-0012","task":"position","difficulty":"basic","question":"小兔，想一想。己己在厨房。积木在厨房。 现在积木在哪个地方？","answer":"厨房","group":"position/己己/积木/厨房/[]","template":2}
+{"id":"dev-position-basic-0013","task":"position","difficulty":"basic","question":"题目如下：庚丙在客厅。木盒在客厅。 现在木盒在哪个地方？","answer":"客厅","group":"position/庚丙/木盒/客厅/[]","template":2}
+{"id":"dev-position-basic-0014","task":"position","difficulty":"basic","question":"小己在花园。石块在花园。  现在石块在哪个地方？","answer":"花园","group":"position/小己/石块/花园/[]","template":2}
+{"id":"dev-position-basic-0015","task":"position","difficulty":"basic","question":"想想。小庚在花园。帽子在花园。现在帽子在哪个地方？","answer":"花园","group":"position/小庚/帽子/花园/[]","template":2}
+{"id":"dev-position-basic-0016","task":"position","difficulty":"basic","question":"想想。庚己在书房。黄球在书房。 现在黄球在哪个地方？","answer":"书房","group":"position/庚己/黄球/书房/[]","template":2}
+{"id":"dev-position-basic-0017","task":"position","difficulty":"basic","question":"请根据已知信息回答。小丁在卧室。杯子在卧室。现在杯子在哪个地方？","answer":"卧室","group":"position/小丁/杯子/卧室/[]","template":2}
+{"id":"dev-position-basic-0018","task":"position","difficulty":"basic","question":"题目如下：小丙在教室。积木在教室。   现在积木在哪个地方？","answer":"教室","group":"position/小丙/积木/教室/[]","template":2}
+{"id":"dev-position-basic-0019","task":"position","difficulty":"basic","question":"仔细看题，然后回答。戊庚在花园。杯子在花园。   现在杯子在哪个地方？","answer":"花园","group":"position/戊庚/杯子/花园/[]","template":2}
+{"id":"dev-position-basic-0020","task":"position","difficulty":"basic","question":"辛戊在卧室。灰球在卧室。现在灰球在哪个地方？","answer":"卧室","group":"position/辛戊/灰球/卧室/[]","template":2}
+{"id":"dev-position-basic-0021","task":"position","difficulty":"basic","question":"请根据已知信息回答。丙己在厨房。铅笔在厨房。   现在铅笔在哪个地方？","answer":"厨房","group":"position/丙己/铅笔/厨房/[]","template":2}
+{"id":"dev-position-basic-0022","task":"position","difficulty":"basic","question":"想想。丙丁在书房。水杯在书房。   现在水杯在哪个地方？","answer":"书房","group":"position/丙丁/水杯/书房/[]","template":2}
+{"id":"dev-position-basic-0023","task":"position","difficulty":"basic","question":"丙丁在客厅。木盒在客厅。   现在木盒在哪个地方？","answer":"客厅","group":"position/丙丁/木盒/客厅/[]","template":2}
+{"id":"dev-position-basic-0024","task":"position","difficulty":"basic","question":"仔细看题，然后回答。戊乙在书房。蓝球在书房。 现在蓝球在哪个地方？","answer":"书房","group":"position/戊乙/蓝球/书房/[]","template":2}
+{"id":"dev-position-basic-0025","task":"position","difficulty":"basic","question":"小兔，想一想。辛辛在书房。水杯在书房。  现在水杯在哪个地方？","answer":"书房","group":"position/辛辛/水杯/书房/[]","template":2}
+{"id":"dev-position-basic-0026","task":"position","difficulty":"basic","question":"己丙在书房。纸盒在书房。 现在纸盒在哪个地方？","answer":"书房","group":"position/己丙/纸盒/书房/[]","template":2}
+{"id":"dev-position-basic-0027","task":"position","difficulty":"basic","question":"先看这些话。乙辛在卧室。帽子在卧室。  现在帽子在哪个地方？","answer":"卧室","group":"position/乙辛/帽子/卧室/[]","template":2}
+{"id":"dev-position-basic-0028","task":"position","difficulty":"basic","question":"仔细看题，然后回答。小丁在花园。书本在花园。  现在书本在哪个地方？","answer":"花园","group":"position/小丁/书本/花园/[]","template":2}
+{"id":"dev-position-basic-0029","task":"position","difficulty":"basic","question":"我们来看一道题。己己在客厅。积木在客厅。现在积木在哪个地方？","answer":"客厅","group":"position/己己/积木/客厅/[]","template":2}
+{"id":"dev-position-basic-0030","task":"position","difficulty":"basic","question":"我们来看一道题。甲丁在客厅。橡皮在客厅。   现在橡皮在哪个地方？","answer":"客厅","group":"position/甲丁/橡皮/客厅/[]","template":2}
+{"id":"dev-position-basic-0031","task":"position","difficulty":"basic","question":"庚丁在书房。白球在书房。现在白球在哪个地方？","answer":"书房","group":"position/庚丁/白球/书房/[]","template":2}
+{"id":"dev-position-basic-0032","task":"position","difficulty":"basic","question":"仔细看题，然后回答。庚丙在书房。蓝球在书房。   现在蓝球在哪个地方？","answer":"书房","group":"position/庚丙/蓝球/书房/[]","template":2}
+{"id":"dev-position-basic-0033","task":"position","difficulty":"basic","question":"请读题。庚己在花园。水杯在花园。   现在水杯在哪个地方？","answer":"花园","group":"position/庚己/水杯/花园/[]","template":2}
+{"id":"dev-position-basic-0034","task":"position","difficulty":"basic","question":"请读题。乙戊在书房。灰球在书房。   现在灰球在哪个地方？","answer":"书房","group":"position/乙戊/灰球/书房/[]","template":2}
+{"id":"dev-position-basic-0035","task":"position","difficulty":"basic","question":"甲己在客厅。粉球在客厅。  现在粉球在哪个地方？","answer":"客厅","group":"position/甲己/粉球/客厅/[]","template":2}
+{"id":"dev-position-basic-0036","task":"position","difficulty":"basic","question":"请读题。庚戊在花园。帽子在花园。现在帽子在哪个地方？","answer":"花园","group":"position/庚戊/帽子/花园/[]","template":2}
+{"id":"dev-position-basic-0037","task":"position","difficulty":"basic","question":"丙丙在厨房。黄球在厨房。   现在黄球在哪个地方？","answer":"厨房","group":"position/丙丙/黄球/厨房/[]","template":2}
+{"id":"dev-position-basic-0038","task":"position","difficulty":"basic","question":"题目如下：辛乙在教室。红球在教室。 现在红球在哪个地方？","answer":"教室","group":"position/辛乙/红球/教室/[]","template":2}
+{"id":"dev-position-basic-0039","task":"position","difficulty":"basic","question":"我们来看一道题。丙辛在厨房。杯子在厨房。  现在杯子在哪个地方？","answer":"厨房","group":"position/丙辛/杯子/厨房/[]","template":2}
+{"id":"dev-position-basic-0040","task":"position","difficulty":"basic","question":"请根据已知信息回答。辛己在厨房。红球在厨房。   现在红球在哪个地方？","answer":"厨房","group":"position/辛己/红球/厨房/[]","template":2}
+{"id":"dev-position-basic-0041","task":"position","difficulty":"basic","question":"请根据已知信息回答。辛戊在教室。黑球在教室。 现在黑球在哪个地方？","answer":"教室","group":"position/辛戊/黑球/教室/[]","template":2}
+{"id":"dev-position-basic-0042","task":"position","difficulty":"basic","question":"我们来看一道题。丙乙在教室。水杯在教室。   现在水杯在哪个地方？","answer":"教室","group":"position/丙乙/水杯/教室/[]","template":2}
+{"id":"dev-position-basic-0043","task":"position","difficulty":"basic","question":"想想。小辛在客厅。灰球在客厅。现在灰球在哪个地方？","answer":"客厅","group":"position/小辛/灰球/客厅/[]","template":2}
+{"id":"dev-position-basic-0044","task":"position","difficulty":"basic","question":"请读题。小乙在卧室。水杯在卧室。 现在水杯在哪个地方？","answer":"卧室","group":"position/小乙/水杯/卧室/[]","template":2}
+{"id":"dev-position-basic-0045","task":"position","difficulty":"basic","question":"我们来看一道题。乙丁在厨房。水杯在厨房。 现在水杯在哪个地方？","answer":"厨房","group":"position/乙丁/水杯/厨房/[]","template":2}
+{"id":"dev-position-basic-0046","task":"position","difficulty":"basic","question":"请读题。丁庚在教室。帽子在教室。   现在帽子在哪个地方？","answer":"教室","group":"position/丁庚/帽子/教室/[]","template":2}
+{"id":"dev-position-basic-0047","task":"position","difficulty":"basic","question":"请读题。戊丙在厨房。尺子在厨房。   现在尺子在哪个地方？","answer":"厨房","group":"position/戊丙/尺子/厨房/[]","template":2}
+{"id":"dev-position-basic-0048","task":"position","difficulty":"basic","question":"仔细看题，然后回答。甲丙在教室。黑球在教室。   现在黑球在哪个地方？","answer":"教室","group":"position/甲丙/黑球/教室/[]","template":2}
+{"id":"dev-position-basic-0049","task":"position","difficulty":"basic","question":"庚庚在教室。书本在教室。  现在书本在哪个地方？","answer":"教室","group":"position/庚庚/书本/教室/[]","template":2}
+{"id":"dev-position-basic-0050","task":"position","difficulty":"basic","question":"小兔，想一想。丙甲在卧室。香蕉在卧室。现在香蕉在哪个地方？","answer":"卧室","group":"position/丙甲/香蕉/卧室/[]","template":2}
+{"id":"dev-size-basic-0001","task":"size","difficulty":"basic","question":"请根据已知信息回答。红球比帽子大。 根据这些信息，红球比帽子大吗？","answer":"是","group":"size/红球>帽子","template":2}
+{"id":"dev-size-basic-0002","task":"size","difficulty":"basic","question":"题目如下：石块比香蕉大。   根据这些信息，石块比铅笔大吗？","answer":"无法确定","group":"size/石块>香蕉","template":2}
+{"id":"dev-size-basic-0003","task":"size","difficulty":"basic","question":"先看这些话。橙球比黑球大。 根据这些信息，黑球比橙球大吗？","answer":"否","group":"size/橙球>黑球","template":2}
+{"id":"dev-size-basic-0004","task":"size","difficulty":"basic","question":"题目如下：积木比香蕉大。 根据这些信息，积木比蓝球大吗？","answer":"无法确定","group":"size/积木>香蕉","template":2}
+{"id":"dev-size-basic-0005","task":"size","difficulty":"basic","question":"想想。积木比尺子大。  根据这些信息，积木比黄球大吗？","answer":"无法确定","group":"size/积木>尺子","template":2}
+{"id":"dev-size-basic-0006","task":"size","difficulty":"basic","question":"仔细看题，然后回答。香蕉比蓝球大。根据这些信息，蓝球比香蕉大吗？","answer":"否","group":"size/香蕉>蓝球","template":2}
+{"id":"dev-size-basic-0007","task":"size","difficulty":"basic","question":"我们来看一道题。红球比橙球大。   根据这些信息，红球比紫球大吗？","answer":"无法确定","group":"size/红球>橙球","template":2}
+{"id":"dev-size-basic-0008","task":"size","difficulty":"basic","question":"想想。尺子比黑球大。根据这些信息，尺子比黑球大吗？","answer":"是","group":"size/尺子>黑球","template":2}
+{"id":"dev-size-basic-0009","task":"size","difficulty":"basic","question":"请读题。黄球比粉球大。 根据这些信息，黄球比帽子大吗？","answer":"无法确定","group":"size/黄球>粉球","template":2}
+{"id":"dev-size-basic-0010","task":"size","difficulty":"basic","question":"请读题。香蕉比白球大。  根据这些信息，香蕉比绿球大吗？","answer":"无法确定","group":"size/香蕉>白球","template":2}
+{"id":"dev-size-basic-0011","task":"size","difficulty":"basic","question":"仔细看题，然后回答。绿球比灰球大。   根据这些信息，绿球比黑球大吗？","answer":"无法确定","group":"size/绿球>灰球","template":2}
+{"id":"dev-size-basic-0012","task":"size","difficulty":"basic","question":"请读题。红球比橙球大。  根据这些信息，橙球比红球大吗？","answer":"否","group":"size/红球>橙球","template":2}
+{"id":"dev-size-basic-0013","task":"size","difficulty":"basic","question":"请根据已知信息回答。香蕉比蓝球大。 根据这些信息，香蕉比蓝球大吗？","answer":"是","group":"size/香蕉>蓝球","template":2}
+{"id":"dev-size-basic-0014","task":"size","difficulty":"basic","question":"小兔，想一想。铅笔比粉球大。   根据这些信息，铅笔比杯子大吗？","answer":"无法确定","group":"size/铅笔>粉球","template":2}
+{"id":"dev-size-basic-0015","task":"size","difficulty":"basic","question":"仔细看题，然后回答。黑球比书包大。根据这些信息，黑球比书包大吗？","answer":"是","group":"size/黑球>书包","template":2}
+{"id":"dev-size-basic-0016","task":"size","difficulty":"basic","question":"橙球比黑球大。 根据这些信息，橙球比黑球大吗？","answer":"是","group":"size/橙球>黑球","template":2}
+{"id":"dev-size-basic-0017","task":"size","difficulty":"basic","question":"想想。木盒比帽子大。   根据这些信息，木盒比粉球大吗？","answer":"无法确定","group":"size/木盒>帽子","template":2}
+{"id":"dev-size-basic-0018","task":"size","difficulty":"basic","question":"请读题。香蕉比蓝球大。 根据这些信息，香蕉比蓝球大吗？","answer":"是","group":"size/香蕉>蓝球","template":2}
+{"id":"dev-size-basic-0019","task":"size","difficulty":"basic","question":"小兔，想一想。白球比橡皮大。根据这些信息，白球比灰球大吗？","answer":"无法确定","group":"size/白球>橡皮","template":2}
+{"id":"dev-size-basic-0020","task":"size","difficulty":"basic","question":"请根据已知信息回答。纸盒比苹果大。 根据这些信息，苹果比纸盒大吗？","answer":"否","group":"size/纸盒>苹果","template":2}
+{"id":"dev-size-basic-0021","task":"size","difficulty":"basic","question":"苹果比橙球大。根据这些信息，苹果比杯子大吗？","answer":"无法确定","group":"size/苹果>橙球","template":2}
+{"id":"dev-size-basic-0022","task":"size","difficulty":"basic","question":"请读题。尺子比黑球大。 根据这些信息，尺子比石块大吗？","answer":"无法确定","group":"size/尺子>黑球","template":2}
+{"id":"dev-size-basic-0023","task":"size","difficulty":"basic","question":"先看这些话。红球比橙球大。 根据这些信息，橙球比红球大吗？","answer":"否","group":"size/红球>橙球","template":2}
+{"id":"dev-size-basic-0024","task":"size","difficulty":"basic","question":"小兔，想一想。绿球比铅笔大。   根据这些信息，绿球比铅笔大吗？","answer":"是","group":"size/绿球>铅笔","template":2}
+{"id":"dev-size-basic-0025","task":"size","difficulty":"basic","question":"先看这些话。苹果比橙球大。 根据这些信息，橙球比苹果大吗？","answer":"否","group":"size/苹果>橙球","template":2}
+{"id":"dev-size-basic-0026","task":"size","difficulty":"basic","question":"题目如下：蓝球比书本大。   根据这些信息，蓝球比纸盒大吗？","answer":"无法确定","group":"size/蓝球>书本","template":2}
+{"id":"dev-size-basic-0027","task":"size","difficulty":"basic","question":"请读题。橙球比黑球大。 根据这些信息，黑球比橙球大吗？","answer":"否","group":"size/橙球>黑球","template":2}
+{"id":"dev-size-basic-0028","task":"size","difficulty":"basic","question":"帽子比橙球大。   根据这些信息，橙球比帽子大吗？","answer":"否","group":"size/帽子>橙球","template":2}
+{"id":"dev-size-basic-0029","task":"size","difficulty":"basic","question":"请根据已知信息回答。尺子比黑球大。根据这些信息，尺子比黑球大吗？","answer":"是","group":"size/尺子>黑球","template":2}
+{"id":"dev-size-basic-0030","task":"size","difficulty":"basic","question":"小兔，想一想。白球比杯子大。  根据这些信息，白球比杯子大吗？","answer":"是","group":"size/白球>杯子","template":2}
+{"id":"dev-size-basic-0031","task":"size","difficulty":"basic","question":"请根据已知信息回答。红球比帽子大。 根据这些信息，帽子比红球大吗？","answer":"否","group":"size/红球>帽子","template":2}
+{"id":"dev-size-basic-0032","task":"size","difficulty":"basic","question":"红球比橙球大。 根据这些信息，橙球比红球大吗？","answer":"否","group":"size/红球>橙球","template":2}
+{"id":"dev-size-basic-0033","task":"size","difficulty":"basic","question":"先看这些话。灰球比黑球大。  根据这些信息，灰球比黑球大吗？","answer":"是","group":"size/灰球>黑球","template":2}
+{"id":"dev-size-basic-0034","task":"size","difficulty":"basic","question":"我们来看一道题。纸盒比尺子大。 根据这些信息，尺子比纸盒大吗？","answer":"否","group":"size/纸盒>尺子","template":2}
+{"id":"dev-size-basic-0035","task":"size","difficulty":"basic","question":"请读题。绿球比灰球大。   根据这些信息，绿球比水杯大吗？","answer":"无法确定","group":"size/绿球>灰球","template":2}
+{"id":"dev-size-basic-0036","task":"size","difficulty":"basic","question":"想想。石块比橡皮大。根据这些信息，石块比橡皮大吗？","answer":"是","group":"size/石块>橡皮","template":2}
+{"id":"dev-size-basic-0037","task":"size","difficulty":"basic","question":"请根据已知信息回答。灰球比黑球大。  根据这些信息，灰球比橙球大吗？","answer":"无法确定","group":"size/灰球>黑球","template":2}
+{"id":"dev-size-basic-0038","task":"size","difficulty":"basic","question":"先看这些话。尺子比黑球大。  根据这些信息，黑球比尺子大吗？","answer":"否","group":"size/尺子>黑球","template":2}
+{"id":"dev-size-basic-0039","task":"size","difficulty":"basic","question":"想想。绿球比铅笔大。  根据这些信息，绿球比铅笔大吗？","answer":"是","group":"size/绿球>铅笔","template":2}
+{"id":"dev-size-basic-0040","task":"size","difficulty":"basic","question":"小兔，想一想。苹果比橙球大。  根据这些信息，苹果比橙球大吗？","answer":"是","group":"size/苹果>橙球","template":2}
+{"id":"dev-size-basic-0041","task":"size","difficulty":"basic","question":"紫球比苹果大。  根据这些信息，紫球比橙球大吗？","answer":"无法确定","group":"size/紫球>苹果","template":2}
+{"id":"dev-size-basic-0042","task":"size","difficulty":"basic","question":"请读题。帽子比木盒大。  根据这些信息，木盒比帽子大吗？","answer":"否","group":"size/帽子>木盒","template":2}
+{"id":"dev-size-basic-0043","task":"size","difficulty":"basic","question":"题目如下：红球比帽子大。  根据这些信息，帽子比红球大吗？","answer":"否","group":"size/红球>帽子","template":2}
+{"id":"dev-size-basic-0044","task":"size","difficulty":"basic","question":"我们来看一道题。紫球比苹果大。   根据这些信息，紫球比铅笔大吗？","answer":"无法确定","group":"size/紫球>苹果","template":2}
+{"id":"dev-size-basic-0045","task":"size","difficulty":"basic","question":"仔细看题，然后回答。杯子比紫球大。   根据这些信息，紫球比杯子大吗？","answer":"否","group":"size/杯子>紫球","template":2}
+{"id":"dev-size-basic-0046","task":"size","difficulty":"basic","question":"请根据已知信息回答。绿球比灰球大。根据这些信息，灰球比绿球大吗？","answer":"否","group":"size/绿球>灰球","template":2}
+{"id":"dev-size-basic-0047","task":"size","difficulty":"basic","question":"请根据已知信息回答。橙球比黑球大。   根据这些信息，橙球比黑球大吗？","answer":"是","group":"size/橙球>黑球","template":2}
+{"id":"dev-size-basic-0048","task":"size","difficulty":"basic","question":"题目如下：苹果比橙球大。 根据这些信息，橙球比苹果大吗？","answer":"否","group":"size/苹果>橙球","template":2}
+{"id":"dev-size-basic-0049","task":"size","difficulty":"basic","question":"想想。铅笔比粉球大。 根据这些信息，铅笔比粉球大吗？","answer":"是","group":"size/铅笔>粉球","template":2}
+{"id":"dev-size-basic-0050","task":"size","difficulty":"basic","question":"我们来看一道题。红球比帽子大。  根据这些信息，红球比帽子大吗？","answer":"是","group":"size/红球>帽子","template":2}
+{"id":"dev-information-basic-0001","task":"information","difficulty":"basic","question":"请读题。甲庚在书房或厨房。   按前面的信息，甲庚在教室吗？","answer":"否","group":"information/甲庚/[书房 厨房]/","template":2}
+{"id":"dev-information-basic-0002","task":"information","difficulty":"basic","question":"请根据已知信息回答。甲丁不在花园。 按前面的信息，甲丁在花园吗？","answer":"否","group":"information/甲丁/[]/花园","template":2}
+{"id":"dev-information-basic-0003","task":"information","difficulty":"basic","question":"想想。庚戊不在花园。  按前面的信息，庚戊在花园吗？","answer":"否","group":"information/庚戊/[]/花园","template":2}
+{"id":"dev-information-basic-0004","task":"information","difficulty":"basic","question":"仔细看题，然后回答。庚庚在教室。   按前面的信息，庚庚在卧室吗？","answer":"否","group":"information/庚庚/[教室]/","template":2}
+{"id":"dev-information-basic-0005","task":"information","difficulty":"basic","question":"先看这些话。乙己在厨房。按前面的信息，乙己在厨房吗？","answer":"是","group":"information/乙己/[厨房]/","template":2}
+{"id":"dev-information-basic-0006","task":"information","difficulty":"basic","question":"我们来看一道题。己戊不在客厅。  按前面的信息，己戊在教室吗？","answer":"无法确定","group":"information/己戊/[]/客厅","template":2}
+{"id":"dev-information-basic-0007","task":"information","difficulty":"basic","question":"请根据已知信息回答。小甲在客厅。  按前面的信息，小甲在书房吗？","answer":"否","group":"information/小甲/[客厅]/","template":2}
+{"id":"dev-information-basic-0008","task":"information","difficulty":"basic","question":"题目如下：己庚不在书房。   按前面的信息，己庚在书房吗？","answer":"否","group":"information/己庚/[]/书房","template":2}
+{"id":"dev-information-basic-0009","task":"information","difficulty":"basic","question":"想想。乙己在书房或客厅。 按前面的信息，乙己在书房吗？","answer":"无法确定","group":"information/乙己/[书房 客厅]/","template":2}
+{"id":"dev-information-basic-0010","task":"information","difficulty":"basic","question":"先看这些话。甲己不在教室。 按前面的信息，甲己在客厅吗？","answer":"无法确定","group":"information/甲己/[]/教室","template":2}
+{"id":"dev-information-basic-0011","task":"information","difficulty":"basic","question":"仔细看题，然后回答。小甲在厨房或花园。   按前面的信息，小甲在卧室吗？","answer":"否","group":"information/小甲/[厨房 花园]/","template":2}
+{"id":"dev-information-basic-0012","task":"information","difficulty":"basic","question":"小兔，想一想。己戊不在客厅。   按前面的信息，己戊在书房吗？","answer":"无法确定","group":"information/己戊/[]/客厅","template":2}
+{"id":"dev-information-basic-0013","task":"information","difficulty":"basic","question":"想想。丁丙在卧室或客厅。  按前面的信息，丁丙在卧室吗？","answer":"无法确定","group":"information/丁丙/[卧室 客厅]/","template":2}
+{"id":"dev-information-basic-0014","task":"information","difficulty":"basic","question":"仔细看题，然后回答。庚己不在卧室。   按前面的信息，庚己在花园吗？","answer":"无法确定","group":"information/庚己/[]/卧室","template":2}
+{"id":"dev-information-basic-0015","task":"information","difficulty":"basic","question":"仔细看题，然后回答。戊乙在客厅。按前面的信息，戊乙在书房吗？","answer":"否","group":"information/戊乙/[客厅]/","template":2}
+{"id":"dev-information-basic-0016","task":"information","difficulty":"basic","question":"小兔，想一想。乙甲在客厅。   按前面的信息，乙甲在卧室吗？","answer":"否","group":"information/乙甲/[客厅]/","template":2}
+{"id":"dev-information-basic-0017","task":"information","difficulty":"basic","question":"题目如下：乙己在厨房或花园。   按前面的信息，乙己在教室吗？","answer":"否","group":"information/乙己/[厨房 花园]/","template":2}
+{"id":"dev-information-basic-0018","task":"information","difficulty":"basic","question":"我们来看一道题。己丙在书房或厨房。   按前面的信息，己丙在厨房吗？","answer":"无法确定","group":"information/己丙/[书房 厨房]/","template":2}
+{"id":"dev-information-basic-0019","task":"information","difficulty":"basic","question":"我们来看一道题。戊丁在书房或教室。 按前面的信息，戊丁在教室吗？","answer":"无法确定","group":"information/戊丁/[书房 教室]/","template":2}
+{"id":"dev-information-basic-0020","task":"information","difficulty":"basic","question":"想想。戊丙在客厅。  按前面的信息，戊丙在厨房吗？","answer":"否","group":"information/戊丙/[客厅]/","template":2}
+{"id":"dev-information-basic-0021","task":"information","difficulty":"basic","question":"丁丙在厨房或花园。   按前面的信息，丁丙在客厅吗？","answer":"否","group":"information/丁丙/[厨房 花园]/","template":2}
+{"id":"dev-information-basic-0022","task":"information","difficulty":"basic","question":"我们来看一道题。乙己在厨房。   按前面的信息，乙己在花园吗？","answer":"否","group":"information/乙己/[厨房]/","template":2}
+{"id":"dev-information-basic-0023","task":"information","difficulty":"basic","question":"我们来看一道题。乙己不在书房。按前面的信息，乙己在花园吗？","answer":"无法确定","group":"information/乙己/[]/书房","template":2}
+{"id":"dev-information-basic-0024","task":"information","difficulty":"basic","question":"小兔，想一想。甲庚不在卧室。  按前面的信息，甲庚在书房吗？","answer":"无法确定","group":"information/甲庚/[]/卧室","template":2}
+{"id":"dev-information-basic-0025","task":"information","difficulty":"basic","question":"想想。己乙在卧室。按前面的信息，己乙在厨房吗？","answer":"否","group":"information/己乙/[卧室]/","template":2}
+{"id":"dev-information-basic-0026","task":"information","difficulty":"basic","question":"题目如下：庚乙不在客厅。   按前面的信息，庚乙在厨房吗？","answer":"无法确定","group":"information/庚乙/[]/客厅","template":2}
+{"id":"dev-information-basic-0027","task":"information","difficulty":"basic","question":"请读题。丁丙在书房或教室。按前面的信息，丁丙在卧室吗？","answer":"否","group":"information/丁丙/[书房 教室]/","template":2}
+{"id":"dev-information-basic-0028","task":"information","difficulty":"basic","question":"请读题。小庚在厨房。   按前面的信息，小庚在厨房吗？","answer":"是","group":"information/小庚/[厨房]/","template":2}
+{"id":"dev-information-basic-0029","task":"information","difficulty":"basic","question":"请读题。甲丁不在卧室。按前面的信息，甲丁在卧室吗？","answer":"否","group":"information/甲丁/[]/卧室","template":2}
+{"id":"dev-information-basic-0030","task":"information","difficulty":"basic","question":"请读题。己戊在书房或教室。  按前面的信息，己戊在教室吗？","answer":"无法确定","group":"information/己戊/[书房 教室]/","template":2}
+{"id":"dev-information-basic-0031","task":"information","difficulty":"basic","question":"我们来看一道题。己戊不在书房。 按前面的信息，己戊在书房吗？","answer":"否","group":"information/己戊/[]/书房","template":2}
+{"id":"dev-information-basic-0032","task":"information","difficulty":"basic","question":"小兔，想一想。辛甲不在客厅。   按前面的信息，辛甲在卧室吗？","answer":"无法确定","group":"information/辛甲/[]/客厅","template":2}
+{"id":"dev-information-basic-0033","task":"information","difficulty":"basic","question":"请根据已知信息回答。己戊不在书房。按前面的信息，己戊在卧室吗？","answer":"无法确定","group":"information/己戊/[]/书房","template":2}
+{"id":"dev-information-basic-0034","task":"information","difficulty":"basic","question":"我们来看一道题。戊甲不在教室。 按前面的信息，戊甲在客厅吗？","answer":"无法确定","group":"information/戊甲/[]/教室","template":2}
+{"id":"dev-information-basic-0035","task":"information","difficulty":"basic","question":"题目如下：小乙在厨房或花园。  按前面的信息，小乙在花园吗？","answer":"无法确定","group":"information/小乙/[厨房 花园]/","template":2}
+{"id":"dev-information-basic-0036","task":"information","difficulty":"basic","question":"戊乙在客厅。按前面的信息，戊乙在客厅吗？","answer":"是","group":"information/戊乙/[客厅]/","template":2}
+{"id":"dev-information-basic-0037","task":"information","difficulty":"basic","question":"仔细看题，然后回答。辛辛不在客厅。  按前面的信息，辛辛在卧室吗？","answer":"无法确定","group":"information/辛辛/[]/客厅","template":2}
+{"id":"dev-information-basic-0038","task":"information","difficulty":"basic","question":"先看这些话。戊甲在花园。   按前面的信息，戊甲在花园吗？","answer":"是","group":"information/戊甲/[花园]/","template":2}
+{"id":"dev-information-basic-0039","task":"information","difficulty":"basic","question":"甲己在书房。   按前面的信息，甲己在书房吗？","answer":"是","group":"information/甲己/[书房]/","template":2}
+{"id":"dev-information-basic-0040","task":"information","difficulty":"basic","question":"请根据已知信息回答。戊乙在客厅。 按前面的信息，戊乙在客厅吗？","answer":"是","group":"information/戊乙/[客厅]/","template":2}
+{"id":"dev-information-basic-0041","task":"information","difficulty":"basic","question":"仔细看题，然后回答。乙丁在花园。  按前面的信息，乙丁在花园吗？","answer":"是","group":"information/乙丁/[花园]/","template":2}
+{"id":"dev-information-basic-0042","task":"information","difficulty":"basic","question":"小兔，想一想。乙丁在花园。   按前面的信息，乙丁在花园吗？","answer":"是","group":"information/乙丁/[花园]/","template":2}
+{"id":"dev-information-basic-0043","task":"information","difficulty":"basic","question":"请读题。小甲在客厅。  按前面的信息，小甲在客厅吗？","answer":"是","group":"information/小甲/[客厅]/","template":2}
+{"id":"dev-information-basic-0044","task":"information","difficulty":"basic","question":"想想。小甲在客厅。按前面的信息，小甲在客厅吗？","answer":"是","group":"information/小甲/[客厅]/","template":2}
+{"id":"dev-information-basic-0045","task":"information","difficulty":"basic","question":"先看这些话。戊甲在花园。 按前面的信息，戊甲在花园吗？","answer":"是","group":"information/戊甲/[花园]/","template":2}
+{"id":"dev-information-basic-0046","task":"information","difficulty":"basic","question":"先看这些话。甲丁在卧室。  按前面的信息，甲丁在卧室吗？","answer":"是","group":"information/甲丁/[卧室]/","template":2}
+{"id":"dev-information-basic-0047","task":"information","difficulty":"basic","question":"先看这些话。丙丙在卧室。按前面的信息，丙丙在卧室吗？","answer":"是","group":"information/丙丙/[卧室]/","template":2}
+{"id":"dev-information-basic-0048","task":"information","difficulty":"basic","question":"请根据已知信息回答。丁己在书房。   按前面的信息，丁己在书房吗？","answer":"是","group":"information/丁己/[书房]/","template":2}
+{"id":"dev-information-basic-0049","task":"information","difficulty":"basic","question":"我们来看一道题。戊丙在卧室。按前面的信息，戊丙在卧室吗？","answer":"是","group":"information/戊丙/[卧室]/","template":2}
+{"id":"dev-information-basic-0050","task":"information","difficulty":"basic","question":"小兔，想一想。丙丙在教室。 按前面的信息，丙丙在教室吗？","answer":"是","group":"information/丙丙/[教室]/","template":2}

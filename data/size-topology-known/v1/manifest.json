@@ -1,0 +1,161 @@
+{
+  "buckets": {
+    "step1.dev": {
+      "connected_groups": 56,
+      "labels": {
+        "否": 128,
+        "是": 128
+      },
+      "parents": 64,
+      "rows": 256
+    },
+    "step1.holdout": {
+      "connected_groups": 58,
+      "labels": {
+        "否": 128,
+        "是": 128
+      },
+      "parents": 64,
+      "rows": 256
+    },
+    "step1.train": {
+      "connected_groups": 127,
+      "labels": {
+        "否": 256,
+        "是": 256
+      },
+      "parents": 128,
+      "rows": 512
+    },
+    "step2.dev": {
+      "connected_groups": 62,
+      "labels": {
+        "否": 128,
+        "是": 128
+      },
+      "parents": 64,
+      "rows": 256
+    },
+    "step2.holdout": {
+      "connected_groups": 64,
+      "labels": {
+        "否": 128,
+        "是": 128
+      },
+      "parents": 64,
+      "rows": 256
+    },
+    "step2.train": {
+      "connected_groups": 128,
+      "labels": {
+        "否": 256,
+        "是": 256
+      },
+      "parents": 128,
+      "rows": 512
+    }
+  },
+  "files": {
+    "curriculum/size-step1.dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 256,
+      "sha256": "8ddc032a6a6a6ca9662afeceee8d0764cf1468b5004ad881bd61b135dbab7a10",
+      "source_sha256": "e4dabb33fb26d263e866540c0908091717cc6c1bae87596bd1dd12b6e5c11604",
+      "split": "dev"
+    },
+    "curriculum/size-step1.dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 256,
+      "sha256": "6b6b86f5d99958f8a6e9bafeadf62b22a56c0c2b2777bbd5a1e848083dea749f",
+      "source_sha256": "6d6514bb30847d7ca3502ce8e50c3f6505a46e53a5ee494b8630a973ad93dcc7",
+      "split": "dev"
+    },
+    "curriculum/size-step1.holdout.direct.jsonl": {
+      "format": "direct",
+      "rows": 256,
+      "sha256": "de8c0121aa0430a207ddcc8fc8638f509c7778770cded8ca9c460426ccbe1778",
+      "source_sha256": "c500743b9b4dcc99d74287584de2d99ddd377b34ca328b56736a660af39cebd4",
+      "split": "holdout"
+    },
+    "curriculum/size-step1.holdout.proof.jsonl": {
+      "format": "proof",
+      "rows": 256,
+      "sha256": "e5d2f9d06d0bfef523273b67fee6661a2b7439c6462c83c2ed6ab7217d07866b",
+      "source_sha256": "fb5a7cda622c1cc06b2613b35b22be0f1a9cf46d82fd2f47d4ac60187b862592",
+      "split": "holdout"
+    },
+    "curriculum/size-step1.train.direct.jsonl": {
+      "format": "direct",
+      "rows": 512,
+      "sha256": "bf0fafd31dcb6c4a5576375e1f841238634c62c799658ad9a1467da90f94ecd3",
+      "source_sha256": "6e9060a02c73215d2b39183e0a1673a217c47d7fe0f6f1a9c8ff4058cf8c78f9",
+      "split": "train"
+    },
+    "curriculum/size-step1.train.proof.jsonl": {
+      "format": "proof",
+      "rows": 512,
+      "sha256": "e46f5d309c592c3f6fd15fa38818c85915cde2d55d5cb19e3618931aa23d82cd",
+      "source_sha256": "374d8e187be44686c5dfc1b376f643b0e372b6d58df57d8e75e49fa7017ff5eb",
+      "split": "train"
+    },
+    "curriculum/size-step2.dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 256,
+      "sha256": "a9e17776fd465b055bb450fb9f8f50dbc8b8ca687b4b1a2b05be7401cfc462a8",
+      "source_sha256": "9d47eb37fd61932abe56f97280e66dcefb5acdd527c4817d91d9f353863f9d6a",
+      "split": "dev"
+    },
+    "curriculum/size-step2.dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 256,
+      "sha256": "7c58774a68685aae6dc2fbfabfa7e9ae89535da8d3a3a1ff3a175f5936964b76",
+      "source_sha256": "c3676447ef4e7a6d883b0f940467f156e144b8942f027d4e818616843f22ba4f",
+      "split": "dev"
+    },
+    "curriculum/size-step2.holdout.direct.jsonl": {
+      "format": "direct",
+      "rows": 256,
+      "sha256": "edbb48b068050cf03b51e2271ce3420aa788738c8525d83012fe489ddbb5d838",
+      "source_sha256": "8b057af01a0d51b09619e665a7cc2d8d506fe2a0dd24ecbb36a33d1ea184e4e1",
+      "split": "holdout"
+    },
+    "curriculum/size-step2.holdout.proof.jsonl": {
+      "format": "proof",
+      "rows": 256,
+      "sha256": "ae0ddf6de0dc0c7e6c523abb81c318e0e1b1816ceae23d4bf6267f4075d5fcdd",
+      "source_sha256": "2026b14a8ca4d84a6c17000237350b9a68f86b708d12b04a45291756d8b1f3c8",
+      "split": "holdout"
+    },
+    "curriculum/size-step2.train.direct.jsonl": {
+      "format": "direct",
+      "rows": 512,
+      "sha256": "c370f2cf706d574c52d0e1cdb4b2be014f0e746529dc3a086d29e55f4f775aa5",
+      "source_sha256": "1378b00fafa655a9ecc044931a4ef051a982b2d2915d5d6b9e53a1755a6c297c",
+      "split": "train"
+    },
+    "curriculum/size-step2.train.proof.jsonl": {
+      "format": "proof",
+      "rows": 512,
+      "sha256": "30e0d44c011ee9e7a2e48f847ce2c89ac32993146026e2ee9dd3b73cc3576c73",
+      "source_sha256": "38a0d0e08dd39deb5a697965514d0735dd7acb527615f4629f1b56a08b502983",
+      "split": "train"
+    },
+    "persona.json": {
+      "bytes": 111,
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    },
+    "vocabulary.txt": {
+      "bytes": 1895,
+      "sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+    }
+  },
+  "holdout_policy": "Subset of existing held family, not a new independent test",
+  "inference_used": false,
+  "limitation": "Warm-up only: root-adjacency heuristic can solve this known-only view. Success is not three-way reasoning acceptance.",
+  "policy": "Exact source JSONL rows with known labels only; same inputs/targets/IDs/worlds/families",
+  "script_sha256": "a4eb718cbcaf30cc27aaffd9b3b2babfcb11a2d4681b034292579183300f93a6",
+  "source": "data\\babi-size-threeway\\v4-topology",
+  "source_manifest_sha256": "3008f9624df73b856651813110831735d37ab6586a8921e78a455220b656cb41",
+  "training_performed": false,
+  "version": "size-topology-known-v1"
+}

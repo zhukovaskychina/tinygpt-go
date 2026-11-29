@@ -1,0 +1,16 @@
+{
+  "eval": 804,
+  "excluded_metadata": [
+    "id",
+    "student_id",
+    "classid",
+    "create_time"
+  ],
+  "filter": "40..2000 Unicode code points; remove HTML/whitespace; deduplicate exact content; content-hash heldout split",
+  "quality": "mechanically cleaned, not manually graded or corrected",
+  "short_subset": 128,
+  "source": "https://aic-fe.bnu.edu.cn/cgzs/kfsj/xxszskszw/index.html",
+  "source_rows": 8324,
+  "train": 7315,
+  "usage": "teaching/research only; retain required BNU attribution"
+}

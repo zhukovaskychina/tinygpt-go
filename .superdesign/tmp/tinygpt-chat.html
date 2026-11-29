@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TinyGPT · 经典对话界面设计稿</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    html,body{margin:0;height:100%;font-family:"Segoe UI","Microsoft YaHei",sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:2px solid #10a37f;outline-offset:3px}*{box-sizing:border-box}textarea{resize:none}iconify-icon{display:inline-block;vertical-align:middle;font-size:19px}::selection{background:#d6f3e8}
+  </style>
+</head>
+<body>
+<div class="flex h-screen min-h-[680px] w-full overflow-hidden bg-white text-[#343541]">
+  <aside class="hidden w-[260px] shrink-0 flex-col bg-[#202123] p-3 text-[#ECECF1] md:flex">
+    <button class="flex h-12 w-full items-center gap-3 rounded-md border border-white/25 px-3 text-sm hover:bg-[#343541]"><iconify-icon icon="lucide:plus"></iconify-icon>新建会话<span class="ml-auto text-xs text-white/40">⌘ K</span></button>
+    <div class="px-3 pb-3 pt-8 text-xs text-white/40">今天</div>
+    <button class="flex h-11 items-center gap-3 rounded-md bg-[#343541] px-3 text-left text-[13px]"><iconify-icon icon="lucide:message-square" class="text-base"></iconify-icon><span class="flex-1 truncate">一起理解简单推理</span><iconify-icon icon="lucide:more-horizontal" class="text-base text-white/60"></iconify-icon></button>
+    <button class="mt-1 flex h-11 items-center gap-3 rounded-md px-3 text-left text-[13px] text-white/75 hover:bg-[#343541]"><iconify-icon icon="lucide:message-square" class="text-base"></iconify-icon>认识乌拉尔的野兔</button>
+    <div class="px-3 pb-3 pt-7 text-xs text-white/40">昨天</div>
+    <button class="flex h-11 items-center gap-3 rounded-md px-3 text-left text-[13px] text-white/75 hover:bg-[#343541]"><iconify-icon icon="lucide:message-square" class="text-base"></iconify-icon>写一篇春天的小作文</button>
+    <button class="mt-1 flex h-11 items-center gap-3 rounded-md px-3 text-left text-[13px] text-white/75 hover:bg-[#343541]"><iconify-icon icon="lucide:message-square" class="text-base"></iconify-icon>苹果现在在哪里</button>
+    <div class="flex-1"></div>
+    <div class="mx-2 mb-4 rounded-md border border-white/10 p-3"><div class="flex items-center gap-2 text-xs text-white/75"><span class="h-1.5 w-1.5 rounded-full bg-[#9CA3AF]"></span>尚未连接模型</div><p class="mt-2 text-[11px] leading-5 text-white/40">这是界面设计预览。连接本地服务后，回答将由模型生成。</p></div>
+    <div class="border-t border-white/15 pt-2">
+      <button class="flex h-11 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] hover:bg-[#343541]"><iconify-icon icon="lucide:settings-2"></iconify-icon>连接设置</button>
+      <button class="flex h-11 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] hover:bg-[#343541]"><iconify-icon icon="lucide:trash-2"></iconify-icon>清空会话</button>
+      <div class="flex h-14 items-center gap-3 px-3"><span class="flex h-7 w-7 items-center justify-center rounded bg-[#6B7280] text-xs">我</span><span class="text-[13px]">本地工作区</span><iconify-icon icon="lucide:more-horizontal" class="ml-auto text-white/50"></iconify-icon></div>
+    </div>
+  </aside>
+
+  <main class="relative flex min-w-0 flex-1 flex-col">
+    <header class="flex h-[65px] shrink-0 items-center justify-between border-b border-[#E5E7EB] px-5 md:px-8">
+      <div class="flex items-center gap-3"><button class="md:hidden" aria-label="打开会话栏"><iconify-icon icon="lucide:menu"></iconify-icon></button><span class="text-lg font-semibold tracking-[-0.3px]">TinyGPT</span><span class="mx-1 hidden h-5 w-px bg-[#E5E7EB] sm:block"></span><button class="hidden items-center gap-2 text-[13px] text-[#6B7280] sm:flex">tinygpt-rabbit<iconify-icon icon="lucide:chevron-down" class="text-sm"></iconify-icon></button></div>
+      <div class="flex items-center gap-2 text-xs text-[#6B7280]"><span class="h-1.5 w-1.5 rounded-full bg-[#9CA3AF]"></span><span>设计预览</span><button class="ml-3" aria-label="会话选项"><iconify-icon icon="lucide:ellipsis"></iconify-icon></button></div>
+    </header>
+
+    <section class="min-h-0 flex-1 overflow-y-auto pb-8" aria-label="示例对话">
+      <div class="mx-auto flex max-w-[808px] items-center justify-center gap-2 px-6 py-7 text-xs text-[#9CA3AF]"><span class="h-px w-8 bg-[#E5E7EB]"></span>示例对话 · 实际回答以模型输出为准<span class="h-px w-8 bg-[#E5E7EB]"></span></div>
+      <div class="px-6 py-7">
+        <div class="mx-auto flex max-w-[760px] gap-5"><div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#6B7280] text-xs text-white">我</div><div class="pt-0.5 text-[15px] leading-[1.85]"><div class="mb-2 text-xs font-medium text-[#6B7280]">你</div><p>红球比蓝球大，蓝球比黄球大。红球比黄球大吗？</p></div></div>
+      </div>
+      <div class="border-y border-[#E5E7EB]/70 bg-[#F7F7F8] px-6 py-7">
+        <div class="mx-auto flex max-w-[760px] gap-5"><div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#10A37F] text-white"><iconify-icon icon="lucide:sprout" class="text-lg"></iconify-icon></div><div class="min-w-0 flex-1 pt-0.5 text-[15px] leading-[1.85]"><div class="mb-2 text-xs font-medium text-[#6B7280]">TinyGPT <span class="ml-1 font-normal text-[#9CA3AF]">示例回答</span></div><p>是的，红球比黄球大。</p><p class="mt-3">已知红球比蓝球大，蓝球又比黄球大，所以可以把这两条关系连起来：</p><div class="my-4 inline-flex items-center gap-4 rounded-md border border-[#E5E7EB] bg-white px-5 py-3 text-sm"><span>红球</span><span class="text-[#9CA3AF]">&gt;</span><span>蓝球</span><span class="text-[#9CA3AF]">&gt;</span><span>黄球</span></div><p>因此，红球也比黄球大。</p><div class="mt-5 flex items-center gap-4 text-[#9CA3AF]"><button aria-label="复制示例回答"><iconify-icon icon="lucide:copy" class="text-base"></iconify-icon></button><button aria-label="重新生成"><iconify-icon icon="lucide:rotate-ccw" class="text-base"></iconify-icon></button></div></div></div>
+      </div>
+      <div class="px-6 py-7"><div class="mx-auto flex max-w-[760px] gap-5"><div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#6B7280] text-xs text-white">我</div><div class="pt-0.5 text-[15px] leading-[1.85]"><div class="mb-2 text-xs font-medium text-[#6B7280]">你</div><p>如果只知道红球比蓝球大，能确定黄球的大小吗？</p></div></div></div>
+      <div class="border-y border-[#E5E7EB]/70 bg-[#F7F7F8] px-6 py-7"><div class="mx-auto flex max-w-[760px] gap-5"><div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#10A37F] text-white"><iconify-icon icon="lucide:sprout" class="text-lg"></iconify-icon></div><div class="flex-1 pt-0.5 text-[15px] leading-[1.85]"><div class="mb-2 text-xs font-medium text-[#6B7280]">TinyGPT <span class="ml-1 font-normal text-[#9CA3AF]">示例回答</span></div><p>还不能确定，因为没有告诉我黄球和其他球的大小关系。</p><div class="mt-5 flex items-center gap-4 text-[#9CA3AF]"><button aria-label="复制示例回答"><iconify-icon icon="lucide:copy" class="text-base"></iconify-icon></button><button aria-label="重新生成"><iconify-icon icon="lucide:rotate-ccw" class="text-base"></iconify-icon></button></div></div></div></div>
+    </section>
+
+    <footer class="shrink-0 bg-white px-5 pb-4 pt-4 md:px-8">
+      <div class="mx-auto max-w-[800px]">
+        <div class="mb-3 flex justify-center"><button class="flex items-center gap-2 rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#6B7280] hover:bg-[#F7F7F8]"><iconify-icon icon="lucide:rotate-ccw" class="text-sm"></iconify-icon>重新生成</button></div>
+        <div class="flex items-end gap-3 rounded-lg border border-[#D1D5DB] bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.07)]"><textarea class="min-h-[26px] max-h-40 flex-1 border-0 bg-transparent px-1 text-sm leading-7 outline-none" rows="1" aria-label="输入消息" placeholder="发送消息给 TinyGPT…"></textarea><button class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#10A37F] text-white hover:bg-[#0D8D6D]" aria-label="发送消息"><iconify-icon icon="lucide:arrow-up" class="text-lg"></iconify-icon></button></div>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#9CA3AF]"><span>Enter 发送，Shift + Enter 换行</span><span>回答由本地模型生成，可能有误。</span></div>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

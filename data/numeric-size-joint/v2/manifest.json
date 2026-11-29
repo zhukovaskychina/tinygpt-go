@@ -1,0 +1,137 @@
+{
+  "schema": "numeric-size-pair-generalization-v1",
+  "source": "offline-generated numeric comparison plus frozen project-original size/information multi-depth course; no outside QA",
+  "source_files": {
+    "base_train_sha256": "26d72e1f1d937709b5218dc98831a14ef767895d8a20d98b2178675404f2aa1a",
+    "base_dev_sha256": "b5d1a7fe600949183ac6ddbd550245e8b363648f0c0a7787c57a9926b868f639",
+    "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+    "base_manifest_sha256": "e98320982a15dc17b4e16c2a037abc7fe63f4894e2056c402253cd5d9d7f6106",
+    "generator_sha256": "169c9ca7a606de1809818825863d58726ccda06557fc129b65ba23f4d7e12155"
+  },
+  "numeric_policy": {
+    "range_inclusive": [
+      0,
+      20
+    ],
+    "pair_seed": 20261128,
+    "unequal_pair_universe": 210,
+    "selected_unequal_pairs": 210,
+    "train_dev_holdout_unequal_pair_counts": {
+      "train": 147,
+      "dev": 31,
+      "holdout": 32
+    },
+    "equality_group_counts": {
+      "train": 14,
+      "dev": 3,
+      "holdout": 4
+    },
+    "all_numbers_seen_in_train_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "heldout_numbers_unseen_in_training": [],
+    "heldout_lexicographic_traps": [
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        20
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        10,
+        20
+      ]
+    ],
+    "all_orders_paraphrases_and_derived_questions_for_pair_same_group": true,
+    "equal_pairs_reported_as_separate_groups": true,
+    "runtime_rule_solver": false,
+    "unused_pairs_are_not_scored": 0,
+    "max_context": 4096
+  },
+  "policy": {
+    "base_tasks": [
+      "size",
+      "information"
+    ],
+    "excluded_task": "position",
+    "neutral_target": "推导：根据已知信息判断；答案：<answer>。",
+    "base_questions_unchanged": true,
+    "holdout_not_in_training_or_development": true
+  },
+  "numeric_category_counts": {
+    "train": {
+      "number-equal": 28,
+      "number-gt": 602,
+      "number-lt": 602,
+      "number-max": 322,
+      "number-min": 308,
+      "number-sort": 322
+    },
+    "dev": {
+      "number-equal": 6,
+      "number-gt": 127,
+      "number-lt": 127,
+      "number-max": 68,
+      "number-min": 65,
+      "number-sort": 68
+    },
+    "holdout": {
+      "number-equal": 8,
+      "number-gt": 132,
+      "number-lt": 132,
+      "number-max": 72,
+      "number-min": 68,
+      "number-sort": 72
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "4d7b10752317c3e192de8126b7eab283bab0d6c381d3f3aa41d345c91723e8fa",
+      "rows": 6184,
+      "numeric_rows": 2184,
+      "numeric_groups": 161
+    },
+    "dev.jsonl": {
+      "sha256": "b3a29201e755b5e5f00be16df7320c53fce6245a0afb588fb87ac951c1c2a7fe",
+      "rows": 861,
+      "numeric_rows": 461,
+      "numeric_groups": 34
+    },
+    "numeric-holdout.jsonl": {
+      "sha256": "e1bd66479e0a903c0b9c9f5f29d07c9150c56ef812605732edf5d31c9290c138",
+      "rows": 484,
+      "numeric_rows": 484,
+      "numeric_groups": 36
+    }
+  }
+}

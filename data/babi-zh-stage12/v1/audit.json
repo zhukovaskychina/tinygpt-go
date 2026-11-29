@@ -1,0 +1,167 @@
+{
+  "state": "passed; data audit only, no model inference/training",
+  "independent_oracles": "Floyd-Warshall and location-assignment enumeration",
+  "rows_counted_once_across_two_output_formats": 4368,
+  "totals": {
+    "train": 2560,
+    "dev": 906,
+    "holdout": 902
+  },
+  "buckets": {
+    "size-step1.train": {
+      "rows": 512,
+      "labels": {
+        "是": 256,
+        "否": 256
+      },
+      "worlds": 402,
+      "root_source_worlds": 402,
+      "source_stories": 400
+    },
+    "size-step1.dev": {
+      "rows": 138,
+      "labels": {
+        "是": 69,
+        "否": 69
+      },
+      "worlds": 81,
+      "root_source_worlds": 81,
+      "source_stories": 77
+    },
+    "size-step1.holdout": {
+      "rows": 134,
+      "labels": {
+        "否": 67,
+        "是": 67
+      },
+      "worlds": 85,
+      "root_source_worlds": 85,
+      "source_stories": 87
+    },
+    "size-step2.train": {
+      "rows": 512,
+      "labels": {
+        "否": 256,
+        "是": 256
+      },
+      "worlds": 454,
+      "root_source_worlds": 454,
+      "source_stories": 457
+    },
+    "size-step2.dev": {
+      "rows": 192,
+      "labels": {
+        "是": 96,
+        "否": 96
+      },
+      "worlds": 140,
+      "root_source_worlds": 140,
+      "source_stories": 140
+    },
+    "size-step2.holdout": {
+      "rows": 192,
+      "labels": {
+        "是": 96,
+        "否": 96
+      },
+      "worlds": 135,
+      "root_source_worlds": 135,
+      "source_stories": 135
+    },
+    "information-step1.train": {
+      "rows": 768,
+      "labels": {
+        "是": 256,
+        "否": 256,
+        "无法确定": 256
+      },
+      "worlds": 761,
+      "root_source_worlds": 761,
+      "source_stories": 691
+    },
+    "information-step1.dev": {
+      "rows": 288,
+      "labels": {
+        "否": 96,
+        "是": 96,
+        "无法确定": 96
+      },
+      "worlds": 287,
+      "root_source_worlds": 287,
+      "source_stories": 216
+    },
+    "information-step1.holdout": {
+      "rows": 288,
+      "labels": {
+        "否": 96,
+        "无法确定": 96,
+        "是": 96
+      },
+      "worlds": 286,
+      "root_source_worlds": 286,
+      "source_stories": 206
+    },
+    "information-step2.train": {
+      "rows": 768,
+      "labels": {
+        "否": 256,
+        "是": 256,
+        "无法确定": 256
+      },
+      "worlds": 728,
+      "root_source_worlds": 575,
+      "source_stories": 482
+    },
+    "information-step2.dev": {
+      "rows": 288,
+      "labels": {
+        "否": 96,
+        "是": 96,
+        "无法确定": 96
+      },
+      "worlds": 265,
+      "root_source_worlds": 172,
+      "source_stories": 120
+    },
+    "information-step2.holdout": {
+      "rows": 288,
+      "labels": {
+        "是": 96,
+        "否": 96,
+        "无法确定": 96
+      },
+      "worlds": 262,
+      "root_source_worlds": 172,
+      "source_stories": 113
+    }
+  },
+  "distinct_worlds": {
+    "train": 2161,
+    "dev": 728,
+    "holdout": 699
+  },
+  "distinct_root_source_worlds": {
+    "train": 1969,
+    "dev": 584,
+    "holdout": 561
+  },
+  "distinct_source_stories": {
+    "train": 1759,
+    "dev": 446,
+    "holdout": 415
+  },
+  "max_complete_dialog_tokens": {
+    "direct": 148,
+    "proof": 185
+  },
+  "derived_eliminated_candidate_display_positions": {
+    "candidates2/excluded-index1": 448,
+    "candidates3/excluded-index0": 144,
+    "candidates3/excluded-index1": 149,
+    "candidates2/excluded-index0": 448,
+    "candidates3/excluded-index2": 155
+  },
+  "manifest_sha256": "60fd8207a8a27966d8fb080ae80753ab1ee54d7d3db24aba0e255c5779a60ed5",
+  "preparation_script_sha256": "e15b48ec4a37d0088588752dabea72130037af7027670ffe2c7e27338ef26a96",
+  "audit_script_sha256": "696d89a161a60aa9b6b255b8460941094802a134fdb522d0304a7a5ab027051f"
+}

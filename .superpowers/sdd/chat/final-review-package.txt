@@ -1,0 +1,3434 @@
+FILE: main.go
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"math/rand"
+	"os"
+	"strings"
+	"time"
+	"unicode/utf8"
+)
+
+func main() {
+	if err := run(os.Args[1:]); err != nil && !errors.Is(err, flag.ErrHelp) {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string) error {
+	if len(args) == 0 || args[0] == "help" || args[0] == "-h" || args[0] == "--help" {
+		fmt.Println("TinyGPT (pure Go, CPU)\n  go run . train -data data/tiny.txt -steps 400\n  go run . generate -model out/model.json -prompt 我 -tokens 40\n  go run . train-chat -data data/persona/train-v2.jsonl\n  go run . chat\n  go run . serve -addr 127.0.0.1:8080\n  go run . eval-chat\n  go run . eval-reasoning\n  go run . extend-vocab\n  go run . inspect-protocol -input data/protocol/mcp-tools-call.json\n  go run . generate-protocol -input data/protocol/mcp-tools-call.json -tokens 0\nUse <command> -h for flags.")
+		return nil
+	}
+	switch args[0] {
+	case "train":
+		return trainCommand(args[1:])
+	case "generate":
+		return generateCommand(args[1:])
+	case "train-chat":
+		return trainChatCommand(args[1:])
+	case "chat":
+		return chatCommand(args[1:])
+	case "serve":
+		return serveCommand(args[1:])
+	case "eval-chat":
+		return evalChatCommand(args[1:])
+	case "eval-reasoning":
+		return evalReasoningCommand(args[1:])
+	case "extend-vocab":
+		return extendVocabCommand(args[1:])
+	case "inspect-protocol":
+		return inspectProtocolCommand(args[1:])
+	case "generate-protocol":
+		return generateProtocolCommand(args[1:])
+	default:
+		return fmt.Errorf("unknown command %q; use help for supported commands", args[0])
+	}
+}
+
+func readCorpus(path string) ([]string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	if !utf8.Valid(data) {
+		return nil, fmt.Errorf("corpus must be UTF-8 text")
+	}
+	text := strings.TrimPrefix(string(data), "\ufeff")
+	var lines []string
+	for _, line := range strings.Split(text, "\n") {
+		if line = strings.TrimSpace(line); line != "" {
+			lines = append(lines, line)
+		}
+	}
+	if len(lines) == 0 {
+		return nil, fmt.Errorf("corpus has no non-empty lines")
+	}
+	return lines, nil
+}
+
+func corpusLoss(m *GPT, examples [][]int) float64 {
+	sum := 0.0
+	for _, seq := range examples {
+		if len(seq) > m.Config.Context+1 {
+			seq = seq[:m.Config.Context+1]
+		}
+		tape := &Tape{}
+		logits, _ := m.Forward(tape, seq[:len(seq)-1])
+		sum += sequenceLoss(tape, logits, seq[1:]).Data
+	}
+	return sum / float64(len(examples))
+}
+
+func trainCommand(args []string) error {
+	fs := flag.NewFlagSet("train", flag.ContinueOnError)
+	data := fs.String("data", "data/tiny.txt", "UTF-8 corpus: one training example per line")
+	out := fs.String("out", "out/model.json", "inference checkpoint path")
+	steps := fs.Int("steps", 400, "optimizer updates")
+	dim := fs.Int("dim", 16, "hidden dimension")
+	heads := fs.Int("heads", 4, "attention heads (must divide dim)")
+	layers := fs.Int("layers", 1, "Transformer blocks")
+	fused := fs.Bool("fused", false, "use fused forward/backward kernels for larger contexts")
+	context := fs.Int("context", 16, "maximum context tokens")
+	lr := fs.Float64("lr", .01, "Adam learning rate")
+	seed := fs.Int64("seed", 42, "random seed")
+	logEvery := fs.Int("log-every", 50, "log every N updates")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 || *steps < 1 || *logEvery < 1 || !finite(*lr) || *lr <= 0 || *out == "" {
+		return fmt.Errorf("steps and log-every must be positive; lr must be finite and positive; out must be non-empty; no positional arguments")
+	}
+	lines, err := readCorpus(*data)
+	if err != nil {
+		return err
+	}
+	tok := NewTokenizer(strings.Join(lines, ""))
+	if *context > 256 && !*fused {
+		return fmt.Errorf("contexts above 256 require -fused in this educational implementation")
+	}
+	m, err := NewGPT(Config{VocabSize: tok.Size(), Context: *context, Dim: *dim, Heads: *heads, Layers: *layers, Fused: *fused}, *seed)
+	if err != nil {
+		return err
+	}
+	examples := make([][]int, len(lines))
+	for i, line := range lines {
+		ids, _ := tok.Encode(line)
+		examples[i] = append(append([]int{BOS}, ids...), EOS)
+	}
+	fmt.Printf("examples=%d vocab=%d parameters=%d dim=%d heads=%d layers=%d context=%d\n", len(lines), tok.Size(), len(m.Parameters), *dim, *heads, *layers, *context)
+	fmt.Printf("initial_mean_loss=%.6f\n", corpusLoss(m, examples))
+	initialSample, err := Generate(m, tok, "", 40, .7, *seed)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("initial_sample=%s\n", initialSample)
+	optimizer := NewAdam(m.Parameters, *lr)
+	rng := rand.New(rand.NewSource(*seed))
+	started, total := time.Now(), 0.0
+	for step := 1; step <= *steps; step++ {
+		seq := examples[rng.Intn(len(examples))]
+		if len(seq) > *context+1 {
+			start := rng.Intn(len(seq) - *context)
+			seq = seq[start : start+*context+1]
+		}
+		loss, err := m.TrainStep(seq[:len(seq)-1], seq[1:], optimizer)
+		if err != nil {
+			return fmt.Errorf("step %d: %w", step, err)
+		}
+		total += loss
+		if step%*logEvery == 0 || step == *steps {
+			fmt.Printf("step=%d loss=%.6f elapsed=%s\n", step, loss, time.Since(started).Round(time.Millisecond))
+		}
+	}
+	fmt.Printf("final_mean_loss=%.6f average_step_loss=%.6f\n", corpusLoss(m, examples), total/float64(*steps))
+	if err := SaveCheckpoint(*out, m, tok); err != nil {
+		return err
+	}
+	fmt.Printf("saved=%s\n", *out)
+	sample, err := Generate(m, tok, "", 40, .7, *seed)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("final_sample=%s\n", sample)
+	return nil
+}
+
+func generateCommand(args []string) error {
+	fs := flag.NewFlagSet("generate", flag.ContinueOnError)
+	file := fs.String("model", "out/model.json", "checkpoint path")
+	prompt := fs.String("prompt", "", "prefix (characters must be in training vocabulary)")
+	tokens := fs.Int("tokens", 40, "maximum new characters; stop at EOS")
+	temperature := fs.Float64("temperature", .7, "positive sampling temperature")
+	seed := fs.Int64("seed", 42, "sampling seed")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 {
+		return fmt.Errorf("generate accepts flags only")
+	}
+	m, tok, err := LoadCheckpoint(*file)
+	if err != nil {
+		return err
+	}
+	text, err := Generate(m, tok, *prompt, *tokens, *temperature, *seed)
+	if err != nil {
+		return err
+	}
+	fmt.Println(text)
+	return nil
+}
+FILE: defaults.go
+package main
+
+const defaultChatCheckpoint = "out/rabbit-ascii-4k.json"
+FILE: generation_stream.go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+type GenerationOptions struct {
+	MaxTokens   int
+	Temperature float64 // zero means deterministic argmax
+	Seed        int64
+	Stop        []string
+	StopTokenID int // -1 disables the profile boundary
+}
+
+type GenerationResult struct {
+	FinishReason     string
+	PromptTokens     int
+	CompletionTokens int
+}
+
+var errTextStop = errors.New("generated stop string")
+
+// GenerateStream emits during the shared decoding loop, with private KV/RNG
+// state. The caller must keep model weights immutable for the request lifetime.
+func GenerateStream(ctx context.Context, m *GPT, tok *Tokenizer, prefix []int, options GenerationOptions, emit func(string) error) (GenerationResult, error) {
+	result := GenerationResult{PromptTokens: len(prefix)}
+	if err := ctx.Err(); err != nil {
+		return result, err
+	}
+	if tok.Size() != m.Config.VocabSize || len(prefix) == 0 {
+		return result, fmt.Errorf("invalid model/tokenizer/prefix")
+	}
+	if options.MaxTokens < 1 || options.MaxTokens > m.Config.Context || len(prefix) > m.Config.Context-options.MaxTokens {
+		return result, fmt.Errorf("prompt and completion exceed context")
+	}
+	if !finite(options.Temperature) || options.Temperature < 0 || options.Temperature > 2 {
+		return result, fmt.Errorf("temperature must be in [0,2]")
+	}
+	if options.StopTokenID < -1 || options.StopTokenID >= tok.Size() || options.StopTokenID == BOS {
+		return result, fmt.Errorf("invalid stop token")
+	}
+	if len(options.Stop) > 4 {
+		return result, fmt.Errorf("at most four stop strings")
+	}
+	for _, stop := range options.Stop {
+		if stop == "" || !utf8.ValidString(stop) {
+			return result, fmt.Errorf("stop must be nonempty UTF-8")
+		}
+	}
+	if _, err := tok.DecodeStrict(prefix); err != nil {
+		return result, err
+	}
+	if emit == nil {
+		return result, fmt.Errorf("emit callback required")
+	}
+	stream := newTextStream(tok, options.Stop, emit)
+	temp := options.Temperature
+	if temp == 0 {
+		temp = 1
+	}
+	var status decodeStatus
+	_, err := decodeRun(ctx, m, append([]int{}, prefix...), options.MaxTokens, temp, options.Seed, options.StopTokenID, options.Temperature == 0, &status, tok, func(id int) error {
+		stopped, err := stream.push(id)
+		if err != nil {
+			return err
+		}
+		if stopped {
+			return errTextStop
+		}
+		return ctx.Err()
+	})
+	result.CompletionTokens = status.Sampled
+	if errors.Is(err, errTextStop) {
+		result.FinishReason = "stop"
+		return result, nil
+	}
+	if err != nil {
+		return result, err
+	}
+	if err := ctx.Err(); err != nil {
+		return result, err
+	}
+	if err := stream.finish(); err != nil {
+		return result, err
+	}
+	result.FinishReason = "length"
+	if status.Reason == "stop" {
+		result.FinishReason = "stop"
+	}
+	return result, nil
+}
+
+// BuildChatPrefix uses the trained CLI template and retains every supplied
+// message. HTTP performs an explicit budget check instead of trimming history.
+func BuildChatPrefix(tok *Tokenizer, p Persona, messages []Message) ([]int, error) {
+	if len(messages) == 0 || len(messages)%2 != 1 {
+		return nil, fmt.Errorf("messages must end with user after complete turns")
+	}
+	var b strings.Builder
+	b.WriteString(p.Prefix())
+	for i, message := range messages {
+		role, label := "user", "问："
+		if i%2 == 1 {
+			role, label = "assistant", "答："
+		}
+		if message.Role != role || strings.TrimSpace(message.Content) == "" || !utf8.ValidString(message.Content) {
+			return nil, fmt.Errorf("invalid message %d", i)
+		}
+		b.WriteString(label)
+		b.WriteString(message.Content)
+		b.WriteByte('\n')
+	}
+	b.WriteString("答：")
+	ids, err := tok.EncodeUnknown(b.String())
+	if err != nil {
+		return nil, err
+	}
+	return append([]int{BOS}, ids...), nil
+}
+FILE: text_stream.go
+package main
+
+import (
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+// textStream buffers only unfinished UTF-8 and possible stop prefixes. It does
+// no semantic processing; every visible character comes from generated tokens.
+type textStream struct {
+	tok   *Tokenizer
+	stops []string
+	emit  func(string) error
+	bytes []byte
+	tail  string
+}
+
+func newTextStream(tok *Tokenizer, stops []string, emit func(string) error) *textStream {
+	return &textStream{tok: tok, stops: stops, emit: emit}
+}
+
+func (s *textStream) push(id int) (bool, error) {
+	switch {
+	case id >= 2 && id < s.tok.byteBase():
+		if len(s.bytes) != 0 {
+			return false, fmt.Errorf("character token inside unfinished UTF-8")
+		}
+		s.bytes = utf8.AppendRune(s.bytes, s.tok.Chars[id-2])
+	case s.tok.ByteFallback && id >= s.tok.byteBase() && id < s.tok.Size():
+		s.bytes = append(s.bytes, byte(id-s.tok.byteBase()))
+	default:
+		return false, fmt.Errorf("invalid generated text token %d", id)
+	}
+	if !utf8.FullRune(s.bytes) {
+		return false, nil
+	}
+	r, n := utf8.DecodeRune(s.bytes)
+	if r == utf8.RuneError && n == 1 || n != len(s.bytes) {
+		return false, fmt.Errorf("invalid generated UTF-8")
+	}
+	s.tail += string(s.bytes)
+	s.bytes = s.bytes[:0]
+	first := -1
+	for _, stop := range s.stops {
+		if i := strings.Index(s.tail, stop); i >= 0 && (first < 0 || i < first) {
+			first = i
+		}
+	}
+	if first >= 0 {
+		if first > 0 {
+			if err := s.emit(s.tail[:first]); err != nil {
+				return false, err
+			}
+		}
+		s.tail = ""
+		return true, nil
+	}
+	// Keep the longest suffix which could still become a complete stop string.
+	keep := 0
+	for i := range s.tail {
+		suffix := s.tail[i:]
+		for _, stop := range s.stops {
+			if strings.HasPrefix(stop, suffix) && len(suffix) > keep {
+				keep = len(suffix)
+			}
+		}
+	}
+	cut := len(s.tail) - keep
+	if cut > 0 {
+		if err := s.emit(s.tail[:cut]); err != nil {
+			return false, err
+		}
+		s.tail = s.tail[cut:]
+	}
+	return false, nil
+}
+
+func (s *textStream) finish() error {
+	if len(s.bytes) != 0 {
+		return fmt.Errorf("generation ended with incomplete UTF-8")
+	}
+	if s.tail != "" {
+		if err := s.emit(s.tail); err != nil {
+			return err
+		}
+		s.tail = ""
+	}
+	return nil
+}
+FILE: train.go
+package main
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"math/rand"
+)
+
+func finite(x float64) bool { return !math.IsNaN(x) && !math.IsInf(x, 0) }
+
+// Adam 保存一阶、二阶梯度动量；Parameters 里的 Value 就是真正被修改的权重。
+type Adam struct {
+	params []*Value
+	m, v   []float64
+	step   int
+	lr     float64
+}
+
+func NewAdam(params []*Value, lr float64) *Adam {
+	return &Adam{params: params, m: make([]float64, len(params)), v: make([]float64, len(params)), lr: lr}
+}
+
+func (a *Adam) Step() error {
+	if !finite(a.lr) || a.lr <= 0 {
+		return fmt.Errorf("learning rate must be finite and positive")
+	}
+	norm := 0.0
+	for _, p := range a.params {
+		if !finite(p.Grad) {
+			return fmt.Errorf("non-finite gradient")
+		}
+		if p.Grad != 0 {
+			norm = math.Hypot(norm, p.Grad)
+		}
+	}
+	clip := 1.0
+	if norm > 1 {
+		clip = 1 / norm
+	}
+	a.step++
+	bias1, bias2 := 1-math.Pow(.9, float64(a.step)), 1-math.Pow(.999, float64(a.step))
+	for i, p := range a.params {
+		g := p.Grad * clip
+		if g == 0 && a.m[i] == 0 && a.v[i] == 0 {
+			continue
+		}
+		a.m[i] = .9*a.m[i] + .1*g
+		a.v[i] = .999*a.v[i] + .001*g*g
+		mhat := a.m[i] / bias1
+		vhat := a.v[i] / bias2
+		p.Data -= a.lr * mhat / (math.Sqrt(vhat) + 1e-8)
+	}
+	return nil
+}
+
+// Generate 逐个生成 token；融合模型使用 KV Cache，滚动窗口时重建绝对位置。
+func Generate(m *GPT, tok *Tokenizer, prompt string, count int, temperature float64, seed int64) (string, error) {
+	if tok.Size() != m.Config.VocabSize {
+		return "", fmt.Errorf("tokenizer and model vocabulary sizes differ")
+	}
+	if count < 0 || !finite(temperature) || temperature <= 0 {
+		return "", fmt.Errorf("tokens>=0 and finite temperature>0 required")
+	}
+	prefix, err := tok.Encode(prompt)
+	if err != nil {
+		return "", err
+	}
+	ids := append([]int{BOS}, prefix...)
+	ids, err = decodeWithTokenizer(m, ids, count, temperature, seed, -1, false, nil, tok)
+	if err != nil {
+		return "", err
+	}
+	return tok.DecodeStrict(ids)
+}
+
+// generateIDs 对所有问题使用同一条生成路径，stop 只控制协议中的回合边界。
+func generateIDs(m *GPT, ids []int, count int, temperature float64, seed int64, stop int) ([]int, error) {
+	return decodeIDs(m, ids, count, temperature, seed, stop, false)
+}
+
+func decodeIDs(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool) ([]int, error) {
+	return decodeIDsStatus(m, ids, count, temperature, seed, stop, greedy, nil)
+}
+
+type decodeStatus struct {
+	Reason    string
+	Generated int
+	Sampled   int // includes the selected EOS or profile stop token
+}
+
+func decodeIDsStatus(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus) ([]int, error) {
+	return decodeWithTokenizer(m, ids, count, temperature, seed, stop, greedy, status, nil)
+}
+
+func decodeWithTokenizer(m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus, tok *Tokenizer) ([]int, error) {
+	return decodeRun(context.Background(), m, ids, count, temperature, seed, stop, greedy, status, tok, nil)
+}
+
+// decodeRun is shared by CLI and HTTP. onToken is synchronous: a failed write or
+// cancellation stops computation before the next model step.
+func decodeRun(ctx context.Context, m *GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *decodeStatus, tok *Tokenizer, onToken func(int) error) ([]int, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if status != nil {
+		*status = decodeStatus{Reason: "limit"}
+	}
+	if count < 0 || !finite(temperature) || temperature <= 0 {
+		return nil, fmt.Errorf("tokens>=0 and finite temperature>0 required")
+	}
+	if len(ids) == 0 {
+		return nil, fmt.Errorf("empty decoding prefix")
+	}
+	var filter *utf8TokenFilter
+	if tok != nil && tok.ByteFallback {
+		if tok.Size() != m.Config.VocabSize {
+			return nil, fmt.Errorf("tokenizer/model mismatch")
+		}
+		if _, err := tok.DecodeStrict(ids); err != nil {
+			return nil, err
+		}
+		filter = &utf8TokenFilter{tok: tok}
+	}
+	matchesStop := func(id int) bool {
+		if id == stop {
+			return true
+		}
+		return tok != nil && tok.ByteFallback && stop >= 2 && stop < tok.byteBase() && tok.Chars[stop-2] < 128 && id == tok.byteBase()+int(tok.Chars[stop-2])
+	}
+	rng := rand.New(rand.NewSource(seed))
+	cache := newDecoder(m)
+	processed := 0
+	for step := 0; step < count; step++ {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		allowed := func(id int) bool { return filter == nil || filter.allowed(id, count-step) }
+		window := ids
+		if len(window) > m.Config.Context {
+			window = window[len(window)-m.Config.Context:]
+			// Learned absolute positions reset with the rolling window, so rebuild.
+			cache = newDecoder(m)
+			processed = 0
+		}
+		var last []float64
+		if m.Config.Fused || onToken != nil {
+			for processed < len(window) {
+				if err := ctx.Err(); err != nil {
+					return nil, err
+				}
+				values, err := cache.next(window[processed])
+				if err != nil {
+					return nil, err
+				}
+				last = values
+				processed++
+			}
+		} else {
+			mask := make([]bool, len(window))
+			mask[len(mask)-1] = true
+			logits, err := m.ForwardMasked(&Tape{}, window, mask)
+			if err != nil {
+				return nil, err
+			}
+			last = make([]float64, len(logits[len(logits)-1]))
+			for i, v := range logits[len(logits)-1] {
+				last[i] = v.Data
+			}
+		}
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		if greedy {
+			for id := 1; id < len(last); id++ {
+				if !finite(last[id]) {
+					return nil, fmt.Errorf("non-finite decoding logit")
+				}
+			}
+			next := -1
+			for id := 1; id < len(last); id++ {
+				if allowed(id) && (next < 0 || last[id] > last[next]) {
+					next = id
+				}
+			}
+			if next < 0 {
+				return nil, fmt.Errorf("no valid UTF-8 token")
+			}
+			if status != nil {
+				status.Sampled++
+			}
+			if next == EOS || matchesStop(next) {
+				if status != nil {
+					status.Reason = "stop"
+				}
+				break
+			}
+			ids = append(ids, next)
+			if filter != nil {
+				filter.advance(next)
+			}
+			if status != nil {
+				status.Generated++
+			}
+			if onToken != nil {
+				if err := onToken(next); err != nil {
+					return nil, err
+				}
+			}
+			continue
+		}
+		// 稳定采样；BOS 只作为输入边界，不作为新字符生成。
+		maxValue := math.Inf(-1)
+		for id := 1; id < len(last); id++ {
+			if allowed(id) {
+				maxValue = math.Max(maxValue, last[id])
+			}
+		}
+		prob, total := make([]float64, len(last)), 0.0
+		for id := 1; id < len(last); id++ {
+			if !allowed(id) {
+				continue
+			}
+			prob[id] = math.Exp((last[id] - maxValue) / temperature)
+			total += prob[id]
+		}
+		if !finite(total) || total <= 0 {
+			return nil, fmt.Errorf("invalid sampling distribution")
+		}
+		threshold, next := rng.Float64()*total, EOS
+		for id := 1; id < len(prob); id++ {
+			threshold -= prob[id]
+			if threshold < 0 {
+				next = id
+				break
+			}
+		}
+		if status != nil {
+			status.Sampled++
+		}
+		if next == EOS || matchesStop(next) {
+			if status != nil {
+				status.Reason = "stop"
+			}
+			break
+		}
+		ids = append(ids, next)
+		if filter != nil {
+			filter.advance(next)
+		}
+		if status != nil {
+			status.Generated++
+		}
+		if onToken != nil {
+			if err := onToken(next); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return ids, nil
+}
+FILE: tokenizer.go
+package main
+
+import (
+	"fmt"
+	"sort"
+	"unicode/utf8"
+)
+
+const (
+	BOS = 0
+	EOS = 1
+)
+
+// Tokenizer 按 rune 编号，中文和 emoji 都按 Unicode 码点处理。
+// BOS/EOS 是特殊 ID，不是原文里的字符。没有收录的字符明确报错。
+type Tokenizer struct {
+	Chars        []rune
+	ids          map[rune]int
+	ByteFallback bool
+}
+
+func NewTokenizer(text string) *Tokenizer {
+	unique := map[rune]bool{}
+	for _, r := range text {
+		unique[r] = true
+	}
+	chars := make([]rune, 0, len(unique))
+	for r := range unique {
+		chars = append(chars, r)
+	}
+	sort.Slice(chars, func(i, j int) bool { return chars[i] < chars[j] })
+	tok, _ := tokenizerFromVocabulary(string(chars))
+	return tok
+}
+
+func tokenizerFromVocabulary(vocabulary string) (*Tokenizer, error) {
+	if !utf8.ValidString(vocabulary) {
+		return nil, fmt.Errorf("vocabulary must be valid UTF-8")
+	}
+	tok := &Tokenizer{Chars: []rune(vocabulary), ids: map[rune]int{}}
+	for i, r := range tok.Chars {
+		if _, exists := tok.ids[r]; exists {
+			return nil, fmt.Errorf("duplicate vocabulary character %q", r)
+		}
+		tok.ids[r] = i + 2
+	}
+	return tok, nil
+}
+
+func (t *Tokenizer) byteBase() int { return len(t.Chars) + 2 }
+func (t *Tokenizer) Size() int {
+	if t.ByteFallback {
+		return t.byteBase() + 256
+	}
+	return t.byteBase()
+}
+
+func protocolTokenizer(old *Tokenizer) (*Tokenizer, error) {
+	if old.ByteFallback {
+		return nil, fmt.Errorf("checkpoint already has byte fallback")
+	}
+	chars := append([]rune{}, old.Chars...)
+	seen := map[rune]bool{}
+	for _, r := range chars {
+		seen[r] = true
+	}
+	add := func(r rune) {
+		if !seen[r] {
+			chars = append(chars, r)
+			seen[r] = true
+		}
+	}
+	for r := rune(32); r <= 126; r++ {
+		add(r)
+	}
+	for _, r := range []rune{'\t', '\r', '\n'} {
+		add(r)
+	}
+	tok, err := tokenizerFromVocabulary(string(chars))
+	if err != nil {
+		return nil, err
+	}
+	tok.ByteFallback = true
+	return tok, nil
+}
+
+func sameTokenizer(a, b *Tokenizer) bool {
+	return a.ByteFallback == b.ByteFallback && string(a.Chars) == string(b.Chars)
+}
+
+func (t *Tokenizer) singleRuneID(r rune) (int, bool) {
+	if id, ok := t.ids[r]; ok {
+		return id, true
+	}
+	if t.ByteFallback && r >= 0 && r < 128 {
+		return t.byteBase() + int(r), true
+	}
+	return 0, false
+}
+
+// EncodeUnknown 仅用于包含 � 训练符号的对话模型；严格 Encode 的行为不变。
+// 未知字符也进入模型计算，程序不据此选择任何回复。
+func (t *Tokenizer) EncodeUnknown(text string) ([]int, error) {
+	if t.ByteFallback {
+		return t.Encode(text)
+	}
+	if !utf8.ValidString(text) {
+		return nil, fmt.Errorf("input must be valid UTF-8")
+	}
+	ids := make([]int, 0, len([]rune(text)))
+	for _, r := range text {
+		id, ok := t.ids[r]
+		if !ok {
+			id, ok = t.ids['�']
+		}
+		if !ok {
+			return nil, fmt.Errorf("unknown character %q and no trained unknown token", r)
+		}
+		ids = append(ids, id)
+	}
+	return ids, nil
+}
+func (t *Tokenizer) Encode(text string) ([]int, error) {
+	if !utf8.ValidString(text) {
+		return nil, fmt.Errorf("input must be valid UTF-8")
+	}
+	ids := make([]int, 0, len([]rune(text)))
+	for _, r := range text {
+		id, ok := t.ids[r]
+		if !ok {
+			if !t.ByteFallback {
+				return nil, fmt.Errorf("character %q is not in the training vocabulary", r)
+			}
+			for _, b := range []byte(string(r)) {
+				ids = append(ids, t.byteBase()+int(b))
+			}
+			continue
+		}
+		ids = append(ids, id)
+	}
+	return ids, nil
+}
+func (t *Tokenizer) Decode(ids []int) string {
+	text, err := t.DecodeStrict(ids)
+	if err != nil {
+		panic(err)
+	}
+	return text
+}
+
+// DecodeStrict never drops invalid IDs or inserts a replacement character.
+func (t *Tokenizer) DecodeStrict(ids []int) (string, error) {
+	out := make([]byte, 0, len(ids)*2)
+	for i, id := range ids {
+		if id == BOS && i == 0 || id == EOS && i == len(ids)-1 {
+			continue
+		}
+		if id >= 2 && id < t.byteBase() {
+			out = utf8.AppendRune(out, t.Chars[id-2])
+			continue
+		}
+		if t.ByteFallback && id >= t.byteBase() && id < t.Size() {
+			out = append(out, byte(id-t.byteBase()))
+			continue
+		}
+		return "", fmt.Errorf("invalid text token ID %d at %d", id, i)
+	}
+	if !utf8.Valid(out) {
+		return "", fmt.Errorf("token sequence contains incomplete or invalid UTF-8 bytes")
+	}
+	return string(out), nil
+}
+FILE: utf8_filter.go
+package main
+
+import "unicode/utf8"
+
+// Syntax-only decoding constraint: preserve valid UTF-8 without replacing or
+// dropping generated bytes. It never chooses tools, arguments or answers.
+type utf8TokenFilter struct {
+	tok     *Tokenizer
+	pending [4]byte
+	size    int
+}
+
+func (f *utf8TokenFilter) allowed(id, remaining int) bool {
+	if id == EOS {
+		return f.size == 0
+	}
+	if id >= 2 && id < f.tok.byteBase() {
+		return f.size == 0
+	}
+	if id < f.tok.byteBase() || id >= f.tok.Size() {
+		return false
+	}
+	data := f.pending
+	data[f.size] = byte(id - f.tok.byteBase())
+	n := f.size + 1
+	if utf8.FullRune(data[:n]) {
+		r, width := utf8.DecodeRune(data[:n])
+		return width == n && !(r == utf8.RuneError && width == 1)
+	}
+	want := 2
+	if data[0] >= 0xe0 {
+		want = 3
+	}
+	if data[0] >= 0xf0 {
+		want = 4
+	}
+	return remaining >= want-f.size
+}
+func (f *utf8TokenFilter) advance(id int) {
+	if id < f.tok.byteBase() {
+		return
+	}
+	f.pending[f.size] = byte(id - f.tok.byteBase())
+	f.size++
+	if utf8.FullRune(f.pending[:f.size]) {
+		f.size = 0
+	}
+}
+FILE: checkpoint.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+// Checkpoint 保存推理所需内容，不包含 Adam 动量或训练随机数状态。
+type checkpoint struct {
+	Version      int       `json:"version"`
+	Config       Config    `json:"config"`
+	Vocabulary   string    `json:"vocabulary"`
+	Weights      []float64 `json:"weights"`
+	ByteFallback bool      `json:"byte_fallback,omitempty"`
+}
+
+func SaveCheckpoint(path string, m *GPT, tok *Tokenizer) error {
+	if tok.Size() != m.Config.VocabSize {
+		return fmt.Errorf("tokenizer and model vocabulary sizes differ")
+	}
+	cp := checkpoint{Version: 1, Config: m.Config, Vocabulary: string(tok.Chars), Weights: make([]float64, len(m.Parameters))}
+	if tok.ByteFallback {
+		cp.Version = 2
+		cp.ByteFallback = true
+	}
+	for i, p := range m.Parameters {
+		if !finite(p.Data) {
+			return fmt.Errorf("non-finite weight at index %d", i)
+		}
+		cp.Weights[i] = p.Data
+	}
+	data, err := json.MarshalIndent(cp, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0644)
+}
+
+func LoadCheckpoint(path string) (*GPT, *Tokenizer, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	var cp checkpoint
+	if err := validateJSON(data); err != nil {
+		return nil, nil, fmt.Errorf("invalid checkpoint JSON: %w", err)
+	}
+	if err := json.Unmarshal(data, &cp); err != nil {
+		return nil, nil, err
+	}
+	if cp.Version != 1 && cp.Version != 2 {
+		return nil, nil, fmt.Errorf("unsupported checkpoint version %d", cp.Version)
+	}
+	if cp.Version == 1 && cp.ByteFallback || cp.Version == 2 && !cp.ByteFallback {
+		return nil, nil, fmt.Errorf("checkpoint version/tokenizer mode mismatch")
+	}
+	tok, err := tokenizerFromVocabulary(cp.Vocabulary)
+	if err != nil {
+		return nil, nil, err
+	}
+	tok.ByteFallback = cp.ByteFallback
+	if tok.Size() != cp.Config.VocabSize {
+		return nil, nil, fmt.Errorf("checkpoint vocabulary size mismatch")
+	}
+	// 在分配模型之前核对权重数量，避免把损坏的配置当作有效模型。
+	c := cp.Config
+	expected, err := c.parameterCount()
+	if err != nil {
+		return nil, nil, err
+	}
+	if expected != len(cp.Weights) {
+		return nil, nil, fmt.Errorf("checkpoint has %d weights, expected %d", len(cp.Weights), expected)
+	}
+	for i, w := range cp.Weights {
+		if !finite(w) {
+			return nil, nil, fmt.Errorf("non-finite checkpoint weight %d", i)
+		}
+	}
+	m, err := NewGPT(c, 0)
+	if err != nil {
+		return nil, nil, err
+	}
+	for i, w := range cp.Weights {
+		m.Parameters[i].Data = w
+	}
+	return m, tok, nil
+}
+FILE: strict_json.go
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"strconv"
+	"unicode/utf8"
+)
+
+// validateJSON refuses duplicate keys and unpaired UTF-16 escapes, which the
+// standard decoder otherwise silently replaces with U+FFFD. Literal � is valid.
+func validateJSON(data []byte) error {
+	if !utf8.Valid(data) {
+		return fmt.Errorf("JSON must be valid UTF-8")
+	}
+	quoted := false
+	for i := 0; i < len(data); i++ {
+		if data[i] == '"' {
+			quoted = !quoted
+			continue
+		}
+		if !quoted || data[i] != '\\' {
+			continue
+		}
+		i++
+		if i >= len(data) {
+			return fmt.Errorf("unfinished JSON escape")
+		}
+		if data[i] != 'u' {
+			continue
+		}
+		if i+4 >= len(data) {
+			return fmt.Errorf("unfinished Unicode escape")
+		}
+		value, err := strconv.ParseUint(string(data[i+1:i+5]), 16, 16)
+		if err != nil {
+			return fmt.Errorf("invalid Unicode escape")
+		}
+		i += 4
+		if value >= 0xdc00 && value <= 0xdfff {
+			return fmt.Errorf("unpaired low surrogate")
+		}
+		if value < 0xd800 || value > 0xdbff {
+			continue
+		}
+		if i+6 >= len(data) || data[i+1] != '\\' || data[i+2] != 'u' {
+			return fmt.Errorf("unpaired high surrogate")
+		}
+		low, err := strconv.ParseUint(string(data[i+3:i+7]), 16, 16)
+		if err != nil || low < 0xdc00 || low > 0xdfff {
+			return fmt.Errorf("invalid surrogate pair")
+		}
+		i += 6
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	var value func(int) error
+	value = func(depth int) error {
+		if depth > 10000 {
+			return fmt.Errorf("JSON nesting too deep")
+		}
+		token, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		delim, ok := token.(json.Delim)
+		if !ok {
+			return nil
+		}
+		switch delim {
+		case '{':
+			keys := map[string]bool{}
+			for decoder.More() {
+				key, err := decoder.Token()
+				if err != nil {
+					return err
+				}
+				name, ok := key.(string)
+				if !ok {
+					return fmt.Errorf("JSON object key required")
+				}
+				if keys[name] {
+					return fmt.Errorf("duplicate JSON key %q", name)
+				}
+				keys[name] = true
+				if err := value(depth + 1); err != nil {
+					return err
+				}
+			}
+		case '[':
+			for decoder.More() {
+				if err := value(depth + 1); err != nil {
+					return err
+				}
+			}
+		default:
+			return fmt.Errorf("unexpected JSON delimiter")
+		}
+		_, err = decoder.Token()
+		return err
+	}
+	if err := value(0); err != nil {
+		return err
+	}
+	if _, err := decoder.Token(); err != io.EOF {
+		return fmt.Errorf("JSON must contain exactly one value")
+	}
+	return nil
+}
+FILE: protocol_vocab.go
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+)
+
+func extendProtocolModel(source *GPT, old *Tokenizer, seed int64) (*GPT, *Tokenizer, error) {
+	if old.Size() != source.Config.VocabSize {
+		return nil, nil, fmt.Errorf("source model/tokenizer mismatch")
+	}
+	tok, err := protocolTokenizer(old)
+	if err != nil {
+		return nil, nil, err
+	}
+	c := source.Config
+	c.VocabSize = tok.Size()
+	target, err := NewGPT(c, seed)
+	if err != nil {
+		return nil, nil, err
+	}
+	copyParameterPrefix(source, target)
+	return target, tok, nil
+}
+
+func sameFilePath(a, b string) bool {
+	x, errA := filepath.Abs(a)
+	y, errB := filepath.Abs(b)
+	if errA == nil && errB == nil && (filepath.Clean(x) == filepath.Clean(y) || runtime.GOOS == "windows" && strings.EqualFold(filepath.Clean(x), filepath.Clean(y))) {
+		return true
+	}
+	i, errA := os.Stat(a)
+	j, errB := os.Stat(b)
+	return errA == nil && errB == nil && os.SameFile(i, j)
+}
+
+func extendVocabCommand(args []string) error {
+	fs := flag.NewFlagSet("extend-vocab", flag.ContinueOnError)
+	sourcePath := fs.String("model", "out/rabbit-chat-4k.json", "legacy source checkpoint; never overwritten")
+	out := fs.String("out", "out/rabbit-ascii-4k.json", "new v2 checkpoint with ASCII and UTF-8 byte fallback")
+	seed := fs.Int64("seed", 42, "initialization seed for new rows/columns")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 || *out == "" || sameFilePath(*sourcePath, *out) {
+		return fmt.Errorf("source and destination must be distinct files")
+	}
+	manifest := strings.TrimSuffix(*out, filepath.Ext(*out)) + "-migration.json"
+	if sameFilePath(*sourcePath, manifest) || sameFilePath(*out, manifest) {
+		return fmt.Errorf("migration manifest must not overwrite source/destination")
+	}
+	m, old, err := LoadCheckpoint(*sourcePath)
+	if err != nil {
+		return err
+	}
+	next, tok, err := extendProtocolModel(m, old, *seed)
+	if err != nil {
+		return err
+	}
+	if err = SaveCheckpoint(*out, next, tok); err != nil {
+		return err
+	}
+	sourceBytes, err := os.ReadFile(*sourcePath)
+	if err != nil {
+		return err
+	}
+	destBytes, err := os.ReadFile(*out)
+	if err != nil {
+		return err
+	}
+	report := map[string]any{"source": *sourcePath, "destination": *out, "source_sha256": fmt.Sprintf("%x", sha256.Sum256(sourceBytes)), "destination_sha256": fmt.Sprintf("%x", sha256.Sum256(destBytes)), "checkpoint_version": 2, "old_vocab": old.Size(), "new_vocab": tok.Size(), "added_ascii_control_runes": len(tok.Chars) - len(old.Chars), "byte_fallback_tokens": 256, "old_parameters": len(m.Parameters), "new_parameters": len(next.Parameters), "context": next.Config.Context, "legacy_ids_preserved": true, "new_parameters_seed": *seed, "training_performed": false}
+	data, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err = os.WriteFile(manifest, data, 0644); err != nil {
+		return err
+	}
+	fmt.Printf("saved=%s vocab=%d->%d parameters=%d->%d context=%d new_tokens_untrained=true\nmanifest=%s\n", *out, old.Size(), tok.Size(), len(m.Parameters), len(next.Parameters), next.Config.Context, manifest)
+	return nil
+}
+FILE: protocol_io.go
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+)
+
+type ProtocolGeneration struct {
+	Text            string `json:"-"`
+	InputTokens     int    `json:"input_tokens"`
+	GeneratedTokens int    `json:"generated_tokens"`
+	StopReason      string `json:"stop_reason"`
+}
+
+// Raw completion: no persona insertion, whitespace trimming, newline stop,
+// JSON reserialization, or rolling truncation. It is not an MCP client.
+func GenerateProtocol(m *GPT, tok *Tokenizer, prompt string, count int, temp float64, seed int64, greedy bool) (ProtocolGeneration, error) {
+	r := ProtocolGeneration{}
+	if tok.Size() != m.Config.VocabSize {
+		return r, fmt.Errorf("model/tokenizer mismatch")
+	}
+	if count < 0 || !finite(temp) || temp <= 0 {
+		return r, fmt.Errorf("invalid generation arguments")
+	}
+	prefix, err := tok.Encode(prompt)
+	if err != nil {
+		return r, err
+	}
+	if len(prefix)+1 > m.Config.Context || count > m.Config.Context-len(prefix)-1 {
+		return r, fmt.Errorf("raw protocol input and generation budget exceed %d tokens; no truncation performed", m.Config.Context)
+	}
+	ids := append([]int{BOS}, prefix...)
+	var status decodeStatus
+	ids, err = decodeWithTokenizer(m, ids, count, temp, seed, -1, greedy, &status, tok)
+	if err != nil {
+		return r, err
+	}
+	r.Text, err = tok.DecodeStrict(ids)
+	if err != nil {
+		return ProtocolGeneration{}, err
+	}
+	r.InputTokens = len(prefix)
+	r.GeneratedTokens = status.Generated
+	r.StopReason = status.Reason
+	if count == 0 {
+		r.StopReason = "no_generation"
+	} else if status.Reason == "stop" {
+		r.StopReason = "eos"
+	}
+	return r, nil
+}
+
+func writeProtocolFile(path, text string) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, []byte(text), 0644)
+}
+
+func protocolForward(m *GPT, ids []int) error {
+	if len(ids) == 0 || len(ids) > m.Config.Context {
+		return fmt.Errorf("protocol input exceeds %d tokens", m.Config.Context)
+	}
+	var last []float64
+	if m.Config.Fused {
+		cache := newDecoder(m)
+		for _, id := range ids {
+			values, err := cache.next(id)
+			if err != nil {
+				return err
+			}
+			last = values
+		}
+	} else {
+		mask := make([]bool, len(ids))
+		mask[len(mask)-1] = true
+		logits, err := m.ForwardMasked(&Tape{}, ids, mask)
+		if err != nil {
+			return err
+		}
+		for _, v := range logits[len(ids)-1] {
+			last = append(last, v.Data)
+		}
+	}
+	for _, v := range last {
+		if !finite(v) {
+			return fmt.Errorf("non-finite protocol forward logit")
+		}
+	}
+	return nil
+}
+
+func readProtocolFile(path string, context int) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	// A valid UTF-8 rune uses at most four bytes and at least one token.
+	limit := context * 4
+	raw, err := io.ReadAll(io.LimitReader(f, int64(limit+1)))
+	if err != nil {
+		return nil, err
+	}
+	if len(raw) > limit {
+		return nil, fmt.Errorf("protocol file exceeds context byte bound; no truncation performed")
+	}
+	return raw, nil
+}
+
+func inspectProtocolCommand(args []string) error {
+	fs := flag.NewFlagSet("inspect-protocol", flag.ContinueOnError)
+	modelPath := fs.String("model", "out/rabbit-ascii-4k.json", "checkpoint")
+	input := fs.String("input", "", "UTF-8 file, read byte-for-byte")
+	out := fs.String("out", "out/protocol-roundtrip.txt", "exact decoded file")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 || *input == "" || *out == "" || sameFilePath(*input, *out) || sameFilePath(*modelPath, *out) {
+		return fmt.Errorf("distinct input, model and output files required")
+	}
+	m, tok, err := LoadCheckpoint(*modelPath)
+	if err != nil {
+		return err
+	}
+	raw, err := readProtocolFile(*input, m.Config.Context)
+	if err != nil {
+		return err
+	}
+	ids, err := tok.Encode(string(raw))
+	if err != nil {
+		return err
+	}
+	decoded, err := tok.DecodeStrict(ids)
+	if err != nil {
+		return err
+	}
+	if decoded != string(raw) {
+		return fmt.Errorf("roundtrip changed input")
+	}
+	if err = protocolForward(m, append([]int{BOS}, ids...)); err != nil {
+		return err
+	}
+	if err = writeProtocolFile(*out, decoded); err != nil {
+		return err
+	}
+	report := map[string]any{"model": *modelPath, "input": *input, "output": *out, "input_bytes": len(raw), "input_tokens": len(ids), "vocab": tok.Size(), "byte_fallback": tok.ByteFallback, "context": m.Config.Context, "roundtrip_exact": true, "model_forward_finite": true, "json_valid": json.Valid(raw), "input_sha256": fmt.Sprintf("%x", sha256.Sum256(raw)), "output_sha256": fmt.Sprintf("%x", sha256.Sum256([]byte(decoded))), "mcp_client_connected": false, "mcp_schema_validated": false, "model_understanding_validated": false}
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(report)
+}
+
+func generateProtocolCommand(args []string) error {
+	fs := flag.NewFlagSet("generate-protocol", flag.ContinueOnError)
+	modelPath := fs.String("model", "out/rabbit-ascii-4k.json", "checkpoint")
+	input := fs.String("input", "", "exact UTF-8 prompt file")
+	out := fs.String("out", "", "exact full completion file; empty writes raw stdout")
+	tokens := fs.Int("tokens", 32, "maximum new tokens; 0 verifies codec only")
+	temp := fs.Float64("temperature", .2, "sampling temperature")
+	seed := fs.Int64("seed", 42, "random seed")
+	greedy := fs.Bool("greedy", true, "argmax decoding")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 || *input == "" || *out != "" && (sameFilePath(*input, *out) || sameFilePath(*modelPath, *out)) {
+		return fmt.Errorf("input required; output must differ from input/model")
+	}
+	m, tok, err := LoadCheckpoint(*modelPath)
+	if err != nil {
+		return err
+	}
+	raw, err := readProtocolFile(*input, m.Config.Context)
+	if err != nil {
+		return err
+	}
+	r, err := GenerateProtocol(m, tok, string(raw), *tokens, *temp, *seed, *greedy)
+	if err != nil {
+		return err
+	}
+	if *out != "" {
+		if err = writeProtocolFile(*out, r.Text); err != nil {
+			return err
+		}
+	} else {
+		if _, err = os.Stdout.WriteString(r.Text); err != nil {
+			return err
+		}
+	}
+	// Diagnostics never enter the payload stream.
+	return json.NewEncoder(os.Stderr).Encode(r)
+}
+FILE: server_cli.go
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"log/slog"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+func serveCommand(args []string) error {
+	flags := flag.NewFlagSet("serve", flag.ContinueOnError)
+	addr := flags.String("addr", "127.0.0.1:8080", "HTTP listen address")
+	path := flags.String("model", defaultChatCheckpoint, "chat checkpoint path")
+	modelID := flags.String("model-id", "tinygpt-rabbit", "public model alias")
+	personaPath := flags.String("persona", "data/persona/rabbit.json", "chat persona JSON")
+	maxConcurrent := flags.Int("concurrency", 1, "maximum concurrent generations (1–64)")
+	requestTimeout := flags.Duration("request-timeout", 2*time.Minute, "maximum request generation time")
+	writeTimeout := flags.Duration("write-timeout", 15*time.Second, "maximum time to write and flush a completion or SSE frame")
+	key := flags.String("api-key", "", "optional local Bearer key (defaults to TINYGPT_API_KEY)")
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return nil
+		}
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New("serve accepts flags only")
+	}
+	if *modelID == "" || strings.TrimSpace(*modelID) != *modelID || strings.ContainsAny(*modelID, "\r\n\t") {
+		return errors.New("serve requires a nonempty model ID without surrounding space or control characters")
+	}
+	if *maxConcurrent < 1 || *maxConcurrent > 64 || *requestTimeout <= 0 || *writeTimeout <= 0 {
+		return errors.New("serve requires concurrency in [1,64] and positive timeouts")
+	}
+	if *key == "" {
+		*key = os.Getenv("TINYGPT_API_KEY")
+	}
+	if strings.TrimSpace(*key) != *key || strings.ContainsAny(*key, "\r\n\t ") {
+		return errors.New("serve Bearer key must contain no whitespace")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	model, err := loadServerModel(*path, *personaPath)
+	if err != nil {
+		return err
+	}
+	if ctx.Err() != nil {
+		return nil
+	}
+	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	app := &chatServer{
+		ctx: ctx, models: map[string]serverModel{*modelID: model}, apiKey: *key,
+		slots: make(chan struct{}, *maxConcurrent), logger: logger,
+		requestTimeout: *requestTimeout, writeTimeout: *writeTimeout,
+	}
+	gin.SetMode(gin.ReleaseMode)
+	listener, err := net.Listen("tcp", *addr)
+	if err != nil {
+		return err
+	}
+	httpServer := &http.Server{
+		Handler: app.router(), ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout: 30 * time.Second, IdleTimeout: time.Minute,
+	}
+	logger.Info("TinyGPT listening", "address", listener.Addr().String(), "model", *modelID, "context", model.model.Config.Context, "concurrency", *maxConcurrent)
+	done := make(chan error, 1)
+	go func() { done <- httpServer.Serve(listener) }()
+	select {
+	case err := <-done:
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
+	case <-ctx.Done():
+		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := httpServer.Shutdown(shutdown); err != nil {
+			_ = httpServer.Close()
+			return fmt.Errorf("graceful shutdown: %w", err)
+		}
+		err := <-done
+		if !errors.Is(err, http.ErrServerClosed) {
+			return err
+		}
+		return nil
+	}
+}
+
+func loadServerModel(path, personaPath string) (serverModel, error) {
+	persona, err := loadPersona(personaPath)
+	if err != nil {
+		return serverModel{}, fmt.Errorf("load chat persona: %w", err)
+	}
+	model, tok, err := LoadCheckpoint(path)
+	if err != nil {
+		return serverModel{}, fmt.Errorf("load chat checkpoint: %w", err)
+	}
+	line, ok := tok.singleRuneID('\n')
+	if !ok {
+		return serverModel{}, errors.New("chat checkpoint requires a newline token for the reply boundary")
+	}
+	if model.Config.Context > serverMaxContext {
+		return serverModel{}, fmt.Errorf("chat checkpoint context exceeds %d tokens", serverMaxContext)
+	}
+	prefix, err := BuildChatPrefix(tok, persona, []Message{{Role: "user", Content: "问"}})
+	if err != nil {
+		return serverModel{}, fmt.Errorf("encode chat template: %w", err)
+	}
+	if len(prefix) >= model.Config.Context {
+		return serverModel{}, errors.New("chat checkpoint context has no room for an answer using this persona")
+	}
+	return serverModel{model: model, tokenizer: tok, persona: persona, stopToken: line, created: time.Now().Unix()}, nil
+}
+FILE: server_types.go
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"slices"
+	"strings"
+)
+
+const (
+	serverMaxBody     = 1 << 20
+	serverMaxMessages = 128
+	serverMaxContext  = 4096
+)
+
+type serverError struct {
+	Message string  `json:"message"`
+	Type    string  `json:"type"`
+	Param   *string `json:"param"`
+	Code    string  `json:"code"`
+}
+
+type serverErrorResponse struct {
+	Error serverError `json:"error"`
+}
+
+type serverProblem struct {
+	status int
+	serverErrorResponse
+}
+
+func apiProblem(status int, code, message, param string) *serverProblem {
+	kind := "invalid_request_error"
+	switch status {
+	case http.StatusUnauthorized:
+		kind = "authentication_error"
+	case http.StatusTooManyRequests:
+		kind = "rate_limit_error"
+	case http.StatusInternalServerError, http.StatusServiceUnavailable:
+		kind = "server_error"
+	}
+	result := &serverProblem{status: status, serverErrorResponse: serverErrorResponse{Error: serverError{
+		Message: message, Type: kind, Code: code,
+	}}}
+	if param != "" {
+		result.Error.Param = &param
+	}
+	return result
+}
+
+func invalidRequest(message, param string) *serverProblem {
+	return apiProblem(http.StatusBadRequest, "invalid_request", message, param)
+}
+
+type serverRequestData struct {
+	Model               string            `json:"model"`
+	Messages            []json.RawMessage `json:"messages"`
+	Stream              bool              `json:"stream"`
+	MaxTokens           *int              `json:"max_tokens"`
+	MaxCompletionTokens *int              `json:"max_completion_tokens"`
+	Temperature         *float64          `json:"temperature"`
+	Seed                *int64            `json:"seed"`
+	Stop                json.RawMessage   `json:"stop"`
+	N                   *int              `json:"n"`
+	StreamOptions       json.RawMessage   `json:"stream_options"`
+}
+
+type serverRequest struct {
+	model        string
+	messages     []Message
+	stream       bool
+	includeUsage bool
+	options      GenerationOptions
+}
+
+// Decode exact field spellings, since encoding/json matches struct fields
+// case-insensitively and silently ignores null for non-pointer scalars.
+func decodeServerObject(data []byte, dst any, location string, fields ...string) *serverProblem {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err != nil || object == nil {
+		return invalidRequest("Expected a JSON object.", location)
+	}
+	for field, value := range object {
+		param := field
+		if location != "" {
+			param = location + "." + field
+		}
+		if !slices.Contains(fields, field) {
+			return apiProblem(http.StatusBadRequest, "unsupported_parameter", "This request parameter is not supported.", param)
+		}
+		if bytes.Equal(value, []byte("null")) {
+			return invalidRequest("Null is not allowed for this parameter.", param)
+		}
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(dst); err != nil {
+		param := location
+		if mismatch, ok := err.(*json.UnmarshalTypeError); ok && mismatch.Field != "" {
+			param = mismatch.Field
+			if location != "" {
+				param = location + "." + param
+			}
+		}
+		return invalidRequest("A request parameter has the wrong JSON type or is out of range.", param)
+	}
+	return nil
+}
+
+func parseServerRequest(data []byte) (serverRequest, *serverProblem) {
+	var request serverRequest
+	if err := validateJSON(data); err != nil {
+		return request, apiProblem(http.StatusBadRequest, "invalid_json", "Send one valid UTF-8 JSON value with unique keys and valid Unicode escapes.", "")
+	}
+	var raw serverRequestData
+	if problem := decodeServerObject(data, &raw, "", "model", "messages", "stream", "max_tokens", "max_completion_tokens", "temperature", "seed", "stop", "n", "stream_options"); problem != nil {
+		return request, problem
+	}
+	if strings.TrimSpace(raw.Model) == "" {
+		return request, invalidRequest("Model is required.", "model")
+	}
+	if len(raw.Messages) == 0 || len(raw.Messages) > serverMaxMessages {
+		return request, invalidRequest(fmt.Sprintf("Messages must contain between 1 and %d entries.", serverMaxMessages), "messages")
+	}
+	request.model, request.stream = raw.Model, raw.Stream
+	request.messages = make([]Message, len(raw.Messages))
+	for i, data := range raw.Messages {
+		location := fmt.Sprintf("messages[%d]", i)
+		message := &request.messages[i]
+		if problem := decodeServerObject(data, message, location, "role", "content"); problem != nil {
+			return request, problem
+		}
+		if message.Role == "" {
+			return request, invalidRequest("A message role is required.", location+".role")
+		}
+		if message.Role != "user" && message.Role != "assistant" {
+			return request, apiProblem(http.StatusBadRequest, "unsupported_message_role", "Only user and assistant message roles are supported.", location+".role")
+		}
+		expected := "user"
+		if i%2 != 0 {
+			expected = "assistant"
+		}
+		if message.Role != expected {
+			return request, invalidRequest("Messages must alternate between user and assistant, beginning with user.", location+".role")
+		}
+		if strings.TrimSpace(message.Content) == "" {
+			return request, invalidRequest("Message content must be a nonempty text string.", location+".content")
+		}
+	}
+	if len(request.messages)%2 == 0 {
+		return request, invalidRequest("The final message must be from the user.", "messages")
+	}
+	if raw.N != nil && *raw.N != 1 {
+		return request, invalidRequest("Only n=1 is supported.", "n")
+	}
+	if raw.MaxTokens != nil && raw.MaxCompletionTokens != nil {
+		return request, invalidRequest("Supply max_completion_tokens or max_tokens, with a single token limit.", "max_completion_tokens")
+	}
+	options := GenerationOptions{MaxTokens: 128, Temperature: 0.2, Seed: 42}
+	tokenField := "max_completion_tokens"
+	if raw.MaxCompletionTokens != nil {
+		options.MaxTokens = *raw.MaxCompletionTokens
+	}
+	if raw.MaxTokens != nil {
+		options.MaxTokens = *raw.MaxTokens
+		tokenField = "max_tokens"
+	}
+	if options.MaxTokens < 1 || options.MaxTokens > serverMaxContext {
+		return request, invalidRequest(fmt.Sprintf("The token limit must be between 1 and %d.", serverMaxContext), tokenField)
+	}
+	if raw.Temperature != nil {
+		options.Temperature = *raw.Temperature
+	}
+	if options.Temperature < 0 || options.Temperature > 2 {
+		return request, invalidRequest("Temperature must be between 0 and 2.", "temperature")
+	}
+	if raw.Seed != nil {
+		options.Seed = *raw.Seed
+	}
+	if len(raw.Stop) > 0 {
+		var single string
+		if err := json.Unmarshal(raw.Stop, &single); err == nil {
+			options.Stop = []string{single}
+		} else if err := json.Unmarshal(raw.Stop, &options.Stop); err != nil {
+			return request, invalidRequest("Stop must be a string or an array of strings.", "stop")
+		}
+		if len(options.Stop) > 4 || slices.Contains(options.Stop, "") {
+			return request, invalidRequest("Stop allows up to four nonempty strings.", "stop")
+		}
+	}
+	if len(raw.StreamOptions) > 0 {
+		if !request.stream {
+			return request, invalidRequest("Stream options require stream=true.", "stream_options")
+		}
+		var streamOptions struct {
+			IncludeUsage bool `json:"include_usage"`
+		}
+		if problem := decodeServerObject(raw.StreamOptions, &streamOptions, "stream_options", "include_usage"); problem != nil {
+			return request, problem
+		}
+		request.includeUsage = streamOptions.IncludeUsage
+	}
+	request.options = options
+	return request, nil
+}
+
+type serverResponseMeta struct {
+	ID      string `json:"id"`
+	Object  string `json:"object"`
+	Created int64  `json:"created"`
+	Model   string `json:"model"`
+}
+
+type serverUsage struct {
+	PromptTokens     int `json:"prompt_tokens"`
+	CompletionTokens int `json:"completion_tokens"`
+	TotalTokens      int `json:"total_tokens"`
+}
+
+func usageFromGeneration(result GenerationResult) serverUsage {
+	return serverUsage{result.PromptTokens, result.CompletionTokens, result.PromptTokens + result.CompletionTokens}
+}
+
+type serverCompletion struct {
+	serverResponseMeta
+	Choices []serverCompletionChoice `json:"choices"`
+	Usage   serverUsage              `json:"usage"`
+}
+
+type serverCompletionChoice struct {
+	Index        int     `json:"index"`
+	Message      Message `json:"message"`
+	FinishReason string  `json:"finish_reason"`
+}
+
+type serverStreamEvent struct {
+	serverResponseMeta
+	Choices []serverStreamChoice `json:"choices"`
+	Usage   *json.RawMessage     `json:"usage,omitempty"`
+}
+
+type serverStreamChoice struct {
+	Index        int         `json:"index"`
+	Delta        serverDelta `json:"delta"`
+	FinishReason *string     `json:"finish_reason"`
+}
+
+type serverDelta struct {
+	Role    string  `json:"role,omitempty"`
+	Content *string `json:"content,omitempty"`
+}
+FILE: server_http.go
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	_ "embed"
+	"encoding/json"
+	"errors"
+	"io"
+	"log/slog"
+	"net/http"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+//go:embed web/index.html
+var serverIndex []byte
+
+//go:embed web/styles.css
+var serverStyles []byte
+
+//go:embed web/app.js
+var serverScript []byte
+
+type serverGenerate func(context.Context, *GPT, *Tokenizer, []int, GenerationOptions, func(string) error) (GenerationResult, error)
+
+type serverModel struct {
+	model     *GPT
+	tokenizer *Tokenizer
+	persona   Persona
+	stopToken int
+	created   int64
+}
+
+type chatServer struct {
+	ctx            context.Context
+	models         map[string]serverModel
+	apiKey         string
+	slots          chan struct{}
+	requestTimeout time.Duration
+	writeTimeout   time.Duration
+	generate       serverGenerate
+	logger         *slog.Logger
+}
+
+func (s *chatServer) router() *gin.Engine {
+	router := gin.New()
+	router.RedirectTrailingSlash = false
+	router.Use(gin.CustomRecoveryWithWriter(io.Discard, func(c *gin.Context, _ any) {
+		problem := apiProblem(http.StatusInternalServerError, "internal_error", "An internal server error occurred.", "")
+		s.logger.Error("http handler panic", "request_id", c.Writer.Header().Get("X-Request-ID"), "error_code", problem.Error.Code)
+		if !c.Writer.Written() {
+			writeServerProblem(c, problem)
+		} else if strings.HasPrefix(c.Writer.Header().Get("Content-Type"), "text/event-stream") && c.Request.Context().Err() == nil {
+			stream := newServerSSE(c, serverResponseMeta{}, false, s.writeTimeout)
+			_ = stream.json(problem.serverErrorResponse)
+		}
+		c.Abort()
+	}))
+	router.GET("/", serveEmbedded("text/html; charset=utf-8", serverIndex))
+	router.GET("/styles.css", serveEmbedded("text/css; charset=utf-8", serverStyles))
+	router.GET("/app.js", serveEmbedded("text/javascript; charset=utf-8", serverScript))
+	router.GET("/healthz", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
+	router.GET("/readyz", func(c *gin.Context) {
+		if !s.ready() {
+			writeServerProblem(c, unavailableProblem())
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	})
+	v1 := router.Group("/v1", s.authorize)
+	v1.GET("/models", s.listModels)
+	v1.POST("/chat/completions", s.complete)
+	router.NoRoute(func(c *gin.Context) {
+		if c.Request.URL.Path == "/v1" || strings.HasPrefix(c.Request.URL.Path, "/v1/") {
+			writeServerProblem(c, apiProblem(http.StatusNotFound, "route_not_found", "This API route does not exist.", ""))
+			return
+		}
+		c.String(http.StatusNotFound, "404 page not found")
+	})
+	return router
+}
+
+func serveEmbedded(contentType string, data []byte) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.Header("Cache-Control", "no-cache")
+		c.Header("X-Content-Type-Options", "nosniff")
+		c.Data(http.StatusOK, contentType, data)
+	}
+}
+
+func (s *chatServer) ready() bool {
+	return s.ctx.Err() == nil && len(s.models) > 0
+}
+
+func unavailableProblem() *serverProblem {
+	return apiProblem(http.StatusServiceUnavailable, "server_unavailable", "The model service is unavailable.", "")
+}
+
+func writeServerProblem(c *gin.Context, problem *serverProblem) {
+	c.AbortWithStatusJSON(problem.status, problem.serverErrorResponse)
+}
+
+func (s *chatServer) authorize(c *gin.Context) {
+	if s.apiKey == "" {
+		return
+	}
+	scheme, supplied, ok := strings.Cut(c.GetHeader("Authorization"), " ")
+	expectedHash, suppliedHash := sha256.Sum256([]byte(s.apiKey)), sha256.Sum256([]byte(supplied))
+	if !ok || !strings.EqualFold(scheme, "Bearer") || subtle.ConstantTimeCompare(expectedHash[:], suppliedHash[:]) != 1 {
+		c.Header("WWW-Authenticate", "Bearer")
+		writeServerProblem(c, apiProblem(http.StatusUnauthorized, "invalid_api_key", "A valid local Bearer key is required.", ""))
+	}
+}
+
+func (s *chatServer) listModels(c *gin.Context) {
+	if !s.ready() {
+		writeServerProblem(c, unavailableProblem())
+		return
+	}
+	ids := make([]string, 0, len(s.models))
+	for id := range s.models {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	models := make([]gin.H, 0, len(ids))
+	for _, id := range ids {
+		models = append(models, gin.H{"id": id, "object": "model", "created": s.models[id].created, "owned_by": "local"})
+	}
+	c.JSON(http.StatusOK, gin.H{"object": "list", "data": models})
+}
+
+func (s *chatServer) complete(c *gin.Context) {
+	start := time.Now()
+	meta := serverResponseMeta{ID: "chatcmpl-" + rand.Text(), Object: "chat.completion", Created: start.Unix()}
+	c.Header("X-Request-ID", meta.ID)
+	c.Header("Cache-Control", "no-store")
+	ctx, cancel := context.WithTimeout(c.Request.Context(), s.requestTimeout)
+	defer cancel()
+	unregister := context.AfterFunc(s.ctx, cancel)
+	defer unregister()
+
+	var result GenerationResult
+	var firstContent time.Time
+	errorCode := ""
+	defer func() {
+		firstLatency := int64(-1)
+		if !firstContent.IsZero() {
+			firstLatency = firstContent.Sub(start).Milliseconds()
+		}
+		s.logger.Info("chat completion", "request_id", meta.ID, "model", meta.Model,
+			"first_content_ms", firstLatency, "prompt_tokens", result.PromptTokens,
+			"completion_tokens", result.CompletionTokens, "duration_ms", time.Since(start).Milliseconds(),
+			"finish_reason", result.FinishReason, "error_code", errorCode)
+	}()
+	fail := func(problem *serverProblem) {
+		errorCode = problem.Error.Code
+		if c.Request.Context().Err() == nil {
+			writeServerProblem(c, problem)
+		}
+	}
+	if !s.ready() {
+		fail(unavailableProblem())
+		return
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, serverMaxBody)
+	body, err := io.ReadAll(c.Request.Body)
+	if err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			fail(apiProblem(http.StatusBadRequest, "request_too_large", "The request body must be at most 1 MiB.", ""))
+		} else {
+			fail(invalidRequest("The request body could not be read.", ""))
+		}
+		return
+	}
+	request, problem := parseServerRequest(body)
+	if problem != nil {
+		fail(problem)
+		return
+	}
+	model, ok := s.models[request.model]
+	if !ok {
+		fail(apiProblem(http.StatusNotFound, "model_not_found", "The requested model is not loaded.", "model"))
+		return
+	}
+	meta.Model = request.model
+	prefix, err := BuildChatPrefix(model.tokenizer, model.persona, request.messages)
+	if err != nil {
+		fail(apiProblem(http.StatusBadRequest, "unsupported_input", "The model tokenizer cannot encode the supplied messages.", "messages"))
+		return
+	}
+	result.PromptTokens = len(prefix)
+	if len(prefix) > model.model.Config.Context-request.options.MaxTokens {
+		fail(apiProblem(http.StatusBadRequest, "context_length_exceeded", "The message history and requested output exceed this model's context.", "messages"))
+		return
+	}
+	if err := ctx.Err(); err != nil {
+		fail(s.generationProblem(err))
+		return
+	}
+	select {
+	case s.slots <- struct{}{}:
+		defer func() { <-s.slots }()
+	default:
+		fail(apiProblem(http.StatusTooManyRequests, "server_busy", "The model is busy. Retry after the active generation finishes.", ""))
+		return
+	}
+	if err := ctx.Err(); err != nil {
+		fail(s.generationProblem(err))
+		return
+	}
+	request.options.StopTokenID = model.stopToken
+
+	var stream *serverSSE
+	if request.stream {
+		stream = newServerSSE(c, meta, request.includeUsage, s.writeTimeout)
+		if err := stream.start(); err != nil {
+			errorCode = "stream_write_failed"
+			cancel()
+			if !c.Writer.Written() {
+				fail(apiProblem(http.StatusInternalServerError, errorCode, "Could not start the response stream.", ""))
+			}
+			return
+		}
+	}
+	var text strings.Builder
+	writeFailed := false
+	emit := func(delta string) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if stream != nil {
+			if err := stream.content(delta); err != nil {
+				writeFailed = true
+				cancel()
+				return err
+			}
+		} else {
+			text.WriteString(delta)
+		}
+		if firstContent.IsZero() && delta != "" {
+			firstContent = time.Now()
+		}
+		return nil
+	}
+	generate := s.generate
+	if generate == nil {
+		generate = GenerateStream
+	}
+	result, err = generate(ctx, model.model, model.tokenizer, prefix, request.options, emit)
+	if err == nil {
+		err = ctx.Err()
+	}
+	if err == nil && result.FinishReason != "stop" && result.FinishReason != "length" {
+		err = errors.New("invalid generation finish reason")
+	}
+	if writeFailed {
+		errorCode = "stream_write_failed"
+		return
+	}
+	if c.Request.Context().Err() != nil {
+		errorCode = "client_disconnected"
+		return
+	}
+	if err != nil {
+		problem := s.generationProblem(err)
+		if stream == nil {
+			fail(problem)
+		} else {
+			errorCode = problem.Error.Code
+			if err := stream.json(problem.serverErrorResponse); err != nil {
+				errorCode = "stream_write_failed"
+			}
+		}
+		return
+	}
+	if stream != nil {
+		if err := stream.finish(result); err != nil {
+			errorCode = "stream_write_failed"
+			cancel()
+		}
+		return
+	}
+	payload, err := json.Marshal(serverCompletion{
+		serverResponseMeta: meta,
+		Choices: []serverCompletionChoice{{
+			Index: 0, Message: Message{Role: "assistant", Content: text.String()}, FinishReason: result.FinishReason,
+		}},
+		Usage: usageFromGeneration(result),
+	})
+	if err != nil {
+		fail(apiProblem(http.StatusInternalServerError, "response_encoding_failed", "Could not encode the completion response.", ""))
+		return
+	}
+	c.Header("Content-Type", "application/json; charset=utf-8")
+	c.Header("Content-Length", strconv.Itoa(len(payload)))
+	if err := newServerResponseWriter(c.Writer, s.writeTimeout).write(string(payload)); err != nil {
+		errorCode = "response_write_failed"
+		if !c.Writer.Written() && c.Request.Context().Err() == nil {
+			c.Header("Content-Length", "")
+			fail(apiProblem(http.StatusInternalServerError, errorCode, "Could not start writing the completion response.", ""))
+		}
+	}
+}
+
+func (s *chatServer) generationProblem(err error) *serverProblem {
+	if s.ctx.Err() != nil {
+		return unavailableProblem()
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return apiProblem(http.StatusServiceUnavailable, "generation_timeout", "The request exceeded the generation time limit.", "")
+	}
+	return apiProblem(http.StatusInternalServerError, "generation_failed", "The local model could not complete generation.", "")
+}
+FILE: server_sse.go
+package main
+
+import (
+	"encoding/json"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+type serverSSE struct {
+	output       serverResponseWriter
+	meta         serverResponseMeta
+	includeUsage bool
+}
+
+func newServerSSE(c *gin.Context, meta serverResponseMeta, includeUsage bool, writeTimeout time.Duration) *serverSSE {
+	c.Header("Content-Type", "text/event-stream; charset=utf-8")
+	c.Header("Cache-Control", "no-cache")
+	c.Header("X-Accel-Buffering", "no")
+	meta.Object = "chat.completion.chunk"
+	return &serverSSE{newServerResponseWriter(c.Writer, writeTimeout), meta, includeUsage}
+}
+
+func (s *serverSSE) write(data string) error {
+	return s.output.write("data: " + data + "\n\n")
+}
+
+func (s *serverSSE) json(payload any) error {
+	data, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	return s.write(string(data))
+}
+
+func (s *serverSSE) choice(delta serverDelta, finish *string) error {
+	event := serverStreamEvent{
+		serverResponseMeta: s.meta,
+		Choices:            []serverStreamChoice{{Index: 0, Delta: delta, FinishReason: finish}},
+	}
+	if s.includeUsage {
+		null := json.RawMessage("null")
+		event.Usage = &null
+	}
+	return s.json(event)
+}
+
+func (s *serverSSE) start() error {
+	empty := ""
+	return s.choice(serverDelta{Role: "assistant", Content: &empty}, nil)
+}
+
+func (s *serverSSE) content(delta string) error {
+	return s.choice(serverDelta{Content: &delta}, nil)
+}
+
+func (s *serverSSE) finish(result GenerationResult) error {
+	if err := s.choice(serverDelta{}, &result.FinishReason); err != nil {
+		return err
+	}
+	if s.includeUsage {
+		b, err := json.Marshal(usageFromGeneration(result))
+		if err != nil {
+			return err
+		}
+		usage := json.RawMessage(b)
+		event := serverStreamEvent{s.meta, []serverStreamChoice{}, &usage}
+		if err := s.json(event); err != nil {
+			return err
+		}
+	}
+	return s.write("[DONE]")
+}
+FILE: server_writer.go
+package main
+
+import (
+	"errors"
+	"io"
+	"net/http"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+type serverResponseWriter struct {
+	writer       gin.ResponseWriter
+	controller   *http.ResponseController
+	writeTimeout time.Duration
+}
+
+func newServerResponseWriter(w gin.ResponseWriter, timeout time.Duration) serverResponseWriter {
+	writer := http.ResponseWriter(w)
+	// Gin's Flush has no error return. Keep its accounting for body writes
+	// and use the underlying writer for error-aware flushes.
+	if wrapper, ok := writer.(interface{ Unwrap() http.ResponseWriter }); ok {
+		writer = wrapper.Unwrap()
+	}
+	return serverResponseWriter{w, http.NewResponseController(writer), timeout}
+}
+
+func (w serverResponseWriter) write(data string) error {
+	deadlineErr := w.controller.SetWriteDeadline(time.Now().Add(w.writeTimeout))
+	// The net/http server writer supports deadlines. In-memory recorders can
+	// still exercise the response contract without an actual network write.
+	if deadlineErr != nil && !errors.Is(deadlineErr, http.ErrNotSupported) {
+		return deadlineErr
+	}
+	n, err := w.writer.WriteString(data)
+	if err != nil {
+		return err
+	}
+	if n != len(data) {
+		return io.ErrShortWrite
+	}
+	if err := w.controller.Flush(); err != nil {
+		return err
+	}
+	if deadlineErr == nil {
+		// Keep this connection available for subsequent writes after successful
+		// transport progress. Generation time has a separate context deadline.
+		return w.controller.SetWriteDeadline(time.Time{})
+	}
+	return nil
+}
+FILE: web/index.html
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202123">
+  <title>TinyGPT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V3h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-sprout" viewBox="0 0 24 24"><path d="M7 20h10m-5 0v-7M12 13c0-5 3-8 8-8-1 5-3 8-8 8Zm0 2c0-4-3-6-7-6 0 4 3 6 7 6Z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol>
+    <symbol id="icon-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <div id="workspace" class="workspace">
+    <button id="drawer-backdrop" class="drawer-backdrop" type="button" tabindex="-1" aria-label="关闭会话栏" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="会话栏">
+      <button id="new-chat" class="sidebar-button new-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>新建会话
+        <kbd id="new-shortcut" class="new-shortcut">Ctrl K</kbd>
+      </button>
+      <nav id="history" class="history" aria-label="会话历史"></nav>
+      <div class="connection-card">
+        <div class="connection-label"><span class="connection-dot" data-connection-dot></span><span id="sidebar-status">正在连接</span></div>
+        <p id="sidebar-detail" class="sidebar-detail"></p>
+      </div>
+      <div class="sidebar-footer">
+        <button id="open-settings" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>连接设置
+        </button>
+        <button id="clear-chats" class="sidebar-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>清空会话
+        </button>
+        <div class="local-profile"><span class="avatar local-avatar" aria-hidden="true">我</span>本地工作区</div>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="header">
+        <div class="header-group">
+          <button id="open-drawer" class="icon-button drawer-toggle" type="button" aria-label="打开会话栏" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+          </button>
+          <h1>TinyGPT</h1>
+          <span class="header-divider" aria-hidden="true"></span>
+          <label class="model-control">
+            <span class="visually-hidden">模型</span>
+            <select id="model-select" aria-describedby="composer-status" disabled></select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </label>
+        </div>
+        <div class="header-group header-end">
+          <button id="header-settings" class="connection-label header-status" type="button" title="连接设置">
+            <span class="connection-dot" data-connection-dot></span><span id="header-status">连接中</span>
+          </button>
+          <details id="chat-options" class="chat-options">
+            <summary class="icon-button" aria-label="会话选项" title="会话选项">
+              <svg class="icon" aria-hidden="true"><use href="#icon-more"/></svg>
+            </summary>
+            <div class="options-panel">
+              <button id="options-new" type="button">新建会话</button>
+              <button id="options-delete" type="button">删除当前会话</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section id="chat-log" class="chat-log" aria-label="对话">
+        <div id="messages"></div>
+      </section>
+      <footer class="footer">
+        <div class="composer-wrap">
+          <div class="composer-tools">
+            <button id="retry-last" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-retry"/></svg>重新生成
+            </button>
+            <button id="scroll-bottom" class="small-button" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>回到底部
+            </button>
+          </div>
+          <p id="composer-status" class="composer-status" role="status" hidden></p>
+          <form id="composer" class="composer">
+            <textarea id="prompt" rows="1" aria-label="输入消息" placeholder="发送消息给 TinyGPT…"></textarea>
+            <button id="send-stop" class="send-stop" type="submit" aria-label="发送消息" title="发送消息" disabled>
+              <svg id="send-icon" class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+              <svg id="stop-icon" class="icon" aria-hidden="true" hidden><use href="#icon-square"/></svg>
+            </button>
+          </form>
+          <div class="footer-note">
+            <span class="keyboard-hint">Enter 发送，Shift + Enter 换行</span>
+            <span>回答由本地模型生成，可能有误。</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <h2 id="settings-heading">连接设置</h2>
+      <label class="field">
+        <span>API 地址</span>
+        <input id="api-base" type="text" spellcheck="false" autocomplete="off" autofocus required>
+        <small>同源地址使用 /v1。本地服务也可以填写完整地址。</small>
+      </label>
+      <label class="field">
+        <span>API Key（可选）</span>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        <small>仅在当前页面内存中保存。</small>
+      </label>
+      <p id="settings-result" class="settings-result" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="close-settings" class="small-button" type="button">关闭</button>
+        <button id="test-connection" class="small-button primary" type="submit">测试并连接</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-actions">
+        <button class="small-button" value="cancel" autofocus>取消</button>
+        <button id="confirm-action" class="small-button danger" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announcements" class="visually-hidden" role="status"></div>
+</body>
+</html>
+FILE: web/styles.css
+:root {
+  color-scheme: light;
+  --sidebar: #202123;
+  --text: #343541;
+  --muted: #6b7280;
+  --canvas: #fff;
+  --assistant: #f7f7f8;
+  --border: #e5e7eb;
+  --accent: #10a37f;
+  --accent-hover: #0d8d6d;
+  --error: #b42318;
+  font: 15px/1.8 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+button, textarea, select, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible,
+select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button, summary { -webkit-tap-highlight-color: transparent; }
+button, summary, h1, h2, p { margin: 0; }
+button { background: transparent; border: 0; }
+[hidden] { display: none !important; }
+::selection { background: #d6f3e8; color: var(--text); }
+
+.visually-hidden, .icon-library {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workspace { display: flex; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 260px;
+  width: 260px;
+  min-height: 0;
+  padding: 12px;
+  background: var(--sidebar);
+  color: #ececf1;
+}
+.sidebar-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 0 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.sidebar-button:hover:not(:disabled), .history-row:hover, .history-row.active { background: var(--text); }
+.sidebar-button:disabled { opacity: .45; }
+.new-chat {
+  min-height: 48px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  font-size: 14px;
+}
+.new-shortcut { margin-left: auto; color: #b0b0b7; font: inherit; font-size: 11px; white-space: nowrap; }
+.history { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.history-heading { padding: 26px 12px 8px; color: #b0b0b7; font-size: 12px; }
+.history-row { display: flex; min-height: 44px; margin: 2px 0; border-radius: 6px; }
+.history-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  padding: 0 0 0 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.history-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-row .icon { width: 16px; height: 16px; }
+.history-delete { width: 36px; opacity: .65; }
+.history-delete:hover, .history-delete:focus-visible { opacity: 1; }
+.connection-card { margin: 10px 8px 16px; padding: 10px 12px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 6px; }
+.connection-label { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.connection-dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; background: #9ca3af; }
+.connection-dot[data-state="online"] { background: var(--accent); }
+.connection-dot[data-state="offline"] { background: #d97770; }
+.sidebar-detail { margin-top: 4px; color: #b0b0b7; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+.sidebar-footer { flex: 0 0 auto; border-top: 1px solid rgb(255 255 255 / 15%); padding-top: 8px; }
+.local-profile { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 12px; font-size: 13px; }
+
+.main { display: flex; position: relative; flex: 1; flex-direction: column; min-width: 0; background: var(--canvas); }
+.header {
+  display: flex;
+  flex: 0 0 65px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+.header-group { display: flex; align-items: center; min-width: 0; gap: 12px; }
+.header-end { flex: 0 0 auto; }
+.header h1 { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+.header-divider { flex: 0 0 1px; height: 20px; background: var(--border); }
+.model-control { position: relative; display: flex; align-items: center; min-width: 0; color: var(--muted); }
+.model-control select {
+  appearance: none;
+  width: 100%;
+  max-width: 240px;
+  min-width: 0;
+  padding: 4px 20px 4px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--canvas);
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.model-control select:disabled { opacity: 1; }
+.model-control .icon { position: absolute; right: 4px; width: 14px; height: 14px; pointer-events: none; }
+.model-control:has(select:disabled) .icon { display: none; }
+.model-control select:disabled { padding-right: 4px; }
+.header-status { min-height: 32px; padding: 0 4px; color: var(--muted); white-space: nowrap; }
+.header-status:hover { color: var(--text); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; padding: 0; }
+.icon-button:hover:not(:disabled) { background: rgb(107 114 128 / 10%); }
+.drawer-toggle, .drawer-backdrop { display: none; }
+.chat-options { position: relative; color: var(--muted); }
+.chat-options summary { list-style: none; cursor: pointer; }
+.chat-options summary::-webkit-details-marker { display: none; }
+.options-panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 40px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--canvas);
+}
+.options-panel button { display: block; width: 100%; border-radius: 4px; padding: 6px 12px; text-align: left; font-size: 13px; }
+.options-panel button:hover:not(:disabled) { background: var(--assistant); }
+.options-panel button:disabled { opacity: .5; }
+
+.chat-log { flex: 1 1 auto; min-height: 0; padding-bottom: 32px; overflow: auto; overscroll-behavior: contain; }
+.message { padding: 27px 24px; }
+.message.assistant { border-block: 1px solid var(--border); background: var(--assistant); }
+.message.assistant + .message.assistant { border-top: 0; }
+.message-inner { display: flex; align-items: start; gap: 20px; max-width: 760px; margin: 0 auto; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 5px; font-size: 12px; color: #fff; background: var(--muted); }
+.avatar.local-avatar { width: 28px; height: 28px; }
+.avatar.assistant-avatar { background: var(--accent); }
+.message-body { flex: 1; min-width: 0; padding-top: 2px; }
+.message-author { margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer-status { margin-top: 5px; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer-status.error { color: var(--error); }
+.answer-actions { display: flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--muted); }
+.answer-actions .icon { width: 16px; height: 16px; }
+.answer-actions:empty { display: none; }
+.answer-actions button:disabled { opacity: .45; }
+
+.footer { flex: 0 0 auto; padding: 12px 32px max(16px, env(safe-area-inset-bottom)); background: var(--canvas); }
+.composer-wrap { max-width: 800px; margin: 0 auto; }
+.composer-tools { position: relative; display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.composer-tools:has(> [hidden] + [hidden]) { margin-bottom: 0; }
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--canvas);
+  font-size: 12px;
+}
+.small-button .icon { width: 15px; height: 15px; }
+.small-button:hover:not(:disabled) { background: var(--assistant); }
+.small-button:disabled { opacity: .6; }
+.composer-status { margin-bottom: 8px; text-align: center; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: var(--canvas);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 7%);
+}
+.composer:focus-within { border-color: #8fb0a6; }
+.composer textarea {
+  align-self: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  max-height: 160px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  line-height: 28px;
+  font-size: 15px;
+}
+.composer textarea::placeholder { color: var(--muted); }
+.send-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 5px;
+  padding: 0;
+  color: #fff;
+  background: var(--accent);
+}
+.send-stop:hover:not(:disabled) { background: var(--accent-hover); }
+.send-stop:disabled { background: #e8efed; color: #5e726c; }
+.footer-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 12px; color: var(--muted); font-size: 11px; text-align: center; }
+
+dialog {
+  width: min(420px, calc(100% - 28px));
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--canvas);
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(32 33 35 / 43%); }
+dialog h2 { margin-bottom: 14px; font-size: 19px; font-weight: 600; }
+dialog p { font-size: 14px; overflow-wrap: anywhere; }
+.field { display: grid; gap: 5px; margin-bottom: 14px; font-size: 13px; }
+.field input { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 9px; font-size: 14px; }
+.field small { color: var(--muted); font-size: 11px; }
+.settings-result { margin-block: 2px 12px; color: var(--muted); }
+.settings-result.error { color: var(--error); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.small-button.primary { border-color: #087f63; background: #087f63; color: #fff; }
+.small-button.primary:hover:not(:disabled) { background: #096d56; }
+.small-button.danger { border-color: var(--error); background: var(--error); color: #fff; }
+.small-button.danger:hover:not(:disabled) { background: #912018; }
+
+@media (max-width: 767px) {
+  .sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; width: min(260px, calc(100vw - 48px)); visibility: hidden; }
+  .drawer-open .sidebar { visibility: visible; }
+  .drawer-open .drawer-backdrop { display: block; position: fixed; z-index: 4; inset: 0; background: rgb(32 33 35 / 43%); }
+  .drawer-toggle { display: inline-flex; margin-left: -4px; flex-shrink: 0; }
+  .header { height: 58px; flex-basis: 58px; gap: 6px; padding: 0 16px; }
+  .header-group { gap: 6px; }
+  .header-end { gap: 0; }
+  .header h1 { font-size: 17px; }
+  .model-control select { padding-right: 16px; }
+  .message { padding: 22px 16px; }
+  .message-inner { gap: 12px; }
+  .footer { padding-inline: 16px; }
+  .keyboard-hint { display: none; }
+  .new-shortcut { display: none; }
+}
+
+@media (max-width: 380px) {
+  .header { padding-inline: 12px; }
+  .header-divider { display: none; }
+  .header-status { padding-inline: 2px; }
+  .connection-label.header-status { gap: 4px; }
+  .chat-options .icon-button { width: 28px; }
+}
+FILE: web/app.js
+const namespace = "http://www.w3.org/2000/svg";
+const storageKey = "tinygpt.chat.v1";
+const answerStates = new Set(["generating", "completed", "stopped", "error"]);
+
+class APIConnectionError extends Error {}
+
+export function buildMessages(turns, targetIndex) {
+  const messages = [];
+  for (const turn of turns.slice(0, targetIndex)) {
+    const answer = turn.attempts.at(-1);
+    if (answer?.status === "completed" && answer.text.trim()) {
+      messages.push({ role: "user", content: turn.question }, { role: "assistant", content: answer.text });
+    }
+  }
+  messages.push({ role: "user", content: turns[targetIndex].question });
+  return messages;
+}
+
+function errorMessage(error, fallback) {
+  return typeof error?.message === "string" && error.message ? error.message : fallback;
+}
+
+async function fetchLocal(url, init, request) {
+  try {
+    return await request(url, { ...init, cache: "no-store", redirect: "error" });
+  } catch (error) {
+    if (init.signal?.aborted) throw error;
+    throw new APIConnectionError("无法连接到 API，请检查服务地址、运行状态和跨域配置。");
+  }
+}
+
+function apiHeaders(key, accept) {
+  const headers = { Accept: accept };
+  if (key) headers.Authorization = "Bearer " + key;
+  return headers;
+}
+
+async function requireOK(response) {
+  if (response.ok) return;
+  const payload = await response.json().catch(() => null);
+  const detail = errorMessage(payload?.error, response.statusText);
+  throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
+}
+
+export async function postChat({ baseURL, key, model, messages, signal, onDelta, onUsage }, request = fetch) {
+  const response = await fetchLocal(baseURL + "/chat/completions", {
+    method: "POST",
+    headers: { ...apiHeaders(key, "text/event-stream"), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model, messages, stream: true, temperature: 0, max_completion_tokens: 128,
+      stream_options: { include_usage: true },
+    }),
+    signal,
+  }, request);
+  await requireOK(response);
+  if (!/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
+    throw new Error("服务未返回 SSE 对话流。");
+  }
+  return readChatStream(response.body, { onDelta, onUsage });
+}
+
+export async function readChatStream(body, { onDelta, onUsage } = {}) {
+  if (!body) throw new Error("服务未返回对话流。");
+  const reader = body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let buffered = "";
+  let data = [];
+  let finishReason = "";
+  let done = false;
+  let eof = false;
+
+  function dispatch() {
+    if (!data.length) return;
+    const payload = data.join("\n");
+    data = [];
+    if (payload === "[DONE]") {
+      if (!finishReason) throw new Error("对话流缺少正常结束原因。");
+      done = true;
+      return;
+    }
+
+    let event;
+    try {
+      event = JSON.parse(payload);
+    } catch {
+      throw new Error("对话流包含无效的 JSON 帧。");
+    }
+    if (event?.error) throw new Error(errorMessage(event.error, "服务报告生成失败。"));
+    if (!Array.isArray(event?.choices)) throw new Error("对话流包含无效的响应帧。");
+    const choice = event.choices[0];
+    if (!choice) {
+      if (event.usage) onUsage?.(event.usage);
+      return;
+    }
+
+    const content = choice.delta?.content;
+    if (typeof content === "string" && content) {
+      if (finishReason) throw new Error("对话流在结束后又返回了内容。");
+      onDelta?.(content);
+    }
+    if (choice.finish_reason != null) {
+      if (finishReason || !["stop", "length"].includes(choice.finish_reason)) {
+        throw new Error("对话流包含无效的结束原因。");
+      }
+      finishReason = choice.finish_reason;
+    }
+  }
+
+  function consumeLines(lastChunk) {
+    let offset = 0;
+    const lineBreak = /\r\n|\r|\n/g;
+    for (let next = lineBreak.exec(buffered); next; next = lineBreak.exec(buffered)) {
+      if (next[0] === "\r" && lineBreak.lastIndex === buffered.length && !lastChunk) break;
+      const line = buffered.slice(offset, next.index);
+      offset = lineBreak.lastIndex;
+      if (!line) dispatch();
+      if (line === "data" || line.startsWith("data:")) {
+        let value = line.slice(5);
+        if (value.startsWith(" ")) value = value.slice(1);
+        data.push(value);
+      }
+      if (done) break;
+    }
+    buffered = buffered.slice(offset);
+  }
+
+  try {
+    while (!done && !eof) {
+      const chunk = await reader.read();
+      eof = chunk.done;
+      try {
+        buffered += decoder.decode(chunk.value, { stream: !eof });
+      } catch {
+        throw new Error("对话流包含无效的 UTF-8 文本。");
+      }
+      consumeLines(eof);
+    }
+    if (!done) throw new Error("连接在对话流正常结束前中断。");
+    return finishReason;
+  } finally {
+    if (!eof) void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+function id() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(12)), (value) => value.toString(16).padStart(2, "0")).join("");
+}
+
+function blankConversation(model = "") {
+  return { id: id(), model, updatedAt: Date.now(), turns: [] };
+}
+
+function restoreHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storageKey));
+    if (parsed?.version !== 1 || !Array.isArray(parsed.conversations)) return { conversations: [] };
+    const conversations = parsed.conversations.filter((conversation) =>
+      typeof conversation?.id === "string" && typeof conversation.model === "string" &&
+      Number.isFinite(conversation.updatedAt) && Array.isArray(conversation.turns)
+    ).map((conversation) => ({
+      id: conversation.id,
+      model: conversation.model,
+      updatedAt: conversation.updatedAt,
+      turns: conversation.turns.filter((turn) =>
+        typeof turn?.question === "string" && turn.question.trim() && Array.isArray(turn.attempts)
+      ).map((turn) => ({
+        question: turn.question,
+        attempts: turn.attempts.filter((answer) =>
+          typeof answer?.id === "string" && typeof answer.text === "string" && answerStates.has(answer.status)
+        ).map((answer) => ({
+          id: answer.id,
+          text: answer.text,
+          status: answer.status === "generating" ? "stopped" : answer.status,
+          error: typeof answer.error === "string" ? answer.error : undefined,
+          finishReason: answer.finishReason === "length" ? "length" : undefined,
+        })),
+      })),
+    }));
+    return { conversations, activeId: parsed.activeId };
+  } catch {
+    return { conversations: [] };
+  }
+}
+
+function element(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value != null) node.textContent = value;
+  return node;
+}
+
+function icon(name) {
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", "#icon-" + name);
+  svg.append(use);
+  return svg;
+}
+
+function iconButton(name, label, action) {
+  const button = element("button", "icon-button");
+  button.type = "button";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.append(icon(name));
+  button.addEventListener("click", action);
+  return button;
+}
+
+function endpoint(value) {
+  const raw = value.trim();
+  if (!raw.startsWith("/") && !/^https?:\/\//i.test(raw)) {
+    throw new Error("请输入 /v1 或完整的 HTTP(S) 地址。");
+  }
+  if (raw.includes("\\")) throw new Error("API 地址不能包含反斜杠。");
+  const url = new URL(raw, window.location.origin);
+  if (raw.startsWith("//") || url.username || url.password || url.search || url.hash) {
+    throw new Error("API 地址不能包含凭据、查询参数或片段。");
+  }
+  return (raw.startsWith("/") ? url.pathname : url.origin + url.pathname).replace(/\/+$/, "") || url.origin;
+}
+
+function formatDateGroup(time) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (time >= today.getTime()) return "今天";
+  today.setDate(today.getDate() - 1);
+  return time >= today.getTime() ? "昨天" : "更早";
+}
+
+function displayTitle(conversation) {
+  return conversation.turns[0]?.question.replace(/\s+/g, " ").slice(0, 64) || "新会话";
+}
+
+function startApp() {
+  const byId = (name) => document.getElementById(name);
+  const ui = {
+    workspace: byId("workspace"), sidebar: byId("sidebar"), main: byId("main"),
+    history: byId("history"), drawer: byId("open-drawer"), backdrop: byId("drawer-backdrop"),
+    log: byId("chat-log"), messages: byId("messages"), prompt: byId("prompt"),
+    sendStop: byId("send-stop"), retry: byId("retry-last"), bottom: byId("scroll-bottom"),
+    model: byId("model-select"), settings: byId("settings"), confirm: byId("confirm-dialog"),
+    options: byId("chat-options"), result: byId("settings-result"),
+  };
+  const mobile = matchMedia("(max-width: 767px)");
+  const drafts = new Map();
+  const saved = restoreHistory();
+  let conversations = saved.conversations.sort((a, b) => b.updatedAt - a.updatedAt);
+  let current = conversations.find((conversation) => conversation.id === saved.activeId) ??
+    conversations[0] ?? blankConversation();
+  if (!conversations.length) conversations.push(current);
+  let preferredModel = current.model;
+  let connection = { baseURL: "/v1", key: "", state: "connecting", models: [], error: "" };
+  let activeGeneration = null;
+  let activeCheck = null;
+  let confirmation = null;
+  let composing = false;
+  let drawerOpen = false;
+  let followsOutput = true;
+
+  function announce(message) {
+    byId("announcements").textContent = message;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        version: 1,
+        activeId: current.id,
+        conversations: conversations.filter((conversation) => conversation.turns.length),
+      }));
+    } catch {
+      announce("浏览器无法保存历史，本页中的会话仍可继续使用。");
+    }
+  }
+
+  function moveToBottom() {
+    ui.log.scrollTop = ui.log.scrollHeight;
+    ui.bottom.hidden = true;
+  }
+
+  function updateScroll() {
+    followsOutput = ui.log.scrollHeight - ui.log.scrollTop - ui.log.clientHeight < 40;
+    ui.bottom.hidden = followsOutput;
+  }
+
+  function updateDrawer(open) {
+    const wasOpen = drawerOpen;
+    drawerOpen = mobile.matches && open;
+    ui.workspace.classList.toggle("drawer-open", drawerOpen);
+    ui.sidebar.inert = mobile.matches && !drawerOpen;
+    ui.main.inert = drawerOpen;
+    ui.drawer.setAttribute("aria-expanded", String(drawerOpen));
+    ui.backdrop.hidden = !drawerOpen;
+    if (drawerOpen) byId("new-chat").focus();
+    if (wasOpen && !drawerOpen && mobile.matches) ui.drawer.focus();
+  }
+
+  function renderHistory() {
+    const priorScroll = ui.history.scrollTop;
+    const fragment = document.createDocumentFragment();
+    let group = "";
+    for (const conversation of conversations.filter((item) => item.turns.length).sort((a, b) => b.updatedAt - a.updatedAt)) {
+      const nextGroup = formatDateGroup(conversation.updatedAt);
+      if (group !== nextGroup) {
+        fragment.append(element("h2", "history-heading", nextGroup));
+        group = nextGroup;
+      }
+      const row = element("div", "history-row");
+      const select = element("button", "history-select");
+      const title = displayTitle(conversation);
+      select.title = title;
+      select.type = "button";
+      select.append(icon("message"), element("span", "", title));
+      select.addEventListener("click", () => switchTo(conversation));
+      if (conversation === current) {
+        row.classList.add("active");
+        select.setAttribute("aria-current", "true");
+      }
+      const remove = iconButton("trash", "删除会话 " + title, () => confirmDelete(conversation));
+      remove.classList.add("history-delete");
+      row.append(select, remove);
+      fragment.append(row);
+    }
+    ui.history.replaceChildren(fragment);
+    ui.history.scrollTop = priorScroll;
+    byId("clear-chats").disabled = !conversations.some((item) => item.turns.length);
+    byId("options-delete").disabled = !current.turns.length;
+  }
+
+  function modelAvailable() {
+    return connection.state === "online" && connection.models.includes(current.model);
+  }
+
+  function renderModel() {
+    if (!current.turns.length && !connection.models.includes(current.model) && connection.models.length) {
+      current.model = connection.models.includes(preferredModel) ? preferredModel : connection.models[0];
+    }
+    const models = [...connection.models];
+    if (current.model && !models.includes(current.model)) models.unshift(current.model);
+    if (!models.length) models.push("");
+    ui.model.replaceChildren(...models.map((model) => new Option(model || "选择模型", model)));
+    ui.model.value = current.model;
+    ui.model.disabled = connection.state !== "online" || Boolean(current.turns.length);
+    ui.model.title = current.turns.length ? "会话已固定模型，请新建会话切换" : "选择已加载模型";
+  }
+
+  function renderControls() {
+    const busy = Boolean(activeGeneration);
+    const available = modelAvailable();
+    ui.sendStop.disabled = !busy && (!available || !ui.prompt.value.trim());
+    const label = busy ? "停止生成" : "发送消息";
+    ui.sendStop.setAttribute("aria-label", label);
+    ui.sendStop.title = label;
+    byId("send-icon").toggleAttribute("hidden", busy);
+    byId("stop-icon").toggleAttribute("hidden", !busy);
+    ui.retry.hidden = busy || !current.turns.length;
+    ui.retry.disabled = !available;
+    for (const button of ui.messages.querySelectorAll("[data-retry]")) {
+      button.disabled = busy || !available;
+    }
+    const status = byId("composer-status");
+    let hint = "";
+    if (connection.state === "offline") hint = connection.error + " 可在连接设置中重试。";
+    if (connection.state === "online" && !available) hint = "当前会话的模型尚未加载，可以新建会话选择可用模型。";
+    status.hidden = !hint;
+    status.textContent = hint;
+  }
+
+  function renderConnection() {
+    const labels = { connecting: "正在连接", offline: "未连接", online: "已连接" };
+    byId("header-status").textContent = labels[connection.state];
+    byId("sidebar-status").textContent = { ...labels, online: "已连接模型" }[connection.state];
+    byId("sidebar-detail").textContent = connection.state === "online" ?
+      "可用模型 " + connection.models.length + " 个" : connection.error || connection.baseURL;
+    for (const dot of document.querySelectorAll("[data-connection-dot]")) {
+      dot.dataset.state = connection.state;
+    }
+    renderModel();
+    renderControls();
+  }
+
+  async function connect(baseURL, key) {
+    activeCheck?.abort();
+    const controller = new AbortController();
+    activeCheck = controller;
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    connection = { baseURL, key, state: "connecting", models: [], error: "" };
+    renderConnection();
+
+    try {
+      const response = await fetchLocal(baseURL + "/models", {
+        headers: apiHeaders(key, "application/json"), signal: controller.signal,
+      }, fetch);
+      await requireOK(response);
+      const payload = await response.json().catch(() => null);
+      const models = Array.isArray(payload?.data) ?
+        [...new Set(payload.data.map((model) => model?.id).filter((model) => typeof model === "string" && model))] : [];
+      if (!models.length) throw new Error("API 未返回可用模型。");
+      if (activeCheck !== controller) return;
+      connection.models = models;
+      connection.state = "online";
+    } catch (error) {
+      if (activeCheck !== controller) return;
+      connection.error = controller.signal.aborted ? "连接超时。" : errorMessage(error, "连接失败。");
+      connection.state = "offline";
+    } finally {
+      clearTimeout(timeout);
+    }
+    activeCheck = null;
+    renderConnection();
+    if (ui.settings.open) showConnectionResult();
+  }
+
+  function showConnectionResult() {
+    ui.result.hidden = false;
+    ui.result.classList.toggle("error", connection.state === "offline");
+    const text = { connecting: "正在测试连接…", online: "已连接，加载了 " + connection.models.length + " 个模型。" };
+    ui.result.textContent = text[connection.state] || connection.error;
+  }
+
+  async function copyText(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      announce("已复制回答。");
+    } catch {
+      announce("无法访问剪贴板，请选择回答文本后手动复制。");
+    }
+  }
+
+  function messageRow(role, text) {
+    const row = element("article", "message " + role);
+    const inner = element("div", "message-inner");
+    const body = element("div", "message-body");
+    const assistant = role === "assistant";
+    const avatar = element("span", assistant ? "avatar assistant-avatar" : "avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.append(assistant ? icon("sprout") : "我");
+    const textNode = element("p", "message-text", text);
+    body.append(element("div", "message-author", assistant ? "TinyGPT" : "你"), textNode);
+    inner.append(avatar, body);
+    row.append(inner);
+    return { row, body, textNode };
+  }
+
+  function answerStatus(answer) {
+    if (answer.status === "generating") return "正在生成…";
+    if (answer.status === "stopped") return "已停止生成";
+    if (answer.status === "error") return answer.error || "生成失败";
+    if (!answer.text.trim()) return "模型未生成文本";
+    if (answer.finishReason === "length") return "已达到本轮输出上限";
+    return "";
+  }
+
+  function renderAnswer(answer, turnIndex) {
+    const view = messageRow("assistant", answer.text);
+    view.row.id = "answer-" + answer.id;
+    const status = answerStatus(answer);
+    if (status) view.body.append(element("p", "answer-status " + answer.status, status));
+    if (answer.status === "generating") return view.row;
+
+    const actions = element("div", "answer-actions");
+    if (answer.text) actions.append(iconButton("copy", "复制回答", () => void copyText(answer.text)));
+    const retry = iconButton("retry", "重新生成这条回答", () => retryTurn(turnIndex));
+    retry.dataset.retry = "";
+    actions.append(retry);
+    view.body.append(actions);
+    return view.row;
+  }
+
+  function renderConversation() {
+    const offset = ui.log.scrollTop;
+    const fragment = document.createDocumentFragment();
+    current.turns.forEach((turn, index) => {
+      fragment.append(messageRow("user", turn.question).row);
+      for (const answer of turn.attempts) fragment.append(renderAnswer(answer, index));
+    });
+    ui.messages.replaceChildren(fragment);
+    renderHistory();
+    renderModel();
+    renderControls();
+    if (followsOutput) moveToBottom();
+    else ui.log.scrollTop = offset;
+    updateScroll();
+  }
+
+  function syncPrompt() {
+    const wasFollowing = followsOutput;
+    ui.prompt.style.height = "auto";
+    ui.prompt.style.height = Math.min(ui.prompt.scrollHeight, 160) + "px";
+    if (wasFollowing) moveToBottom();
+    renderControls();
+  }
+
+  function switchTo(conversation) {
+    if (conversation !== current) {
+      stopGeneration();
+      if (current.turns.length) drafts.set(current.id, ui.prompt.value);
+      else conversations = conversations.filter((item) => item !== current);
+      current = conversation;
+      ui.prompt.value = drafts.get(current.id) || "";
+      followsOutput = true;
+      renderConversation();
+      syncPrompt();
+      save();
+    }
+    updateDrawer(false);
+    ui.options.open = false;
+    ui.prompt.focus();
+  }
+
+  function newChat() {
+    const conversation = blankConversation(preferredModel);
+    conversations.push(conversation);
+    switchTo(conversation);
+  }
+
+  function showSettings() {
+    updateDrawer(false);
+    byId("api-base").value = connection.baseURL;
+    byId("api-key").value = connection.key;
+    showConnectionResult();
+    ui.settings.showModal();
+  }
+
+  function confirmAction(title, detail, label, action) {
+    updateDrawer(false);
+    ui.options.open = false;
+    confirmation = action;
+    byId("confirm-heading").textContent = title;
+    byId("confirm-detail").textContent = detail;
+    byId("confirm-action").textContent = label;
+    ui.confirm.returnValue = "";
+    ui.confirm.showModal();
+  }
+
+  function confirmDelete(conversation) {
+    confirmAction("删除会话", "此操作会从当前浏览器删除「" + displayTitle(conversation) + "」。", "删除", () => {
+      const removeCurrent = current === conversation;
+      if (removeCurrent) stopGeneration();
+      conversations = conversations.filter((item) => item !== conversation);
+      drafts.delete(conversation.id);
+      if (removeCurrent) {
+        ui.prompt.value = "";
+        const next = [...conversations].sort((a, b) => b.updatedAt - a.updatedAt)[0];
+        if (next) switchTo(next);
+        else newChat();
+        drafts.delete(conversation.id);
+      } else {
+        renderHistory();
+        byId("new-chat").focus();
+      }
+      save();
+    });
+  }
+
+  function clearChats() {
+    confirmAction("清空会话", "此操作会删除当前浏览器中的所有 TinyGPT 会话。", "清空", () => {
+      stopGeneration();
+      conversations = [];
+      drafts.clear();
+      ui.prompt.value = "";
+      current = blankConversation(preferredModel);
+      conversations.push(current);
+      followsOutput = true;
+      renderConversation();
+      syncPrompt();
+      ui.prompt.focus();
+      save();
+    });
+  }
+
+  function isCurrent(job) {
+    return activeGeneration === job && current.id === job.conversationId &&
+      current.turns[job.turnIndex]?.attempts.at(-1)?.id === job.assistantId;
+  }
+
+  function stopGeneration(render = true) {
+    if (!activeGeneration) return;
+    const job = activeGeneration;
+    activeGeneration = null;
+    job.answer.status = "stopped";
+    job.controller.abort();
+    save();
+    if (render) renderConversation();
+    announce("已停止生成。");
+  }
+
+  async function generate(turnIndex) {
+    if (activeGeneration || !modelAvailable()) return;
+    const conversation = current;
+    const answer = { id: id(), text: "", status: "generating" };
+    const job = {
+      conversationId: conversation.id, turnIndex, assistantId: answer.id, answer, controller: new AbortController(),
+    };
+    conversation.turns[turnIndex].attempts.push(answer);
+    conversation.updatedAt = Date.now();
+    preferredModel = conversation.model;
+    activeGeneration = job;
+    renderConversation();
+    save();
+
+    const row = byId("answer-" + answer.id);
+    const content = row.querySelector(".message-text");
+    const text = document.createTextNode("");
+    content.append(text);
+    const status = row.querySelector(".answer-status");
+
+    try {
+      const reason = await postChat({
+        baseURL: connection.baseURL, key: connection.key, model: conversation.model,
+        messages: buildMessages(conversation.turns, turnIndex), signal: job.controller.signal,
+        onDelta(delta) {
+          if (!isCurrent(job)) return;
+          answer.text += delta;
+          text.appendData(delta);
+          status.hidden = true;
+          if (followsOutput) moveToBottom();
+        },
+        onUsage(usage) {
+          if (isCurrent(job)) answer.usage = usage;
+        },
+      });
+      if (!isCurrent(job)) return;
+      answer.status = "completed";
+      answer.finishReason = reason;
+      announce("回答已生成。");
+    } catch (error) {
+      if (!isCurrent(job)) return;
+      answer.status = "error";
+      answer.error = errorMessage(error, "生成失败，请重试。");
+      if (error instanceof APIConnectionError) {
+        connection.state = "offline";
+        connection.models = [];
+        connection.error = answer.error;
+      }
+      announce(answer.error);
+    } finally {
+      if (isCurrent(job)) {
+        activeGeneration = null;
+        save();
+        renderConversation();
+        renderConnection();
+      }
+    }
+  }
+
+  function retryTurn(index) {
+    if (activeGeneration || !modelAvailable() || !current.turns[index]) return;
+    if (index < current.turns.length - 1) {
+      const branch = blankConversation(current.model);
+      branch.turns = structuredClone(current.turns.slice(0, index));
+      branch.turns.push({ question: current.turns[index].question, attempts: [] });
+      conversations.push(branch);
+      switchTo(branch);
+    }
+    void generate(index);
+  }
+
+  function send() {
+    const question = ui.prompt.value;
+    if (!question.trim() || activeGeneration || !modelAvailable() || composing) return;
+    current.turns.push({ question, attempts: [] });
+    ui.prompt.value = "";
+    syncPrompt();
+    void generate(current.turns.length - 1);
+    ui.prompt.focus();
+  }
+
+  byId("composer").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (activeGeneration) {
+      stopGeneration();
+      ui.prompt.focus();
+    } else send();
+  });
+  ui.prompt.addEventListener("input", syncPrompt);
+  ui.prompt.addEventListener("compositionstart", () => { composing = true; });
+  ui.prompt.addEventListener("compositionend", () => { composing = false; });
+  ui.prompt.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229 || composing) return;
+    event.preventDefault();
+    send();
+  });
+  ui.log.addEventListener("scroll", updateScroll, { passive: true });
+  ui.bottom.addEventListener("click", () => {
+    followsOutput = true;
+    moveToBottom();
+    ui.prompt.focus();
+  });
+  ui.retry.addEventListener("click", () => retryTurn(current.turns.length - 1));
+  byId("new-chat").addEventListener("click", newChat);
+  byId("options-new").addEventListener("click", newChat);
+  byId("options-delete").addEventListener("click", () => confirmDelete(current));
+  byId("clear-chats").addEventListener("click", clearChats);
+  byId("open-settings").addEventListener("click", showSettings);
+  byId("header-settings").addEventListener("click", showSettings);
+  byId("close-settings").addEventListener("click", () => ui.settings.close());
+  ui.settings.addEventListener("close", () => { byId("api-key").value = ""; });
+  byId("settings-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+      const baseURL = endpoint(byId("api-base").value);
+      const key = byId("api-key").value.trim();
+      stopGeneration();
+      void connect(baseURL, key);
+      showConnectionResult();
+    } catch (error) {
+      ui.result.textContent = errorMessage(error, "无法识别 API 地址。");
+      ui.result.classList.add("error");
+      ui.result.hidden = false;
+    }
+  });
+  ui.confirm.addEventListener("close", () => {
+    const action = confirmation;
+    confirmation = null;
+    if (ui.confirm.returnValue === "confirm") action?.();
+  });
+  ui.model.addEventListener("change", () => {
+    if (current.turns.length || !connection.models.includes(ui.model.value)) return;
+    current.model = ui.model.value;
+    preferredModel = current.model;
+    renderControls();
+  });
+  ui.drawer.addEventListener("click", () => updateDrawer(true));
+  ui.backdrop.addEventListener("click", () => updateDrawer(false));
+  mobile.addEventListener("change", () => updateDrawer(false));
+  document.addEventListener("click", (event) => {
+    if (ui.options.open && !ui.options.contains(event.target)) ui.options.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.isComposing || composing || ui.settings.open || ui.confirm.open) return;
+    if (event.key === "Escape" && drawerOpen) updateDrawer(false);
+    if (event.key === "Escape" && ui.options.open) {
+      ui.options.open = false;
+      ui.options.querySelector("summary").focus();
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      newChat();
+    }
+  });
+  window.addEventListener("pagehide", () => stopGeneration(false));
+  if (/Mac/.test(navigator.platform)) byId("new-shortcut").textContent = "⌘ K";
+  updateDrawer(false);
+  renderConversation();
+  void connect(connection.baseURL, connection.key);
+}
+
+if (typeof document !== "undefined") startApp();
+FILE: docs/web-results.md
+# Web 与本地模型验收记录
+
+日期：2026-11-27。检查点 `out/rabbit-ascii-4k.json`，Go1.27.2，Gin1.12.0，OpenAI Python SDK3.60.0，Windows Microsoft Edge。服务监听 `127.0.0.1:8080`，未接云端模型。
+
+## 实测结果
+
+|检查|结果|
+|---|---|
+|真实普通/流式回答|均为“我叫乌拉尔的野兔。”|
+|usage|输入48、生成10、总58，两种模式一致；终止换行计入生成token|
+|真实增量取消|完整生成采样10；在首字“我”的回调中取消，只采样1并返回context.Canceled|
+|真实TCP时序|控制步进的生成器先交付首内容，再允许继续；取消释放槽、忙429、慢客户端写期限均通过|
+|普通响应写入|审查发现未读JSON会占住槽位；补齐共享写期限，真实TCP回归约150ms释放，连续10轮通过|
+|SDK|模型列表、普通/流式、usage、stop隐藏、length、404/400和自定义流中错误APIError通过|
+|Edge真实页面|发送、两轮历史、复制、刷新恢复、重试分支、删除自建测试会话通过|
+|停止/切换|3500字符问题预填充阶段取消；日志3544输入、0生成、client_disconnected；下一请求正常完成|
+|手机布局|390×844，侧栏抽屉可开关；另检查1440×900桌面布局并恢复视口|
+|连接/凭据|错误端口显示真实连接失败；恢复/v1可连；刷新Key字段为空，localStorage不含测试key|
+|输入|Shift+Enter保留换行；合成composition事件中Enter未发送，草稿保留|
+|产物|六个旧模型和扩展检查点哈希均保持不变|
+
+SDK首内容约22.2ms，流结束约25.8ms（单次本机测量，不是性能基准）。真正未提前完成的证据来自模型回调取消计数和TCP受控步进测试，不能仅根据客户端两个时间戳推断内部计算时序。
+
+实际多轮失败也保留：在自我介绍后问“你的爸爸是谁？”，输出 **“我爸叫zhukovaskovasky。”**，姓名出现重复。页面与API没有纠正或替换这个模型回答。服务成功不代表角色多轮泛化已解决。
+
+## 原始证据与局限
+
+- `out/openai-sdk-smoke.json`：SDK实际请求和统计。脚本 `scripts/smoke-openai.py`。
+- `out/openai-sdk-final-smoke.json`：补齐普通响应写期限并重启服务后的SDK复验，仍通过；首内容约13.2ms、结束15.7ms。
+- `out/web-browser-smoke.json`：Edge步骤结果；`out/web-server.stderr.log`：请求ID、时间、token和取消日志，不记录原始对话。
+- `.superpowers/sdd/chat/task-3-report.md`：全量Go测试、vet、依赖校验以及重复并发/取消检查。
+- `out/final-preserved-model-hashes.json`：六个原模型保留记录。
+- 原生Windows中文输入法完整输入会话尚未手动验证；已验证实际页面的合成composition保护与多行键盘交互。
+- 本机缺少gcc，CGO关闭，未能运行Go竞态检测器；不能以普通并发测试替代-race声明。
+- 该进程一次配置一个聊天模型alias；页面模型列表与选择逻辑支持服务器实际给出的列表，不虚构未加载模型。
+
+## 截图
+
+![真实本地模型桌面聊天](D:/workspaces/GolandProjects/tinygpt-go/out/web-desktop-1440.jpg)
+
+![手机布局](D:/workspaces/GolandProjects/tinygpt-go/out/web-mobile.jpg)
+
+本项目目录不是Git仓库，因此使用项目本地实施记录和逐文件审查包保存工作证据，没有自动初始化仓库或创建提交。

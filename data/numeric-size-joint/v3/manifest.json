@@ -1,0 +1,135 @@
+{
+  "schema": "numeric-size-relation-balanced-v1",
+  "source_files": {
+    "base_train_sha256": "26d72e1f1d937709b5218dc98831a14ef767895d8a20d98b2178675404f2aa1a",
+    "base_dev_sha256": "b5d1a7fe600949183ac6ddbd550245e8b363648f0c0a7787c57a9926b868f639",
+    "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+    "generator_sha256": "f510390450bacf9d672903065073c735d5c422fc6c2b38144089a3c3e63074b8"
+  },
+  "numeric_policy": {
+    "range_inclusive": [
+      0,
+      20
+    ],
+    "seed": 20261129,
+    "unequal_pairs_total": 210,
+    "unequal_pairs_by_split": {
+      "train": 147,
+      "dev": 31,
+      "holdout": 32
+    },
+    "equality_values_by_split": {
+      "train": 14,
+      "dev": 3,
+      "holdout": 4
+    },
+    "numbers_seen_in_train_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "heldout_numbers_unseen_in_training": [],
+    "heldout_lexicographic_traps": [
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        20
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        10,
+        20
+      ]
+    ],
+    "all_orders_and_paraphrases_for_a_pair_stay_in_same_split": true,
+    "class_balanced_sampling_categories": [
+      "number-eq-no",
+      "number-eq-yes",
+      "number-gt-no",
+      "number-gt-yes",
+      "number-lt-no",
+      "number-lt-yes"
+    ],
+    "max_context": 4096,
+    "runtime_comparator": false
+  },
+  "base_tasks": [
+    "size",
+    "information"
+  ],
+  "excluded_task": "position",
+  "files": {
+    "train.jsonl": {
+      "sha256": "e96559cb8e762997244ea5643e7033df5c0ce2c4044d6ae16e40e9a35ce8bd38",
+      "rows": 5582,
+      "numeric_rows": 1582,
+      "numeric_groups": 161
+    },
+    "dev.jsonl": {
+      "sha256": "2cca570cd841a4fffc36c707309b509dfa39c96a84a1c4106998171d3b6699ac",
+      "rows": 734,
+      "numeric_rows": 334,
+      "numeric_groups": 34
+    },
+    "numeric-holdout.jsonl": {
+      "sha256": "ac02e16675493a3060cacfa68cbafe149af4b7d35d4d674da055558ef60cb175",
+      "rows": 352,
+      "numeric_rows": 352,
+      "numeric_groups": 36
+    }
+  },
+  "numeric_category_counts": {
+    "train": {
+      "number-eq-no": 322,
+      "number-eq-yes": 28,
+      "number-gt-no": 322,
+      "number-gt-yes": 294,
+      "number-lt-no": 322,
+      "number-lt-yes": 294
+    },
+    "dev": {
+      "number-eq-no": 68,
+      "number-eq-yes": 6,
+      "number-gt-no": 68,
+      "number-gt-yes": 62,
+      "number-lt-no": 68,
+      "number-lt-yes": 62
+    },
+    "holdout": {
+      "number-eq-no": 72,
+      "number-eq-yes": 8,
+      "number-gt-no": 72,
+      "number-gt-yes": 64,
+      "number-lt-no": 72,
+      "number-lt-yes": 64
+    }
+  }
+}

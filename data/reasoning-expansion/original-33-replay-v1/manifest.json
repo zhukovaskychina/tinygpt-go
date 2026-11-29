@@ -1,0 +1,56 @@
+{
+  "purpose": "single-variable output-target comparison from the exact original 33% checkpoint",
+  "source_hashes": {
+    "train": "05e365115889a3c1e92378f983951476f5bedd12cdec433847d27c71d1443b65",
+    "dev": "b747bcff5800e649418ab15b9d1072af9e881db80314705e94cb0c2af4d2804f"
+  },
+  "included_tasks": [
+    "information",
+    "size"
+  ],
+  "filter": "retain original size/information rows only; position excluded in both arms",
+  "direct_target": "答案：{answer}。",
+  "proof_target": "preserve original assistant content byte-for-byte after JSON decode",
+  "test_read": false,
+  "runtime_solver": false,
+  "splits": {
+    "train": {
+      "rows": 4000,
+      "answer_counts": {
+        "information/否": 667,
+        "information/无法确定": 667,
+        "information/是": 666,
+        "size/否": 667,
+        "size/无法确定": 667,
+        "size/是": 666
+      },
+      "direct": {
+        "path": "data\\reasoning-expansion\\original-33-replay-v1\\train.direct.jsonl",
+        "sha256": "fc6db24506b50960f148563827323c371111f364071d5e8f647f09659470f19b"
+      },
+      "proof": {
+        "path": "data\\reasoning-expansion\\original-33-replay-v1\\train.proof.jsonl",
+        "sha256": "db8b48a08a1335b5939e389e96a763dd4f3f4ebe1abe159bfcb8fa6e28911f17"
+      }
+    },
+    "dev": {
+      "rows": 400,
+      "answer_counts": {
+        "information/否": 68,
+        "information/无法确定": 68,
+        "information/是": 64,
+        "size/否": 66,
+        "size/无法确定": 66,
+        "size/是": 68
+      },
+      "direct": {
+        "path": "data\\reasoning-expansion\\original-33-replay-v1\\dev.direct.jsonl",
+        "sha256": "bccd1df3f542caa2e2ee779b9d65d41b49fdb3e7d5052b214ead2237b0092c95"
+      },
+      "proof": {
+        "path": "data\\reasoning-expansion\\original-33-replay-v1\\dev.proof.jsonl",
+        "sha256": "a83a2a448ad405c810c62e9b07bbef2ca9ed913f47ea95ce58bdcd3aa05f9486"
+      }
+    }
+  }
+}

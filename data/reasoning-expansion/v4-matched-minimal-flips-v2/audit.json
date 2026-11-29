@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "rows": {
+    "control": 4032,
+    "treatment": 4032,
+    "dev": 96,
+    "holdout": 96
+  },
+  "replacement_rows": 384,
+  "generated_triplets": {
+    "train": 128,
+    "dev": 32,
+    "holdout": 32
+  },
+  "name_disjoint": true,
+  "query_groups_disjoint": true,
+  "facts_per_triplet_equal": true,
+  "one_changed_fact_line_per_pair": true,
+  "independent_label_solver": "Floyd-Warshall for size; one-person-one-place consistency for information",
+  "treatment_count_and_task_label_marginals_match_control": true,
+  "holdout_global_checkpoint_seal": "not proven; inspect checkpoint provenance before calling globally blind"
+}

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "belle-94d9e8b1800650fe7bc4",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "做个生成任务来给我想一个优秀的口号。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，请输入你的行业或者你想要表达的主题，我可以为你生成一些关于口号的灵感。"
+      },
+      {
+        "role": "user",
+        "content": "我想要一个关于环保的口号。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，这是一些关于环保的口号灵感：保护环境就是保护我们的家园；共同呵护地球，创造美好家园；减少碳排放，让地球更健康；一起行动，让地球更美好。"
+      },
+      {
+        "role": "user",
+        "content": "这些口号都还不错，但是我还想要更多的选择。"
+      },
+      {
+        "role": "assistant",
+        "content": "你可以告诉我具体你想要表达的核心诉求是什么，比如强调环境保护的重要性，或者呼吁大家采取行动保护环境等。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 625480,
+    "conversation_group": "94d9e8b1800650fe7bc4d7ca07ad7c3cb83ef527ad9c8b3c6d6320f697960a68",
+    "turns": 3,
+    "content_runes": 211,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-635bc9de781296478e16",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "给我生成一段描述秋天的句子。"
+      },
+      {
+        "role": "assistant",
+        "content": "秋天来临，枫叶开始变色，沉默的湖面被柔和的阳光映照出金色的倒影，啜饮着温暖的茶，沐浴在柔和的阳光中，有着淡淡的忧伤和美好的回忆。"
+      },
+      {
+        "role": "user",
+        "content": "给我举个例子，说明什么是蓝天白云？"
+      },
+      {
+        "role": "assistant",
+        "content": "蓝天白云是指晴朗天空中，空气清新干净，阳光明媚，蓝色礼服般的天空，洁白如棉花的云彩，组成一幅美丽的天然画卷。"
+      },
+      {
+        "role": "user",
+        "content": "可不可以给我列举一些出海必备品？"
+      },
+      {
+        "role": "assistant",
+        "content": "出海旅游时，必备物品有：太阳帽、太阳镜、防晒霜、救生衣、水和食物、手机和充电器、备用干衣、防水袋、防出海感的药物等等。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 671777,
+    "conversation_group": "635bc9de781296478e16765df4964c5e61b9003b0beb744a2262b5d80ea0b1d1",
+    "turns": 3,
+    "content_runes": 224,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-14afdb48800488f50874",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请帮我完成一个随机生成的句子。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，请告诉我需要生成的句子的主题和长度。"
+      },
+      {
+        "role": "user",
+        "content": "主题是水果，长度是10个词左右。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，为您生成一句随机的水果句子：草莓、橙子、苹果和香蕉是我最喜欢的水果。"
+      },
+      {
+        "role": "user",
+        "content": "再为我生成一句动物句子，长度是8个词左右。"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，这是您的随机动物句子：狮子是沙漠之王。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 359179,
+    "conversation_group": "14afdb48800488f50874995fd821e64ec266e1b8a896f98933cb6b802b735f08",
+    "turns": 3,
+    "content_runes": 132,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-59e59856a7a37d9ac29b",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好，我现在想要学英语，有什么建议吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "你好，当然可以。你可以尝试使用一些在线英语学习资源，例如Duolingo, Coursera等等。另外，每天听英语音频，看英语视频和阅读英语文章也可以帮助提高英语水平。"
+      },
+      {
+        "role": "user",
+        "content": "听起来不错，但是总觉得学语言很难，有什么技巧吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "学习语言确实需要一些耐心和毅力，但是也有一些技巧可以帮助你更有效地学习。例如，尝试在日常生活中使用英语，利用Flashcards或语言伙伴进行口语练习，以及在学习过程中保持积极态度和自信心。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 352408,
+    "conversation_group": "59e59856a7a37d9ac29bdf4def81512378eab46a4cd789c7987e5ee2da796ce4",
+    "turns": 2,
+    "content_runes": 222,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-dabbcfdd7774a0b15b1c",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个爱情故事。"
+      },
+      {
+        "role": "assistant",
+        "content": "告诉我一些关于主角的信息吧。"
+      },
+      {
+        "role": "user",
+        "content": "女孩叫艾米丽，是一个活泼开朗的年轻人。男孩叫杰克，是一个勇敢、被人们钦佩的消防员。"
+      },
+      {
+        "role": "assistant",
+        "content": "艾米丽在一次餐厅聚会中遇到了杰克，两人一见钟情，但是杰克的紧张性格让他不敢向艾米丽表白。"
+      },
+      {
+        "role": "user",
+        "content": "那么他们如何相遇呢？"
+      },
+      {
+        "role": "assistant",
+        "content": "在那个餐厅里，一位不小心引起火灾的顾客被困在了卫生间里。杰克听到了女孩的惊叫声后，毫不犹豫地救了那位顾客，并且成功脱险，最终得到了艾米丽的青睐。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 115107,
+    "conversation_group": "dabbcfdd7774a0b15b1c865f1a5e07d6116bf2c285acbf7c09a2b77ea4388446",
+    "turns": 3,
+    "content_runes": 190,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-624e783e9ce416746e93",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个恐龙的名字。"
+      },
+      {
+        "role": "assistant",
+        "content": "考虑到您想获得一个恐龙的名字，我给你推荐了几个有趣的名称：暴龙，霸王龙，三角龙，甲龙等等，你喜欢哪一个？"
+      },
+      {
+        "role": "user",
+        "content": "还有其他的吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然，还有剑龙、角龙、棘龙等等，您可以选择任何一个您喜欢的名称。"
+      },
+      {
+        "role": "user",
+        "content": "给我想一个好的网名。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，对于网名的选择，我可以根据您的个性和兴趣做出一些建议。您可以提供一些相关信息来帮助我做出最佳的推荐。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 121400,
+    "conversation_group": "624e783e9ce416746e932a364d2e6ac98348e8059ae3b2415b622df1579152b3",
+    "turns": 3,
+    "content_runes": 164,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-6bb6e83bd3fa870f7bb7",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个关于环保的口号！"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，让我们一起来想一个口号吧。如“保护自然，从我做起”，或者“废弃物分类，人人有责”，怎么样？"
+      },
+      {
+        "role": "user",
+        "content": "再给我多几个选择。"
+      },
+      {
+        "role": "assistant",
+        "content": "“走出家门，拥抱自然”，或者“爱地球，与大自然和谐共处”，还有“保护生命，从环保做起”，您觉得哪一个更加符合您的理念呢？"
+      },
+      {
+        "role": "user",
+        "content": "我喜欢“废弃物分类，人人有责”。请再给我一个与此相关的话题。"
+      },
+      {
+        "role": "assistant",
+        "content": "您是否了解垃圾分类的相关政策呢？我可以告诉您一些有趣的事实。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 509918,
+    "conversation_group": "6bb6e83bd3fa870f7bb707cbf1c63eaa10287226838e403a2d7d4c23947868de",
+    "turns": 3,
+    "content_runes": 189,
+    "followup_signal_count": 2,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-36d6fc9609c777c001e8",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "做个brainstorming，给我想一些适合冬季的运动方式。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，冬季运动方式有滑雪、滑冰、冰球、雪橇、雪上摩托、雪地越野、骑马、射箭等等。"
+      },
+      {
+        "role": "user",
+        "content": "那你觉得最好玩的是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "那要看你的兴趣和喜好了，相信每一个运动都有其独特的乐趣和享受。如果你喜欢危险刺激，那雪地越野或是滑雪可能会更合适；如果你喜欢动静结合、团队协作，那冰球就是个不错的选择。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 602786,
+    "conversation_group": "36d6fc9609c777c001e8f4a4b7e4b85cbb6d65fd676eaa7e98f31a5511b429c1",
+    "turns": 2,
+    "content_runes": 167,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-c33712e39b4748c8d6cf",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "做一个生成任务，给我五个描述一个夏天午后的词汇。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，这是我的五个选项：太阳余晖、蝉鸣声、冰镇饮料、沙滩沐浴和清凉水。"
+      },
+      {
+        "role": "user",
+        "content": "再给我七个美食类的单词。"
+      },
+      {
+        "role": "assistant",
+        "content": "好，以下是我列出的七个美食：煎饼果子、凉面、麻辣烫、烤串、饺子、披萨和冰淇淋。"
+      },
+      {
+        "role": "user",
+        "content": "你能为我搜寻一些生态旅游胜地吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然可以，以下是一些生态旅游胜地的选项：桂林山水、张家界、黄山、茶乡乌镇、稻城亚丁、大理洱海和丽江古城。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 212838,
+    "conversation_group": "c33712e39b4748c8d6cf4f367d08535eeabbecda8c90c5281ac9e95895503240",
+    "turns": 3,
+    "content_runes": 178,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-13965813f8f78e34e9f3",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一首关于夏天的诗歌。"
+      },
+      {
+        "role": "assistant",
+        "content": "茫茫烈日烧燃大地，/ 酷暑难熬似火炉。/ 游子忙碌汗如雨，/ 篱落杨梅正酸酸，/ 夏日炎炎此时节，/ 鸟语花香萦心扉。"
+      },
+      {
+        "role": "user",
+        "content": "再给我想一个新的口号吧！"
+      },
+      {
+        "role": "assistant",
+        "content": "“生命不息，奋斗不止。” 怎么样？"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 197828,
+    "conversation_group": "13965813f8f78e34e9f36ea649480cedf91f592958630e4cd1a9f3a3b6fc16b2",
+    "turns": 2,
+    "content_runes": 100,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-49919ba6deae9d14c920",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请给我生成一个游戏角色名字。"
+      },
+      {
+        "role": "assistant",
+        "content": "当然可以，请问你的游戏角色是男性还是女性呢？是哪个游戏呢？"
+      },
+      {
+        "role": "user",
+        "content": "是女性，游戏是《魔兽世界》。"
+      },
+      {
+        "role": "assistant",
+        "content": "那我为你生成一个女性角色名字： 艾丝缇拉。"
+      },
+      {
+        "role": "user",
+        "content": "好的，很不错，可以再给我想几个吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "当然可以，你可能也会喜欢这个名字： 蕾娜塔丽。"
+      },
+      {
+        "role": "user",
+        "content": "嗯，这个名字也不错。那现在我想请你帮我思考一些生日礼物的主意。"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，关于您要送给谁？男性女性？他/她的兴趣爱好是什么？"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 579123,
+    "conversation_group": "49919ba6deae9d14c920e260dc4effca04bbc712c482812372d893f5b039e68e",
+    "turns": 4,
+    "content_runes": 177,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  },
+  {
+    "id": "belle-01149dafb2134cb26b94",
+    "category": "short-multiturn",
+    "messages": [
+      {
+        "role": "user",
+        "content": "生成一个搞笑笑话吧！"
+      },
+      {
+        "role": "assistant",
+        "content": "好的，为您生成一则笑话：为什么狗会摇尾巴？因为它们没手可以挥手致意啊。"
+      },
+      {
+        "role": "user",
+        "content": "那请给我提供一些读书的建议。"
+      },
+      {
+        "role": "assistant",
+        "content": "如果您想提高阅读能力，可以尝试选择您感兴趣的主题来阅读。另外，阅读时可以尝试注重细节，理解过程及主旨思想，同时使用电子书或应用程序也是一种好的方式来增强交互性和更加有效的学习。"
+      }
+    ],
+    "source": "BelleGroup/multiturn_chat_0.8M",
+    "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+    "source_row_zero_based": 3684,
+    "conversation_group": "01149dafb2134cb26b94905bc3681e4bed1427033c24bc8648d46f8622cffea7",
+    "turns": 2,
+    "content_runes": 147,
+    "followup_signal_count": 1,
+    "review_status": "automatic-candidate-not-human-verified"
+  }
+]

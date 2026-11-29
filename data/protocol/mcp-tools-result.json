@@ -1,0 +1,37 @@
+{
+	"id": 2,
+	"jsonrpc": "2.0",
+	"result": {
+		"resultType": "complete",
+		"tools": [
+			{
+				"description": "Add two numbers",
+				"inputSchema": {
+					"additionalProperties": false,
+					"properties": {
+						"a": {
+							"type": "number"
+						},
+						"b": {
+							"type": "number"
+						}
+					},
+					"required": [
+						"a",
+						"b"
+					],
+					"type": "object"
+				},
+				"name": "Calculator_Add_v1"
+			},
+			{
+				"description": "Echo a JSON object",
+				"inputSchema": {
+					"additionalProperties": true,
+					"type": "object"
+				},
+				"name": "Echo_Text_v2"
+			}
+		]
+	}
+}

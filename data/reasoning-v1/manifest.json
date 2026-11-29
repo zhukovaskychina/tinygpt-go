@@ -1,0 +1,32 @@
+{
+  "files": {
+    "dev.jsonl": {
+      "bytes": 350532,
+      "sha256": "3cad8a7603284a3f37877f528fda8f7235bb63b54b8f90029f703e60e66061ca"
+    },
+    "stage1.jsonl": {
+      "bytes": 821331,
+      "sha256": "11d0e8b972e4fda4cc17e9b56eab38a14e09725179cd40e6e1aaad455d372ab6"
+    },
+    "stage2.jsonl": {
+      "bytes": 1223058,
+      "sha256": "d456d7e98b618d69959df2938bea7fb3c374f0bc51859517a7ed98e7c564611b"
+    },
+    "test.jsonl": {
+      "bytes": 732477,
+      "sha256": "c875d72fa9ecc3847c5c5806b3c946f9108bce5511bb4c3a683a5a04515acff9"
+    },
+    "train.jsonl": {
+      "bytes": 3231057,
+      "sha256": "ea626dfc94544b449b566e6c0f0cb09f647984d782b6cef8db9d5092d402bdb4"
+    },
+    "vocabulary.txt": {
+      "bytes": 1885,
+      "sha256": "a5db1b96a79e037131eb79b5bcbc68968180a5ce929210836cff11f68552d0db"
+    }
+  },
+  "origin": "locally authored synthetic Chinese tasks; no copied public dataset",
+  "seed": 20261127,
+  "split": "SHA256(canonical scene)[0] mod 10: 0..7 train,8 dev,9 test; shared scenes never cross splits",
+  "templates": "train0/1,dev2,test3/4; variation subgroups share characters"
+}

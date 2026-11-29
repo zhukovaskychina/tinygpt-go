@@ -1,0 +1,1389 @@
+FILE: server_cli.go
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"log/slog"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+func serveCommand(args []string) error {
+	flags := flag.NewFlagSet("serve", flag.ContinueOnError)
+	addr := flags.String("addr", "127.0.0.1:8080", "HTTP listen address")
+	path := flags.String("model", defaultChatCheckpoint, "chat checkpoint path")
+	modelID := flags.String("model-id", "tinygpt-rabbit", "public model alias")
+	personaPath := flags.String("persona", "data/persona/rabbit.json", "chat persona JSON")
+	maxConcurrent := flags.Int("concurrency", 1, "maximum concurrent generations (1–64)")
+	requestTimeout := flags.Duration("request-timeout", 2*time.Minute, "maximum request generation time")
+	writeTimeout := flags.Duration("write-timeout", 15*time.Second, "maximum time to write and flush an SSE frame")
+	key := flags.String("api-key", "", "optional local Bearer key (defaults to TINYGPT_API_KEY)")
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return nil
+		}
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New("serve accepts flags only")
+	}
+	if *modelID == "" || strings.TrimSpace(*modelID) != *modelID || strings.ContainsAny(*modelID, "\r\n\t") {
+		return errors.New("serve requires a nonempty model ID without surrounding space or control characters")
+	}
+	if *maxConcurrent < 1 || *maxConcurrent > 64 || *requestTimeout <= 0 || *writeTimeout <= 0 {
+		return errors.New("serve requires concurrency in [1,64] and positive timeouts")
+	}
+	if *key == "" {
+		*key = os.Getenv("TINYGPT_API_KEY")
+	}
+	if strings.TrimSpace(*key) != *key || strings.ContainsAny(*key, "\r\n\t ") {
+		return errors.New("serve Bearer key must contain no whitespace")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	model, err := loadServerModel(*path, *personaPath)
+	if err != nil {
+		return err
+	}
+	if ctx.Err() != nil {
+		return nil
+	}
+	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	app := &chatServer{
+		ctx: ctx, models: map[string]serverModel{*modelID: model}, apiKey: *key,
+		slots: make(chan struct{}, *maxConcurrent), logger: logger,
+		requestTimeout: *requestTimeout, writeTimeout: *writeTimeout,
+	}
+	gin.SetMode(gin.ReleaseMode)
+	listener, err := net.Listen("tcp", *addr)
+	if err != nil {
+		return err
+	}
+	httpServer := &http.Server{
+		Handler: app.router(), ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout: 30 * time.Second, IdleTimeout: time.Minute,
+	}
+	logger.Info("TinyGPT listening", "address", listener.Addr().String(), "model", *modelID, "context", model.model.Config.Context, "concurrency", *maxConcurrent)
+	done := make(chan error, 1)
+	go func() { done <- httpServer.Serve(listener) }()
+	select {
+	case err := <-done:
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
+	case <-ctx.Done():
+		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := httpServer.Shutdown(shutdown); err != nil {
+			_ = httpServer.Close()
+			return fmt.Errorf("graceful shutdown: %w", err)
+		}
+		err := <-done
+		if !errors.Is(err, http.ErrServerClosed) {
+			return err
+		}
+		return nil
+	}
+}
+
+func loadServerModel(path, personaPath string) (serverModel, error) {
+	persona, err := loadPersona(personaPath)
+	if err != nil {
+		return serverModel{}, fmt.Errorf("load chat persona: %w", err)
+	}
+	model, tok, err := LoadCheckpoint(path)
+	if err != nil {
+		return serverModel{}, fmt.Errorf("load chat checkpoint: %w", err)
+	}
+	line, ok := tok.singleRuneID('\n')
+	if !ok {
+		return serverModel{}, errors.New("chat checkpoint requires a newline token for the reply boundary")
+	}
+	if model.Config.Context > serverMaxContext {
+		return serverModel{}, fmt.Errorf("chat checkpoint context exceeds %d tokens", serverMaxContext)
+	}
+	prefix, err := BuildChatPrefix(tok, persona, []Message{{Role: "user", Content: "问"}})
+	if err != nil {
+		return serverModel{}, fmt.Errorf("encode chat template: %w", err)
+	}
+	if len(prefix) >= model.Config.Context {
+		return serverModel{}, errors.New("chat checkpoint context has no room for an answer using this persona")
+	}
+	return serverModel{model: model, tokenizer: tok, persona: persona, stopToken: line, created: time.Now().Unix()}, nil
+}
+FILE: server_types.go
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"slices"
+	"strings"
+)
+
+const (
+	serverMaxBody     = 1 << 20
+	serverMaxMessages = 128
+	serverMaxContext  = 4096
+)
+
+type serverError struct {
+	Message string  `json:"message"`
+	Type    string  `json:"type"`
+	Param   *string `json:"param"`
+	Code    string  `json:"code"`
+}
+
+type serverErrorResponse struct {
+	Error serverError `json:"error"`
+}
+
+type serverProblem struct {
+	status int
+	serverErrorResponse
+}
+
+func apiProblem(status int, code, message, param string) *serverProblem {
+	kind := "invalid_request_error"
+	switch status {
+	case http.StatusUnauthorized:
+		kind = "authentication_error"
+	case http.StatusTooManyRequests:
+		kind = "rate_limit_error"
+	case http.StatusInternalServerError, http.StatusServiceUnavailable:
+		kind = "server_error"
+	}
+	result := &serverProblem{status: status, serverErrorResponse: serverErrorResponse{Error: serverError{
+		Message: message, Type: kind, Code: code,
+	}}}
+	if param != "" {
+		result.Error.Param = &param
+	}
+	return result
+}
+
+func invalidRequest(message, param string) *serverProblem {
+	return apiProblem(http.StatusBadRequest, "invalid_request", message, param)
+}
+
+type serverRequestData struct {
+	Model               string            `json:"model"`
+	Messages            []json.RawMessage `json:"messages"`
+	Stream              bool              `json:"stream"`
+	MaxTokens           *int              `json:"max_tokens"`
+	MaxCompletionTokens *int              `json:"max_completion_tokens"`
+	Temperature         *float64          `json:"temperature"`
+	Seed                *int64            `json:"seed"`
+	Stop                json.RawMessage   `json:"stop"`
+	N                   *int              `json:"n"`
+	StreamOptions       json.RawMessage   `json:"stream_options"`
+}
+
+type serverRequest struct {
+	model        string
+	messages     []Message
+	stream       bool
+	includeUsage bool
+	options      GenerationOptions
+}
+
+// Decode exact field spellings, since encoding/json matches struct fields
+// case-insensitively and silently ignores null for non-pointer scalars.
+func decodeServerObject(data []byte, dst any, location string, fields ...string) *serverProblem {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err != nil || object == nil {
+		return invalidRequest("Expected a JSON object.", location)
+	}
+	for field, value := range object {
+		param := field
+		if location != "" {
+			param = location + "." + field
+		}
+		if !slices.Contains(fields, field) {
+			return apiProblem(http.StatusBadRequest, "unsupported_parameter", "This request parameter is not supported.", param)
+		}
+		if bytes.Equal(value, []byte("null")) {
+			return invalidRequest("Null is not allowed for this parameter.", param)
+		}
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(dst); err != nil {
+		param := location
+		if mismatch, ok := err.(*json.UnmarshalTypeError); ok && mismatch.Field != "" {
+			param = mismatch.Field
+			if location != "" {
+				param = location + "." + param
+			}
+		}
+		return invalidRequest("A request parameter has the wrong JSON type or is out of range.", param)
+	}
+	return nil
+}
+
+func parseServerRequest(data []byte) (serverRequest, *serverProblem) {
+	var request serverRequest
+	if err := validateJSON(data); err != nil {
+		return request, apiProblem(http.StatusBadRequest, "invalid_json", "Send one valid UTF-8 JSON value with unique keys and valid Unicode escapes.", "")
+	}
+	var raw serverRequestData
+	if problem := decodeServerObject(data, &raw, "", "model", "messages", "stream", "max_tokens", "max_completion_tokens", "temperature", "seed", "stop", "n", "stream_options"); problem != nil {
+		return request, problem
+	}
+	if strings.TrimSpace(raw.Model) == "" {
+		return request, invalidRequest("Model is required.", "model")
+	}
+	if len(raw.Messages) == 0 || len(raw.Messages) > serverMaxMessages {
+		return request, invalidRequest(fmt.Sprintf("Messages must contain between 1 and %d entries.", serverMaxMessages), "messages")
+	}
+	request.model, request.stream = raw.Model, raw.Stream
+	request.messages = make([]Message, len(raw.Messages))
+	for i, data := range raw.Messages {
+		location := fmt.Sprintf("messages[%d]", i)
+		message := &request.messages[i]
+		if problem := decodeServerObject(data, message, location, "role", "content"); problem != nil {
+			return request, problem
+		}
+		if message.Role == "" {
+			return request, invalidRequest("A message role is required.", location+".role")
+		}
+		if message.Role != "user" && message.Role != "assistant" {
+			return request, apiProblem(http.StatusBadRequest, "unsupported_message_role", "Only user and assistant message roles are supported.", location+".role")
+		}
+		expected := "user"
+		if i%2 != 0 {
+			expected = "assistant"
+		}
+		if message.Role != expected {
+			return request, invalidRequest("Messages must alternate between user and assistant, beginning with user.", location+".role")
+		}
+		if strings.TrimSpace(message.Content) == "" {
+			return request, invalidRequest("Message content must be a nonempty text string.", location+".content")
+		}
+	}
+	if len(request.messages)%2 == 0 {
+		return request, invalidRequest("The final message must be from the user.", "messages")
+	}
+	if raw.N != nil && *raw.N != 1 {
+		return request, invalidRequest("Only n=1 is supported.", "n")
+	}
+	if raw.MaxTokens != nil && raw.MaxCompletionTokens != nil {
+		return request, invalidRequest("Supply max_completion_tokens or max_tokens, with a single token limit.", "max_completion_tokens")
+	}
+	options := GenerationOptions{MaxTokens: 128, Temperature: 0.2, Seed: 42}
+	tokenField := "max_completion_tokens"
+	if raw.MaxCompletionTokens != nil {
+		options.MaxTokens = *raw.MaxCompletionTokens
+	}
+	if raw.MaxTokens != nil {
+		options.MaxTokens = *raw.MaxTokens
+		tokenField = "max_tokens"
+	}
+	if options.MaxTokens < 1 || options.MaxTokens > serverMaxContext {
+		return request, invalidRequest(fmt.Sprintf("The token limit must be between 1 and %d.", serverMaxContext), tokenField)
+	}
+	if raw.Temperature != nil {
+		options.Temperature = *raw.Temperature
+	}
+	if options.Temperature < 0 || options.Temperature > 2 {
+		return request, invalidRequest("Temperature must be between 0 and 2.", "temperature")
+	}
+	if raw.Seed != nil {
+		options.Seed = *raw.Seed
+	}
+	if len(raw.Stop) > 0 {
+		var single string
+		if err := json.Unmarshal(raw.Stop, &single); err == nil {
+			options.Stop = []string{single}
+		} else if err := json.Unmarshal(raw.Stop, &options.Stop); err != nil {
+			return request, invalidRequest("Stop must be a string or an array of strings.", "stop")
+		}
+		if len(options.Stop) > 4 || slices.Contains(options.Stop, "") {
+			return request, invalidRequest("Stop allows up to four nonempty strings.", "stop")
+		}
+	}
+	if len(raw.StreamOptions) > 0 {
+		if !request.stream {
+			return request, invalidRequest("Stream options require stream=true.", "stream_options")
+		}
+		var streamOptions struct {
+			IncludeUsage bool `json:"include_usage"`
+		}
+		if problem := decodeServerObject(raw.StreamOptions, &streamOptions, "stream_options", "include_usage"); problem != nil {
+			return request, problem
+		}
+		request.includeUsage = streamOptions.IncludeUsage
+	}
+	request.options = options
+	return request, nil
+}
+
+type serverResponseMeta struct {
+	ID      string `json:"id"`
+	Object  string `json:"object"`
+	Created int64  `json:"created"`
+	Model   string `json:"model"`
+}
+
+type serverUsage struct {
+	PromptTokens     int `json:"prompt_tokens"`
+	CompletionTokens int `json:"completion_tokens"`
+	TotalTokens      int `json:"total_tokens"`
+}
+
+func usageFromGeneration(result GenerationResult) serverUsage {
+	return serverUsage{result.PromptTokens, result.CompletionTokens, result.PromptTokens + result.CompletionTokens}
+}
+
+type serverCompletion struct {
+	serverResponseMeta
+	Choices []serverCompletionChoice `json:"choices"`
+	Usage   serverUsage              `json:"usage"`
+}
+
+type serverCompletionChoice struct {
+	Index        int     `json:"index"`
+	Message      Message `json:"message"`
+	FinishReason string  `json:"finish_reason"`
+}
+
+type serverStreamEvent struct {
+	serverResponseMeta
+	Choices []serverStreamChoice `json:"choices"`
+	Usage   *json.RawMessage     `json:"usage,omitempty"`
+}
+
+type serverStreamChoice struct {
+	Index        int         `json:"index"`
+	Delta        serverDelta `json:"delta"`
+	FinishReason *string     `json:"finish_reason"`
+}
+
+type serverDelta struct {
+	Role    string  `json:"role,omitempty"`
+	Content *string `json:"content,omitempty"`
+}
+FILE: server_http.go
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	_ "embed"
+	"errors"
+	"io"
+	"log/slog"
+	"net/http"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+//go:embed web/index.html
+var serverIndex []byte
+
+//go:embed web/styles.css
+var serverStyles []byte
+
+//go:embed web/app.js
+var serverScript []byte
+
+type serverGenerate func(context.Context, *GPT, *Tokenizer, []int, GenerationOptions, func(string) error) (GenerationResult, error)
+
+type serverModel struct {
+	model     *GPT
+	tokenizer *Tokenizer
+	persona   Persona
+	stopToken int
+	created   int64
+}
+
+type chatServer struct {
+	ctx            context.Context
+	models         map[string]serverModel
+	apiKey         string
+	slots          chan struct{}
+	requestTimeout time.Duration
+	writeTimeout   time.Duration
+	generate       serverGenerate
+	logger         *slog.Logger
+}
+
+func (s *chatServer) router() *gin.Engine {
+	router := gin.New()
+	router.RedirectTrailingSlash = false
+	router.Use(gin.CustomRecoveryWithWriter(io.Discard, func(c *gin.Context, _ any) {
+		problem := apiProblem(http.StatusInternalServerError, "internal_error", "An internal server error occurred.", "")
+		s.logger.Error("http handler panic", "request_id", c.Writer.Header().Get("X-Request-ID"), "error_code", problem.Error.Code)
+		if !c.Writer.Written() {
+			writeServerProblem(c, problem)
+		} else if strings.HasPrefix(c.Writer.Header().Get("Content-Type"), "text/event-stream") && c.Request.Context().Err() == nil {
+			stream := newServerSSE(c, serverResponseMeta{}, false, s.writeTimeout)
+			_ = stream.json(problem.serverErrorResponse)
+		}
+		c.Abort()
+	}))
+	router.GET("/", serveEmbedded("text/html; charset=utf-8", serverIndex))
+	router.GET("/styles.css", serveEmbedded("text/css; charset=utf-8", serverStyles))
+	router.GET("/app.js", serveEmbedded("text/javascript; charset=utf-8", serverScript))
+	router.GET("/healthz", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
+	router.GET("/readyz", func(c *gin.Context) {
+		if !s.ready() {
+			writeServerProblem(c, unavailableProblem())
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	})
+	v1 := router.Group("/v1", s.authorize)
+	v1.GET("/models", s.listModels)
+	v1.POST("/chat/completions", s.complete)
+	router.NoRoute(func(c *gin.Context) {
+		if c.Request.URL.Path == "/v1" || strings.HasPrefix(c.Request.URL.Path, "/v1/") {
+			writeServerProblem(c, apiProblem(http.StatusNotFound, "route_not_found", "This API route does not exist.", ""))
+			return
+		}
+		c.String(http.StatusNotFound, "404 page not found")
+	})
+	return router
+}
+
+func serveEmbedded(contentType string, data []byte) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.Header("Cache-Control", "no-cache")
+		c.Header("X-Content-Type-Options", "nosniff")
+		c.Data(http.StatusOK, contentType, data)
+	}
+}
+
+func (s *chatServer) ready() bool {
+	return s.ctx.Err() == nil && len(s.models) > 0
+}
+
+func unavailableProblem() *serverProblem {
+	return apiProblem(http.StatusServiceUnavailable, "server_unavailable", "The model service is unavailable.", "")
+}
+
+func writeServerProblem(c *gin.Context, problem *serverProblem) {
+	c.AbortWithStatusJSON(problem.status, problem.serverErrorResponse)
+}
+
+func (s *chatServer) authorize(c *gin.Context) {
+	if s.apiKey == "" {
+		return
+	}
+	scheme, supplied, ok := strings.Cut(c.GetHeader("Authorization"), " ")
+	expectedHash, suppliedHash := sha256.Sum256([]byte(s.apiKey)), sha256.Sum256([]byte(supplied))
+	if !ok || !strings.EqualFold(scheme, "Bearer") || subtle.ConstantTimeCompare(expectedHash[:], suppliedHash[:]) != 1 {
+		c.Header("WWW-Authenticate", "Bearer")
+		writeServerProblem(c, apiProblem(http.StatusUnauthorized, "invalid_api_key", "A valid local Bearer key is required.", ""))
+	}
+}
+
+func (s *chatServer) listModels(c *gin.Context) {
+	if !s.ready() {
+		writeServerProblem(c, unavailableProblem())
+		return
+	}
+	ids := make([]string, 0, len(s.models))
+	for id := range s.models {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	models := make([]gin.H, 0, len(ids))
+	for _, id := range ids {
+		models = append(models, gin.H{"id": id, "object": "model", "created": s.models[id].created, "owned_by": "local"})
+	}
+	c.JSON(http.StatusOK, gin.H{"object": "list", "data": models})
+}
+
+func (s *chatServer) complete(c *gin.Context) {
+	start := time.Now()
+	meta := serverResponseMeta{ID: "chatcmpl-" + rand.Text(), Object: "chat.completion", Created: start.Unix()}
+	c.Header("X-Request-ID", meta.ID)
+	c.Header("Cache-Control", "no-store")
+	ctx, cancel := context.WithTimeout(c.Request.Context(), s.requestTimeout)
+	defer cancel()
+	unregister := context.AfterFunc(s.ctx, cancel)
+	defer unregister()
+
+	var result GenerationResult
+	var firstContent time.Time
+	errorCode := ""
+	defer func() {
+		firstLatency := int64(-1)
+		if !firstContent.IsZero() {
+			firstLatency = firstContent.Sub(start).Milliseconds()
+		}
+		s.logger.Info("chat completion", "request_id", meta.ID, "model", meta.Model,
+			"first_content_ms", firstLatency, "prompt_tokens", result.PromptTokens,
+			"completion_tokens", result.CompletionTokens, "duration_ms", time.Since(start).Milliseconds(),
+			"finish_reason", result.FinishReason, "error_code", errorCode)
+	}()
+	fail := func(problem *serverProblem) {
+		errorCode = problem.Error.Code
+		if c.Request.Context().Err() == nil {
+			writeServerProblem(c, problem)
+		}
+	}
+	if !s.ready() {
+		fail(unavailableProblem())
+		return
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, serverMaxBody)
+	body, err := io.ReadAll(c.Request.Body)
+	if err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			fail(apiProblem(http.StatusBadRequest, "request_too_large", "The request body must be at most 1 MiB.", ""))
+		} else {
+			fail(invalidRequest("The request body could not be read.", ""))
+		}
+		return
+	}
+	request, problem := parseServerRequest(body)
+	if problem != nil {
+		fail(problem)
+		return
+	}
+	model, ok := s.models[request.model]
+	if !ok {
+		fail(apiProblem(http.StatusNotFound, "model_not_found", "The requested model is not loaded.", "model"))
+		return
+	}
+	meta.Model = request.model
+	prefix, err := BuildChatPrefix(model.tokenizer, model.persona, request.messages)
+	if err != nil {
+		fail(apiProblem(http.StatusBadRequest, "unsupported_input", "The model tokenizer cannot encode the supplied messages.", "messages"))
+		return
+	}
+	result.PromptTokens = len(prefix)
+	if len(prefix) > model.model.Config.Context-request.options.MaxTokens {
+		fail(apiProblem(http.StatusBadRequest, "context_length_exceeded", "The message history and requested output exceed this model's context.", "messages"))
+		return
+	}
+	if err := ctx.Err(); err != nil {
+		fail(s.generationProblem(err))
+		return
+	}
+	select {
+	case s.slots <- struct{}{}:
+		defer func() { <-s.slots }()
+	default:
+		fail(apiProblem(http.StatusTooManyRequests, "server_busy", "The model is busy. Retry after the active generation finishes.", ""))
+		return
+	}
+	if err := ctx.Err(); err != nil {
+		fail(s.generationProblem(err))
+		return
+	}
+	request.options.StopTokenID = model.stopToken
+
+	var stream *serverSSE
+	if request.stream {
+		stream = newServerSSE(c, meta, request.includeUsage, s.writeTimeout)
+		if err := stream.start(); err != nil {
+			errorCode = "stream_write_failed"
+			cancel()
+			if !c.Writer.Written() {
+				fail(apiProblem(http.StatusInternalServerError, errorCode, "Could not start the response stream.", ""))
+			}
+			return
+		}
+	}
+	var text strings.Builder
+	writeFailed := false
+	emit := func(delta string) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if stream != nil {
+			if err := stream.content(delta); err != nil {
+				writeFailed = true
+				cancel()
+				return err
+			}
+		} else {
+			text.WriteString(delta)
+		}
+		if firstContent.IsZero() && delta != "" {
+			firstContent = time.Now()
+		}
+		return nil
+	}
+	generate := s.generate
+	if generate == nil {
+		generate = GenerateStream
+	}
+	result, err = generate(ctx, model.model, model.tokenizer, prefix, request.options, emit)
+	if err == nil {
+		err = ctx.Err()
+	}
+	if err == nil && result.FinishReason != "stop" && result.FinishReason != "length" {
+		err = errors.New("invalid generation finish reason")
+	}
+	if writeFailed {
+		errorCode = "stream_write_failed"
+		return
+	}
+	if c.Request.Context().Err() != nil {
+		errorCode = "client_disconnected"
+		return
+	}
+	if err != nil {
+		problem := s.generationProblem(err)
+		if stream == nil {
+			fail(problem)
+		} else {
+			errorCode = problem.Error.Code
+			if err := stream.json(problem.serverErrorResponse); err != nil {
+				errorCode = "stream_write_failed"
+			}
+		}
+		return
+	}
+	if stream != nil {
+		if err := stream.finish(result); err != nil {
+			errorCode = "stream_write_failed"
+			cancel()
+		}
+		return
+	}
+	c.JSON(http.StatusOK, serverCompletion{
+		serverResponseMeta: meta,
+		Choices: []serverCompletionChoice{{
+			Index: 0, Message: Message{Role: "assistant", Content: text.String()}, FinishReason: result.FinishReason,
+		}},
+		Usage: usageFromGeneration(result),
+	})
+}
+
+func (s *chatServer) generationProblem(err error) *serverProblem {
+	if s.ctx.Err() != nil {
+		return unavailableProblem()
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return apiProblem(http.StatusServiceUnavailable, "generation_timeout", "The request exceeded the generation time limit.", "")
+	}
+	return apiProblem(http.StatusInternalServerError, "generation_failed", "The local model could not complete generation.", "")
+}
+FILE: server_sse.go
+package main
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+type serverSSE struct {
+	writer       gin.ResponseWriter
+	controller   *http.ResponseController
+	writeTimeout time.Duration
+	meta         serverResponseMeta
+	includeUsage bool
+}
+
+func newServerSSE(c *gin.Context, meta serverResponseMeta, includeUsage bool, writeTimeout time.Duration) *serverSSE {
+	writer := http.ResponseWriter(c.Writer)
+	// Gin's Flush has no error return. Its writer still owns status and body
+	// accounting, while the unwrapped writer provides error-aware flushing.
+	if wrapper, ok := writer.(interface{ Unwrap() http.ResponseWriter }); ok {
+		writer = wrapper.Unwrap()
+	}
+	c.Header("Content-Type", "text/event-stream; charset=utf-8")
+	c.Header("Cache-Control", "no-cache")
+	c.Header("X-Accel-Buffering", "no")
+	meta.Object = "chat.completion.chunk"
+	return &serverSSE{c.Writer, http.NewResponseController(writer), writeTimeout, meta, includeUsage}
+}
+
+func (s *serverSSE) write(data string) error {
+	if err := s.controller.SetWriteDeadline(time.Now().Add(s.writeTimeout)); err != nil {
+		return err
+	}
+	frame := "data: " + data + "\n\n"
+	n, err := s.writer.WriteString(frame)
+	if err != nil {
+		return err
+	}
+	if n != len(frame) {
+		return io.ErrShortWrite
+	}
+	if err := s.controller.Flush(); err != nil {
+		return err
+	}
+	// The deadline bounds blocked writes. Time spent in model inference between
+	// frames is instead bounded by the request generation context.
+	return s.controller.SetWriteDeadline(time.Time{})
+}
+
+func (s *serverSSE) json(payload any) error {
+	data, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	return s.write(string(data))
+}
+
+func (s *serverSSE) choice(delta serverDelta, finish *string) error {
+	event := serverStreamEvent{
+		serverResponseMeta: s.meta,
+		Choices:            []serverStreamChoice{{Index: 0, Delta: delta, FinishReason: finish}},
+	}
+	if s.includeUsage {
+		null := json.RawMessage("null")
+		event.Usage = &null
+	}
+	return s.json(event)
+}
+
+func (s *serverSSE) start() error {
+	empty := ""
+	return s.choice(serverDelta{Role: "assistant", Content: &empty}, nil)
+}
+
+func (s *serverSSE) content(delta string) error {
+	return s.choice(serverDelta{Content: &delta}, nil)
+}
+
+func (s *serverSSE) finish(result GenerationResult) error {
+	if err := s.choice(serverDelta{}, &result.FinishReason); err != nil {
+		return err
+	}
+	if s.includeUsage {
+		b, err := json.Marshal(usageFromGeneration(result))
+		if err != nil {
+			return err
+		}
+		usage := json.RawMessage(b)
+		event := serverStreamEvent{s.meta, []serverStreamChoice{}, &usage}
+		if err := s.json(event); err != nil {
+			return err
+		}
+	}
+	return s.write("[DONE]")
+}
+FILE: server_http_test.go
+package main
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log/slog"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+	"unicode/utf8"
+
+	"github.com/gin-gonic/gin"
+)
+
+const validChatBody = `{"model":"test-rabbit","messages":[{"role":"user","content":"你好"}]}`
+
+func init() {
+	gin.SetMode(gin.TestMode)
+}
+
+func newTestChatServer(t *testing.T, ctx context.Context, generate serverGenerate) *chatServer {
+	t.Helper()
+	persona := Persona{Name: "兔", City: "沪", Grade: "三", Father: "兔爸"}
+	tok := NewTokenizer(persona.Prefix() + "问：答：你好朋友�")
+	model, err := NewGPT(Config{VocabSize: tok.Size(), Context: 4096, Dim: 4, Heads: 1, Layers: 1}, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	line, _ := tok.singleRuneID('\n')
+	return &chatServer{
+		ctx: ctx, generate: generate, logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+		models: map[string]serverModel{"test-rabbit": {model: model, tokenizer: tok, persona: persona, stopToken: line}},
+		slots:  make(chan struct{}, 1), requestTimeout: 3 * time.Second, writeTimeout: time.Second,
+	}
+}
+
+func recordChat(s *chatServer, body string) *httptest.ResponseRecorder {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	s.router().ServeHTTP(rec, req)
+	return rec
+}
+
+func addChatFields(fields string) string {
+	return strings.TrimSuffix(validChatBody, "}") + "," + fields + "}"
+}
+
+func requireServerError(t *testing.T, rec *httptest.ResponseRecorder, status int, code string) {
+	t.Helper()
+	var response serverErrorResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &response); err != nil {
+		t.Fatalf("error response %q: %v", rec.Body.String(), err)
+	}
+	if rec.Code != status || response.Error.Code != code || response.Error.Message == "" {
+		t.Fatalf("HTTP %d, got %s; want HTTP %d with code %q", rec.Code, rec.Body, status, code)
+	}
+}
+
+func TestServerStrictRequests(t *testing.T) {
+	s := newTestChatServer(t, t.Context(), nil)
+	for _, test := range []struct {
+		name, body, code string
+		status           int
+	}{
+		{"unknown model", strings.Replace(validChatBody, "test-rabbit", "out/private.json", 1), "model_not_found", 404},
+		{"missing model", `{"messages":[{"role":"user","content":"你好"}]}`, "invalid_request", 400},
+		{"trailing value", validChatBody + "{}", "invalid_json", 400},
+		{"duplicate field", addChatFields(`"model":"test-rabbit"`), "invalid_json", 400},
+		{"escaped duplicate", addChatFields(`"mo\u0064el":"test-rabbit"`), "invalid_json", 400},
+		{"unpaired surrogate", strings.Replace(validChatBody, "你好", `\ud800`, 1), "invalid_json", 400},
+		{"invalid utf8", strings.Replace(validChatBody, "你好", "\xff", 1), "invalid_json", 400},
+		{"null body", "null", "invalid_request", 400},
+		{"array body", "[]", "invalid_request", 400},
+		{"unknown tool field", addChatFields(`"tools":[]`), "unsupported_parameter", 400},
+		{"case alias", addChatFields(`"Stream":true`), "unsupported_parameter", 400},
+		{"nullable stream", addChatFields(`"stream":null`), "invalid_request", 400},
+		{"wrong type", addChatFields(`"stream":"true"`), "invalid_request", 400},
+		{"both token options", addChatFields(`"max_tokens":1,"max_completion_tokens":1`), "invalid_request", 400},
+		{"negative token budget", addChatFields(`"max_tokens":-1`), "invalid_request", 400},
+		{"minimum token budget", addChatFields(`"max_tokens":0`), "invalid_request", 400},
+		{"oversize token budget", addChatFields(`"max_tokens":4097`), "invalid_request", 400},
+		{"fractional seed", addChatFields(`"seed":1.5`), "invalid_request", 400},
+		{"overflowing seed", addChatFields(`"seed":9223372036854775808`), "invalid_request", 400},
+		{"temperature range", addChatFields(`"temperature":2.01`), "invalid_request", 400},
+		{"negative temperature", addChatFields(`"temperature":-0.01`), "invalid_request", 400},
+		{"multiple choices", addChatFields(`"n":2`), "invalid_request", 400},
+		{"empty stop", addChatFields(`"stop":""`), "invalid_request", 400},
+		{"null array item", addChatFields(`"stop":["x",null]`), "invalid_request", 400},
+		{"too many stops", addChatFields(`"stop":["a","b","c","d","e"]`), "invalid_request", 400},
+		{"stream options with no stream", addChatFields(`"stream_options":{"include_usage":false}`), "invalid_request", 400},
+		{"unknown stream option", addChatFields(`"stream":true,"stream_options":{"include_usage":true,"foo":1}`), "unsupported_parameter", 400},
+		{"null usage", addChatFields(`"stream":true,"stream_options":{"include_usage":null}`), "invalid_request", 400},
+		{"system role", strings.Replace(validChatBody, "user", "system", 1), "unsupported_message_role", 400},
+		{"tool role", strings.Replace(validChatBody, "user", "tool", 1), "unsupported_message_role", 400},
+		{"assistant first", strings.Replace(validChatBody, "user", "assistant", 1), "invalid_request", 400},
+		{"assistant last", strings.Replace(validChatBody, "}]}", `},{"role":"assistant","content":"回复"}]}`, 1), "invalid_request", 400},
+		{"consecutive users", strings.Replace(validChatBody, "}]}", `},{"role":"user","content":"继续"},{"role":"user","content":"继续"}]}`, 1), "invalid_request", 400},
+		{"message field", strings.Replace(validChatBody, `"role"`, `"name":"x","role"`, 1), "unsupported_parameter", 400},
+		{"array content", strings.Replace(validChatBody, `"你好"`, `[{"type":"text","text":"你好"}]`, 1), "invalid_request", 400},
+		{"null content", strings.Replace(validChatBody, `"你好"`, "null", 1), "invalid_request", 400},
+		{"message count", `{"model":"test-rabbit","messages":[` + strings.Repeat(`{"role":"user","content":"你好"},`, serverMaxMessages) + `{"role":"user","content":"你好"}]}`, "invalid_request", 400},
+		{"body too large", strings.Repeat(" ", (1<<20)+1), "request_too_large", 400},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			requireServerError(t, recordChat(s, test.body), test.status, test.code)
+		})
+	}
+}
+
+func postServerRequest(t *testing.T, srv *httptest.Server, body string) (*http.Response, string) {
+	t.Helper()
+	client := *srv.Client()
+	client.Timeout = 10 * time.Second
+	response, err := client.Post(srv.URL+"/v1/chat/completions", "application/json", strings.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	data, err := io.ReadAll(response.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !utf8.Valid(data) {
+		t.Fatal("unexpected invalid UTF-8 response")
+	}
+	return response, string(data)
+}
+
+func sseData(t *testing.T, response string) []string {
+	t.Helper()
+	if !strings.HasSuffix(response, "\n\n") {
+		t.Fatalf("expected a complete SSE data frame, got %q", response)
+	}
+	frames := strings.Split(strings.TrimSuffix(response, "\n\n"), "\n\n")
+	for i, frame := range frames {
+		if !strings.HasPrefix(frame, "data: ") {
+			t.Fatalf("expected SSE data frame, got %q", frame)
+		}
+		frames[i] = strings.TrimPrefix(frame, "data: ")
+	}
+	return frames
+}
+
+func TestServerStreamErrorOmitsNormalFinish(t *testing.T) {
+	s := newTestChatServer(t, t.Context(), func(_ context.Context, _ *GPT, _ *Tokenizer, prefix []int, _ GenerationOptions, emit func(string) error) (GenerationResult, error) {
+		if err := emit("半句"); err != nil {
+			return GenerationResult{}, err
+		}
+		return GenerationResult{PromptTokens: len(prefix), CompletionTokens: 1}, errors.New("private failure detail")
+	})
+	requireServerError(t, recordChat(s, validChatBody), 500, "generation_failed")
+	srv := httptest.NewServer(s.router())
+	defer srv.Close()
+	response, text := postServerRequest(t, srv, addChatFields(`"stream":true`))
+	frames := sseData(t, text)
+	if response.StatusCode != 200 || len(frames) != 3 || !strings.Contains(frames[1], "半句") {
+		t.Fatalf("HTTP %d stream %q", response.StatusCode, text)
+	}
+	var envelope serverErrorResponse
+	if err := json.Unmarshal([]byte(frames[2]), &envelope); err != nil || envelope.Error.Code != "generation_failed" || strings.Contains(text, "private failure detail") {
+		t.Fatalf("expected only the public stream error, got %q (%v)", text, err)
+	}
+	for _, frame := range frames[:2] {
+		if !strings.Contains(frame, `"finish_reason":null`) || strings.Contains(frame, `"usage":`) {
+			t.Fatalf("unexpected early finish/usage fields in %q", frame)
+		}
+	}
+}
+
+func TestServerRealCheckpointParityUsageAndStop(t *testing.T) {
+	s := newTestChatServer(t, t.Context(), nil)
+	actual, err := loadServerModel(defaultChatCheckpoint, "data/persona/rabbit.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.models = map[string]serverModel{"tinygpt-rabbit": actual}
+	s.requestTimeout = 10 * time.Second
+	srv := httptest.NewServer(s.router())
+	defer srv.Close()
+
+	body := `{"model":"tinygpt-rabbit","messages":[{"role":"user","content":"你是谁？"}],"temperature":0,"seed":123,"max_completion_tokens":64}`
+	normal, data := postServerRequest(t, srv, body)
+	var completion serverCompletion
+	if err := json.Unmarshal([]byte(data), &completion); err != nil || normal.StatusCode != 200 || len(completion.Choices) != 1 {
+		t.Fatalf("real completion HTTP %d: %s (%v)", normal.StatusCode, data, err)
+	}
+	want := completion.Choices[0]
+	if want.Message.Role != "assistant" || len([]rune(want.Message.Content)) < 3 || want.FinishReason != "stop" ||
+		completion.Object != "chat.completion" || completion.Model != "tinygpt-rabbit" || completion.Usage.CompletionTokens < 3 {
+		t.Fatalf("unexpected model response %+v", completion)
+	}
+	streamed, wire := postServerRequest(t, srv, strings.TrimSuffix(body, "}")+`,"stream":true,"stream_options":{"include_usage":true}}`)
+	frames := sseData(t, wire)
+	if streamed.StatusCode != 200 || len(frames) < 5 || frames[len(frames)-1] != "[DONE]" {
+		t.Fatalf("unexpected SSE (%d) %q", streamed.StatusCode, wire)
+	}
+	var text strings.Builder
+	var meta serverResponseMeta
+	for i, data := range frames[:len(frames)-1] {
+		var chunk serverStreamEvent
+		if err := json.Unmarshal([]byte(data), &chunk); err != nil {
+			t.Fatalf("chunk %q: %v", data, err)
+		}
+		if i == 0 {
+			meta = chunk.serverResponseMeta
+			if meta.ID == completion.ID || meta.ID != streamed.Header.Get("X-Request-ID") || meta.Model != completion.Model ||
+				meta.Object != "chat.completion.chunk" || meta.Created == 0 {
+				t.Fatalf("unexpected stream metadata %+v", meta)
+			}
+		}
+		if chunk.serverResponseMeta != meta {
+			t.Fatalf("metadata changed at chunk %d", i)
+		}
+		if i == len(frames)-2 {
+			var usage serverUsage
+			if chunk.Choices == nil || len(chunk.Choices) != 0 || chunk.Usage == nil ||
+				json.Unmarshal(*chunk.Usage, &usage) != nil || usage != completion.Usage ||
+				usage.PromptTokens+usage.CompletionTokens != usage.TotalTokens {
+				t.Fatalf("invalid or mismatched usage frame %q", data)
+			}
+			continue
+		}
+		if len(chunk.Choices) != 1 || !strings.Contains(data, `"usage":null`) {
+			t.Fatalf("invalid choice frame %q", data)
+		}
+		choice := chunk.Choices[0]
+		switch i {
+		case 0:
+			if choice.Delta.Role != "assistant" || choice.Delta.Content == nil || *choice.Delta.Content != "" || choice.FinishReason != nil {
+				t.Fatalf("unexpected initial frame %q", data)
+			}
+		case len(frames) - 3:
+			if choice.Delta != (serverDelta{}) || choice.FinishReason == nil || *choice.FinishReason != want.FinishReason {
+				t.Fatalf("unexpected finish frame %q", data)
+			}
+		default:
+			if choice.Delta.Role != "" || choice.Delta.Content == nil || choice.FinishReason != nil {
+				t.Fatalf("unexpected text frame %q", data)
+			}
+			text.WriteString(*choice.Delta.Content)
+		}
+	}
+	if text.String() != want.Message.Content {
+		t.Fatalf("stream %q differs from JSON %q", text.String(), want.Message.Content)
+	}
+
+	// Stop at the first two real model characters, crossing token boundaries.
+	stop, err := json.Marshal(string([]rune(text.String())[:2]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, stopped := postServerRequest(t, srv, strings.TrimSuffix(body, "}")+`,"stream":true,"stop":`+string(stop)+"}")
+	stopFrames := sseData(t, stopped)
+	if len(stopFrames) != 3 || !strings.Contains(stopFrames[1], `"finish_reason":"stop"`) || stopFrames[2] != "[DONE]" {
+		t.Fatalf("stop content leaked or wrong finish: %q", stopped)
+	}
+	_, limited := postServerRequest(t, srv, strings.Replace(body, `"max_completion_tokens":64`, `"max_completion_tokens":1`, 1))
+	var one serverCompletion
+	if err := json.Unmarshal([]byte(limited), &one); err != nil || len(one.Choices) != 1 ||
+		one.Choices[0].FinishReason != "length" || one.Usage.CompletionTokens != 1 {
+		t.Fatalf("length limit response %q (%v)", limited, err)
+	}
+	t.Logf("real checkpoint returned %q with %+v, matched stream and stopped before the caller's stop sequence", text.String(), completion.Usage)
+}
+
+func TestServerConcurrentGenerationIsolation(t *testing.T) {
+	var concurrent atomic.Bool
+	started := make(chan struct{}, 2)
+	release := make(chan struct{})
+	s := newTestChatServer(t, t.Context(), func(ctx context.Context, model *GPT, tok *Tokenizer, prefix []int, options GenerationOptions, emit func(string) error) (GenerationResult, error) {
+		if concurrent.Load() {
+			started <- struct{}{}
+			select {
+			case <-release:
+			case <-ctx.Done():
+				return GenerationResult{}, ctx.Err()
+			}
+		}
+		return GenerateStream(ctx, model, tok, prefix, options, emit)
+	})
+	actual, err := loadServerModel(defaultChatCheckpoint, "data/persona/rabbit.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.models = map[string]serverModel{"tinygpt-rabbit": actual}
+	s.requestTimeout = 10 * time.Second
+	s.slots = make(chan struct{}, 2)
+	srv := httptest.NewServer(s.router())
+	defer srv.Close()
+	defer func() {
+		select {
+		case <-release:
+		default:
+			close(release)
+		}
+	}()
+
+	bodies := []string{
+		`{"model":"tinygpt-rabbit","messages":[{"role":"user","content":"你是谁？"}],"temperature":0.7,"seed":17,"max_tokens":64}`,
+		`{"model":"tinygpt-rabbit","messages":[{"role":"user","content":"你好 🙂\n第二行 A1"},{"role":"assistant","content":"你好！"},{"role":"user","content":"你爸爸叫什么？"}],"temperature":0.7,"seed":29,"max_tokens":64}`,
+	}
+	type observedCompletion struct {
+		Choice serverCompletionChoice
+		Usage  serverUsage
+		err    error
+	}
+	client := *srv.Client()
+	client.Timeout = 12 * time.Second
+	complete := func(body string) observedCompletion {
+		response, err := client.Post(srv.URL+"/v1/chat/completions", "application/json", strings.NewReader(body))
+		if err != nil {
+			return observedCompletion{err: err}
+		}
+		defer response.Body.Close()
+		var completion serverCompletion
+		if err := json.NewDecoder(response.Body).Decode(&completion); err != nil {
+			return observedCompletion{err: err}
+		}
+		if response.StatusCode != 200 || len(completion.Choices) != 1 {
+			return observedCompletion{err: fmt.Errorf("bad completion HTTP %d: %+v", response.StatusCode, completion)}
+		}
+		return observedCompletion{Choice: completion.Choices[0], Usage: completion.Usage}
+	}
+	baselines := make([]observedCompletion, len(bodies))
+	for i, body := range bodies {
+		baselines[i] = complete(body)
+		if baselines[i].err != nil {
+			t.Fatal(baselines[i].err)
+		}
+	}
+	if baselines[0].Choice.Message.Content == baselines[1].Choice.Message.Content || baselines[0].Usage.PromptTokens == baselines[1].Usage.PromptTokens {
+		t.Fatalf("test inputs must distinguish response and prompt lengths, got %+v", baselines)
+	}
+	concurrent.Store(true)
+	answers := make([]chan observedCompletion, len(bodies))
+	for i, body := range bodies {
+		answers[i] = make(chan observedCompletion, 1)
+		go func() { answers[i] <- complete(body) }()
+	}
+	for range bodies {
+		select {
+		case <-started:
+		case <-time.After(2 * time.Second):
+			t.Fatal("two real model requests did not enter generation together")
+		}
+	}
+	close(release)
+	for i, answer := range answers {
+		got := <-answer
+		if got.err != nil || got != baselines[i] {
+			t.Fatalf("request %d changed during concurrent generation: sequential=%+v concurrent=%+v", i, baselines[i], got)
+		}
+	}
+}
+
+func TestServerShutdownAndRequestDeadlineInterruptGeneration(t *testing.T) {
+	for _, test := range []struct {
+		name     string
+		timeout  time.Duration
+		shutdown bool
+		wantCode string
+	}{
+		{"shutdown", 3 * time.Second, true, "server_unavailable"},
+		{"deadline", 100 * time.Millisecond, false, "generation_timeout"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			entered := make(chan struct{})
+			s := newTestChatServer(t, ctx, func(ctx context.Context, _ *GPT, _ *Tokenizer, prefix []int, _ GenerationOptions, _ func(string) error) (GenerationResult, error) {
+				close(entered)
+				<-ctx.Done()
+				return GenerationResult{PromptTokens: len(prefix)}, ctx.Err()
+			})
+			s.requestTimeout = test.timeout
+			srv := httptest.NewServer(s.router())
+			defer srv.Close()
+			if test.shutdown {
+				go func() {
+					select {
+					case <-entered:
+						cancel()
+					case <-ctx.Done():
+					}
+				}()
+			}
+			resp, wire := postServerRequest(t, srv, addChatFields(`"stream":true`))
+			frames := sseData(t, wire)
+			if resp.StatusCode != 200 || len(frames) != 2 || !strings.Contains(frames[1], `"code":"`+test.wantCode+`"`) {
+				t.Fatalf("expected the interrupted stream's error, got HTTP %d %q", resp.StatusCode, wire)
+			}
+		})
+	}
+}
+
+func TestServerWriteDeadlineReleasesUnreadStream(t *testing.T) {
+	writeResult := make(chan error, 1)
+	s := newTestChatServer(t, t.Context(), func(_ context.Context, _ *GPT, _ *Tokenizer, _ []int, _ GenerationOptions, emit func(string) error) (GenerationResult, error) {
+		err := emit(strings.Repeat("x", 4<<20))
+		writeResult <- err
+		return GenerationResult{}, err
+	})
+	s.writeTimeout = 150 * time.Millisecond
+	srv := httptest.NewServer(s.router())
+	defer srv.Close()
+	conn, err := net.Dial("tcp", srv.Listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if err := conn.(*net.TCPConn).SetReadBuffer(1024); err != nil {
+		t.Fatal(err)
+	}
+	body := addChatFields(`"stream":true`)
+	if _, err := fmt.Fprintf(conn, "POST /v1/chat/completions HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: %d\r\n\r\n%s", len(body), body); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-writeResult:
+		var timeout net.Error
+		if !errors.As(err, &timeout) || !timeout.Timeout() {
+			t.Fatalf("the stream write did not reach its deadline: %v", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("an unread response blocked beyond its write deadline")
+	}
+	deadline := time.After(2 * time.Second)
+	for len(s.slots) != 0 {
+		select {
+		case <-deadline:
+			t.Fatal("failed write retained generation slot")
+		case <-time.After(time.Millisecond):
+		}
+	}
+}
+
+func TestServerContextBudgetBoundary(t *testing.T) {
+	s := newTestChatServer(t, t.Context(), func(_ context.Context, _ *GPT, _ *Tokenizer, prefix []int, opts GenerationOptions, emit func(string) error) (GenerationResult, error) {
+		if len(prefix)+opts.MaxTokens != 4096 || prefix[0] != BOS {
+			t.Fatalf("expected the whole prefix and exact budget, got %d + %d", len(prefix), opts.MaxTokens)
+		}
+		return GenerationResult{"length", len(prefix), 1}, emit(" 兔 ")
+	})
+	p := s.models["test-rabbit"]
+	prefix, err := BuildChatPrefix(p.tokenizer, p.persona, []Message{{Role: "user", Content: "你好"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fit := recordChat(s, addChatFields(fmt.Sprintf(`"max_completion_tokens":%d`, 4096-len(prefix))))
+	if fit.Code != 200 || !strings.Contains(fit.Body.String(), `"content":" 兔 "`) {
+		t.Fatalf("exact fit did not preserve content: HTTP %d %s", fit.Code, fit.Body)
+	}
+	overflow := recordChat(s, addChatFields(fmt.Sprintf(`"max_tokens":%d,"stream":true`, 4096-len(prefix)+1)))
+	requireServerError(t, overflow, 400, "context_length_exceeded")
+}
+
+func TestServerRoutesAuthAndReadiness(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	s := newTestChatServer(t, ctx, nil)
+	s.apiKey = "local-test-secret"
+	router := s.router()
+	for _, test := range []struct {
+		path, key, contains string
+		status              int
+	}{
+		{"/", "", "TinyGPT", 200},
+		{"/styles.css", "", ":root", 200},
+		{"/app.js", "", "postChat", 200},
+		{"/healthz", "", "\"status\":\"ok\"", 200},
+		{"/readyz", "", "\"status\":\"ready\"", 200},
+		{"/v1/models", "", "invalid_api_key", 401},
+		{"/v1/models", "wrong", "invalid_api_key", 401},
+		{"/v1/models", "local-test-secret", "test-rabbit", 200},
+		{"/v1/responses", "", "route_not_found", 404},
+		{"/v1/models/", "", "route_not_found", 404},
+		{"/web/app.js", "", "404", 404},
+	} {
+		req := httptest.NewRequest(http.MethodGet, test.path, nil)
+		req.Header.Set("Authorization", "Bearer "+test.key)
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		if rec.Code != test.status || !strings.Contains(rec.Body.String(), test.contains) {
+			t.Errorf("%s got HTTP %d (%d bytes), expected %d and %q", test.path, rec.Code, rec.Body.Len(), test.status, test.contains)
+		}
+	}
+	cancel()
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/readyz", nil))
+	requireServerError(t, rec, 503, "server_unavailable")
+}
+
+func TestServerSSEFirstContentThenCancelReleasesSlot(t *testing.T) {
+	gate := make(chan struct{})
+	cancelled := make(chan error, 1)
+	s := newTestChatServer(t, t.Context(), func(ctx context.Context, _ *GPT, _ *Tokenizer, prefix []int, _ GenerationOptions, emit func(string) error) (GenerationResult, error) {
+		if err := emit("第一块"); err != nil {
+			return GenerationResult{}, err
+		}
+		select {
+		case <-ctx.Done():
+			cancelled <- ctx.Err()
+			return GenerationResult{PromptTokens: len(prefix), CompletionTokens: 1}, ctx.Err()
+		case <-gate:
+			return GenerationResult{"stop", len(prefix), 1}, nil
+		}
+	})
+	srv := httptest.NewServer(s.router())
+	defer srv.Close()
+	defer close(gate)
+	client := srv.Client()
+	client.Timeout = 3 * time.Second
+	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/chat/completions", strings.NewReader(addChatFields(`"stream":true`)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 || !strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream") {
+		t.Fatalf("unexpected SSE response: %s %s", resp.Status, resp.Header.Get("Content-Type"))
+	}
+	reader := bufio.NewReader(resp.Body)
+	for _, want := range []string{`"role":"assistant"`, `"content":"第一块"`} {
+		line, err := reader.ReadString('\n')
+		if err != nil || !strings.HasPrefix(line, "data: ") || !strings.Contains(line, want) {
+			t.Fatalf("first frames while generator waits: got %q (%v), want %s", line, err, want)
+		}
+		if line, err := reader.ReadString('\n'); line != "\n" || err != nil {
+			t.Fatalf("missing SSE data frame delimiter: %q (%v)", line, err)
+		}
+	}
+	requireServerError(t, recordChat(s, validChatBody), 429, "server_busy")
+	if err := resp.Body.Close(); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-cancelled:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("generator did not see client cancellation: %v", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("network disconnect did not cancel generator")
+	}
+	deadline := time.After(2 * time.Second)
+	for len(s.slots) != 0 {
+		select {
+		case <-deadline:
+			t.Fatal("cancelled request retained generation slot")
+		case <-time.After(time.Millisecond):
+		}
+	}
+}
+FILE: go.mod
+module tinygpt
+
+go 1.25.0
+
+require github.com/gin-gonic/gin v1.12.0
+
+require (
+	github.com/bytedance/gopkg v0.1.3 // indirect
+	github.com/bytedance/sonic v1.15.0 // indirect
+	github.com/bytedance/sonic/loader v0.5.0 // indirect
+	github.com/cloudwego/base64x v0.1.6 // indirect
+	github.com/gabriel-vasile/mimetype v1.4.12 // indirect
+	github.com/gin-contrib/sse v1.1.0 // indirect
+	github.com/go-playground/locales v0.14.1 // indirect
+	github.com/go-playground/universal-translator v0.18.1 // indirect
+	github.com/go-playground/validator/v10 v10.30.1 // indirect
+	github.com/goccy/go-json v0.10.5 // indirect
+	github.com/goccy/go-yaml v1.19.2 // indirect
+	github.com/json-iterator/go v1.1.12 // indirect
+	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
+	github.com/leodido/go-urn v1.4.0 // indirect
+	github.com/mattn/go-isatty v0.0.20 // indirect
+	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+	github.com/modern-go/reflect2 v1.0.2 // indirect
+	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
+	github.com/quic-go/qpack v0.6.0 // indirect
+	github.com/quic-go/quic-go v0.59.0 // indirect
+	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
+	github.com/ugorji/go/codec v1.3.1 // indirect
+	go.mongodb.org/mongo-driver/v2 v2.5.0 // indirect
+	golang.org/x/arch v0.22.0 // indirect
+	golang.org/x/crypto v0.48.0 // indirect
+	golang.org/x/net v0.51.0 // indirect
+	golang.org/x/sys v0.41.0 // indirect
+	golang.org/x/text v0.34.0 // indirect
+	google.golang.org/protobuf v1.36.10 // indirect
+)

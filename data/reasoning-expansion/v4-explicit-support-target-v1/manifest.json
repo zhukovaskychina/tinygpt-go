@@ -1,0 +1,36 @@
+{
+  "schema": "v4-fixed-rows-explicit-support-target-v1",
+  "purpose": "single-variable target experiment: preserve every training row, prompt, label, metadata and order; change only assistant rationale target",
+  "source": {
+    "path": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl",
+    "sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+    "rows": 4032
+  },
+  "initial_checkpoint": {
+    "path": "out/reasoning-expansion/v4-all-kinds-coverage-v1/step000500.json",
+    "sha256": "f298e0bd42b182072d40a2edef5633bf4d2c3bffead129cb2f594b5f800a5d6b",
+    "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+  },
+  "output": {
+    "path": "data/reasoning-expansion/v4-explicit-support-target-v1/combined-train.explicit-support.proof.jsonl",
+    "sha256": "46d45f14d0e5ab943f2aca015a0b890ecfc0fc35f89b4bd8b4c3f09dba4faa31",
+    "rows": 4032,
+    "max_assistant_target_codepoints": 47,
+    "rationale_counts": {
+      "information/supported": 1344,
+      "information/unknown": 672,
+      "size/supported": 1344,
+      "size/unknown": 672
+    },
+    "oov_characters": 0
+  },
+  "invariants_verified": [
+    "same row IDs, ordering, prompts, task labels, answer labels and fact metadata",
+    "only assistant target content differs",
+    "all treatment target characters exist in the pinned 649-character vocabulary"
+  ],
+  "limitations": [
+    "This tests whether explicit support text helps fact binding; it does not test a new dataset or new task family.",
+    "Existing development and opened test splits remain fixed; opened test is regression evidence, not blind evidence."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "information-or-inside-outside-rebalance-v1",
+  "source_manifest_sha256": "d09648022ad83f28f11331bb7e86fb6668bfbc555bd14e39e868a9229b19f61b",
+  "source_train_sha256": "056afc1a6895e46481b69801cbbc999fc6463c091878b7267f15fd2a34ff3ecc",
+  "source_dev_sha256": "03bd778bbdf8ccc833fc3d3be67da8c317c8c060033ad1d34c7b16e8dccb98c4",
+  "generator_sha256": "ae6ad604340edd20668aa02586907faea35a7829f571af33594c9bf331a3a023",
+  "policy": {
+    "purpose": "sampler reallocation diagnostic; no new questions or labels",
+    "sampler": "C7 uniformly samples category then row",
+    "unique_source_rows": 1792,
+    "sampler_view_rows": 3136,
+    "category_count": 14,
+    "or_outside_expected_draw_share": "6/14=42.86% (base 2/8=25%)",
+    "or_inside_expected_draw_share": "4/14=28.57% (base 2/8=25%)",
+    "other_categories_expected_draw_share": "4/14=28.57%",
+    "dev_byte_identical": true,
+    "holdout_read": false
+  },
+  "files": {
+    "train.direct.jsonl": {
+      "sha256": "8569dadbe5b85b979f7b4327dce5f81f112bcc5d585371841b23df1eb9a27add",
+      "rows": 3136,
+      "category_counts": {
+        "semantic-in-inside": 64,
+        "semantic-in-outside": 448,
+        "semantic-not-inside": 64,
+        "semantic-not-outside": 448,
+        "semantic-or-inside-first-sampler-copy-0": 96,
+        "semantic-or-inside-first-sampler-copy-1": 96,
+        "semantic-or-inside-second-sampler-copy-0": 96,
+        "semantic-or-inside-second-sampler-copy-1": 96,
+        "semantic-or-outside-negative-sampler-copy-0": 288,
+        "semantic-or-outside-negative-sampler-copy-1": 288,
+        "semantic-or-outside-negative-sampler-copy-2": 288,
+        "semantic-or-outside-positive-sampler-copy-0": 288,
+        "semantic-or-outside-positive-sampler-copy-1": 288,
+        "semantic-or-outside-positive-sampler-copy-2": 288
+      }
+    },
+    "dev.direct.jsonl": {
+      "sha256": "03bd778bbdf8ccc833fc3d3be67da8c317c8c060033ad1d34c7b16e8dccb98c4",
+      "rows": 640
+    }
+  },
+  "copy_multiplicity": {
+    "semantic-or-outside-positive": 3,
+    "semantic-or-outside-negative": 3,
+    "semantic-or-inside-first": 2,
+    "semantic-or-inside-second": 2
+  }
+}

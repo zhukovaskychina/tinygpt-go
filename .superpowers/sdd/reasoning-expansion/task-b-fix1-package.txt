@@ -1,0 +1,1946 @@
+FILE: dialog.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+)
+
+type Persona struct {
+	Name   string `json:"name"`
+	City   string `json:"city"`
+	Grade  string `json:"grade"`
+	Father string `json:"father"`
+}
+
+func (p Persona) Prefix() string {
+	return fmt.Sprintf("角色：我叫%s，在%s上小学%s。我爸爸叫%s。\n", p.Name, p.City, p.Grade, p.Father)
+}
+func loadPersona(path string) (Persona, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return Persona{}, err
+	}
+	return parsePersona(data)
+}
+
+func parsePersona(data []byte) (Persona, error) {
+	var p Persona
+	if err := json.Unmarshal(data, &p); err != nil {
+		return p, err
+	}
+	if p.Name == "" || p.City == "" || p.Grade == "" || p.Father == "" {
+		return p, fmt.Errorf("persona requires name, city, grade and father")
+	}
+	return p, nil
+}
+
+type Message struct {
+	Role    string `json:"role"`
+	Content string `json:"content"`
+}
+type DialogExample struct {
+	ID       string    `json:"id"`
+	Category string    `json:"category"` // 整理和评估用，不拼入模型输入。
+	Messages []Message `json:"messages"`
+}
+
+// Only training uses this weighting. User text cannot activate an answer span.
+func answerWeights(tok *Tokenizer, ids []int, mask []bool, weight float64) []float64 {
+	weights := make([]float64, len(ids))
+	for i := range weights {
+		weights[i] = 1
+	}
+	marker, err := tok.Encode("；答案：")
+	if err != nil {
+		return weights
+	}
+	active := false
+	for i, id := range ids {
+		weights[i] = 1
+		line, _ := tok.singleRuneID('\n')
+		if !mask[i] || id == EOS || id == line {
+			active = false
+			continue
+		}
+		if active {
+			weights[i] = weight
+		}
+		if i+1 >= len(marker) {
+			match := true
+			for j, m := range marker {
+				index := i + 1 - len(marker) + j
+				if ids[index] != m || !mask[index] {
+					match = false
+					break
+				}
+			}
+			if match {
+				active = true
+			}
+		}
+	}
+	return weights
+}
+
+func encodeDialog(tok *Tokenizer, p Persona, ex DialogExample) ([]int, []bool, error) {
+	ids, mask := []int{BOS}, []bool{false}
+	appendText := func(text string, supervise bool) error {
+		part, err := tok.Encode(text)
+		if err != nil {
+			return err
+		}
+		ids = append(ids, part...)
+		for range part {
+			mask = append(mask, supervise)
+		}
+		return nil
+	}
+	if err := appendText(p.Prefix(), false); err != nil {
+		return nil, nil, err
+	}
+	if len(ex.Messages) == 0 || len(ex.Messages)%2 != 0 {
+		return nil, nil, fmt.Errorf("dialog must contain complete user/assistant pairs")
+	}
+	for i, m := range ex.Messages {
+		expected, label := "user", "问："
+		if i%2 == 1 {
+			expected, label = "assistant", "答："
+		}
+		if m.Role != expected || strings.TrimSpace(m.Content) == "" || strings.ContainsAny(m.Content, "\r\n") {
+			return nil, nil, fmt.Errorf("invalid dialog message %d", i)
+		}
+		if err := appendText(label, false); err != nil {
+			return nil, nil, err
+		}
+		if err := appendText(m.Content+"\n", m.Role == "assistant"); err != nil {
+			return nil, nil, err
+		}
+	}
+	return append(ids, EOS), append(mask, true), nil
+}
+
+func chatPrompt(tok *Tokenizer, p Persona, history []Message, question string, context int) ([]int, error) {
+	if strings.TrimSpace(question) == "" {
+		return nil, fmt.Errorf("empty question")
+	}
+	if len(history)%2 != 0 {
+		return nil, fmt.Errorf("history must contain complete turns")
+	}
+	for {
+		var b strings.Builder
+		b.WriteString(p.Prefix())
+		for i, m := range history {
+			role, label := "user", "问："
+			if i%2 == 1 {
+				role, label = "assistant", "答："
+			}
+			if m.Role != role {
+				return nil, fmt.Errorf("invalid history role")
+			}
+			b.WriteString(label + m.Content + "\n")
+		}
+		b.WriteString("问：" + question + "\n答：")
+		ids, err := tok.EncodeUnknown(b.String())
+		if err != nil {
+			return nil, err
+		}
+		if len(ids)+1 <= context {
+			return append([]int{BOS}, ids...), nil
+		}
+		if len(history) == 0 {
+			return nil, fmt.Errorf("question and persona exceed the %d-token context", context)
+		}
+		history = history[2:]
+	}
+}
+
+// Reply 没有主题检测、答案查表、置信度门限或兜底话术，所有字由模型采样。
+func Reply(m *GPT, tok *Tokenizer, p Persona, history []Message, question string, count int, temp float64, seed int64) (string, error) {
+	return reply(m, tok, p, history, question, count, temp, seed, false)
+}
+
+func reply(m *GPT, tok *Tokenizer, p Persona, history []Message, question string, count int, temp float64, seed int64, greedy bool) (string, error) {
+	return replyStatus(m, tok, p, history, question, count, temp, seed, greedy, nil)
+}
+
+func replyStatus(m *GPT, tok *Tokenizer, p Persona, history []Message, question string, count int, temp float64, seed int64, greedy bool, status *decodeStatus) (string, error) {
+	text, err := replyRawStatus(m, tok, p, history, question, count, temp, seed, greedy, status)
+	return strings.TrimSpace(text), err
+}
+
+func replyRawStatus(m *GPT, tok *Tokenizer, p Persona, history []Message, question string, count int, temp float64, seed int64, greedy bool, status *decodeStatus) (string, error) {
+	if tok.Size() != m.Config.VocabSize {
+		return "", fmt.Errorf("tokenizer/model mismatch")
+	}
+	if count < 1 || count >= m.Config.Context || !finite(temp) || temp <= 0 {
+		return "", fmt.Errorf("chat requires 0<tokens<context and finite temperature>0")
+	}
+	stop, ok := tok.singleRuneID('\n')
+	if !ok {
+		return "", fmt.Errorf("checkpoint is not a dialog model: newline token missing")
+	}
+	// 给整段回答留出空间，生成时不会把角色和本轮问题挤出窗口。
+	prefix, err := chatPrompt(tok, p, history, question, m.Config.Context-count)
+	if err != nil {
+		return "", err
+	}
+	ids, err := decodeWithTokenizer(m, prefix, count, temp, seed, stop, greedy, status, tok)
+	if err != nil {
+		return "", err
+	}
+	return tok.DecodeStrict(ids[len(prefix):])
+}
+FILE: eval_reasoning.go
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+)
+
+type ReasonCase struct {
+	ID              string   `json:"id"`
+	Task            string   `json:"task"`
+	Difficulty      string   `json:"difficulty"`
+	Question        string   `json:"question"`
+	Answer          string   `json:"answer"`
+	Group           string   `json:"group"`
+	Template        int      `json:"template"`
+	Source          string   `json:"source,omitempty"`
+	SourceVersion   string   `json:"source_version,omitempty"`
+	License         string   `json:"license,omitempty"`
+	SceneGroup      string   `json:"scene_group,omitempty"`
+	Facts           []string `json:"facts,omitempty"`
+	Rules           []string `json:"rules,omitempty"`
+	Support         []string `json:"support,omitempty"`
+	ProofDepth      *int     `json:"proof_depth,omitempty"`
+	DistractorCount *int     `json:"distractor_count,omitempty"`
+	TemplateFamily  string   `json:"template_family,omitempty"`
+	Split           string   `json:"split,omitempty"`
+	ParentID        string   `json:"parent_id,omitempty"`
+	Variant         string   `json:"variant,omitempty"`
+	InputChanged    *bool    `json:"input_changed,omitempty"`
+	FactScene       string   `json:"fact_scene,omitempty"`
+}
+type ReasonResult struct {
+	Case          ReasonCase `json:"case"`
+	Generated     string     `json:"generated"`
+	Predicted     string     `json:"predicted"`
+	Correct       bool       `json:"correct"`
+	Error         string     `json:"error,omitempty"`
+	UnknownChars  int        `json:"unknown_chars"`
+	FallbackRunes int        `json:"fallback_runes,omitempty"`
+	Millis        int64      `json:"milliseconds"`
+	StopReason    string     `json:"stop_reason"`
+	Tokens        int        `json:"generated_tokens"`
+}
+type ReasonScore struct {
+	Correct int `json:"correct"`
+	Total   int `json:"total"`
+	Format  int `json:"format"`
+	Unknown int `json:"unknown_chars"`
+}
+
+func parseReasonAnswer(text string) (string, error) {
+	if strings.ContainsAny(text, "\r\n") || !strings.HasPrefix(text, "推导：") || strings.Count(text, "推导：") != 1 || strings.Count(text, "；答案：") != 1 || strings.Count(text, "答案：") != 1 {
+		return "", fmt.Errorf("invalid output fields")
+	}
+	parts := strings.SplitN(text, "；答案：", 2)
+	if strings.TrimSpace(strings.TrimPrefix(parts[0], "推导：")) == "" {
+		return "", fmt.Errorf("empty reasoning")
+	}
+	a := strings.TrimSpace(parts[1])
+	if strings.HasSuffix(a, "。") {
+		a = strings.TrimSuffix(a, "。")
+	} else if strings.HasSuffix(a, ".") {
+		a = strings.TrimSuffix(a, ".")
+	}
+	a = strings.TrimSpace(a)
+	if a == "" || strings.ContainsAny(a, "。.；;：:!?！？,， \t") {
+		return "", fmt.Errorf("invalid answer field")
+	}
+	return a, nil
+}
+
+func parseDecodedReason(text string, status decodeStatus) (string, error) {
+	if status.Reason != "stop" {
+		return "", fmt.Errorf("output limit reached without stop token")
+	}
+	return parseReasonAnswer(text)
+}
+
+type groupScore struct {
+	Correct int `json:"correct_groups"`
+	Total   int `json:"total_groups"`
+	Partial int `json:"partial_groups"`
+}
+
+type sceneProgress struct {
+	Evaluated int `json:"evaluated"`
+	Expected  int `json:"expected"`
+}
+
+// Compare selected predictions with all questions supplied in the source file.
+func sceneConsistency(cases []ReasonCase, results []ReasonResult) (map[string]groupScore, map[string]sceneProgress) {
+	type key struct{ task, group string }
+	type counts struct {
+		sceneProgress
+		correct int
+	}
+	groups := map[key]counts{}
+	for _, c := range cases {
+		if c.Group == "" {
+			continue
+		}
+		k := key{c.Task, c.Group}
+		g := groups[k]
+		g.Expected++
+		groups[k] = g
+	}
+	for _, r := range results {
+		if r.Case.Group == "" {
+			continue
+		}
+		k := key{r.Case.Task, r.Case.Group}
+		g := groups[k]
+		g.Evaluated++
+		if r.Correct {
+			g.correct++
+		}
+		groups[k] = g
+	}
+	scores := map[string]groupScore{}
+	partial := map[string]sceneProgress{}
+	for k, g := range groups {
+		if g.Evaluated == 0 {
+			continue
+		}
+		s := scores[k.task]
+		if g.Evaluated == g.Expected {
+			s.Total++
+			if g.correct == g.Expected {
+				s.Correct++
+			}
+		} else {
+			s.Partial++
+			partial[k.task+"/"+k.group] = g.sceneProgress
+		}
+		scores[k.task] = s
+	}
+	return scores, partial
+}
+
+func evalReasoningCommand(args []string) error {
+	fs := flag.NewFlagSet("eval-reasoning", flag.ContinueOnError)
+	file := fs.String("model", "out/reasoning-4k.json", "checkpoint")
+	casesFile := fs.String("cases", "data/reasoning/dev.jsonl", "evaluation JSONL")
+	personaFile := fs.String("persona", "data/persona/rabbit.json", "persona")
+	training := fs.String("training", "data/reasoning/train.jsonl", "training data for majority baseline only")
+	out := fs.String("out", "out/reasoning-eval.json", "report")
+	tokens := fs.Int("tokens", 64, "output limit; reaching it is failure")
+	limit := fs.Int("limit", 0, "maximum selected cases; 0=all")
+	perGroup := fs.Int("per-group", 0, "maximum per task/difficulty; 0=all")
+	task := fs.String("task", "", "optional task filter")
+	difficulty := fs.String("difficulty", "", "optional difficulty filter")
+	random := fs.Bool("random", false, "replace checkpoint weights with random seed42 baseline")
+	answerFormat := fs.String("answer-format", "proof", "strict output protocol: proof or direct")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 || *tokens < 1 || *limit < 0 || *perGroup < 0 || (*answerFormat != "proof" && *answerFormat != "direct") {
+		return fmt.Errorf("invalid evaluation arguments")
+	}
+	p, err := loadPersona(*personaFile)
+	if err != nil {
+		return err
+	}
+	m, tok, err := LoadCheckpoint(*file)
+	if err != nil {
+		return err
+	}
+	if *random {
+		m, err = NewGPT(m.Config, 42)
+		if err != nil {
+			return err
+		}
+	}
+	cases, err := readJSONL[ReasonCase](*casesFile)
+	if err != nil {
+		return err
+	}
+	train, err := readJSONL[ReasonCase](*training)
+	if err != nil {
+		return err
+	}
+	frequency := map[string]map[string]int{}
+	for _, c := range train {
+		if frequency[c.Task] == nil {
+			frequency[c.Task] = map[string]int{}
+		}
+		frequency[c.Task][c.Answer]++
+	}
+	majority := map[string]string{}
+	for task, counts := range frequency {
+		var keys []string
+		for label := range counts {
+			keys = append(keys, label)
+		}
+		sort.Strings(keys)
+		for _, label := range keys {
+			if majority[task] == "" || counts[label] > counts[majority[task]] {
+				majority[task] = label
+			}
+		}
+	}
+	results := []ReasonResult{}
+	scores := map[string]ReasonScore{}
+	baseline := map[string]ReasonScore{}
+	confusion := map[string]map[string]int{}
+	depthScores := map[string]ReasonScore{}
+	generateReply := replyStatus
+	if *answerFormat == "direct" {
+		generateReply = replyRawStatus
+	}
+	start := time.Now()
+	for _, c := range cases {
+		if *task != "" && c.Task != *task || *difficulty != "" && c.Difficulty != *difficulty {
+			continue
+		}
+		if *limit > 0 && len(results) >= *limit {
+			break
+		}
+		if *perGroup > 0 && scores[c.Task+"/"+c.Difficulty].Total >= *perGroup {
+			continue
+		}
+		r := ReasonResult{Case: c}
+		for _, ch := range c.Question {
+			if _, ok := tok.ids[ch]; !ok {
+				if tok.ByteFallback {
+					r.FallbackRunes++
+				} else {
+					r.UnknownChars++
+				}
+			}
+		}
+		then := time.Now()
+		var status decodeStatus
+		r.Generated, err = generateReply(m, tok, p, nil, c.Question, *tokens, 1, 42, true, &status)
+		r.StopReason, r.Tokens = status.Reason, status.Generated
+		r.Millis = time.Since(then).Milliseconds()
+		if err == nil {
+			if *answerFormat == "direct" {
+				if status.Reason != "stop" {
+					err = fmt.Errorf("output limit reached without stop token")
+				} else {
+					r.Predicted, err = parseDirectReasonAnswer(r.Generated)
+				}
+			} else {
+				r.Predicted, err = parseDecodedReason(r.Generated, status)
+			}
+		}
+		if err != nil {
+			r.Error = err.Error()
+		}
+		r.Correct = err == nil && r.Predicted == c.Answer
+		key := c.Task + "/" + c.Difficulty
+		s := scores[key]
+		s.Total++
+		s.Unknown += r.UnknownChars
+		if r.Error == "" {
+			s.Format++
+		}
+		if r.Correct {
+			s.Correct++
+		}
+		scores[key] = s
+		if c.ProofDepth != nil {
+			depthKey := fmt.Sprintf("%s/depth-%d", c.Task, *c.ProofDepth)
+			d := depthScores[depthKey]
+			d.Total++
+			d.Unknown += r.UnknownChars
+			if r.Error == "" {
+				d.Format++
+			}
+			if r.Correct {
+				d.Correct++
+			}
+			depthScores[depthKey] = d
+		}
+		b := baseline[key]
+		b.Total++
+		if majority[c.Task] == c.Answer {
+			b.Correct++
+		}
+		baseline[key] = b
+		if confusion[c.Answer] == nil {
+			confusion[c.Answer] = map[string]int{}
+		}
+		pred := r.Predicted
+		if r.Error != "" {
+			pred = "<invalid>"
+		}
+		confusion[c.Answer][pred]++
+		results = append(results, r)
+		if len(results)%100 == 0 {
+			fmt.Printf("evaluated=%d elapsed=%s\n", len(results), time.Since(start).Round(time.Millisecond))
+		}
+	}
+	if len(results) == 0 {
+		return fmt.Errorf("no selected evaluation cases")
+	}
+	groupScores, partialGroups := sceneConsistency(cases, results)
+	hashes := map[string]string{}
+	for _, path := range []string{*file, *casesFile, *training, *personaFile} {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		hashes[path] = fmt.Sprintf("%x", sha256.Sum256(data))
+	}
+	report := struct {
+		Model            string                    `json:"model"`
+		Random           bool                      `json:"random_baseline"`
+		Cases            string                    `json:"cases"`
+		Decode           string                    `json:"decode"`
+		AnswerFormat     string                    `json:"answer_format"`
+		Groups           map[string]groupScore     `json:"scene_consistency"`
+		PartialGroups    map[string]sceneProgress  `json:"partial_scenes,omitempty"`
+		ProofDepthScores map[string]ReasonScore    `json:"proof_depth_scores,omitempty"`
+		Seconds          float64                   `json:"seconds"`
+		Scores           map[string]ReasonScore    `json:"scores"`
+		Majority         map[string]ReasonScore    `json:"majority_baseline"`
+		Confusion        map[string]map[string]int `json:"confusion"`
+		Results          []ReasonResult            `json:"results"`
+		Hashes           map[string]string         `json:"sha256"`
+		Config           Config                    `json:"config"`
+	}{*file, *random, *casesFile, "argmax; BOS excluded; EOS/newline stop; random model seed42", *answerFormat, groupScores, partialGroups, depthScores, time.Since(start).Seconds(), scores, baseline, confusion, results, hashes, m.Config}
+	data, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err = os.MkdirAll(filepath.Dir(*out), 0755); err != nil {
+		return err
+	}
+	if err = os.WriteFile(*out, data, 0644); err != nil {
+		return err
+	}
+	keys := []string{}
+	for key := range scores {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	for _, key := range keys {
+		s := scores[key]
+		fmt.Printf("%s correct=%d/%d format=%d unknown=%d\n", key, s.Correct, s.Total, s.Format, s.Unknown)
+	}
+	fmt.Printf("report=%s\n", *out)
+	return nil
+}
+FILE: reason_answer.go
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+// Offline evaluation only. This parses the whole generated answer field;
+// it never infers an answer from words elsewhere in the output.
+func parseDirectReasonAnswer(text string) (string, error) {
+	if strings.ContainsAny(text, "\r\n") || !strings.HasPrefix(text, "答案：") || strings.Count(text, "答案：") != 1 {
+		return "", fmt.Errorf("expected one direct answer field")
+	}
+	answer := strings.TrimPrefix(text, "答案：")
+	answer = strings.TrimSuffix(answer, "。")
+	if answer == "" || strings.ContainsAny(answer, "。.；;：:!?！？,， \t") {
+		return "", fmt.Errorf("invalid direct answer field")
+	}
+	return answer, nil
+}
+FILE: reason_answer_test.go
+package main
+
+import "testing"
+
+func TestParseDirectReasonAnswerStrict(t *testing.T) {
+	for _, text := range []string{"答案：是。", "答案：否。", "答案：无法确定。", "答案：厨房。"} {
+		if got, err := parseDirectReasonAnswer(text); err != nil || got == "" {
+			t.Errorf("%q: %q %v", text, got, err)
+		}
+	}
+	for _, text := range []string{"是。", "我想答案：是。", "答案：是。其他", "答案：是。答案：否。", "答案：是；否", "答案：是\n", "答案：是 否", "答案：。", "推导：无；答案：是。"} {
+		if got, err := parseDirectReasonAnswer(text); err == nil {
+			t.Errorf("accepted %q as %q", text, got)
+		}
+	}
+}
+FILE: reason_answer_eval_test.go
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+// Use a real saved and reloaded GPT. With all other weights zero, the active
+// absolute-position dimension chooses each output token, including whitespace.
+func TestDirectEvalGeneratedWhitespaceAndPartialScenes(t *testing.T) {
+	p, err := loadPersona("data/persona/rabbit.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := "\t答案：是。 "
+	tok := NewTokenizer(p.Prefix() + "问：答：甲乙\n" + raw)
+	m, err := NewGPT(Config{VocabSize: tok.Size(), Context: 128, Dim: 16, Heads: 1, Layers: 1, Fused: true}, 42)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range m.Parameters {
+		v.Data = 0
+	}
+	for _, v := range m.finalGamma {
+		v.Data = 1
+	}
+	prefix, err := chatPrompt(tok, p, nil, "甲", 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sequence, err := tok.Encode(raw + "\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, id := range sequence {
+		m.position[len(prefix)-1+i][i].Data = 1
+		m.head[i][id].Data = 100
+	}
+	dir := t.TempDir()
+	model := filepath.Join(dir, "model.json")
+	if err := SaveCheckpoint(model, m, tok); err != nil {
+		t.Fatal(err)
+	}
+	cases := filepath.Join(dir, "cases.jsonl")
+	var data []byte
+	for _, q := range []string{"甲", "乙"} {
+		line, _ := json.Marshal(ReasonCase{ID: q, Question: q, Task: "size", Difficulty: "basic", Answer: "是", Group: "one"})
+		data = append(append(data, line...), '\n')
+	}
+	if err := os.WriteFile(cases, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, filter := range []string{"-limit", "-per-group"} {
+		t.Run(filter, func(t *testing.T) {
+			out := filepath.Join(dir, "out.json")
+			if err := evalReasoningCommand([]string{"-model", model, "-cases", cases, "-training", cases, "-out", out, "-answer-format", "direct", "-tokens", "16", filter, "1"}); err != nil {
+				t.Fatal(err)
+			}
+			var report struct {
+				Results []ReasonResult
+				Groups  map[string]map[string]int `json:"scene_consistency"`
+			}
+			data, err := os.ReadFile(out)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(data, &report); err != nil {
+				t.Fatal(err)
+			}
+			if len(report.Results) != 1 {
+				t.Fatalf("results=%d", len(report.Results))
+			}
+			r := report.Results[0]
+			if r.Generated != raw || r.Error == "" || r.Correct || r.StopReason != "stop" {
+				t.Errorf("generated=%q correct=%t error=%q stop=%s", r.Generated, r.Correct, r.Error, r.StopReason)
+			}
+			s := report.Groups["size"]
+			if s["total_groups"] != 0 || s["partial_groups"] != 1 || s["correct_groups"] != 0 {
+				t.Errorf("group counts %v", s)
+			}
+		})
+	}
+}
+
+func TestCompleteAndPartialSceneConsistency(t *testing.T) {
+	var cases []ReasonCase
+	var results []ReasonResult
+	for _, group := range []string{"perfect", "failed", "partial", "untouched"} {
+		for i := 0; i < 3; i++ {
+			c := ReasonCase{Group: group, Task: "size"}
+			cases = append(cases, c)
+			if group == "untouched" || group == "partial" && i > 0 {
+				continue
+			}
+			results = append(results, ReasonResult{Case: c, Correct: group != "failed" || i != 2})
+		}
+	}
+	scores, partial := sceneConsistency(cases, results)
+	if scores["size"] != (groupScore{Correct: 1, Total: 2, Partial: 1}) || len(partial) != 1 || partial["size/partial"] != (sceneProgress{Expected: 3, Evaluated: 1}) {
+		t.Fatalf("%+v %+v", scores, partial)
+	}
+}
+FILE: D:\workspaces\GolandProjects\tinygpt-go\cmd\reasoning-diagnostics\audit.go
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+// These audits only inspect offline examples. The endpoint majority is an
+// optimistic bound for any classifier that observes just the two endpoint roles.
+type splitAudit struct {
+	Rows                  int                       `json:"rows"`
+	Cohorts               int                       `json:"independent_cohorts"`
+	Worlds                int                       `json:"distinct_fact_worlds"`
+	Labels                map[string]int            `json:"labels"`
+	Depths                map[string]map[int]int    `json:"family_actual_depth_counts"`
+	EndpointRoles         map[string]map[string]int `json:"endpoint_role_labels,omitempty"`
+	EndpointMajority      int                       `json:"endpoint_majority_correct,omitempty"`
+	SurvivorPositions     map[string]map[string]int `json:"deep_length_position_labels,omitempty"`
+	CounterfactualCohorts int                       `json:"cohorts_with_matched_query_truth_change"`
+}
+
+func auditSplit(task, split string, rows []record) (splitAudit, error) {
+	a := splitAudit{Rows: len(rows), Labels: map[string]int{}, Depths: map[string]map[int]int{}, EndpointRoles: map[string]map[string]int{}, SurvivorPositions: map[string]map[string]int{}}
+	worlds, cohorts, changes := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	firstAnswer := map[string]string{}
+	for _, r := range rows {
+		worlds[r.FactScene], cohorts[r.Group] = true, true
+		a.Labels[r.Answer]++
+		if a.Depths[r.Difficulty] == nil {
+			a.Depths[r.Difficulty] = map[int]int{}
+		}
+		a.Depths[r.Difficulty][r.ProofDepth]++
+		key := fmt.Sprintf("%s/%s/%s/%t", r.Group, r.QueryA, r.QueryB, r.Negated)
+		if task == "size" {
+			role := func(e string) string {
+				out, in := false, false
+				for _, fact := range r.Facts {
+					left, right, _ := strings.Cut(strings.TrimSuffix(fact, "大。"), "比")
+					out = out || left == e
+					in = in || right == e
+				}
+				switch {
+				case in && out:
+					return "interior"
+				case out:
+					return "source"
+				case in:
+					return "sink"
+				default:
+					return "absent"
+				}
+			}
+			sig := role(r.QueryA) + "/" + role(r.QueryB)
+			key += "/" + sig
+			increment(a.EndpointRoles, sig, r.Answer)
+		} else {
+			for _, fact := range r.Facts {
+				options, exists := strings.CutPrefix(fact, r.QueryA+"只能在")
+				if !exists {
+					continue
+				}
+				options = strings.TrimSuffix(options, "。")
+				key += "/" + options
+				if r.ProofDepth < 2 {
+					continue
+				}
+				choices := strings.Split(options, "或")
+				for i, choice := range choices {
+					if choice == r.QueryB {
+						increment(a.SurvivorPositions, fmt.Sprintf("%d/position-%d", len(choices), i+1), r.Answer)
+					}
+				}
+			}
+		}
+		if previous, ok := firstAnswer[key]; ok && previous != r.Answer {
+			changes[r.Group] = true
+		} else {
+			firstAnswer[key] = r.Answer
+		}
+	}
+	a.Cohorts, a.Worlds, a.CounterfactualCohorts = len(cohorts), len(worlds), len(changes)
+	if a.Cohorts != a.CounterfactualCohorts || a.Worlds != 2*a.Cohorts {
+		return a, fmt.Errorf("missing grouped counterfactual in %s/%s", task, split)
+	}
+	if 3*a.Labels["是"] != len(rows) || 3*a.Labels["否"] != len(rows) || 3*a.Labels["无法确定"] != len(rows) {
+		return a, fmt.Errorf("unbalanced answers")
+	}
+	if task == "size" {
+		for _, counts := range a.EndpointRoles {
+			best := 0
+			for _, n := range counts {
+				best = max(best, n)
+			}
+			a.EndpointMajority += best
+		}
+		if a.EndpointMajority*3 > len(rows)*2 || len(a.EndpointRoles["interior/interior"]) != 3 || a.EndpointRoles["source/sink"]["无法确定"] == 0 || a.EndpointRoles["sink/source"]["无法确定"] == 0 {
+			return a, fmt.Errorf("size endpoint role shortcut or missing counterexample")
+		}
+	}
+	if split == "test" {
+		for _, family := range []string{"basic", "variation"} {
+			total := 0
+			for _, n := range a.Depths[family] {
+				total += n
+			}
+			if total < 100 {
+				return a, fmt.Errorf("sealed family %s only %d cases", family, total)
+			}
+		}
+		if a.Depths["two"][2] < 100 || a.Depths["three"][3] < 100 {
+			return a, fmt.Errorf("insufficient true-depth holdouts")
+		}
+		if task == "information" {
+			for _, n := range []int{2, 3} {
+				for i := 1; i <= n; i++ {
+					if len(a.SurvivorPositions[fmt.Sprintf("%d/position-%d", n, i)]) != 2 {
+						return a, fmt.Errorf("incomplete survivor coverage %d/%d", n, i)
+					}
+				}
+			}
+		}
+	}
+	return a, nil
+}
+
+func increment(table map[string]map[string]int, key, label string) {
+	if table[key] == nil {
+		table[key] = map[string]int{}
+	}
+	table[key][label]++
+}
+FILE: D:\workspaces\GolandProjects\tinygpt-go\cmd\reasoning-diagnostics\main_test.go
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+)
+
+func TestOpenWorldAndActualProofDepth(t *testing.T) {
+	for _, tc := range []struct {
+		facts         []fact
+		person, place string
+		neg           bool
+		answer        string
+		depth         int
+	}{
+		{[]fact{{Kind: "not", Person: "甲", Places: []string{"教室"}}}, "甲", "操场", false, "无法确定", 0},
+		{[]fact{{Kind: "not", Person: "甲", Places: []string{"教室"}}}, "甲", "教室", false, "否", 1},
+		{[]fact{{Kind: "or", Person: "甲", Places: []string{"教室", "操场"}}}, "甲", "教室", false, "无法确定", 0},
+		{[]fact{{Kind: "or", Person: "甲", Places: []string{"教室", "操场"}}, {Kind: "not", Person: "甲", Places: []string{"教室"}}}, "甲", "操场", false, "是", 2},
+		{[]fact{{Kind: "or", Person: "甲", Places: []string{"教室", "操场", "厨房"}}, {Kind: "not", Person: "甲", Places: []string{"教室"}}, {Kind: "not", Person: "甲", Places: []string{"操场"}}}, "甲", "厨房", true, "否", 3},
+	} {
+		answer, depth, _, err := judgeInfo(tc.facts, tc.person, tc.place, tc.neg)
+		if err != nil || answer != tc.answer || depth != tc.depth {
+			t.Fatalf("%+v got %s depth%d %v", tc, answer, depth, err)
+		}
+	}
+	_, _, _, err := judgeInfo([]fact{{Kind: "in", Person: "甲", Places: []string{"厨房"}}, {Kind: "not", Person: "甲", Places: []string{"厨房"}}}, "甲", "厨房", false)
+	if err == nil {
+		t.Fatal("contradiction accepted")
+	}
+}
+
+func TestDiagnosticGroupsBalanceAndReproducibility(t *testing.T) {
+	first, second := t.TempDir(), t.TempDir()
+	vocabulary := string([]rune("小只写答案每个人能在一地方甲乙丙丁戊己庚辛球兔盒生厨房卧室教室花园客厅书房比大吗不是否无法确定或，请问根据已知信息回答判断成立推导。？：；"))
+	cp := filepath.Join(t.TempDir(), "vocab.json")
+	raw, _ := json.Marshal(map[string]any{"vocabulary": vocabulary})
+	if err := os.WriteFile(cp, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, out := range []string{first, second} {
+		if err := generate(out, cp, 20261127); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Compare both complete exports and check each file against its manifest.
+	entries, err := os.ReadDir(first)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 26 {
+		t.Fatalf("files=%d", len(entries))
+	}
+	var manifest struct {
+		Files map[string]struct {
+			SHA256 string `json:"sha256"`
+		}
+	}
+	manifestBytes, err := os.ReadFile(filepath.Join(first, "manifest.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = json.Unmarshal(manifestBytes, &manifest); err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		name := entry.Name()
+		a, err := os.ReadFile(filepath.Join(first, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, err := os.ReadFile(filepath.Join(second, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(a, b) {
+			t.Fatalf("non-reproducible %s", name)
+		}
+		if strings.HasSuffix(name, ".jsonl") && fmt.Sprintf("%x", sha256.Sum256(a)) != manifest.Files[name].SHA256 {
+			t.Fatalf("hash mismatch %s", name)
+		}
+		if !strings.HasSuffix(name, ".direct.jsonl") {
+			continue
+		}
+		direct, err := readRecords(filepath.Join(first, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		wrapped, err := readRecords(filepath.Join(first, strings.Replace(name, ".direct.jsonl", ".proof.jsonl", 1)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(direct) != len(wrapped) {
+			t.Fatalf("condition sizes differ %s", name)
+		}
+		for i, r := range direct {
+			if r.ID != wrapped[i].ID || r.Messages[0] != wrapped[i].Messages[0] || wrapped[i].Messages[1].Content != "推导：根据已知信息判断；答案："+r.Answer+"。" {
+				t.Fatalf("format/input mismatch %s", name)
+			}
+		}
+	}
+	allGroups := map[string]string{}
+	worldOwners, inputOwners := map[string]string{}, map[string]string{}
+	for _, task := range []string{"size", "information"} {
+		parents := map[string]record{}
+		for _, split := range []string{"train", "dev", "test"} {
+			name := task + "-" + split + ".direct.jsonl"
+			rows, err := readRecords(filepath.Join(first, name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Run(task+"-"+split, func(t *testing.T) { verifyContrasts(t, task, split, rows) })
+			counts := map[string]int{}
+			for _, row := range rows {
+				if split == "test" {
+					parents[row.ID] = row
+				}
+				counts[row.Answer]++
+				if old, exists := worldOwners[row.FactScene]; exists && old != row.Group {
+					t.Fatal("semantic fact world reused across cohorts")
+				}
+				worldOwners[row.FactScene] = row.Group
+				if previous, exists := inputOwners[row.Question]; exists {
+					t.Fatalf("duplicate base question in %s and %s", previous, split)
+				}
+				inputOwners[row.Question] = split
+				if old, ok := allGroups[row.Group]; ok && old != split {
+					t.Fatal("scene crossed splits")
+				}
+				allGroups[row.Group] = split
+				if row.Messages[0].Content != row.Question || row.Messages[1].Content != "答案："+row.Answer+"。" {
+					t.Fatal("input/target mismatch")
+				}
+			}
+			if split != "test" && len(rows) != 96 {
+				t.Fatalf("%s rows=%d", name, len(rows))
+			}
+			if counts["是"] != counts["否"] || counts["是"] != counts["无法确定"] {
+				t.Fatalf("%s: %v", name, counts)
+			}
+
+		}
+		for _, variant := range []string{"reordered", "no-noise", "renamed"} {
+			rows, err := readRecords(filepath.Join(first, task+"-test-"+variant+".direct.jsonl"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(rows) != len(parents) {
+				t.Fatal("paired case count changed")
+			}
+			for _, row := range rows {
+				parent, ok := parents[row.ParentID]
+				if row.InputChanged == nil || *row.InputChanged != (row.Question != parent.Question) {
+					t.Fatal("wrong changed-input metadata")
+				}
+				if old := inputOwners[row.Question]; old != "" && old != "test" {
+					t.Fatal("paired input appeared in training/development")
+				}
+				if !ok || parent.Answer != row.Answer || parent.Group != row.Group || row.Split != "test" {
+					t.Fatal("paired lineage/truth/split changed")
+				}
+			}
+		}
+	}
+}
+
+func TestInformationAgainstFinitePossibleWorlds(t *testing.T) {
+	places := []string{"甲地", "乙地", "丙地", "丁地"}
+	for count := 1; count <= len(places); count++ {
+		for mask := 0; mask < 1<<count; mask++ {
+			facts := []fact{{Kind: "or", Person: "甲", Places: places[:count]}}
+			var worlds []string
+			for i, place := range places[:count] {
+				if mask&(1<<i) != 0 {
+					facts = append(facts, fact{Kind: "not", Person: "甲", Places: []string{place}})
+				} else {
+					worlds = append(worlds, place)
+				}
+			}
+			for _, query := range append(append([]string{}, places...), "外地") {
+				for _, negated := range []bool{false, true} {
+					got, _, _, err := judgeInfo(facts, "甲", query, negated)
+					if len(worlds) == 0 {
+						if err == nil {
+							t.Fatal("empty possible-world set accepted")
+						}
+						continue
+					}
+					if err != nil {
+						t.Fatal(err)
+					}
+					trueCount := 0
+					for _, world := range worlds {
+						truth := world == query
+						if negated {
+							truth = !truth
+						}
+						if truth {
+							trueCount++
+						}
+					}
+					want := "无法确定"
+					if trueCount == len(worlds) {
+						want = "是"
+					} else if trueCount == 0 {
+						want = "否"
+					}
+					if got != want {
+						t.Fatalf("worlds=%v q=%s neg=%v: got%s want%s", worlds, query, negated, got, want)
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestSemanticSceneIdentityAndUnknownDistractors(t *testing.T) {
+	a := scene{task: "information", facts: []fact{{Kind: "or", Person: "甲", Places: []string{"厨房", "教室"}}, {Kind: "not", Person: "乙", Places: []string{"卧室"}}}}
+	b := scene{task: "information", facts: []fact{{Kind: "not", Person: "乙", Places: []string{"卧室"}}, {Kind: "or", Person: "甲", Places: []string{"教室", "厨房"}}}}
+	if a.group() != b.group() {
+		t.Fatal("disjunction/fact reordering changed scene group")
+	}
+	if a.distractors("甲", "厨房") != 1 {
+		t.Fatal("unknown evidence counted as a distractor")
+	}
+}
+
+func verifyContrasts(t *testing.T, task, split string, rows []record) {
+	t.Helper()
+	type labels map[string]int
+	roleCounts := map[string]labels{}
+	matched := map[string]map[string]bool{}
+	families := map[string]int{}
+	depths := map[string]int{}
+	positionGold := map[string]bool{}
+	groups := map[string]bool{}
+	seen := map[string]bool{}
+	for _, r := range rows {
+		if seen[r.Question] {
+			t.Fatal("duplicate exact acceptance input")
+		}
+		seen[r.Question] = true
+		groups[r.Group] = true
+		families[r.Difficulty]++
+		if (r.Difficulty == "two" && r.ProofDepth == 2) || (r.Difficulty == "three" && r.ProofDepth == 3) {
+			depths[r.Difficulty]++
+		}
+		key := r.Group + "/" + r.QueryA + "/" + r.QueryB
+		if r.Negated {
+			key += "/neg"
+		}
+		if task == "size" {
+			role := func(e string) string {
+				a, b := false, false
+				for _, f := range r.Facts {
+					left, right, _ := strings.Cut(strings.TrimSuffix(f, "大。"), "比")
+					a = a || left == e
+					b = b || right == e
+				}
+				if a && b {
+					return "i"
+				}
+				if a {
+					return "s"
+				}
+				return "t"
+			}
+			sig := role(r.QueryA) + role(r.QueryB)
+			if roleCounts[sig] == nil {
+				roleCounts[sig] = labels{}
+			}
+			roleCounts[sig][r.Answer]++
+			key += "/" + sig
+		} else {
+			for _, f := range r.Facts {
+				rest, ok := strings.CutPrefix(f, r.QueryA+"只能在")
+				if !ok {
+					continue
+				}
+				list := strings.Split(strings.TrimSuffix(rest, "。"), "或")
+				key += "/" + strings.Join(list, "|")
+				if r.ProofDepth >= 2 {
+					i := slices.Index(list, r.QueryB)
+					if i < 0 {
+						t.Fatal("invalid deep query")
+					}
+					positionGold[fmt.Sprintf("%d/%d/%s", len(list), i, r.Answer)] = true
+				}
+			}
+		}
+		if matched[key] == nil {
+			matched[key] = map[string]bool{}
+		}
+		matched[key][r.Answer] = true
+	}
+	changed := 0
+	for _, labels := range matched {
+		if len(labels) > 1 {
+			changed++
+		}
+	}
+	if changed == 0 {
+		t.Error("no same-query same-signature counterfactual siblings with opposing truths")
+	}
+	if task == "size" {
+		score := 0
+		for _, counts := range roleCounts {
+			best := 0
+			for _, count := range counts {
+				best = max(best, count)
+			}
+			score += best
+		}
+		if 3*score > 2*len(rows) {
+			t.Errorf("endpoint-only %d/%d", score, len(rows))
+		}
+		for _, gold := range []string{"是", "否", "无法确定"} {
+			if roleCounts["ii"][gold] == 0 {
+				t.Errorf("missing interior pair gold %s", gold)
+			}
+		}
+		for _, role := range []string{"st", "ts"} {
+			if roleCounts[role]["无法确定"] == 0 {
+				t.Errorf("no disconnected %s", role)
+			}
+		}
+	}
+	if split != "test" {
+		if len(groups) != 8 {
+			t.Errorf("cohorts=%d", len(groups))
+		}
+		return
+	}
+	for _, group := range []string{"basic", "variation"} {
+		if families[group] < 100 {
+			t.Errorf("family %s total=%d", group, families[group])
+		}
+	}
+	for _, group := range []string{"two", "three"} {
+		if depths[group] < 100 {
+			t.Errorf("genuine %s count %d", group, depths[group])
+		}
+	}
+	if task == "information" {
+		for _, n := range []int{2, 3} {
+			for i := 0; i < n; i++ {
+				for _, gold := range []string{"是", "否"} {
+					if !positionGold[fmt.Sprintf("%d/%d/%s", n, i, gold)] {
+						t.Errorf("missing survivor length=%d pos=%d gold=%s", n, i, gold)
+					}
+				}
+			}
+		}
+	}
+}
+FILE: D:\workspaces\GolandProjects\tinygpt-go\cmd\reasoning-diagnostics\main.go
+// Offline controlled diagnostics. Never imported by the runtime model/server.
+package main
+
+import (
+	"bufio"
+	"crypto/sha256"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"math/rand"
+	"os"
+	"path/filepath"
+	"runtime"
+	"sort"
+	"strings"
+	r "tinygpt/internal/reasoning"
+	"unicode/utf8"
+)
+
+const version = "diagnostics-v2"
+
+var locations = []string{"厨房", "卧室", "教室", "花园", "客厅", "书房"}
+var names = []string{"甲", "乙", "丙", "丁", "戊", "己", "庚", "辛"}
+
+type fact struct {
+	Kind, Person    string
+	Places          []string
+	Greater, Lesser string
+}
+
+func (f fact) text() string {
+	switch f.Kind {
+	case "edge":
+		return f.Greater + "比" + f.Lesser + "大。"
+	case "in":
+		return f.Person + "在" + f.Places[0] + "。"
+	case "not":
+		return f.Person + "不在" + f.Places[0] + "。"
+	case "or":
+		return f.Person + "只能在" + strings.Join(f.Places, "或") + "。"
+	}
+	panic("unknown fact kind")
+}
+
+// The domain has one current place per person, stated in every information
+// prompt. Negative evidence alone never identifies any other place.
+func judgeInfo(facts []fact, person, place string, negated bool) (string, int, []string, error) {
+	people := map[string]bool{}
+	for _, f := range facts {
+		people[f.Person] = true
+	}
+	for p := range people {
+		known := ""
+		negative := map[string]bool{}
+		var possible []string
+		for _, f := range facts {
+			if f.Person != p {
+				continue
+			}
+			switch f.Kind {
+			case "in":
+				if known != "" && known != f.Places[0] {
+					return "", 0, nil, fmt.Errorf("conflicting locations")
+				}
+				known = f.Places[0]
+			case "not":
+				negative[f.Places[0]] = true
+			case "or":
+				if possible != nil {
+					return "", 0, nil, fmt.Errorf("multiple candidate clauses")
+				}
+				possible = f.Places
+			}
+		}
+		if known != "" && negative[known] {
+			return "", 0, nil, fmt.Errorf("positive/negative conflict")
+		}
+		if possible != nil {
+			left := 0
+			knownAllowed := known == ""
+			for _, x := range possible {
+				if !negative[x] {
+					left++
+				}
+				if x == known {
+					knownAllowed = true
+				}
+			}
+			if left == 0 || !knownAllowed {
+				return "", 0, nil, fmt.Errorf("inconsistent exhaustive candidates")
+			}
+		}
+	}
+	known := ""
+	negative := map[string]int{}
+	var possible []string
+	candidateIndex := -1
+	knownIndex := -1
+	for i, f := range facts {
+		if f.Person != person {
+			continue
+		}
+		switch f.Kind {
+		case "in":
+			known = f.Places[0]
+			knownIndex = i
+		case "not":
+			negative[f.Places[0]] = i
+		case "or":
+			possible = f.Places
+			candidateIndex = i
+		}
+	}
+	answer, depth := "无法确定", 0
+	support := []string{}
+	ref := func(i int) string { return fmt.Sprintf("f%d", i+1) }
+	if i, ok := negative[place]; ok {
+		answer, depth = "否", 1
+		support = []string{ref(i)}
+	} else if known != "" {
+		answer, depth = "否", 2
+		if known == place {
+			answer, depth = "是", 1
+		}
+		support = []string{ref(knownIndex)}
+	} else if possible != nil {
+		contains := false
+		var remaining []string
+		support = []string{ref(candidateIndex)}
+		for _, p := range possible {
+			if p == place {
+				contains = true
+			}
+			if i, excluded := negative[p]; excluded {
+				support = append(support, ref(i))
+			} else {
+				remaining = append(remaining, p)
+			}
+		}
+		if !contains {
+			answer, depth = "否", 1
+			support = support[:1]
+		} else if len(remaining) == 1 {
+			answer, depth = "是", len(possible)
+		} else {
+			support = nil
+		}
+	}
+	if negated {
+		if answer == "是" {
+			answer = "否"
+		} else if answer == "否" {
+			answer = "是"
+		}
+	}
+	return answer, depth, support, nil
+}
+
+func judgeSize(facts []fact, a, b string) (string, int, []string, error) {
+	var edges []r.Edge
+	for _, f := range facts {
+		edges = append(edges, r.Edge{Greater: f.Greater, Lesser: f.Lesser})
+	}
+	answer, err := r.Compare(edges, a, b)
+	if err != nil {
+		return "", 0, nil, err
+	}
+	if answer == r.Unknown {
+		return answer, 0, nil, nil
+	}
+	if answer == "否" {
+		a, b = b, a
+	}
+	type node struct {
+		v    string
+		path []string
+	}
+	queue := []node{{v: a}}
+	seen := map[string]bool{a: true}
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
+		for i, f := range facts {
+			if f.Greater != current.v || seen[f.Lesser] {
+				continue
+			}
+			path := append(append([]string{}, current.path...), fmt.Sprintf("f%d", i+1))
+			if f.Lesser == b {
+				return answer, len(path), path, nil
+			}
+			seen[f.Lesser] = true
+			queue = append(queue, node{f.Lesser, path})
+		}
+	}
+	return "", 0, nil, fmt.Errorf("comparison proof absent")
+}
+
+type message struct {
+	Role    string `json:"role"`
+	Content string `json:"content"`
+}
+type record struct {
+	ID              string    `json:"id"`
+	Category        string    `json:"category"`
+	Messages        []message `json:"messages"`
+	Task            string    `json:"task"`
+	Difficulty      string    `json:"difficulty"`
+	Question        string    `json:"question"`
+	Answer          string    `json:"answer"`
+	Group           string    `json:"group"`
+	SceneGroup      string    `json:"scene_group"`
+	Source          string    `json:"source"`
+	SourceVersion   string    `json:"source_version"`
+	License         string    `json:"license"`
+	Facts           []string  `json:"facts"`
+	Rules           []string  `json:"rules"`
+	Support         []string  `json:"support"`
+	ProofDepth      int       `json:"proof_depth"`
+	DistractorCount int       `json:"distractor_count"`
+	Template        int       `json:"template"`
+	TemplateFamily  string    `json:"template_family"`
+	Split           string    `json:"split"`
+	QueryA          string    `json:"query_a"`
+	QueryB          string    `json:"query_b"`
+	Negated         bool      `json:"query_negated"`
+	ParentID        string    `json:"parent_id,omitempty"`
+	Variant         string    `json:"variant,omitempty"`
+	FactScene       string    `json:"fact_scene"`
+	InputChanged    *bool     `json:"input_changed,omitempty"`
+}
+type scene struct {
+	task    string
+	facts   []fact
+	queries [][3]string
+	family  int
+}
+
+// Each cohort holds two fact worlds. Mutate evidence before assigning any
+// split. Sorted fact-world identities make the split invariant to sibling,
+// fact and disjunction display order.
+type cohort [2]scene
+
+func (c cohort) group() string {
+	worlds := []string{c[0].group(), c[1].group()}
+	sort.Strings(worlds)
+	sum := sha256.Sum256([]byte(strings.Join(worlds, "\n")))
+	return fmt.Sprintf("%s/cohort-%x", c[0].task, sum)
+}
+
+func makeCohort(rng *rand.Rand, task string, kind int, interior bool) cohort {
+	family := 0
+	if kind == 3 {
+		family = 1
+		kind = rng.Intn(3)
+	}
+	var worlds cohort
+	if task == "size" {
+		worlds = sizeWorlds(rng, kind+1, interior)
+	} else {
+		worlds = informationWorlds(rng, kind)
+	}
+	// Use one random display permutation for both siblings: only the evidence
+	// needs to change. Across cohorts there is no fixed ordering of facts.
+	order := rng.Perm(len(worlds[0].facts))
+	for i := range worlds {
+		worlds[i].task, worlds[i].family = task, family
+		facts := make([]fact, len(order))
+		for j, k := range order {
+			facts[j] = worlds[i].facts[k]
+		}
+		worlds[i].facts = facts
+	}
+	return worlds
+}
+
+func sizeWorlds(rng *rand.Rand, depth int, interior bool) cohort {
+	// Use two equally long disconnected chains. Swap both suffixes to change
+	// reachability while preserving every entity's source/interior/sink role.
+	length := depth + 1
+	start := 0
+	if interior {
+		length += 2
+		start = 1
+	}
+	inventory := append([]string{}, names...)
+	for _, name := range names {
+		inventory = append(inventory, "小"+name)
+	}
+	rng.Shuffle(len(inventory), func(i, j int) { inventory[i], inventory[j] = inventory[j], inventory[i] })
+	entity := func(chain, pos int) string { return inventory[chain*length+pos] + "球" }
+	var worlds cohort
+	for sibling := range worlds {
+		for chain := 0; chain < 2; chain++ {
+			at := func(pos int) string {
+				branch := chain
+				if pos >= start+depth {
+					branch ^= sibling
+				}
+				return entity(branch, pos)
+			}
+			for i := 1; i < length; i++ {
+				worlds[sibling].facts = append(worlds[sibling].facts, fact{Kind: "edge", Greater: at(i - 1), Lesser: at(i)})
+			}
+		}
+		a, b := entity(0, start), entity(sibling, start+depth)
+		c, d := entity(1, start), entity(1^sibling, start+depth)
+		worlds[sibling].queries = [][3]string{{a, b, ""}, {b, a, ""}, {c, d, ""}, {d, c, ""}, {a, d, ""}, {d, a, ""}}
+	}
+	return worlds
+}
+
+func informationWorlds(rng *rand.Rand, kind int) cohort {
+	n, p := rng.Perm(len(names)), rng.Perm(len(locations))
+	person := func(i int) string { return names[n[i]] + "兔" }
+	place := func(i int) string { return locations[p[i]] }
+	var worlds cohort
+	unknownPerson, unknownPlace := person(1), place(4)
+	if kind == 0 {
+		if rng.Intn(2) == 0 {
+			unknownPerson, unknownPlace = person(2), place(2)
+		}
+		for i := range worlds {
+			worlds[i].facts = []fact{
+				{Kind: "in", Person: person(0), Places: []string{place(i)}},
+				{Kind: "not", Person: person(1), Places: []string{place(5)}},
+				{Kind: "or", Person: person(2), Places: []string{place(2), place(3)}},
+			}
+			worlds[i].queries = polarQueries([2]string{person(0), place(0)}, [2]string{person(1), place(5)}, [2]string{unknownPerson, unknownPlace})
+		}
+		return worlds
+	}
+	count := kind + 1
+	choices := make([]string, count)
+	for i := range choices {
+		choices[i] = place(i)
+	}
+	// Draw two distinct survivors independently of candidate display order;
+	// ask about BOTH in both worlds with both question polarities.
+	survivors := rng.Perm(count)[:2]
+	for i, kept := range survivors {
+		facts := []fact{{Kind: "or", Person: person(0), Places: choices}}
+		for j, choice := range choices {
+			if j != kept {
+				facts = append(facts, fact{Kind: "not", Person: person(0), Places: []string{choice}})
+			}
+		}
+		facts = append(facts, fact{Kind: "not", Person: person(1), Places: []string{place(5)}}, fact{Kind: "in", Person: person(2), Places: []string{place(3)}})
+		worlds[i].facts = facts
+		worlds[i].queries = polarQueries([2]string{person(0), choices[survivors[0]]}, [2]string{person(0), choices[survivors[1]]}, [2]string{unknownPerson, unknownPlace})
+	}
+	return worlds
+}
+
+func polarQueries(pairs ...[2]string) [][3]string {
+	var queries [][3]string
+	for _, pair := range pairs {
+		queries = append(queries, [3]string{pair[0], pair[1], ""}, [3]string{pair[0], pair[1], "not"})
+	}
+	return queries
+}
+
+func (s scene) group() string {
+	parts := []string{}
+	for _, f := range s.facts {
+		if f.Kind == "or" {
+			f.Places = append([]string{}, f.Places...)
+			sort.Strings(f.Places)
+		}
+		parts = append(parts, f.text())
+	}
+	sort.Strings(parts)
+	sum := sha256.Sum256([]byte(s.task + "/" + strings.Join(parts, "")))
+	return s.task + "/" + fmt.Sprintf("%x", sum)
+}
+
+func (s scene) relevant(a, b string) []fact {
+	if s.task == "information" {
+		selected := []fact{}
+		for _, f := range s.facts {
+			if f.Person == a {
+				selected = append(selected, f)
+			}
+		}
+		return selected
+	}
+	related := map[string]bool{a: true, b: true}
+	for changed := true; changed; {
+		changed = false
+		for _, f := range s.facts {
+			if related[f.Greater] || related[f.Lesser] {
+				if !related[f.Greater] || !related[f.Lesser] {
+					changed = true
+				}
+				related[f.Greater] = true
+				related[f.Lesser] = true
+			}
+		}
+	}
+	selected := []fact{}
+	for _, f := range s.facts {
+		if related[f.Greater] || related[f.Lesser] {
+			selected = append(selected, f)
+		}
+	}
+	return selected
+}
+
+func (s scene) distractors(a, b string) int { return len(s.facts) - len(s.relevant(a, b)) }
+
+func derive(source scene, original record, variant string) (record, error) {
+	copyScene := source
+	copyScene.facts = append([]fact{}, source.facts...)
+	negative := ""
+	if original.Negated {
+		negative = "not"
+	}
+	copyScene.queries = [][3]string{{original.QueryA, original.QueryB, negative}}
+	switch variant {
+	case "reordered":
+		for i, j := 0, len(copyScene.facts)-1; i < j; i, j = i+1, j-1 {
+			copyScene.facts[i], copyScene.facts[j] = copyScene.facts[j], copyScene.facts[i]
+		}
+	case "no-noise":
+		copyScene.facts = source.relevant(original.QueryA, original.QueryB)
+	case "renamed":
+		pairs := []string{}
+		for _, name := range names {
+			pairs = append(pairs, name+"球", name+"盒", name+"兔", name+"生")
+		}
+		for i, place := range locations {
+			pairs = append(pairs, place, locations[(i+1)%len(locations)])
+		}
+		replacer := strings.NewReplacer(pairs...)
+		for i, f := range copyScene.facts {
+			f.Person = replacer.Replace(f.Person)
+			f.Greater = replacer.Replace(f.Greater)
+			f.Lesser = replacer.Replace(f.Lesser)
+			f.Places = append([]string{}, f.Places...)
+			for j, p := range f.Places {
+				f.Places[j] = replacer.Replace(p)
+			}
+			copyScene.facts[i] = f
+		}
+		copyScene.queries[0][0] = replacer.Replace(original.QueryA)
+		copyScene.queries[0][1] = replacer.Replace(original.QueryB)
+	default:
+		return record{}, fmt.Errorf("unknown paired variation %q", variant)
+	}
+	rows, err := copyScene.rows(original.Split, original.Difficulty)
+	if err != nil {
+		return record{}, err
+	}
+	row := rows[0]
+	if row.Answer != original.Answer {
+		return record{}, fmt.Errorf("paired transform changed truth")
+	}
+	row.ID = original.ID + "-" + variant
+	row.ParentID = original.ID
+	row.Variant = variant
+	changed := row.Question != original.Question
+	row.InputChanged = &changed
+	row.Group = original.Group
+	row.SceneGroup = original.SceneGroup
+	return row, nil
+}
+func splitFor(group string) string {
+	h := sha256.Sum256([]byte(group))
+	if h[0]%10 == 8 {
+		return "dev"
+	}
+	if h[0]%10 == 9 {
+		return "test"
+	}
+	return "train"
+}
+func (s scene) rows(split, difficulty string) ([]record, error) {
+	group := s.group()
+	facts := []string{}
+	for _, f := range s.facts {
+		facts = append(facts, f.text())
+	}
+	rows := []record{}
+	for i, q := range s.queries {
+		var answer string
+		var depth int
+		var support []string
+		var err error
+		neg := q[2] == "not"
+		query := ""
+		if s.task == "size" {
+			answer, depth, support, err = judgeSize(s.facts, q[0], q[1])
+			query = q[0] + "比" + q[1] + "大吗？"
+		} else {
+			answer, depth, support, err = judgeInfo(s.facts, q[0], q[1], neg)
+			if neg {
+				query = q[0] + "不在" + q[1] + "吗？"
+			} else {
+				query = q[0] + "在" + q[1] + "吗？"
+			}
+		}
+		if err != nil {
+			return nil, err
+		}
+		if s.family == 1 {
+			query = "请问，" + query
+		}
+		prefix := "请根据已知信息回答。"
+		rules := []string{}
+		if s.task == "information" {
+			rules = []string{"每个人只能在一个地方。"}
+			prefix += rules[0]
+		}
+		question := prefix + strings.Join(facts, "") + query
+		rows = append(rows, record{ID: fmt.Sprintf("%s-%s-q%d", split, strings.ReplaceAll(group, "/", "-"), i+1), Category: s.task, Messages: []message{{"user", question}, {"assistant", "答案：" + answer + "。"}}, Task: s.task, Difficulty: difficulty, Question: question, Answer: answer, FactScene: group, Group: group, SceneGroup: group, Source: "original-synthetic", SourceVersion: version, License: "project-original; no external text copied", Facts: facts, Rules: rules, Support: support, ProofDepth: depth, DistractorCount: s.distractors(q[0], q[1]), Template: s.family, TemplateFamily: fmt.Sprintf("question-%d", s.family), Split: split, QueryA: q[0], QueryB: q[1], Negated: neg})
+	}
+	return rows, nil
+}
+
+func readRecords(path string) ([]record, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	scanner := bufio.NewScanner(file)
+	scanner.Buffer(make([]byte, 4096), 1<<20)
+	var rows []record
+	for scanner.Scan() {
+		var row record
+		if err := json.Unmarshal(scanner.Bytes(), &row); err != nil {
+			return nil, err
+		}
+		rows = append(rows, row)
+	}
+	return rows, scanner.Err()
+}
+func writeRows(path string, rows []record, format string) error {
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	enc := json.NewEncoder(file)
+	enc.SetEscapeHTML(false)
+	for _, row := range rows {
+		if format == "proof" {
+			row.Messages = append([]message{}, row.Messages...)
+			row.Messages[1].Content = "推导：根据已知信息判断；答案：" + row.Answer + "。"
+		}
+		if err := enc.Encode(row); err != nil {
+			file.Close()
+			return err
+		}
+	}
+	return file.Close()
+}
+
+func generate(out, checkpoint string, seed int64) error {
+	raw, err := os.ReadFile(checkpoint)
+	if err != nil {
+		return err
+	}
+	var cp struct {
+		Vocabulary   string `json:"vocabulary"`
+		ByteFallback bool   `json:"byte_fallback"`
+	}
+	if err := json.Unmarshal(raw, &cp); err != nil {
+		return err
+	}
+	if !utf8.ValidString(cp.Vocabulary) || cp.Vocabulary == "" {
+		return fmt.Errorf("invalid declared vocabulary")
+	}
+	vocabulary := map[rune]bool{}
+	for _, ch := range cp.Vocabulary {
+		vocabulary[ch] = true
+	}
+	check := func(text string) error {
+		for _, ch := range text {
+			if !vocabulary[ch] && !cp.ByteFallback {
+				return fmt.Errorf("undeclared character %q", ch)
+			}
+		}
+		return nil
+	}
+	// This inventory is declared in code before any split is sampled.
+	if err := check("请根据已知信息回答。每个人只能在一个地方。请问，推导：根据已知信息判断；答案：是否无法确定？比大不或吗" + strings.Join(names, "") + "小球兔盒生" + strings.Join(locations, "")); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(out, 0755); err != nil {
+		return err
+	}
+	sealedSizes := map[string]int{}
+	manifest := map[string]any{
+		"version": version, "seed": seed, "vocabulary_source": checkpoint,
+		"checkpoint_sha256":         fmt.Sprintf("%x", sha256.Sum256(raw)),
+		"fixed_vocab_sha256":        fmt.Sprintf("%x", sha256.Sum256([]byte(cp.Vocabulary))),
+		"ordinary_vocab_characters": utf8.RuneCountInString(cp.Vocabulary),
+		"group_rule":                "SHA256 of sorted sibling fact-world hashes; normalized facts and disjuncts; globally disjoint actual worlds; all query/variation rows inherit cohort split",
+		"diagnostic_train_per_task": 96, "diagnostic_dev_per_task": 96, "sealed_per_task": sealedSizes,
+		"proof_format": "neutral wrapper control; not a valid proof",
+		"sealed_quota": "at least 100 unique inputs per basic/variation family and at least 100 depth-2 in two, 100 depth-3 in three per task",
+		"proof_depth":  "size: shortest directed path; information: direct evidence=1, single-place exclusion of other than known place=2, exhaustive clause plus exclusions=number of candidates; no proof/unknown=0; added distractors do not add depth",
+		"files":        map[string]any{},
+	}
+	files := manifest["files"].(map[string]any)
+	_, sourceFile, _, ok := runtime.Caller(0)
+	if !ok {
+		return fmt.Errorf("cannot locate generator source for provenance")
+	}
+	sourceHashes := map[string]string{}
+	for _, path := range []string{sourceFile, filepath.Join(filepath.Dir(sourceFile), "audit.go"), filepath.Join(filepath.Dir(sourceFile), "..", "..", "internal", "reasoning", "tasks.go")} {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return fmt.Errorf("read provenance source: %w", err)
+		}
+		sourceHashes[filepath.Base(path)] = fmt.Sprintf("%x", sha256.Sum256(data))
+	}
+	manifest["generator_source_sha256"] = sourceHashes
+	audits := map[string]any{}
+	manifest["audits"] = audits
+	for taskIndex, task := range []string{"size", "information"} {
+		usedWorlds := map[string]bool{}
+		usedInputs := map[string]string{}
+		for _, split := range []string{"train", "dev", "test"} {
+			var rows []record
+			sceneByID := map[string]scene{}
+			kinds := []int{0}
+			if split == "test" {
+				kinds = []int{0, 1, 2, 3}
+			}
+			for _, kind := range kinds {
+				difficulty := []string{"basic", "two", "three", "variation"}[kind]
+				target := 8 // twelve distinct questions across both counterfactual worlds
+				if split == "test" {
+					target = 9 // 108 basic/variation rows
+					if kind == 1 || kind == 2 {
+						target = 13 // eight genuinely deep size questions per cohort
+						if task == "information" {
+							target = 25 // four genuine elimination questions per cohort
+						}
+					}
+				}
+				rng := rand.New(rand.NewSource(seed + int64(taskIndex*100001+kind*1009)))
+				selected := 0
+				for attempts := 0; selected < target; attempts++ {
+					if attempts > 1000000 {
+						return fmt.Errorf("could not fill %s %s %s", task, split, difficulty)
+					}
+					worlds := makeCohort(rng, task, kind, selected%4 != 0)
+					group := worlds.group()
+					if splitFor(group) != split {
+						continue
+					}
+					w0, w1 := worlds[0].group(), worlds[1].group()
+					if w0 == w1 || usedWorlds[w0] || usedWorlds[w1] {
+						continue
+					}
+					usedWorlds[w0], usedWorlds[w1] = true, true
+					for _, world := range worlds {
+						part, err := world.rows(split, difficulty)
+						if err != nil {
+							return err
+						}
+						for _, row := range part {
+							if err := check(row.Question + row.Messages[1].Content); err != nil {
+								return err
+							}
+							if old, exists := usedInputs[row.Question]; exists {
+								return fmt.Errorf("duplicate base input in %s and %s", old, split)
+							}
+							usedInputs[row.Question] = split
+							row.Group, row.SceneGroup = group, group
+							sceneByID[row.ID] = world
+							rows = append(rows, row)
+						}
+					}
+					selected++
+				}
+			}
+			audit, err := auditSplit(task, split, rows)
+			if err != nil {
+				return err
+			}
+			audits[task+"/"+split] = audit
+			if split == "test" {
+				sealedSizes[task] = len(rows)
+			}
+			for _, format := range []string{"direct", "proof"} {
+				name := task + "-" + split + "." + format + ".jsonl"
+				path := filepath.Join(out, name)
+				if err := writeRows(path, rows, format); err != nil {
+					return err
+				}
+				data, err := os.ReadFile(path)
+				if err != nil {
+					return err
+				}
+				files[name] = map[string]any{"rows": len(rows), "sha256": fmt.Sprintf("%x", sha256.Sum256(data)), "format": format, "split": split}
+			}
+			if split == "test" {
+				for _, variant := range []string{"reordered", "no-noise", "renamed"} {
+					changedCount := 0
+					paired := make([]record, 0, len(rows))
+					for _, row := range rows {
+						derived, err := derive(sceneByID[row.ID], row, variant)
+						if err != nil {
+							return err
+						}
+						if err := check(derived.Question); err != nil {
+							return err
+						}
+						if old := usedInputs[derived.Question]; old != "" && old != split {
+							return fmt.Errorf("paired input leaked from %s", old)
+						}
+						if *derived.InputChanged {
+							changedCount++
+						}
+						paired = append(paired, derived)
+					}
+					for _, format := range []string{"direct", "proof"} {
+						name := task + "-test-" + variant + "." + format + ".jsonl"
+						path := filepath.Join(out, name)
+						if err := writeRows(path, paired, format); err != nil {
+							return err
+						}
+						data, err := os.ReadFile(path)
+						if err != nil {
+							return err
+						}
+						files[name] = map[string]any{"rows": len(paired), "sha256": fmt.Sprintf("%x", sha256.Sum256(data)), "format": format, "split": "test", "paired": variant, "changed_inputs": changedCount, "exact_controls": len(paired) - changedCount}
+					}
+				}
+			}
+		}
+	}
+	if err := os.WriteFile(filepath.Join(out, "vocabulary.txt"), []byte(cp.Vocabulary), 0644); err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(out, "manifest.json"), append(data, '\n'), 0644)
+}
+
+func main() {
+	out := flag.String("out", "data/reasoning-expansion/v2", "independent versioned output directory")
+	vocabulary := flag.String("vocabulary-checkpoint", "out/reasoning-4k.json", "predeclared tokenizer source, never inferred from test answers")
+	seed := flag.Int64("seed", 20261127, "fixed dataset seed")
+	flag.Parse()
+	if flag.NArg() != 0 {
+		fmt.Fprintln(os.Stderr, "flags only")
+		os.Exit(1)
+	}
+	if err := generate(*out, *vocabulary, *seed); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Println("generated", *out)
+}

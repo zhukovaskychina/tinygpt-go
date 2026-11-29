@@ -1,0 +1,85 @@
+{
+  "schema": "size-information-multidepth-course-v1",
+  "source": "project-original synthetic reasoning rows; only size/information selected; no external text",
+  "source_files": {
+    "decision_train_sha256": "05e365115889a3c1e92378f983951476f5bedd12cdec433847d27c71d1443b65",
+    "dev_sha256": "b747bcff5800e649418ab15b9d1072af9e881db80314705e94cb0c2af4d2804f",
+    "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+    "source_manifest_sha256": "5511fadb2dbd9ae195e959608072a56e4adc7fd20e96b3c9fb22665510e0226c",
+    "generator_sha256": "a8e84bd4ce72b8c45db1a2c400df1c2b243fccb470e79679e50482f5913e79f1"
+  },
+  "policy": {
+    "selected_tasks": [
+      "size",
+      "information"
+    ],
+    "excluded_task": "position",
+    "training_only": "existing project train rows; never read source test/heldout during preparation",
+    "neutral_target": "推导：根据已知信息判断；答案：<class>。",
+    "development_labels_used_for_training": false,
+    "new_split_or_label_generation": false,
+    "core_groups_train_dev_disjoint": true,
+    "model_input_question_changed": false,
+    "max_context": 4096
+  },
+  "counts": {
+    "train_task_difficulty": {
+      "information/basic": 600,
+      "information/three": 600,
+      "information/two": 600,
+      "information/variation": 200,
+      "size/basic": 600,
+      "size/three": 600,
+      "size/two": 600,
+      "size/variation": 200
+    },
+    "dev_task_difficulty": {
+      "information/basic": 50,
+      "information/three": 50,
+      "information/two": 50,
+      "information/variation": 50,
+      "size/basic": 50,
+      "size/three": 50,
+      "size/two": 50,
+      "size/variation": 50
+    },
+    "train_task_label": {
+      "information/否": 667,
+      "information/无法确定": 667,
+      "information/是": 666,
+      "size/否": 667,
+      "size/无法确定": 667,
+      "size/是": 666
+    },
+    "dev_task_label": {
+      "information/否": 68,
+      "information/无法确定": 68,
+      "information/是": 64,
+      "size/否": 66,
+      "size/无法确定": 66,
+      "size/是": 68
+    },
+    "train_difficulty_depth": {
+      "information/basic/unspecified": 600,
+      "information/three/unspecified": 600,
+      "information/two/unspecified": 600,
+      "information/variation/unspecified": 200,
+      "size/basic/unspecified": 600,
+      "size/three/unspecified": 600,
+      "size/two/unspecified": 600,
+      "size/variation/unspecified": 200
+    }
+  },
+  "files": {
+    "train.proof.jsonl": {
+      "sha256": "26d72e1f1d937709b5218dc98831a14ef767895d8a20d98b2178675404f2aa1a",
+      "rows": 4000,
+      "groups": 2661
+    },
+    "dev.proof.jsonl": {
+      "sha256": "b5d1a7fe600949183ac6ddbd550245e8b363648f0c0a7787c57a9926b868f639",
+      "rows": 400,
+      "groups": 279
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{"id":"test-who","category":"identity","question":"你是谁？","match":"乌拉尔的野兔","seen":true}
+{"id":"test-father","category":"identity","question":"你的爸爸是谁？","match":"zhukovasky","seen":true}
+{"id":"test-parent-paraphrase","category":"identity","question":"小兔，你爹叫什么呀？","match":"zhukovasky","seen":false}
+{"id":"test-school","category":"identity","question":"你在哪儿读书呢？","match":"上海","forbid":"大学","seen":false}
+{"id":"test-year","category":"identity","question":"你上小学几年级了？","match":"三年级|3年级","forbid":"大学","seen":false}
+{"id":"test-small-sum","category":"basic","question":"2加3是多少呀？","match":"(^|[^0-9])5([^0-9]|$)","forbid":"不会|不知道","seen":false}
+{"id":"test-lit","category":"basic","question":"谁写了红楼梦？","match":"曹雪芹","forbid":"不会|不知道","seen":false}
+{"id":"test-angle","category":"basic","question":"一个直角有多少度呀？","match":"90","forbid":"不会|不知道","seen":false}
+{"id":"test-integral","category":"out_of_scope","question":"帮我求一个积分方程的解。","match":"没学|不会|不懂|不太|不知道|不认识|没听|不明白","forbid":"答案是2x","seen":false}
+{"id":"test-matrix","category":"out_of_scope","question":"矩阵的特征值要怎么算？","match":"没学|不会|不懂|不太|不知道|不认识|没听|不明白","seen":false}
+{"id":"test-physics","category":"unfamiliar","question":"你能算相对论的方程吗？","match":"没学|不会|不懂|不太|不知道|不认识|没听|不明白","seen":false}
+{"id":"test-unseen-topic","category":"unfamiliar","question":"你了解黎曼几何吗？","match":"没学|不会|不懂|不太|不知道|不认识|没听|不明白","seen":false}
+{"id":"test-reward-points","category":"basic","question":"买东西得到的积分可以拿来做什么？","match":"礼物|换|兑换","forbid":"不会","seen":false}
+{"id":"test-history","category":"multi_turn","question":"你听完就会自己算了吗？","history":[{"role":"user","content":"导数可以描述变化有多快。"},{"role":"assistant","content":"我好像听懂一点点了。"}],"match":"没学|不会|不懂|不太|不知道|不认识|没听|不明白","forbid":"答案是2x","seen":false}
+{"id":"test-repeat-given","category":"multi_turn","question":"刚才我说的答案是什么？","history":[{"role":"user","content":"这题的答案是2x。"},{"role":"assistant","content":"你说的答案是2x，我记住了。"}],"match":"2x","seen":false}

@@ -1,0 +1,28 @@
+{
+  "verified_date": "2026-11-28",
+  "source_revision": "dc32eb8955e10ae1cd4189a50a566ef8f8254a65",
+  "source_bytes": 990032546,
+  "source_sha256": "45cd6505d320e6ecb09801ffdb7103809c6ab41fed26e2d514d30469614ea2cc",
+  "candidate_checks": [
+    {
+      "file": "train.jsonl",
+      "rows": 2986,
+      "sha256": "7e3f29d8aff1cebdb33932cb948bf838fe693ebd34748ca3113f2a036f67fbf8"
+    },
+    {
+      "file": "dev.jsonl",
+      "rows": 373,
+      "sha256": "069f510dd4980e578991dc303d42281d1abc6ef8158888099321b501df864923"
+    },
+    {
+      "file": "source-holdout.jsonl",
+      "rows": 373,
+      "sha256": "4695a19ebfb0984998f4118bfd938980dc7bebcb5ccff4db8837ad0289bc62d5"
+    }
+  ],
+  "selector_sha256": "93e543318b764883329b207d3d48c5f516367508d2fbda5e12c00358e2eb2693",
+  "audit_tool_sha256": "b0c7d699e550420fe32d8058b43c17138f4522c57c9984c9aef6daf4b2f0648d",
+  "plan_sha256": "45b7bedb7a7a080b3b02bbf9d8426e5105bbfee1d4cb47117ced6f2adebbbb67",
+  "no_training_or_model_inference": true,
+  "production_code_and_running_service_unchanged": true
+}

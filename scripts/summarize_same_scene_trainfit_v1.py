@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Summarize in-sample free-generation fit without using sealed holdout data."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN = ROOT / "out/reasoning-expansion/same-scene-sampling-ab-v1/trainfit-diagnostic-v1"
+DATA = ROOT / "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl"
+ARMS = ("start", "control", "treatment")
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    train_rows = [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines() if line]
+    source_by_id = {row["id"]: row for row in train_rows}
+    if len(train_rows) != 1600 or len(source_by_id) != 1600:
+        raise SystemExit("expected 1600 unique training examples")
+    result = {"schema": "same-scene-sampling-trainfit-summary-v1", "dataset_sha256": sha(DATA), "rows": 1600, "in_sample_only": True, "models": {}}
+    for arm in ARMS:
+        raw_path = RUN / f"{arm}.raw.json"
+        raw = json.loads(raw_path.read_text(encoding="utf-8-sig"))
+        if raw.get("cases") and Path(raw["cases"]).name != DATA.name:
+            raise SystemExit(f"{arm} evaluator ran a different cases file")
+        gold_count = Counter()
+        pred_count = Counter()
+        confusion = defaultdict(Counter)
+        factscene = defaultdict(lambda: {"correct": 0, "total": 0, "known_correct": 0, "known_total": 0})
+        direction = defaultdict(Counter)
+        format_count = stop_count = unknown_count = correct = 0
+        for item in raw["results"]:
+            row = item["case"]
+            source = source_by_id[row["id"]]
+            gold = row["answer"]
+            pred = item.get("predicted", "")
+            is_correct = bool(item.get("correct")) and pred == gold
+            gold_count[gold] += 1
+            pred_count[pred or "<invalid>"] += 1
+            confusion[gold][pred or "<invalid>"] += 1
+            correct += int(is_correct)
+            format_count += int(pred in {"是", "否", "无法确定"})
+            stop_count += int(item.get("stop_reason") == "stop")
+            unknown_count += int(item.get("unknown_chars", 0))
+            scene = source["fact_scene"]
+            factscene[scene]["total"] += 1
+            factscene[scene]["correct"] += int(is_correct)
+            fact_a, fact_b = json.loads(scene)[1][0]
+            query = (source["query_subject"], source["query_object"])
+            if query == (fact_a, fact_b):
+                d = "same_as_fact"
+            elif query == (fact_b, fact_a):
+                d = "reversed_from_fact"
+            else:
+                d = "disconnected_query"
+            direction[(d, gold)]["correct"] += int(is_correct)
+            direction[(d, gold)]["total"] += 1
+            direction[(d, gold)]["total"] += 1
+            if gold in {"是", "否"}:
+                factscene[scene]["known_total"] += 1
+                factscene[scene]["known_correct"] += int(is_correct)
+
+        complete_scenes = sum(v["correct"] == v["total"] for v in factscene.values())
+        complete_known_direction_scenes = sum(v["known_total"] == 2 and v["known_correct"] == 2 for v in factscene.values())
+        by_gold = {label: {"correct": confusion[label][label], "total": gold_count[label], "recall": confusion[label][label] / gold_count[label]} for label in ("是", "否", "无法确定")}
+        result["models"][arm] = {
+            "checkpoint_sha256": sha(ROOT / ("out/reasoning-expansion/single-fact-refinement-v1/size-views/size-direct-s42/step000500.json" if arm == "start" else f"out/reasoning-expansion/same-scene-sampling-ab-v1/{arm}.json")),
+            "raw_sha256": sha(raw_path),
+            "accuracy": {"correct": correct, "total": 1600, "rate": correct / 1600},
+            "by_gold_label": by_gold,
+            "predicted_label_counts": dict(pred_count),
+            "confusion": {k: dict(v) for k, v in confusion.items()},
+            "query_direction_by_gold": {d: {label: dict(direction[(d, label)]) for label in ("是", "否", "无法确定") if direction[(d, label)]["total"]} for d in ("same_as_fact", "reversed_from_fact", "disconnected_query")},
+            "fact_scenes": len(factscene),
+            "complete_fact_scenes": {"correct": complete_scenes, "total": len(factscene)},
+            "complete_known_yes_no_direction_pairs": {"correct": complete_known_direction_scenes, "total": len(factscene)},
+            "format_valid": format_count,
+            "normal_stop": stop_count,
+            "unknown_chars": unknown_count,
+        }
+    payload = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    (RUN / "summary.json").write_bytes(payload)
+    lines = ["# Same-scene sampler: in-sample fit diagnostic", "", f"Dataset SHA256: `{result['dataset_sha256']}`. The same 1600 training rows were freely generated by all three checkpoints. This is an in-sample fit diagnostic, not a generalization score and not used to select or tune any checkpoint.", "", "| Checkpoint | Correct/1600 | Yes recall (40) | No recall (40) | Unknown recall (1520) | Complete fact scenes | Complete known yes/no pairs | Format | Stop | Unknown chars |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for arm in ARMS:
+        m = result["models"][arm]
+        lines.append(f"| {arm} | {m['accuracy']['correct']}/1600 ({m['accuracy']['rate']:.1%}) | {m['by_gold_label']['是']['correct']}/40 | {m['by_gold_label']['否']['correct']}/40 | {m['by_gold_label']['无法确定']['correct']}/1520 ({m['by_gold_label']['无法确定']['recall']:.1%}) | {m['complete_fact_scenes']['correct']}/{m['fact_scenes']} | {m['complete_known_yes_no_direction_pairs']['correct']}/{m['fact_scenes']} | {m['format_valid']}/1600 | {m['normal_stop']}/1600 | {m['unknown_chars']} |")
+    lines += ["", "## Confusion matrices", ""]
+    for arm in ARMS:
+        lines += [f"### {arm}", "", "```json", json.dumps(result["models"][arm]["confusion"], ensure_ascii=False, indent=2), "```", ""]
+    out = RUN / "summary.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print(f"summary: {out}")
+    for arm in ARMS:
+        m = result["models"][arm]
+        print(arm, "accuracy", m["accuracy"], "by_gold", m["by_gold_label"], "known_pairs", m["complete_known_yes_no_direction_pairs"])
+
+
+if __name__ == "__main__":
+    main()

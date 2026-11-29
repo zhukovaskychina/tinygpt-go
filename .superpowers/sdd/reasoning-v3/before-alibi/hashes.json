@@ -1,0 +1,37 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "424510C3F883E905D404D71D55BF78159A7B41D811ED4C003BAFE089D85E1BF5",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\chat_cli.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "318C032EE263A9F3FDC81E5CDFC95EA7C8326F084371767F911BF155EF274F42",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\checkpoint.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EC4E8A45A6167AC81821B9D8BE34BF8D78AD0757A3801FD2B6806F2E23110E63",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\fused.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "41A3EED9EA80F77471A084789EB0F4A9E2320C52370A23A9FBAFD99C4D4F3AA0",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\gpt.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "7595232B31134A7C9A935B7A55E15F4968F05803CA8630E8C348FA47315B411E",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\inference.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D2EEEFD7CFE20351424731264B9C62A8929C419DAD31931A67DB3EDFF4950518",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\main.go"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "6E988550CA06297A64F1B4DAEBF1881898DD096085E8B3BBE3B11E3B7223F283",
+    "Path": "D:\\workspaces\\GolandProjects\\tinygpt-go\\.superpowers\\sdd\\reasoning-v3\\before-alibi\\train-reasoning-stage.ps1"
+  }
+]

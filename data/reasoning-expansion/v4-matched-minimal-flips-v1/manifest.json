@@ -1,0 +1,37 @@
+{
+  "schema": "v4-matched-minimal-flips-v1",
+  "status": "generated-not-trained",
+  "seed": 29011,
+  "source_train_sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+  "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+  "intervention": "replace 64 rows per task and per label with 64 exact-query matched triplets; same count and task/label marginals",
+  "removed_original_ids_sha256": "60e22387015eb77b8607ad8d4c3802187b9db36b3ebed0580d8ca59ee0814cee",
+  "entity_split_counts": {
+    "train": 100,
+    "dev": 38,
+    "holdout": 38
+  },
+  "files": {
+    "control-train.proof.jsonl": {
+      "rows": 4032,
+      "sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd"
+    },
+    "treatment-train.proof.jsonl": {
+      "rows": 4032,
+      "sha256": "c4501f88b7a8539b6c209999a59a276f0e9a1680e99abb64e8f0f4e92a4ab650"
+    },
+    "dev.proof.jsonl": {
+      "rows": 96,
+      "sha256": "9925282a17fc2e775dccac2ab8807ab43204899658b4088c64389edc99c5dcf7"
+    },
+    "holdout.proof.jsonl": {
+      "rows": 96,
+      "sha256": "2eb3b97b9d15aafc2854539962319e75d89c51193572d37a85ce97aed558a562"
+    }
+  },
+  "labels_checked_offline": true,
+  "runtime_solver": false,
+  "dev_is_new_entity_names": true,
+  "holdout_is_new_entity_names": true,
+  "warning": "Entity names are unseen as complete strings in existing JSONL sources; component characters are known. Holdout is not globally checkpoint-sealed until all checkpoint training provenance is audited."
+}

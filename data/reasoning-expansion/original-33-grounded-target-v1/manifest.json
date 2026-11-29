@@ -1,0 +1,26 @@
+{
+  "schema": "original-33-grounded-target-v1",
+  "purpose": "one-variable assistant-target intervention from the exact original size/information training rows",
+  "source": "data\\reasoning-expansion\\original-33-replay-v1\\train.proof.jsonl",
+  "source_sha256": "db8b48a08a1335b5939e389e96a763dd4f3f4ebe1abe159bfcb8fa6e28911f17",
+  "output": "data\\reasoning-expansion\\original-33-grounded-target-v1\\train.jsonl",
+  "output_sha256": "c7658d81d6bcea89280e253387702acd52a4f8e5adc658460d5173c5dd3a5ffa",
+  "helper": "scripts\\prepare_grounded_numeric_babi_v1.py",
+  "helper_sha256": "5415a41d07b847b0c0db0780cce194575be239f789016f2515f7e905c4f03693",
+  "rows": 4000,
+  "task_answer_counts": {
+    "information/否": 667,
+    "information/无法确定": 667,
+    "information/是": 666,
+    "size/否": 667,
+    "size/无法确定": 667,
+    "size/是": 666
+  },
+  "max_target_characters": 51,
+  "questions_labels_groups_and_order_unchanged": true,
+  "only_changed_field": "messages[1].content",
+  "label_check": "existing offline relation/location derivation helpers independently recompute and reject any mismatch",
+  "test_data_read": false,
+  "runtime_solver": false,
+  "training_performed": false
+}

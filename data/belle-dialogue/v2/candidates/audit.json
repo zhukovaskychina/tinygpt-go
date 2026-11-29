@@ -1,0 +1,171 @@
+{
+  "assistant_messages_exceeding_default_128_with_stop": 1240,
+  "baseline_model": "D:\\workspaces\\GolandProjects\\tinygpt-go\\out\\rabbit-ascii-4k.json",
+  "baseline_model_sha256": "c791edd44615752e347633f0385e7e7ea6ab642a18adc4639eee064c6458f63a",
+  "content_runes": 699452,
+  "distinct_training_characters": 3505,
+  "distinct_training_characters_using_fallback": 2856,
+  "encoding_rule": "1 token for a vocabulary rune, otherwise UTF-8 byte tokens; exact current persona/问：/答：/newline/BOS/EOS lengths",
+  "fallback_rune_occurrences": 175931,
+  "files": {
+    "dev.jsonl": {
+      "excluded_known_preview_groups": 0,
+      "rows": 373,
+      "sha256": "069f510dd4980e578991dc303d42281d1abc6ef8158888099321b501df864923"
+    },
+    "source-holdout.jsonl": {
+      "excluded_known_preview_groups": 0,
+      "rows": 373,
+      "sha256": "4695a19ebfb0984998f4118bfd938980dc7bebcb5ccff4db8837ad0289bc62d5"
+    },
+    "train.jsonl": {
+      "excluded_known_preview_groups": 4,
+      "rows": 2986,
+      "sha256": "7e3f29d8aff1cebdb33932cb948bf838fe693ebd34748ca3113f2a036f67fbf8"
+    }
+  },
+  "known_preview_exclusions": {
+    "belle-14afdb48800488f50874": "Preview: calls a lion king of the desert; factual/content quality failure",
+    "belle-36d6fc9609c777c001e8": "Preview: recommends dangerous/stimulating sports; outside the chosen child-dialogue scope",
+    "belle-635bc9de781296478e16": "Preview: malformed travel/medication advice; unsuitable as a clean child-dialogue target",
+    "belle-dabbcfdd7774a0b15b1c": "Preview: adult romance narrative; outside the chosen child-dialogue scope"
+  },
+  "max_content_runes": 300,
+  "max_full_encoded_dialogue_tokens": 609,
+  "max_message_content_tokens": 207,
+  "message_count": 21658,
+  "model_forward_or_training_executed": false,
+  "records_over_512_encoded_tokens": 94,
+  "retained_unique_groups": 3732,
+  "semantic_review": "Only 12 v2 train-preview dialogues were read; four groups excluded; remaining records have NOT been fully human verified",
+  "source_holdout_note": "Technical integrity/encoding audit only; this is not an independent gold benchmark",
+  "source_selected_manifest": "../selected/manifest.json",
+  "status": "PASS-STRUCTURE-ONLY; automatic candidates, not semantic approval",
+  "training_only_fallback_top30": [
+    {
+      "character": "、",
+      "occurrences": 4321
+    },
+    {
+      "character": "您",
+      "occurrences": 3051
+    },
+    {
+      "character": "语",
+      "occurrences": 2204
+    },
+    {
+      "character": "！",
+      "occurrences": 2201
+    },
+    {
+      "character": "或",
+      "occurrences": 1618
+    },
+    {
+      "character": "需",
+      "occurrences": 1430
+    },
+    {
+      "character": "英",
+      "occurrences": 1388
+    },
+    {
+      "character": "“",
+      "occurrences": 1221
+    },
+    {
+      "character": "”",
+      "occurrences": 1218
+    },
+    {
+      "character": "旅",
+      "occurrences": 1082
+    },
+    {
+      "character": "主",
+      "occurrences": 1029
+    },
+    {
+      "character": "建",
+      "occurrences": 1018
+    },
+    {
+      "character": "电",
+      "occurrences": 929
+    },
+    {
+      "character": "何",
+      "occurrences": 915
+    },
+    {
+      "character": "谢",
+      "occurrences": 876
+    },
+    {
+      "character": "外",
+      "occurrences": 863
+    },
+    {
+      "character": "食",
+      "occurrences": 849
+    },
+    {
+      "character": "类",
+      "occurrences": 838
+    },
+    {
+      "character": "影",
+      "occurrences": 830
+    },
+    {
+      "character": "议",
+      "occurrences": 823
+    },
+    {
+      "character": "创",
+      "occurrences": 797
+    },
+    {
+      "character": "诗",
+      "occurrences": 797
+    },
+    {
+      "character": "其",
+      "occurrences": 760
+    },
+    {
+      "character": "保",
+      "occurrences": 744
+    },
+    {
+      "character": "句",
+      "occurrences": 734
+    },
+    {
+      "character": "日",
+      "occurrences": 718
+    },
+    {
+      "character": "尝",
+      "occurrences": 711
+    },
+    {
+      "character": "荐",
+      "occurrences": 699
+    },
+    {
+      "character": "节",
+      "occurrences": 672
+    },
+    {
+      "character": "并",
+      "occurrences": 653
+    }
+  ],
+  "turn_distribution": {
+    "2": 1294,
+    "3": 1511,
+    "4": 927
+  }
+}

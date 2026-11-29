@@ -1,0 +1,471 @@
+{
+  "buckets": {
+    "size-step1.dev": {
+      "accepted_parents": 58,
+      "connected_groups": 52,
+      "facts_per_state": {
+        "4": 36,
+        "5": 120,
+        "6": 12,
+        "7": 84,
+        "8": 42,
+        "9": 42,
+        "10": 12
+      },
+      "labels": {
+        "否": 116,
+        "无法确定": 116,
+        "是": 116
+      },
+      "largest_connected_group_rows": 18,
+      "rows": 348,
+      "skipped_parents": 6,
+      "skipped_within_budget_by_source": {
+        "depth1/source-facts5": 1,
+        "depth1/source-facts7": 1,
+        "depth1/source-facts8": 2,
+        "depth1/source-facts9": 2
+      },
+      "source_by_fact_count": {
+        "3": 1,
+        "4": 5,
+        "5": 21,
+        "6": 2,
+        "7": 15,
+        "8": 9,
+        "9": 9,
+        "10": 2
+      },
+      "source_parents": 64,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          344,
+          348
+        ],
+        "entity_count": [
+          116,
+          348
+        ],
+        "text_length": [
+          116,
+          348
+        ]
+      }
+    },
+    "size-step1.holdout": {
+      "accepted_parents": 58,
+      "connected_groups": 54,
+      "facts_per_state": {
+        "4": 60,
+        "5": 138,
+        "6": 18,
+        "7": 48,
+        "8": 54,
+        "9": 24,
+        "10": 6
+      },
+      "labels": {
+        "否": 116,
+        "无法确定": 116,
+        "是": 116
+      },
+      "largest_connected_group_rows": 12,
+      "rows": 348,
+      "skipped_parents": 6,
+      "skipped_within_budget_by_source": {
+        "depth1/source-facts5": 1,
+        "depth1/source-facts7": 2,
+        "depth1/source-facts8": 3
+      },
+      "source_by_fact_count": {
+        "4": 10,
+        "5": 24,
+        "6": 3,
+        "7": 10,
+        "8": 12,
+        "9": 4,
+        "10": 1
+      },
+      "source_parents": 64,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          342,
+          348
+        ],
+        "entity_count": [
+          116,
+          348
+        ],
+        "text_length": [
+          116,
+          348
+        ]
+      }
+    },
+    "size-step1.train": {
+      "accepted_parents": 113,
+      "connected_groups": 111,
+      "facts_per_state": {
+        "4": 126,
+        "5": 300,
+        "6": 42,
+        "7": 78,
+        "8": 84,
+        "9": 36,
+        "10": 12
+      },
+      "labels": {
+        "否": 226,
+        "无法确定": 226,
+        "是": 226
+      },
+      "largest_connected_group_rows": 12,
+      "rows": 678,
+      "skipped_parents": 15,
+      "skipped_within_budget_by_source": {
+        "depth1/source-facts10": 4,
+        "depth1/source-facts11": 1,
+        "depth1/source-facts5": 1,
+        "depth1/source-facts7": 3,
+        "depth1/source-facts8": 4,
+        "depth1/source-facts9": 2
+      },
+      "source_by_fact_count": {
+        "3": 3,
+        "4": 18,
+        "5": 51,
+        "6": 7,
+        "7": 16,
+        "8": 18,
+        "9": 8,
+        "10": 6,
+        "11": 1
+      },
+      "source_parents": 128,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          670,
+          678
+        ],
+        "entity_count": [
+          226,
+          678
+        ],
+        "text_length": [
+          226,
+          678
+        ]
+      }
+    },
+    "size-step2.dev": {
+      "accepted_parents": 64,
+      "connected_groups": 61,
+      "facts_per_state": {
+        "3": 24,
+        "4": 114,
+        "5": 156,
+        "6": 42,
+        "7": 24,
+        "8": 12,
+        "9": 12
+      },
+      "labels": {
+        "否": 128,
+        "无法确定": 128,
+        "是": 128
+      },
+      "largest_connected_group_rows": 12,
+      "rows": 384,
+      "skipped_parents": 0,
+      "skipped_within_budget_by_source": {},
+      "source_by_fact_count": {
+        "3": 4,
+        "4": 19,
+        "5": 26,
+        "6": 7,
+        "7": 4,
+        "8": 2,
+        "9": 2
+      },
+      "source_parents": 64,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          314,
+          384
+        ],
+        "entity_count": [
+          128,
+          384
+        ],
+        "text_length": [
+          128,
+          384
+        ]
+      }
+    },
+    "size-step2.holdout": {
+      "accepted_parents": 64,
+      "connected_groups": 63,
+      "facts_per_state": {
+        "3": 30,
+        "4": 156,
+        "5": 144,
+        "6": 12,
+        "7": 24,
+        "8": 18
+      },
+      "labels": {
+        "否": 128,
+        "无法确定": 128,
+        "是": 128
+      },
+      "largest_connected_group_rows": 12,
+      "rows": 384,
+      "skipped_parents": 0,
+      "skipped_within_budget_by_source": {},
+      "source_by_fact_count": {
+        "3": 5,
+        "4": 26,
+        "5": 24,
+        "6": 2,
+        "7": 4,
+        "8": 3
+      },
+      "source_parents": 64,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          322,
+          384
+        ],
+        "entity_count": [
+          128,
+          384
+        ],
+        "text_length": [
+          128,
+          384
+        ]
+      }
+    },
+    "size-step2.train": {
+      "accepted_parents": 128,
+      "connected_groups": 128,
+      "facts_per_state": {
+        "2": 6,
+        "3": 24,
+        "4": 216,
+        "5": 420,
+        "6": 12,
+        "7": 48,
+        "8": 36,
+        "9": 6
+      },
+      "labels": {
+        "否": 256,
+        "无法确定": 256,
+        "是": 256
+      },
+      "largest_connected_group_rows": 6,
+      "rows": 768,
+      "skipped_parents": 0,
+      "skipped_within_budget_by_source": {},
+      "source_by_fact_count": {
+        "2": 1,
+        "3": 4,
+        "4": 36,
+        "5": 70,
+        "6": 2,
+        "7": 8,
+        "8": 6,
+        "9": 1
+      },
+      "source_parents": 128,
+      "structural_majority_upper_bounds": {
+        "endpoint_degrees": [
+          648,
+          768
+        ],
+        "entity_count": [
+          256,
+          768
+        ],
+        "text_length": [
+          256,
+          768
+        ]
+      }
+    }
+  },
+  "files": {
+    "curriculum/size-step1.dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 348,
+      "sha256": "ccf12a5bf0b4ce8a693302b885a13a61e0d9212c961ea1cc91b23cecca700a37",
+      "split": "dev"
+    },
+    "curriculum/size-step1.dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 348,
+      "sha256": "aa3d19304a08fe47269408a8f702e5df5d4e0db8ae16e31c69162bb13684ff6d",
+      "split": "dev"
+    },
+    "curriculum/size-step1.holdout.direct.jsonl": {
+      "format": "direct",
+      "rows": 348,
+      "sha256": "cad7125e56f8a6972c59d42bad50d7eb234aec174506131b0eb7283949de217a",
+      "split": "holdout"
+    },
+    "curriculum/size-step1.holdout.proof.jsonl": {
+      "format": "proof",
+      "rows": 348,
+      "sha256": "e78426fb995e191121a6b69a23beb12651a5054000d3c628df02bf63170a97b4",
+      "split": "holdout"
+    },
+    "curriculum/size-step1.train.direct.jsonl": {
+      "format": "direct",
+      "rows": 678,
+      "sha256": "9cd58f076c300b5fb38219b27bbd3f8d561fa3aed6c646548d8a4dbd179a221e",
+      "split": "train"
+    },
+    "curriculum/size-step1.train.proof.jsonl": {
+      "format": "proof",
+      "rows": 678,
+      "sha256": "4fd9706fe6d3fde8356ca49492c9bce631179501edb9ff54ecb086e9ca3b19ec",
+      "split": "train"
+    },
+    "curriculum/size-step2.dev.direct.jsonl": {
+      "format": "direct",
+      "rows": 384,
+      "sha256": "02b23ed06019c5bb82e0a575d25d67554132738c25f00d0fa004fbe8411a0b91",
+      "split": "dev"
+    },
+    "curriculum/size-step2.dev.proof.jsonl": {
+      "format": "proof",
+      "rows": 384,
+      "sha256": "fc5b78aea67c73d7731a74d6feef01480201528e24108d29988f57596039bf5a",
+      "split": "dev"
+    },
+    "curriculum/size-step2.holdout.direct.jsonl": {
+      "format": "direct",
+      "rows": 384,
+      "sha256": "bbf6b32f8d1c2d8fdd0fde496a724496f1bbc4bc442703480c98a31cc308b283",
+      "split": "holdout"
+    },
+    "curriculum/size-step2.holdout.proof.jsonl": {
+      "format": "proof",
+      "rows": 384,
+      "sha256": "277253bc14d11b8f3cc8988d7e7a82e9750d8130e83fce1eca78eaf728a0bed7",
+      "split": "holdout"
+    },
+    "curriculum/size-step2.train.direct.jsonl": {
+      "format": "direct",
+      "rows": 768,
+      "sha256": "11624300ea6815ee98282caaa1325643aec6558251f1a01deee503464ca29b3b",
+      "split": "train"
+    },
+    "curriculum/size-step2.train.proof.jsonl": {
+      "format": "proof",
+      "rows": 768,
+      "sha256": "676f2d1253f96e98f64c1e7992c2e3d8e24e20a9f46ba10793b6efc63fe625f7",
+      "split": "train"
+    },
+    "persona.json": {
+      "bytes": 111,
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    },
+    "vocabulary.txt": {
+      "bytes": 1895,
+      "sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58"
+    }
+  },
+  "helper_sha256": "ce4857f04ab400031a1597210c1676f6a49380394807fbb4ad1a05bb357b9910",
+  "holdout_policy": "V5 source-family descendants, not another independent test; no neural predictions used",
+  "inference_used": false,
+  "labels": [
+    "是",
+    "否",
+    "无法确定"
+  ],
+  "maximum_augmentation_edges": 2,
+  "maximum_complete_graph_candidates_per_parent": 256,
+  "maximum_cut_edges": 2,
+  "old_sources_sha256": {
+    "data/reasoning-expansion/probes-v3/information-dev-prefix.jsonl": "1b56c2468a983c921c7c061066f8da65c8531f402de90b875a4c5e098d76a0ae",
+    "data/reasoning-expansion/probes-v3/information-dev-renamed.jsonl": "6231ea21397054abd06333734d0ce6e07a83b41ae9a6923f41ea65b7b66d19f0",
+    "data/reasoning-expansion/probes-v3/information-train-prefix.jsonl": "1c6c47e38cf89099c36e59962ac783a126a9691b4c439341c34f6e4fdaaaba5f",
+    "data/reasoning-expansion/probes-v3/information-train-renamed.jsonl": "1a31a33151bfcc0864486a16075f8ac188b8c272308f7b20be10e1456ca21427",
+    "data/reasoning-expansion/probes-v3/size-dev-prefix.jsonl": "0ce995d69e5d3d140e9dcbd289f03a213e40f0869892f1dc67d6df64ea41939e",
+    "data/reasoning-expansion/probes-v3/size-dev-renamed.jsonl": "8d75f87b37dc611f13588640542927d1f99e6234ec25155db6b5c0e453fa65a2",
+    "data/reasoning-expansion/probes-v3/size-train-prefix.jsonl": "ad46ea04bb03eadf01604b9482a02db2e3ba753b60c30e0dc704cfe4b1d512de",
+    "data/reasoning-expansion/probes-v3/size-train-renamed.jsonl": "0ee583ead46c556624d26c388f5bd48cfbee2a0432b09b7d1514a79a9c1d61ab",
+    "data/reasoning-expansion/v2/information-dev.direct.jsonl": "ffa56684fb322ee39cac077b674666e31ea1867a2c270c26f37c74d9b6c557de",
+    "data/reasoning-expansion/v2/information-dev.proof.jsonl": "96bb58d170e8ca5ef51721f493e91d2a4d5a30d66def14d339eb8f6caa47040c",
+    "data/reasoning-expansion/v2/information-test-no-noise.direct.jsonl": "c8f3fe536b9b1e3448e0e3c6d5c13a146777a9b348683ca0e76de491a1fbc513",
+    "data/reasoning-expansion/v2/information-test-no-noise.proof.jsonl": "6f7388472ab8fe8c612dc136d73c7c7f18cc7f8d7f42799492c08aac4fa09c06",
+    "data/reasoning-expansion/v2/information-test-renamed.direct.jsonl": "126e73d1822780e78418e733330e66a2684d8da6cc77afa4b586a7dae10b5444",
+    "data/reasoning-expansion/v2/information-test-renamed.proof.jsonl": "677a5b9237b5bf31fd87b1bb4843df0558689cc2633eb361dc737dd1b0c2054d",
+    "data/reasoning-expansion/v2/information-test-reordered.direct.jsonl": "1987558448505eab021bfd963eead5049e09d469312b810aa26b608d8fdddfd5",
+    "data/reasoning-expansion/v2/information-test-reordered.proof.jsonl": "8ef0900e33f29a6168caeabfe4122a52e3020036481a997ff6e396d82c5c5ffa",
+    "data/reasoning-expansion/v2/information-test.direct.jsonl": "63c74b68352b51428f4009c242cfd9da7e5114fb56f241cef41416e386e961de",
+    "data/reasoning-expansion/v2/information-test.proof.jsonl": "c92b701a73fa89bfc762dbf17b186f280ca73511133907070cf10613d7fc6576",
+    "data/reasoning-expansion/v2/information-train.direct.jsonl": "03964c02bc319da1cf6faacd08ee612cdf0be9ec2815ec5e87f50b16f6e481b7",
+    "data/reasoning-expansion/v2/information-train.proof.jsonl": "c3e6f173f6322e48d9c9b6d77ff4f5fb58680fda1ca39bddac8b12b2cb1f8e62",
+    "data/reasoning-expansion/v2/size-dev.direct.jsonl": "84a367b51fcdc364e7b1e7fd06ef7439aa17974ddcfe716d687f18601fe94363",
+    "data/reasoning-expansion/v2/size-dev.proof.jsonl": "88b3382331b2f76cb3ec5f3ebfd12aa3e9e18b60e9dad7965c5a2a3af614ddb7",
+    "data/reasoning-expansion/v2/size-test-no-noise.direct.jsonl": "139ac7e11efc56c3ddf4f73cbb457d6658f48145eeb9d8a5ed01219d39b14281",
+    "data/reasoning-expansion/v2/size-test-no-noise.proof.jsonl": "e7fa51e59f8588e03a4fdc4a5e8969ff82d016c960d03d53be83d92a797d24b2",
+    "data/reasoning-expansion/v2/size-test-renamed.direct.jsonl": "df922cfa940b21a7fe55f5d670c64f5f362fce0efa6a4ca1e45626ea897d5973",
+    "data/reasoning-expansion/v2/size-test-renamed.proof.jsonl": "7813aa95e093ef33d982d281a55aa59668861fbf9279373db57ade6db58492f2",
+    "data/reasoning-expansion/v2/size-test-reordered.direct.jsonl": "9c92b48400939c1ec6f3fb4f543768cc50ac05d361d0b8fb7ac96cbfbe2d115a",
+    "data/reasoning-expansion/v2/size-test-reordered.proof.jsonl": "73bc6bad549cdd3f38c760002d97362ad381871ccaed504a52409d2bfe2a36fa",
+    "data/reasoning-expansion/v2/size-test.direct.jsonl": "39b0ddc5f27273c4fbdc1447cd3fead2246461ee32964ee1ae27b2b094f9d953",
+    "data/reasoning-expansion/v2/size-test.proof.jsonl": "64cb01aaef9ac1eeaad916e72aa8c96411895823142385fbc3e9822b8662eaef",
+    "data/reasoning-expansion/v2/size-train.direct.jsonl": "520fdcd20363f736d4ad8cc3ac0d3d9df077d1c4fa593ff00705ce836b9ce871",
+    "data/reasoning-expansion/v2/size-train.proof.jsonl": "645eca3342b92a1d01af708c0263b35ce0ebebd237bc491a279e6277334a1e5c",
+    "data/reasoning-expansion/v3/information-dev.direct.jsonl": "a8c1f90f8e0d06f0900389b358ca1fe5f2f26bacbdeb0056e5dafdbdf8a859a1",
+    "data/reasoning-expansion/v3/information-dev.proof.jsonl": "3ca153e8bec305a0441bf4fc9d8d6d331924373c7e2b1fe01fa88809ac703276",
+    "data/reasoning-expansion/v3/information-test-renamed.direct.jsonl": "8b9c567b915f8757140caad5ec58bf8719ddd0bf22f6d9d6de9bed7bc5692658",
+    "data/reasoning-expansion/v3/information-test-renamed.proof.jsonl": "c5f20b5ce7d7e44cdddda2203201754ed8e237fae1765a678306b26e0aa3150f",
+    "data/reasoning-expansion/v3/information-test-reordered.direct.jsonl": "1dab2f5a6a90aa4997e69a614dd399c31fcd881f87b532b36e3e44bf4d6f03c1",
+    "data/reasoning-expansion/v3/information-test-reordered.proof.jsonl": "1c2e538685ab1b79fd49f818ab4925847c260844ec19f36cfa048e18f2f1d4f1",
+    "data/reasoning-expansion/v3/information-test.direct.jsonl": "4c7c453248528bcb7af1beee6d67e4bc51d766f75d8fcbfcf0398c8651dde721",
+    "data/reasoning-expansion/v3/information-test.proof.jsonl": "fe1a98d87d59e60024e865391618663c3fbac0a166ae81625dca5891125fc208",
+    "data/reasoning-expansion/v3/information-train-small.direct.jsonl": "8939fb848a9d52d44d7798a12b3018141f6a5a2c306361a9811a5ef145518870",
+    "data/reasoning-expansion/v3/information-train-small.proof.jsonl": "7f4c808cd770b6d5bd514eee4cda34024c9aec5769e4a665e3216fe528a5a266",
+    "data/reasoning-expansion/v3/information-train.direct.jsonl": "8c6e95b92680db4e651c4b05f00ba71614d637957c38f1d8052a77999bf61a07",
+    "data/reasoning-expansion/v3/information-train.proof.jsonl": "4e31b7535e23a4ba6e33f5c4e923d02a4590bfbebcd90515660abcb8d350e576",
+    "data/reasoning-expansion/v3/size-dev.direct.jsonl": "81d1bd4b4a1d358432e943edd84b9ade1ff1ac462eef4120d02d5c319410c67b",
+    "data/reasoning-expansion/v3/size-dev.proof.jsonl": "18979a6d7d1795f6e4a74b3a2e462fd73870de0e747d1945c47012f01608c6d4",
+    "data/reasoning-expansion/v3/size-test-renamed.direct.jsonl": "187f62e8f8295ad47deebd11635e316f40d9d99a6cc22d29377b9d745d738761",
+    "data/reasoning-expansion/v3/size-test-renamed.proof.jsonl": "62a3a8f5c81d9fd25d1a3a2648647c8bd7276c9eecf05347dfca05c40d9f281a",
+    "data/reasoning-expansion/v3/size-test-reordered.direct.jsonl": "162541b6dd0f92023540df788138596a98351ace3701961d64e737361b62016b",
+    "data/reasoning-expansion/v3/size-test-reordered.proof.jsonl": "4063f9feae9be9ec486c3f58ac332a25f4fb6d2bed3c4f0cf44cdb99c3292696",
+    "data/reasoning-expansion/v3/size-test.direct.jsonl": "caf8e2a2e4edfb8927c140d465596a7c2aa2f9241986c0d26466eb01ee248866",
+    "data/reasoning-expansion/v3/size-test.proof.jsonl": "b43a91ebf6efd110346c880f3b0a984edf2677a32c2d5cfe40a6d9187a44e6a4",
+    "data/reasoning-expansion/v3/size-train-small.direct.jsonl": "cf37c38fd8e4ce343c10da4c6dfe791b84989e0f69ca078790bebb1a9b5211a4",
+    "data/reasoning-expansion/v3/size-train-small.proof.jsonl": "8fdb035272c51ebd73790bdb211b693c1d580ed748d4a983c13d76a1151bcd98",
+    "data/reasoning-expansion/v3/size-train.direct.jsonl": "4b8eba6fa0dae085ea79df7021a473e020d21433e9efdcbe85bb8dafb2da1414",
+    "data/reasoning-expansion/v3/size-train.proof.jsonl": "4b430c012ce622374a0f6d3bb51435414c2b0aac49e9520d6590c89a93a343e8",
+    "data/reasoning/ablation-no-noise.jsonl": "d5b402cfaa3d9c83f93ee7722e2cb1f50aa301eac5b0a36adf21feecd0b6254a",
+    "data/reasoning/ablation-renamed.jsonl": "08d8407e626d741e9c80b663cc21193d287c3981554999886bfd263b1b2a9c9a",
+    "data/reasoning/ablation-seen-words.jsonl": "c7aab57d028602938c107b9a2d8a5a08f4e8777c05affe42a29ddfed2dfde6f9",
+    "data/reasoning/decision-stage1.jsonl": "b6f60749c9fbf1bab524bf40cff1249a382274fda571c539fad801f585b0acdf",
+    "data/reasoning/decision-stage2.jsonl": "175083cad889033e2900204eb44c50e498d619f6eb61a526ed305648621d4854",
+    "data/reasoning/decision-train.jsonl": "05e365115889a3c1e92378f983951476f5bedd12cdec433847d27c71d1443b65",
+    "data/reasoning/dev-seen-words.jsonl": "cdacf910ec2898e69c84ee78c20c1d39bd5aef0f277d8fd7e9580bd39b9108d5",
+    "data/reasoning/dev.jsonl": "b747bcff5800e649418ab15b9d1072af9e881db80314705e94cb0c2af4d2804f",
+    "data/reasoning/smoke-information.jsonl": "687ba4dfef082f11fb16192967eabc1fe6dc762800fc872aba499be608280dc2",
+    "data/reasoning/smoke-position.jsonl": "3c74263953a5f37255748278c7482026469766f3a05e2db297c9ea9256f598df",
+    "data/reasoning/smoke-size.jsonl": "fff80e1c9ffb2c5832af7c9269739eab994d829731824d7a31f05bbe1c09198c",
+    "data/reasoning/stage1.jsonl": "a5a6f9b9ac3ee27eceb2aa9852a9c4fe271a16e5e6ab45fd5a1b50c19d88e6b8",
+    "data/reasoning/stage2.jsonl": "e951c23ba6a74aeba8c5da49c1486753a58a7b9f9e9bcd84cbe233ea429650e4",
+    "data/reasoning/test.jsonl": "e1c2fdda11fba5ccd4f103bf670eb35340aacb00d7f724d885f027fcbefe5790",
+    "data/reasoning/train.jsonl": "3ea8be9caa903486836f6ec90f51732357a57fdd0714e7ef7c0f4361825b476f"
+  },
+  "parent_builder_sha256": "e15b48ec4a37d0088588752dabea72130037af7027670ffe2c7e27338ef26a96",
+  "script_sha256": "0219488a37ab90daec6fc052c409056369cde3bb528650b5b6b405a2b95b6443",
+  "source": "data\\babi-zh-stage12\\v5-counterfactual",
+  "source_manifest_sha256": "61a70a0136c997bf71a0991bc4e4df6810a61da47776c5d9d599c85a5319d3c8",
+  "training_performed": false,
+  "version": "babi-size-threeway-v2"
+}

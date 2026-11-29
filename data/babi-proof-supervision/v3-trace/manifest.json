@@ -1,0 +1,110 @@
+{
+  "annotation": "logical-trace-v1; sole fact / queried location / affirmative proposition truth 是否无 / query negation 是否 / unchanged final class",
+  "buckets": {
+    "dev": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00644-q0009",
+        "babi-qa10-s01468-q0015",
+        "babi-qa10-s01643-q0015",
+        "babi-qa9-s00787-q0009",
+        "babi-qa9-s01377-q0015",
+        "babi-qa9-s01539-q0006",
+        "babi-qa9-s01646-q0009",
+        "babi-qa9-s01916-q0012"
+      ],
+      "parents": 8,
+      "rows": 96
+    },
+    "holdout": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00604-q0009",
+        "babi-qa10-s00871-q0009",
+        "babi-qa10-s01602-q0006",
+        "babi-qa10-s01814-q0003",
+        "babi-qa9-s00624-q0012",
+        "babi-qa9-s00752-q0012",
+        "babi-qa9-s01831-q0015",
+        "babi-qa9-s01886-q0006"
+      ],
+      "parents": 8,
+      "rows": 96
+    },
+    "train": {
+      "connected_groups": 8,
+      "labels": {
+        "否": 32,
+        "无法确定": 32,
+        "是": 32
+      },
+      "parent_ids": [
+        "babi-qa10-s00755-q0003",
+        "babi-qa10-s01143-q0006",
+        "babi-qa10-s01259-q0003",
+        "babi-qa10-s01849-q0009",
+        "babi-qa10-s01860-q0015",
+        "babi-qa9-s00139-q0012",
+        "babi-qa9-s00789-q0009",
+        "babi-qa9-s01000-q0012"
+      ],
+      "parents": 8,
+      "rows": 96
+    }
+  },
+  "byte_fallback": false,
+  "files": {
+    "curriculum/information-step1.dev.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 41,
+      "max_training_input_tokens": 148,
+      "rows": 96,
+      "sha256": "cc27bebd1eb8ed931fc8f61e0947026b2b8f3b29b8b020777019fd7b3a6ddb52",
+      "split": "dev"
+    },
+    "curriculum/information-step1.holdout.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 41,
+      "max_training_input_tokens": 150,
+      "rows": 96,
+      "sha256": "8015653f93a2d00ad7afecceadf762872c5462f0eedd726206e1ff2f69f30ecf",
+      "split": "holdout"
+    },
+    "curriculum/information-step1.train.proof.jsonl": {
+      "format": "proof",
+      "max_gold_generation_tokens": 41,
+      "max_training_input_tokens": 151,
+      "rows": 96,
+      "sha256": "4b8177e7802554f5e19f7a30b7ced81c50c7ccce44ac3f1f78860f950c8645dd",
+      "split": "train"
+    },
+    "persona.json": {
+      "sha256": "8dae5731fdfb71e57ea32a5ef701246f368c3659c3a8d72059a247d678f20888"
+    }
+  },
+  "logical_questions": 288,
+  "new_blind_set": false,
+  "not_new_questions": true,
+  "recommended_curriculum_init_sha256": "ff242a3bf54a09e15d78ae1b24d2a18160dbe1663439a08185cab5e9c1e2bc04",
+  "script_sha256": "91426810cd5303168cf79299e494a01e3f7ef946225dadc292a0932c4a7bf0d4",
+  "source": "data\\babi-proof-supervision\\v2-grounded",
+  "source_files": {
+    "curriculum/information-step1.dev.proof.jsonl": "616b227df481fe111b680ce759c8f978a6934b2ef02900ccb5c895640de82378",
+    "curriculum/information-step1.holdout.proof.jsonl": "f0aecc50d5642c53fd23c3e52b942e5e395ba2ecdf000ecd993dc67a063d357e",
+    "curriculum/information-step1.train.proof.jsonl": "6a3e9c8b9e5c5a02775106927a80add6a3a06c438c221d33f4f6be7d89adb084"
+  },
+  "source_manifest_sha256": "ef074763dc249eb887adf5a56eb6bd917cab472f735eddbd1de015c9b731abe7",
+  "tokenizer_checkpoint_sha256": "3f1f869504750bdf11b2601f4049ca21ae21dffbc2ac847b6367670715c157dc",
+  "training_performed": false,
+  "vocabulary_size": 649
+}

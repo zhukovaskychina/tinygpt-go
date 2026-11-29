@@ -1,0 +1,36 @@
+{
+  "schema": "reasoning-all-kinds-combined-train-v1",
+  "purpose": "single training file assembled from the versioned size and information proof training splits",
+  "inputs": {
+    "size-train.proof.jsonl": {
+      "sha256": "dadee5c8a802ad23bfabbcdb9362216183692e17dd31e0e75fe0852b370ac23e",
+      "rows": 2016
+    },
+    "information-train.proof.jsonl": {
+      "sha256": "d819b42fc9b77807aa04a1cff5fa77aa45d58b70ea711fd549dd76a72bb4f2bf",
+      "rows": 2016
+    }
+  },
+  "output": {
+    "path": "combined-train.proof.jsonl",
+    "sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+    "rows": 4032
+  },
+  "task_rows": {
+    "size": 2016,
+    "information": 2016
+  },
+  "task_difficulty_rows": {
+    "information/basic": 504,
+    "information/three": 504,
+    "information/two": 504,
+    "information/variation": 504,
+    "size/basic": 504,
+    "size/three": 504,
+    "size/two": 504,
+    "size/variation": 504
+  },
+  "disjoint_counterfactual_groups_across_train_dev_test": true,
+  "runtime_solver": false,
+  "model_training_performed": false
+}

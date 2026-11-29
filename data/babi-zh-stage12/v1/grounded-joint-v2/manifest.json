@@ -1,0 +1,43 @@
+{
+  "schema": "grounded-numeric-babi-joint-v2",
+  "purpose": "improve fact/number-conditioned answer supervision while replaying both prior task families",
+  "source_sha256": {
+    "numeric_v4_train": "2a26b6714c56fc18a65fe1eee6a0f540cf41287b2ff3745c118e4b63ded49884",
+    "previous_joint_train": "a4602fc47629c383821e91992c885ee2b449531344f35a4303cfa78a7f8204a1"
+  },
+  "training_sha256": "96d1d35839624e7fbf51cab8e976da6e81e2857005c17697dad7e0f8bbf16425",
+  "rows": 8142,
+  "transformation_counts": {
+    "size-grounded": 2000,
+    "information-grounded": 2000,
+    "numeric-grounded": 1582,
+    "babi-existing-grounded": 2560
+  },
+  "categories": {
+    "information-basic": 600,
+    "information-step1": 768,
+    "information-step2": 768,
+    "information-three": 600,
+    "information-two": 600,
+    "information-variation": 200,
+    "number-eq-no": 322,
+    "number-eq-yes": 28,
+    "number-gt-no": 322,
+    "number-gt-yes": 294,
+    "number-lt-no": 322,
+    "number-lt-yes": 294,
+    "size-basic": 600,
+    "size-step1": 512,
+    "size-step2": 512,
+    "size-three": 600,
+    "size-two": 600,
+    "size-variation": 200
+  },
+  "input_questions_unchanged": true,
+  "answer_labels_independently_recomputed_from_input_facts_or_integer_values": true,
+  "all_rows_match_existing_gold": true,
+  "target_format": "single-line 推导：evidence；答案：label。",
+  "rule_usage": "offline target construction/audit only; no inference-time solver, router, lookup, or answer repair",
+  "max_context": 4096,
+  "holdout_not_read": true
+}

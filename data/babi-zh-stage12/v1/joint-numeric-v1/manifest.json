@@ -1,0 +1,76 @@
+{
+  "schema": "numeric-babi-joint-replay-v1",
+  "purpose": "replay original synthetic size/information and numeric relation categories while adding grounded bAbI size/information examples",
+  "source_sha256": {
+    "numeric_train": "2a26b6714c56fc18a65fe1eee6a0f540cf41287b2ff3745c118e4b63ded49884",
+    "numeric_dev": "a61dad23a00f9743b16c8fd79b35ede3f4a95cad9ed41db9d2abf7bcd2cdbbc2",
+    "numeric_holdout": "67ed99a704f585fa3eb50e12dc176000c2c88c84bbc6ee86111eec72f4544cec",
+    "babi_train": "d564140945c6f9f43fa948b16283915a305d85a31efd8996417f1ffeace29631",
+    "babi_dev": "f573f31090fb61f7ed4b1c07998cd31dc6af96f17d6964784403580ca722a302",
+    "babi_holdout": "63d0885d929b704df9e7f828679ab915245f7ad6c0dfdd85e0b2fec7a4e93e30"
+  },
+  "vocabulary_sha256": "8588536caeaae5260cab404d7afa1247d5ac08de01f908590646d767bb139e58",
+  "sampling": "train-chat samples each distinct DialogExample.category uniformly; category is never model input or inference routing",
+  "category_counts": {
+    "information-basic": 600,
+    "information-step1": 768,
+    "information-step2": 768,
+    "information-three": 600,
+    "information-two": 600,
+    "information-variation": 200,
+    "number-eq-no": 322,
+    "number-eq-yes": 28,
+    "number-gt-no": 322,
+    "number-gt-yes": 294,
+    "number-lt-no": 322,
+    "number-lt-yes": 294,
+    "size-basic": 600,
+    "size-step1": 512,
+    "size-step2": 512,
+    "size-three": 600,
+    "size-two": 600,
+    "size-variation": 200
+  },
+  "category_probability_per_draw": {
+    "information-basic": 0.05555555555555555,
+    "information-step1": 0.05555555555555555,
+    "information-step2": 0.05555555555555555,
+    "information-three": 0.05555555555555555,
+    "information-two": 0.05555555555555555,
+    "information-variation": 0.05555555555555555,
+    "number-eq-no": 0.05555555555555555,
+    "number-eq-yes": 0.05555555555555555,
+    "number-gt-no": 0.05555555555555555,
+    "number-gt-yes": 0.05555555555555555,
+    "number-lt-no": 0.05555555555555555,
+    "number-lt-yes": 0.05555555555555555,
+    "size-basic": 0.05555555555555555,
+    "size-step1": 0.05555555555555555,
+    "size-step2": 0.05555555555555555,
+    "size-three": 0.05555555555555555,
+    "size-two": 0.05555555555555555,
+    "size-variation": 0.05555555555555555
+  },
+  "rows": {
+    "train": 8142,
+    "numeric_dev": 734,
+    "babi_dev": 906,
+    "numeric_holdout": 352,
+    "babi_holdout": 902
+  },
+  "sha256": {
+    "train.jsonl": "a4602fc47629c383821e91992c885ee2b449531344f35a4303cfa78a7f8204a1",
+    "combined-dev.jsonl": "782139123b2377dc5a8a3f22e6fe0f339803133b1c17fffe90ca75315e2123b3",
+    "combined-holdout.jsonl": "fa6c3f7964ed486584688ecbd48bb67c481253584604c72ae12bf6da34c83df0"
+  },
+  "group_overlap": {
+    "train_vs_dev": 0,
+    "train_vs_holdout": 0,
+    "dev_vs_holdout": 0
+  },
+  "babi_replay_fraction_by_rows": 0.3144190616556129,
+  "scope": "only numeric size comparison, legacy size comparison, information sufficiency, and bAbI grounded variants; no other reasoning tasks",
+  "runtime_solver": false,
+  "max_context": 4096,
+  "holdout_used_for_training_or_selection": false
+}

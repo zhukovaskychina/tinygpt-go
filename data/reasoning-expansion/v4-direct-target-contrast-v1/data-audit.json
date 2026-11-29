@@ -1,0 +1,20 @@
+{
+  "schema": "v4-direct-target-data-audit-v1",
+  "source": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl",
+  "source_sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+  "derived": "data/reasoning-expansion/v4-direct-target-contrast-v1/combined-train.direct.jsonl",
+  "derived_sha256": "056bee653b520bc37ac8466668c7ddb21ec4f22a011c7c94a51322cb77b7e87e",
+  "rows": 4032,
+  "task_counts": {
+    "size": 2016,
+    "information": 2016
+  },
+  "all_ids_unique": true,
+  "prompt_answer_metadata_and_row_order_unchanged": true,
+  "only_assistant_target_changed": true,
+  "source_target": "推导：根据已知信息判断；答案：<gold>。",
+  "treatment_target": "答案：<gold>。",
+  "new_questions_or_labels": 0,
+  "test_data_used": false,
+  "runtime_solver": false
+}

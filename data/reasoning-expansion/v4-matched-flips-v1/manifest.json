@@ -1,0 +1,169 @@
+{
+  "schema": "v4-matched-fact-flips-v1",
+  "status": "exploratory-untrained-not-selected",
+  "selection_note": "Do not use for training. The current fixed-data diagnosis already has a query-triplet sampling contrast, while this newly drafted derivative is less vetted and its holdout keys are not globally excluded from initialization provenance.",
+  "purpose": "one controlled training-data augmentation using exact same-query three-label minimal worlds",
+  "source_train_file": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl",
+  "source_train_sha256": "8516d229fa7f39aeccaa15ace94e317c314818c4db8d4cece9f89d5cbcc44efd",
+  "source_test_or_dev_opened_by_generator": false,
+  "selection": {
+    "method": "sort train-only query-pair keys by sha256(task + NUL + key); first 12 pairs per task reserved for matched-dev, next 36 for augmentation train",
+    "train_query_groups_per_task": 36,
+    "dev_query_groups_per_task": 12,
+    "heldout_pair_keys": {
+      "size": [
+        [
+          "丁球",
+          "戊球"
+        ],
+        [
+          "丙球",
+          "小己球"
+        ],
+        [
+          "丙球",
+          "己球"
+        ],
+        [
+          "乙球",
+          "小丙球"
+        ],
+        [
+          "乙球",
+          "戊球"
+        ],
+        [
+          "小丙球",
+          "小己球"
+        ],
+        [
+          "小乙球",
+          "小己球"
+        ],
+        [
+          "小乙球",
+          "小戊球"
+        ],
+        [
+          "小己球",
+          "己球"
+        ],
+        [
+          "小己球",
+          "甲球"
+        ],
+        [
+          "小辛球",
+          "甲球"
+        ],
+        [
+          "庚球",
+          "甲球"
+        ]
+      ],
+      "information": [
+        [
+          "丁兔",
+          "卧室"
+        ],
+        [
+          "丁兔",
+          "厨房"
+        ],
+        [
+          "丁兔",
+          "客厅"
+        ],
+        [
+          "丁兔",
+          "教室"
+        ],
+        [
+          "乙兔",
+          "卧室"
+        ],
+        [
+          "乙兔",
+          "教室"
+        ],
+        [
+          "乙兔",
+          "花园"
+        ],
+        [
+          "庚兔",
+          "厨房"
+        ],
+        [
+          "庚兔",
+          "花园"
+        ],
+        [
+          "戊兔",
+          "厨房"
+        ],
+        [
+          "甲兔",
+          "厨房"
+        ],
+        [
+          "甲兔",
+          "教室"
+        ]
+      ]
+    },
+    "heldout_original_rows_removed_from_both_arms": {
+      "size": 238,
+      "information": 472
+    }
+  },
+  "design": {
+    "control": "original train rows after removing all rows for the held-out query-pair keys",
+    "treatment": "identical control rows plus 36 training-only matched three-label query groups per task",
+    "changed_factor": "matched fact-flip training rows only; same base checkpoint, architecture, optimizer rule, seed, update count, batch, workers, learning rate, loss and sampler",
+    "size_worlds": "A>B, B>A, or A>C while query A>B is byte-identical",
+    "information_worlds": "fixed one-place-per-person rule and query A@P; change one location fact to A@P, A@Q, or B@P",
+    "runtime_solver": false
+  },
+  "counts": {
+    "source_train_rows": 4032,
+    "control_train_rows": 3322,
+    "treatment_train_rows": 3538,
+    "matched_train_rows": {
+      "size": 108,
+      "information": 108
+    },
+    "matched_dev_rows": {
+      "size": 36,
+      "information": 36
+    },
+    "control_rows_by_task": {
+      "size": 1778,
+      "information": 1544
+    },
+    "treatment_rows_by_task": {
+      "size": 1886,
+      "information": 1652
+    },
+    "dev_rows_by_task": {
+      "size": 36,
+      "information": 36
+    }
+  },
+  "files": {
+    "control-train.proof.jsonl": {
+      "rows": 3322,
+      "sha256": "0a8333134863a9ca416fe534bdc17f62fde0d4ac67a1e62d2f61681f7410e0c1"
+    },
+    "treatment-train.proof.jsonl": {
+      "rows": 3538,
+      "sha256": "3e09162dcfb5efffeb1d51e660ba908f148398a425f2d11ae1c29b8b58cbd330"
+    },
+    "matched-dev.proof.jsonl": {
+      "rows": 72,
+      "sha256": "421af55e77f6fda1ec75e14bb6651d15250226ff7d1aad874256708bb1694ab5"
+    }
+  },
+  "labels_independently_audited": true,
+  "training_performed": false
+}
