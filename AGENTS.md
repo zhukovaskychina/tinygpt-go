@@ -4,7 +4,7 @@
 
 ## 项目是什么
 
-纯 Go 实现的 GPT 教学项目：字符级 tokenizer、标量自动微分（`autograd.go`）+ 融合反传（`fused.go`）、训练、生成、OpenAI 风格 HTTP 服务与网页聊天。模型计算只用标准库，Gin 只用于 Web。
+纯 Go 实现的 GPT 教学项目：字符级 tokenizer、标量自动微分（`internal/autograd/autograd.go`）+ 融合反传（`internal/autograd/fused.go`）、训练、生成、OpenAI 风格 HTTP 服务与网页聊天。模型计算只用标准库，Gin 只用于 Web。
 
 当前研究主线是**推理能力**（大小比较、信息不足），尚未达标。结论与证据见 `docs/reasoning-diagnosis-summary.md`、`docs/reasoning-33pct-diagnosis-and-optimization.md`、`docs/fit-diagnostic-v1.md`。
 
@@ -59,7 +59,7 @@ go run . serve -addr 127.0.0.1:8080
 
 ## 扁平训练内核（已接入，带开关）
 
-`fastkernel.go` 是训练专用的扁平 `[]float64` 前向/反向实现，绕开 `*Value` 的指针开销。**数学与 Value 路径等价**，由 `fastkernel_test.go` 逐参数对照（ReLU / GELU / ALiBi 三种配置，最大梯度差约 2e-16）。
+`internal/training/fastkernel.go` 是训练专用的扁平 `[]float64` 前向/反向实现，绕开 `*Value` 的指针开销。**数学与 Value 路径等价**，由 `internal/training/fastkernel_test.go` 逐参数对照（ReLU / GELU / ALiBi 三种配置，最大梯度差约 2e-16）。
 
 用法：
 
@@ -83,7 +83,7 @@ go run . train-chat -fast-kernel -data ... -vocab ... -batch 8 -workers 8 ...
 
 第 100 步的 `answer_loss` 两种实现完全相同（0.757186），说明训练轨迹一致。128 维与 64 维的每步成本比也从 6.9× 降到约 3.1×。
 
-注意：改动 `fastkernel.go` 的任何数学后，必须让 `TestFastKernelMatchesValuePath` 保持通过，否则训练结果不可信。
+注意：改动 `internal/training/fastkernel.go` 的任何数学后，必须让 `TestFastKernelMatchesValuePath` 保持通过，否则训练结果不可信。
 
 ## 评测与探针
 

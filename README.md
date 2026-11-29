@@ -145,13 +145,13 @@ final_mean_loss=0.409847
 ## 推荐阅读顺序
 
 1. `tokenizer.go`：字符如何转换为 ID；同一字符使用同一编号。
-2. `autograd.go`：`Value`、`Tape.Mul`、`Tape.Backward`，直接对应链式法则。
+2. `internal/autograd/autograd.go`：`Value`、`Tape.Mul`、`Tape.Backward`，直接对应链式法则。
 3. `gpt.go`：从 Embedding 到 logits 的完整前向过程，重点看 `scores` 的长度。
 4. `main.go`：训练样本错位、训练循环、训练前后损失。
-5. `train.go`：Adam 实际修改哪个数字；生成如何使用最后一个位置的 logits。
+5. `internal/optim/adam.go` 与 `internal/generate/decode.go`：Adam 实际修改哪个数字；生成如何使用最后一个位置的 logits。
 6. `docs/backprop.md`：带公式的前向/反向讲解及调试断点建议。
 
-看懂标量路径后再读 `fused.go`：它按同样的链式法则一次反传一组数字，避免为 4K 注意力的每个乘加分配一个图节点；没有调用外部数学库。
+看懂标量路径后再读 `internal/autograd/fused.go`：它按同样的链式法则一次反传一组数字，避免为 4K 注意力的每个乘加分配一个图节点；没有调用外部数学库。
 
 ## 训练样本如何构造
 
