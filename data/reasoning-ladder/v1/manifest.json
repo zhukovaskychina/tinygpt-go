@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "entities": [
+    "甲球",
+    "乙球",
+    "丙球",
+    "丁球",
+    "戊球",
+    "己球",
+    "庚球",
+    "辛球"
+  ],
+  "splits": {
+    "l1-train.proof.jsonl": {
+      "rows": 1200,
+      "scenes": 200,
+      "answers": {
+        "是": 400,
+        "否": 400,
+        "无法确定": 400
+      },
+      "sha256": "5035ea748d2a2d3cf3abcd77b0263bded8a974e097a6ffcccecd4a9f9e4c539e"
+    },
+    "l1-dev.proof.jsonl": {
+      "rows": 384,
+      "scenes": 64,
+      "answers": {
+        "是": 128,
+        "否": 128,
+        "无法确定": 128
+      },
+      "sha256": "51a8f4cdab33c1e5e8591898c47b31f35fbaf564971ff65854befd61fe30bd13"
+    },
+    "l2-train.proof.jsonl": {
+      "rows": 1200,
+      "scenes": 200,
+      "answers": {
+        "是": 400,
+        "否": 400,
+        "无法确定": 400
+      },
+      "sha256": "73341f0468440f0ff2a8fc8a63cdcf962f97ba32f7b58d6d43d1f9b8f4c6916b"
+    },
+    "l2-dev.proof.jsonl": {
+      "rows": 384,
+      "scenes": 64,
+      "answers": {
+        "是": 128,
+        "否": 128,
+        "无法确定": 128
+      },
+      "sha256": "9b2179bbf36e3795bd95e5a1b412f864fd55d456a3a577c193c4a1f008bd841d"
+    }
+  }
+}

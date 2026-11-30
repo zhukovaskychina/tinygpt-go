@@ -1,0 +1,18 @@
+{
+  "source_vocab": "data/reasoning-expansion/v4-all-kinds-v2/vocabulary.txt",
+  "source_chars": 647,
+  "added_ascii_and_controls": 98,
+  "added_from_corpora": 3437,
+  "total_chars": 4159,
+  "vocab_size_with_specials": 4161,
+  "byte_fallback": false,
+  "per_source_chars": {
+    "data/persona/train-v3.jsonl": 585,
+    "data/essays/bnu_train.txt": 4143,
+    "data/essays/bnu_short.txt": 1121,
+    "data/essays/original.txt": 442,
+    "data/elementary/train.txt": 136,
+    "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl": 61
+  },
+  "sha256": "1b75117f6c1ee5453ec51784660b57ff6ec42ac860d14c607c7107fd2f0f1d5a"
+}

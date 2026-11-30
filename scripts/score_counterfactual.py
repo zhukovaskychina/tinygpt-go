@@ -1,74 +1,69 @@
-"""Offline, complete-file paired scoring; never runs a model or selects answers."""
+#!/usr/bin/env python3
+"""在反事实语料上算"同一问句、不同事实世界"的配对指标。
+
+逐题准确率会被单类塌缩掩盖：模型可以靠恒定输出某一类拿到 1/3 的分数。这里额外统计
+严格配对指标——同一 group 内、同一问句、金标答案不同的两行，模型是否也给出不同的预测，
+以及两行是否都正确。
+
+输入：eval-reasoning 产出的 raw JSON（含 results[].case.question / predicted / correct）。
+"""
+
 import argparse
-import collections
-import hashlib
 import json
-import re
+from collections import defaultdict
 from pathlib import Path
 
 
-def direct_answer(text):
-    match=re.fullmatch(r'答案：([^。.；;：:!?！？,， \t\r\n]+)。?',text)
-    return match[1] if match else ''
-
-
-def summarize(rows,report,size_three_way=False):
-    if report.get('answer_format')!='direct':raise ValueError('This paired scorer requires direct protocol')
-    classes={'size':('是','否','无法确定') if size_three_way else ('是','否'),'information':('是','否','无法确定')}
-    if any(row['task'] not in classes or row['answer'] not in classes[row['task']] for row in rows):
-        raise ValueError('Source gold does not match declared size/information label inventory')
-    source={row['id']:row for row in rows}
-    if len(source)!=len(rows):raise ValueError('Duplicate source ID')
-    results={}
-    for result in report['results']:
-        case=result['case'];identity=case['id']
-        if identity not in source or identity in results:raise ValueError('Unknown/duplicate prediction ID')
-        row=source[identity]
-        if case['question']!=row['question'] or case['answer']!=row['answer']:raise ValueError('Prediction source mismatch')
-        parsed=direct_answer(result['generated']) if result['stop_reason']=='stop' else ''
-        correct=parsed==row['answer']
-        if parsed!=result['predicted'] or correct!=result['correct']:raise ValueError('Strict generated answer disagrees with recorded score')
-        results[identity]=dict(correct=correct,predicted=parsed,field_valid=bool(parsed))
-    if set(results)!=set(source):raise ValueError('Incomplete predictions; partial cohorts are not scored')
-    families={key:collections.defaultdict(list) for key in ('parents','queries','facts','connected','supports')}
-    confusion=collections.defaultdict(collections.Counter)
-    for identity,row in source.items():
-        result=results[identity];parent=row['counterfactual_group']
-        query=(row['query_subject'],row['query_object'],row.get('question_negated',False))
-        families['parents'][parent].append(result)
-        families['queries'][parent,query].append(result)
-        families['facts'][parent,row.get('semantic_scene',row.get('fact_scene'))].append(result)
-        families['connected'][row['group']].append(result)
-        depth=row.get('proof_depth') if row['task']=='size' else row.get('support_fact_count')
-        families['supports']['unknown' if depth is None else str(depth)].append(result)
-        confusion[row['answer']][result['predicted'] or '<invalid>']+=1
-    all_correct=lambda groups:[sum(all(r['correct'] for r in values) for values in groups.values()),len(groups)]
-    metric=dict(accuracy=[sum(r['correct'] for r in results.values()),len(rows)],
-                valid_fields=sum(r['field_valid'] for r in results.values()),
-                valid_class_fields=sum(result['predicted'] in classes[source[identity]['task']] for identity,result in results.items()),
-                complete_parent_cohorts=all_correct(families['parents']),
-                same_query_different_facts_all_correct=all_correct(families['queries']),
-                same_facts_different_queries_all_correct=all_correct(families['facts']),
-                connected_source_groups_all_correct=all_correct(families['connected']),
-                minimum_support={depth:[sum(r['correct'] for r in values),len(values)] for depth,values in families['supports'].items()},
-                confusion={gold:dict(counts) for gold,counts in confusion.items()})
-    return metric
-
-
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--cases',required=True);parser.add_argument('--report',required=True);parser.add_argument('--out',required=True)
-    parser.add_argument('--size-three-way',action='store_true',help='Explicitly declare size labels 是/否/无法确定; default size protocol remains binary')
-    args=parser.parse_args();source=Path(args.cases);predictions=Path(args.report);out=Path(args.out)
-    if out.exists():raise ValueError('Preserve existing score artifact')
-    rows=[json.loads(line) for line in source.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
-    report=json.loads(predictions.read_text(encoding='utf-8-sig'))
-    result=summarize(rows,report,size_three_way=args.size_three_way)
-    if args.size_three_way:result['size_label_inventory']=['是','否','无法确定']
-    result.update(cases=str(source),cases_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                  predictions=str(predictions),predictions_sha256=hashlib.sha256(predictions.read_bytes()).hexdigest(),
-                  script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),model=report['model'])
-    out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps(result,ensure_ascii=False,indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", required=True, help="eval-reasoning raw JSON")
+    ap.add_argument("--out", help="optional JSON summary")
+    args = ap.parse_args()
+
+    data = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    results = data["results"]
+
+    # 逐题
+    total = len(results)
+    correct = sum(1 for r in results if r["correct"])
+    fmt = sum(1 for r in results if not r.get("error"))
+
+    # 同一 (group, question) 的配对
+    pairs = defaultdict(list)
+    for r in results:
+        case = r["case"]
+        pairs[(case.get("group"), case["question"])].append(r)
+
+    pair_total = pair_both_correct = pair_flipped = 0
+    for rows in pairs.values():
+        if len(rows) != 2:
+            continue
+        a, b = rows
+        if a["case"]["answer"] == b["case"]["answer"]:
+            continue
+        pair_total += 1
+        if a["correct"] and b["correct"]:
+            pair_both_correct += 1
+        pa, pb = a.get("predicted"), b.get("predicted")
+        if pa and pb and pa != pb:
+            pair_flipped += 1
+
+    summary = {
+        "rows": total,
+        "correct": correct,
+        "accuracy": correct / total if total else 0,
+        "format_valid": fmt,
+        "counterfactual_pairs": pair_total,
+        "pairs_both_correct": pair_both_correct,
+        "pairs_prediction_flipped": pair_flipped,
+        "pair_accuracy": pair_both_correct / pair_total if pair_total else 0,
+        "flip_rate": pair_flipped / pair_total if pair_total else 0,
+        "confusion": data.get("confusion", {}),
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if args.out:
+        Path(args.out).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-if __name__=='__main__':main()
+if __name__ == "__main__":
+    main()

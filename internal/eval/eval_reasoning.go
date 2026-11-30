@@ -99,11 +99,11 @@ func ReasoningCommand(args []string) error {
 	task := fs.String("task", "", "optional task filter")
 	difficulty := fs.String("difficulty", "", "optional difficulty filter")
 	random := fs.Bool("random", false, "replace checkpoint weights with random seed42 baseline")
-	answerFormat := fs.String("answer-format", "proof", "strict output protocol: proof or direct")
+	answerFormat := fs.String("answer-format", "proof", "strict output protocol: proof, direct, equation or raw")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if fs.NArg() != 0 || *tokens < 1 || *limit < 0 || *perGroup < 0 || (*answerFormat != "proof" && *answerFormat != "direct") {
+	if fs.NArg() != 0 || *tokens < 1 || *limit < 0 || *perGroup < 0 || (*answerFormat != "proof" && *answerFormat != "direct" && *answerFormat != "equation" && *answerFormat != "raw") {
 		return fmt.Errorf("invalid evaluation arguments")
 	}
 	p, err := data.LoadPersona(*personaFile)
@@ -189,6 +189,18 @@ func ReasoningCommand(args []string) error {
 					err = fmt.Errorf("output limit reached without stop token")
 				} else {
 					r.Predicted, err = data.ParseDirectReasonAnswer(r.Generated)
+				}
+			} else if *answerFormat == "raw" {
+				if status.Reason != "stop" {
+					err = fmt.Errorf("output limit reached without stop token")
+				} else {
+					r.Predicted, err = data.ParseRawAnswer(r.Generated)
+				}
+			} else if *answerFormat == "equation" {
+				if status.Reason != "stop" {
+					err = fmt.Errorf("output limit reached without stop token")
+				} else {
+					r.Predicted, err = data.ParseEquationAnswer(r.Generated)
 				}
 			} else {
 				r.Predicted, err = ParseDecodedReason(r.Generated, status)

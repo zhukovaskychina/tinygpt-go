@@ -1,0 +1,55 @@
+{
+  "dev_ratio": 0.2,
+  "levels": {
+    "a1-train.proof.jsonl": {
+      "rows": 28,
+      "pairs": 28,
+      "sha256": "268ace4c34866e704a8c836fb8ef86fe8da897fdf5a6ee1e835a7b64c02575e8"
+    },
+    "a1-dev.proof.jsonl": {
+      "rows": 8,
+      "pairs": 8,
+      "sha256": "72fc9474207f8f21ff1091c33b78360c31c468d0b63b271c1e080a2d072ab6a2"
+    },
+    "a2-train.proof.jsonl": {
+      "rows": 36,
+      "pairs": 36,
+      "sha256": "a75e1e13d199460fcb8f1d693014bfaf47dc7bd652d4007c25e0f67efb39bfad"
+    },
+    "a2-dev.proof.jsonl": {
+      "rows": 9,
+      "pairs": 9,
+      "sha256": "8d32efea7ac7f21a08a21abfda74752a56bf755b1186980f83554769d5e2e8b1"
+    },
+    "s1-train.proof.jsonl": {
+      "rows": 44,
+      "pairs": 44,
+      "sha256": "5b3cc381058399f2cfb827110a987d1c20507e51d181e6f5a9b75c0b73bfb81d"
+    },
+    "s1-dev.proof.jsonl": {
+      "rows": 11,
+      "pairs": 11,
+      "sha256": "14567117a2189fcaa34515f1dbfe1746b3f1fecb411677e768ade6e22999cb84"
+    },
+    "s2-train.proof.jsonl": {
+      "rows": 36,
+      "pairs": 36,
+      "sha256": "7d584fe0907016b3e8bffcc5f9d6efa3d55a86e30249afdda7450dc7a66dec61"
+    },
+    "s2-dev.proof.jsonl": {
+      "rows": 9,
+      "pairs": 9,
+      "sha256": "36cfdd4347c7010fbbaf5be2bffca7db00108418ef3c8f409b4c2cb6190e27d7"
+    },
+    "m1-train.proof.jsonl": {
+      "rows": 64,
+      "pairs": 64,
+      "sha256": "f2f6de7757fcf8741b0c335d3b0d0d1c5611abcc23c7983724859155e03ac1c1"
+    },
+    "m1-dev.proof.jsonl": {
+      "rows": 17,
+      "pairs": 17,
+      "sha256": "100362293762962d4803315da265891f5c905cf17ff36e6e8aa45dfa15c8df1b"
+    }
+  }
+}

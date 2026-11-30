@@ -1,0 +1,17 @@
+{
+  "vocab": "data/vocab/unified-v1/vocabulary.txt",
+  "splits": {
+    "train.jsonl": {
+      "rows": 1523,
+      "source_rows": 10142,
+      "kept_ratio": 0.1502,
+      "sha256": "247bd15dba6176c3459d077c0929d9f3dd19a7ba31886c5167d3e6be4254bc2f"
+    },
+    "dev.jsonl": {
+      "rows": 454,
+      "source_rows": 3219,
+      "kept_ratio": 0.141,
+      "sha256": "13ed8b35735a7bc5892f359aa35efcb38eb0ae80573ff358589ebe1baa779ed5"
+    }
+  }
+}

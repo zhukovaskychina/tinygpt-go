@@ -32,7 +32,12 @@
 
 - BELLE School Math 0.25M：https://huggingface.co/datasets/BelleGroup/school_math_0.25M 。约 25 万条中文数学题，但数据卡注明由 ChatGPT 生成、未经严格校验，并有研究用途限制；预览中确有错误解答，因此不直接用来给入门模型灌入全部题目。
 - GSM8K：https://github.com/openai/grade-school-math 。英文小学应用题，官方说明约 8,500 条、MIT；语言和难度都比本次极简中文实验更复杂。
-- CMRC 2018：https://github.com/ymcui/cmrc2018 。中文阅读理解，可用于后续“根据材料回答问题”的任务，官方许可为 CC BY-SA 4.0。
+- CMRC 2018：https://github.com/ymcui/cmrc2018 。中文阅读理解，官方许可为 **CC BY-SA 4.0**（仓库 `LICENCE` 文件为 Attribution-ShareAlike 4.0 International）。
+  2026-11-30 已下载 `squad-style-data/` 下的 train / dev / trial 三个 JSON 到 `external/cmrc2018/`：
+  train 7,408,757 字节 SHA256 `5497aa2f81908e31…`、dev 3,299,139 字节 `e9ff74231f05c230…`、trial 800,221 字节 `f3fae95b57da8e03…`。
+  CMRC 全文用 5,966 个字符，其中 2,218 个（37%）不在统一词表内；按"上下文+问题+答案全部可被 4,159 词表表示"过滤后，
+  train 保留 1,523/10,142（15.0%）、dev 保留 454/3,219（14.1%），输出在 `cmrc-filtered/v1/`。
+  被排除的部分需要扩词表或字节回退，未进入训练。
 
 这些资料用于来源说明。当前已训练的小模型具体用了哪个文件，以对应的训练命令和 `out/*train.log` 为准；下载资料不等于已经训练或验证其效果。
 

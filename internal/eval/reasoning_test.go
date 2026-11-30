@@ -210,3 +210,26 @@ func smallModel(t *testing.T) *model.GPT {
 	}
 	return m
 }
+
+// TestStrictEquationAnswer 校验方程答案的严格格式：必须是 <变量>=<整数>。
+func TestStrictEquationAnswer(t *testing.T) {
+	for _, c := range []struct {
+		text, want string
+		valid      bool
+	}{
+		{"推导：两边同时减5；答案：x=7。", "x=7", true},
+		{"推导：两边同时除以2；答案：x=4。", "x=4", true},
+		{"推导：两边同时减8；答案：x=-3。", "x=-3", true},
+		{"推导：；答案：x=7。", "", false},
+		{"推导：两边减5；答案：x=。", "", false},
+		{"推导：两边减5；答案：7。", "", false},
+		{"推导：两边减5；答案：x=7.5。", "", false},
+		{"推导：两边减5；答案：x=7；答案：x=7。", "", false},
+		{"推导：两边减5；答案：X=7。", "", false},
+	} {
+		got, err := data.ParseEquationAnswer(c.text)
+		if (err == nil) != c.valid || got != c.want {
+			t.Fatalf("%q got %q %v", c.text, got, err)
+		}
+	}
+}

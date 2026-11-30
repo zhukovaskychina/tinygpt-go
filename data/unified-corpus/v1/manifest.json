@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "persona": "data/persona/train-v3.jsonl",
+    "elementary": "data/elementary/train.jsonl",
+    "essay": "data/essays/bnu_train.txt",
+    "reasoning": "data/reasoning-expansion/v4-all-kinds-v2/combined-train.proof.jsonl"
+  },
+  "per_task_rows": {
+    "persona": 3596,
+    "elementary": 2295,
+    "essay": 7315,
+    "reasoning": 4032
+  },
+  "total_rows": 17238,
+  "sampling": "train-chat 按 category 均匀抽类、类内抽行，因此四类等权",
+  "sha256": "68696385d94fc5b1c86f4cbf0aeadee62c3a26d8a81e0fe6df493e9986b27c5f"
+}

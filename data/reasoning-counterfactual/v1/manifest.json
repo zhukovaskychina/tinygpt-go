@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "variants": 18,
+  "splits": {
+    "train.proof.jsonl": {
+      "rows": 1980,
+      "groups": 396,
+      "answers": {
+        "是": 792,
+        "否": 792,
+        "无法确定": 396
+      },
+      "sha256": "e608377e29bf50a6682d832c0c4e481734d0fb4dcfce1ec5f1a1a550f93d362e"
+    },
+    "dev.proof.jsonl": {
+      "rows": 540,
+      "groups": 108,
+      "answers": {
+        "是": 216,
+        "否": 216,
+        "无法确定": 108
+      },
+      "sha256": "019d8d8147dd45487d1f8953218fd0e896c230310a716525918cd985e3174c56"
+    }
+  }
+}
