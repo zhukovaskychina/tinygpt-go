@@ -10,6 +10,7 @@ import (
 	"tinygpt/internal/generate"
 	"tinygpt/internal/model"
 	"tinygpt/internal/tokenizer"
+	"tinygpt/internal/weights"
 )
 
 func TestCheckpointPreservesLogitsAndGeneration(t *testing.T) {
@@ -44,6 +45,62 @@ func TestCheckpointPreservesLogitsAndGeneration(t *testing.T) {
 	y, err := generate.Generate(loaded, loadedTok, prompt, 5, .7, 42)
 	if err != nil || x != y || !strings.HasPrefix(y, prompt) {
 		t.Fatalf("generation: %q %q %v", x, y, err)
+	}
+}
+
+func TestLoadCheckpointAcceptsTGPT(t *testing.T) {
+	tok := tokenizer.NewTokenizer("我爱学习")
+	m, err := model.NewGPT(model.Config{
+		VocabSize: tok.Size(), Context: 8, Dim: 4, Heads: 2, Layers: 1, Fused: true,
+	}, 11)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, p := range m.Parameters {
+		p.Data = float64(i%11) - 5
+	}
+	data, err := weights.Encode(m, tok, 1, "f64", "training loader test")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	loaded, loadedTok, err := LoadCheckpointBytes(data)
+	if err != nil {
+		t.Fatalf("LoadCheckpointBytes(.tgpt): %v", err)
+	}
+	if loaded.Config != m.Config {
+		t.Fatalf("config changed: %+v != %+v", loaded.Config, m.Config)
+	}
+	if string(loadedTok.Chars) != string(tok.Chars) {
+		t.Fatal("vocabulary changed")
+	}
+	if len(loaded.Parameters) != len(m.Parameters) {
+		t.Fatalf("parameter count %d != %d", len(loaded.Parameters), len(m.Parameters))
+	}
+	for i := range m.Parameters {
+		if loaded.Parameters[i].Data != m.Parameters[i].Data {
+			t.Fatalf("weight %d changed", i)
+		}
+	}
+
+	file := filepath.Join(t.TempDir(), "model.tgpt")
+	if err := os.WriteFile(file, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	fromPath, _, err := LoadCheckpoint(file)
+	if err != nil {
+		t.Fatalf("LoadCheckpoint(.tgpt): %v", err)
+	}
+	for i := range m.Parameters {
+		if fromPath.Parameters[i].Data != m.Parameters[i].Data {
+			t.Fatalf("path weight %d changed", i)
+		}
+	}
+
+	broken := append([]byte(nil), data...)
+	broken[len(broken)/2] ^= 0xff
+	if _, _, err := LoadCheckpointBytes(broken); err == nil {
+		t.Fatal("accepted corrupted .tgpt")
 	}
 }
 

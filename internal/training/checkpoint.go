@@ -10,6 +10,7 @@ import (
 	"tinygpt/internal/jsonstrict"
 	"tinygpt/internal/model"
 	"tinygpt/internal/tokenizer"
+	"tinygpt/internal/weights"
 )
 
 // Checkpoint 保存推理所需内容，不包含 Adam 动量或训练随机数状态。
@@ -88,6 +89,11 @@ func LoadCheckpoint(path string) (*model.GPT, *tokenizer.Tokenizer, error) {
 }
 
 func LoadCheckpointBytes(data []byte) (*model.GPT, *tokenizer.Tokenizer, error) {
+	// .tgpt 是二进制容器；JSON 检查点不会以这个 magic 开头。
+	if len(data) >= 4 && string(data[:4]) == weights.Magic {
+		m, tok, _, err := weights.Decode(data)
+		return m, tok, err
+	}
 	var cp Checkpoint
 	if err := jsonstrict.Validate(data); err != nil {
 		return nil, nil, fmt.Errorf("invalid checkpoint JSON: %w", err)
