@@ -1,0 +1,124 @@
+{
+  "sources": [
+    {
+      "path": "data/unified-corpus/v1/train.jsonl",
+      "rows": 17238,
+      "duplicate_ids": 0,
+      "sha256": "68696385d94fc5b1c86f4cbf0aeadee62c3a26d8a81e0fe6df493e9986b27c5f"
+    },
+    {
+      "path": "data/numeric-compare/v1/course-train.jsonl",
+      "rows": 8080,
+      "duplicate_ids": 83,
+      "sha256": "1a3e30f3e1d59ef0e2d7d0050e423e5fcf18742c3671423c5e5020da8bdcbbcf"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/a0-train.proof.jsonl",
+      "rows": 396,
+      "duplicate_ids": 0,
+      "sha256": "d79abcbecf23ee915016001b8ed0f4633302a9e9f76df863a63c65b0269d5e86"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/a1-train.proof.jsonl",
+      "rows": 324,
+      "duplicate_ids": 0,
+      "sha256": "13e90e708375ff3344d84ac0e10cba7a45376ef3c9594088769947311b1ef66f"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/a2-train.proof.jsonl",
+      "rows": 2918,
+      "duplicate_ids": 0,
+      "sha256": "3d68076e15a8b098ce4779a0b470bf176c0a26e07cfbe63f6828895212ddb748"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/s0-train.proof.jsonl",
+      "rows": 324,
+      "duplicate_ids": 0,
+      "sha256": "c9ba2b899347be5817840c60907e6c134685788e350935e64cc1a012d43120f9"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/s1-train.proof.jsonl",
+      "rows": 324,
+      "duplicate_ids": 0,
+      "sha256": "04b3c5000399dc05425fea2f14ff7d81b55f5fdea810d67d885362e8d9b0b0e1"
+    },
+    {
+      "path": "data/arithmetic-two-digit/v1/s2-train.proof.jsonl",
+      "rows": 1296,
+      "duplicate_ids": 0,
+      "sha256": "6fbf68ac98e5e806b185d18347d72cc2cfdadd600cc310c9f4bee369555c16f9"
+    },
+    {
+      "path": "data/arithmetic/v1/a1-train.proof.jsonl",
+      "rows": 29,
+      "duplicate_ids": 0,
+      "sha256": "9ea6f6f632e77c6a3bfda4b1f321c3ca5239fd515684cfb691bd2a216b4d50c0"
+    },
+    {
+      "path": "data/arithmetic/v1/a2-train.proof.jsonl",
+      "rows": 37,
+      "duplicate_ids": 0,
+      "sha256": "f87a0fec4dddcd6daa7577df2eb65cb6218eeec8bb8fc4f83ba198ead2b3c6f8"
+    },
+    {
+      "path": "data/arithmetic/v1/s1-train.proof.jsonl",
+      "rows": 44,
+      "duplicate_ids": 0,
+      "sha256": "5b3cc381058399f2cfb827110a987d1c20507e51d181e6f5a9b75c0b73bfb81d"
+    },
+    {
+      "path": "data/arithmetic/v1/s2-train.proof.jsonl",
+      "rows": 36,
+      "duplicate_ids": 0,
+      "sha256": "7d584fe0907016b3e8bffcc5f9d6efa3d55a86e30249afdda7450dc7a66dec61"
+    },
+    {
+      "path": "data/arithmetic/v1/m1-train.proof.jsonl",
+      "rows": 66,
+      "duplicate_ids": 0,
+      "sha256": "189a0704d7db6c64a82d8253604071521437c5c48054c7dae0d9e7328cec4776"
+    },
+    {
+      "path": "data/equations/v1/e1-train.equation.jsonl",
+      "rows": 108,
+      "duplicate_ids": 0,
+      "sha256": "2aa7d6bba249d7219954e4e6454dd54db37591a8c73acfea3bdf55bac680e1d3"
+    },
+    {
+      "path": "data/equations/v1/e2-train.equation.jsonl",
+      "rows": 57,
+      "duplicate_ids": 0,
+      "sha256": "95ec83a0ea9b33cf44a1e354c524c1d785a75bf4c8ba69d0dfc13393fd033557"
+    },
+    {
+      "path": "data/equations/v1/e3-train.equation.jsonl",
+      "rows": 518,
+      "duplicate_ids": 0,
+      "sha256": "642906a8e165731ee3258ab60c9cd0d3f171b9122d744bf80b90686af3c2f630"
+    },
+    {
+      "path": "data/equations/v1/e4-train.equation.jsonl",
+      "rows": 518,
+      "duplicate_ids": 0,
+      "sha256": "3bef06d148e4034cf127aa3608a71415ae6d1f25fadaa5b61dc940a261cfeb05"
+    },
+    {
+      "path": "data/equations/v1/e5-train.equation.jsonl",
+      "rows": 2332,
+      "duplicate_ids": 0,
+      "sha256": "39a4c538a030f49e7cd9109b861af9da68de7c215b96ef8d481e91d29dbf1d1c"
+    }
+  ],
+  "categories": {
+    "persona": 3596,
+    "elementary": 2295,
+    "essay": 7315,
+    "reasoning": 4032,
+    "numeric": 8080,
+    "arithmetic": 5794,
+    "equations": 3533
+  },
+  "total_rows": 34645,
+  "output": "data\\mixed-corpus\\v1\\train.jsonl",
+  "output_sha256": "42e1e7b66e224718b012b49e57164ed69c31c5e37f602867411b6e1977d285a0"
+}

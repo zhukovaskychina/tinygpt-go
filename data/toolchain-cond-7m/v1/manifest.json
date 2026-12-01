@@ -1,0 +1,66 @@
+{
+  "schema": "toolchain-cond-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261205,
+  "kinds": {
+    "temp-hotter-weather": 40000,
+    "rain-advice": 15000,
+    "threshold-math": 40000,
+    "temp-advice": 10000
+  },
+  "counts": {
+    "temp-hotter-weather": {
+      "train": 36061,
+      "dev": 1945,
+      "gen": 1987
+    },
+    "rain-advice": {
+      "train": 5416,
+      "dev": 312,
+      "gen": 305
+    },
+    "threshold-math": {
+      "train": 35972,
+      "dev": 1954,
+      "gen": 1977
+    },
+    "temp-advice": {
+      "train": 4896,
+      "dev": 275,
+      "gen": 275
+    }
+  },
+  "unique_dialogues": 91375,
+  "split_policy": "full-dialogue hash % 20: 0 -> gen, 1 -> dev, else train",
+  "eval_policy": "25 dialogues per kind sampled from gen",
+  "prefix": "【工具】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 4486,
+      "sha256": "40d96ffdb94085bd85d12b49309c14f975bac40e72d274050f17b2270bdd931d"
+    },
+    "eval.jsonl": {
+      "rows": 100,
+      "sha256": "55573cdbc28f2bda37b1010007702269d8533670448db9c30e448d7bb67c4d9d"
+    },
+    "gen.jsonl": {
+      "rows": 4544,
+      "sha256": "59ce132674ec7f831f11733329e09254b95d20953362c39b7d5c77308f05ccc3"
+    },
+    "train.jsonl": {
+      "rows": 82345,
+      "sha256": "cf43a04afb1e6cffcb27c43f42611bd478c2c6bb9e46a6fe0212de6ba4001710"
+    }
+  },
+  "tools": [
+    "add",
+    "multiply",
+    "get_time",
+    "get_weather",
+    "get_temperature"
+  ],
+  "notes": [
+    "the follow-up user text is identical on both branches",
+    "branch is decided from the tool result, not from a question keyword"
+  ]
+}

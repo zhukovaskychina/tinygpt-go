@@ -86,6 +86,112 @@ go run . train-chat -fast-kernel -data ... -vocab ... -batch 8 -workers 8 ...
 
 注意：改动 `internal/training/fastkernel.go` 的任何数学后，必须让 `TestFastKernelMatchesValuePath` 保持通过，否则训练结果不可信。
 
+## GPU 训练（PyTorch + 导出回 Go 格式）
+
+项目训练器是纯 Go；GPU 上训练走 `tools/`，权重仍以同一个 checkpoint JSON 交换。
+
+| 文件 | 作用 |
+|---|---|
+| `tools/torch_gpt.py` | 模型定义、checkpoint 读写、贪心生成；参数扁平顺序与 `internal/model/gpt.go` 的 `NewGPT` 逐项一致 |
+| `tools/torch_train.py` | GPU 训练；损失口径对齐 `internal/data/dialog.go`（`问：`/`答：` 标签、只算 assistant 内容与 EOS、persona 前缀） |
+
+**已验证**：同一份权重下 PyTorch 与 Go 的贪心输出**逐字相同**，包括模型的两处已知错误。
+端到端闭环：GPU 训 200 步 → 导出 → Go `eval-reasoning` → 138/384，与 64 维热启动基线一致。
+详见 `docs/logs/2026-11-30-gpu-torch-port.md`。
+
+**复刻时踩过的三个坑**（改动模型代码时务必注意）：
+
+1. Go 的线性层权重是 `w[输入][输出]`，`nn.Linear.weight` 是 `[输出][输入]`，导入导出都要转置。
+2. 注意力缩放是 `1/sqrt(每头宽度)`，不是 `1/sqrt(dim)`。
+3. 是多头（4 头 × 16 维），必须 reshape 成 `(B, heads, T, width)` 再走 SDPA，不能当单头。
+4. checkpoint 版本号规则：**1 默认 / 2 字节回退 / 3 ALiBi / 4 GELU**，写错会被 Go 拒绝加载。
+
+**batch 扩展性**（RTX 4090 D 24 GB，3 层/64 维/词表 4,161/序列 140）：
+
+| batch | 每步 | 每样本 | 显存 |
+|---:|---:|---:|---:|
+| 8 | 14.3 ms | 1.79 ms | 110 MiB |
+| 128 | 14.4 ms | 0.11 ms | 1.3 GB |
+| **256** | **15.5 ms** | **0.06 ms** | **2.6 GB** |
+| 512 | 27.4 ms | 0.05 ms | 5.2 GB |
+| 1024 | 56.2 ms | 0.05 ms | 10.4 GB |
+| 2048 | 113 ms | 0.06 ms | 20.8 GB（不要用，贴 24 GB 上限） |
+
+- **追求吞吐用 batch 256**：步耗时与 batch 8 相同，每步多处理 32 倍样本。
+- **与历史 CPU 实验对照时必须保持 batch 8**，否则梯度更新次数变了，不可比。
+- 显存远未吃满；瓶颈是每步的调度开销，不是算力。
+
+**数据传输**：JSON 检查点压缩率很高。20.4 MB 的检查点 gzip 后 6.7 MB（3.0×），xz 后 3.9 MB（5.3×）。
+上传/下载一律先 `xz -c -6` 再传，落地后 `xz -d`。Git Bash 下 pscp 的本地路径要用 `cygpath -w` 转成 Windows 路径。
+
+**连接**：GPU 训练机（AutoDL，RTX 4090 D）
+
+```powershell
+ssh -p 33090 root@connect.cqa1.seetacloud.com
+```
+
+**已改为公钥登录（2026-11-30 装好）**，主机密钥指纹固定为
+`SHA256:6zkijTPdPT6WfS5rwH9cKmrjcUOEAXfeneFegE8bUbw`（ssh-ed25519）。本机私钥
+`~/.ssh/tinygpt_gpu_ed25519`，免密批处理：
+
+```powershell
+ssh -i ~/.ssh/tinygpt_gpu_ed25519 -p 33090 -o BatchMode=yes root@connect.cqa1.seetacloud.com "命令"
+```
+
+首次连接用 `-batch` 拿到主机密钥指纹后固定 `-hostkey`，再以批处理模式执行。
+
+**密码不入库**：`AGENTS.md` 是受版本控制的文件，写进去会永久留在 git 历史并可能被推送到远端。
+凭据放在仓库内、已被 `.gitignore` 忽略的 `.secrets/gpu-ssh.txt`（不要提交、不要贴进对话或日志）。
+更彻底的做法是用公钥：登录一次后 `ssh-copy-id -p 33090 root@connect.cqa1.seetacloud.com`，
+之后即可免密批处理，然后把 `.secrets/` 里的文件删掉。
+
+## GPU 存储（2026-12-01 实测）
+
+| 路径 | 类型 | 容量 | 可写 | 用途 |
+|---|---|---|---|---|
+| `/root/autodl-fs` | 未挂载 | — | — | 本实例不存在；跨实例共享需在 AutoDL 控制台开通后才会出现 |
+| `/autodl-pub/data` | AutoFS 共享 | 4.0T（剩 1.5T） | 只读 | 公共数据集；写入报 `Read-only file system` |
+| `/root/autodl-tmp` | xfs 本地数据盘 | 270G | 可写 | **实验数据、检查点、日志优先放这里** |
+| `/`（overlay） | 系统盘 | 30G（约剩 28G） | 可写 | 代码与少量产物 |
+
+- 大文件不要放 `/root` 系统盘；放 `/root/autodl-tmp/<实验名>/`。
+- `/root/autodl-tmp` 只在本实例内可见；换实例或释放后不保证还在，最终产物仍要下载回本仓库。
+- 只有需要跨实例共享时才用 `/root/autodl-fs`；未开通时不要假设它存在。
+
+## GPU 侧必须输出可跟踪的进度
+
+**硬要求：任何在 GPU 上跑的训练都必须留下可随时查看的进度，不允许静默运行。**
+静默运行时无法区分"在慢慢跑""卡住了""已经死了"，等于把实验变成了盲盒。
+
+必须做到：
+
+1. **无缓冲**：`python -u`。否则 stdout 被块缓冲，`tail` 看到的是几十分钟前的旧输出。
+2. **落到固定日志**：`nohup python -u torch_train.py ... > /root/runs/<名字>.log 2>&1 &`，
+   日志文件名与实验名一致，不要用 `/dev/null`。
+3. **周期性打印**：`--log-every` 不超过 500 步（长任务用 1000）。每行必须同时含
+   步数、当前 loss、已用时间；`tools/torch_train.py` 已经这样输出：
+   `step=12000 loss=3.1421 elapsed=982.3s`。
+4. **中间检查点**：`--save-every` 必须设置（长任务 10000 步一存），中断时至少还有最近的权重。
+5. **启动后 30 秒内确认首行日志已出现**，再离开；没出现就当场查，不要"等等看"。
+6. **完成时间戳**：训练结束（成功、失败或手动停止）时，必须留下完成时间，CPU 训练同样适用：
+   - 日志最后一行打印 `finished_at=<ISO-8601 含时区>`，例如
+     `finished_at=2026-12-01T16:03:12+08:00`；
+   - 检查点旁写 `<checkpoint>.meta.json`，记录 `started_at`、`finished_at`（或 `stopped_at`）、
+     `steps`、`final_loss`；
+   - 手动中止也要写 `stopped_at` 和停止时的步数。
+   没有完成时间戳的训练视为未完成，不得在汇报、路线图或后续实验里引用。
+
+从本机跟踪（不需要登录交互）：
+
+```powershell
+# 最近进度
+ssh -i ~/.ssh/tinygpt_gpu_ed25519 -p 33090 -o BatchMode=yes root@connect.cqa1.seetacloud.com "tail -n 5 /root/runs/<名字>.log"
+# 是否还活着 + 显存占用
+ssh -i ~/.ssh/tinygpt_gpu_ed25519 -p 33090 -o BatchMode=yes root@connect.cqa1.seetacloud.com "ps aux | grep torch_train | grep -v grep; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader"
+```
+
+汇报训练结果时，进度日志路径要写进 `docs/logs/` 记录，别人才能复核"跑没跑完"。
+
 ## 评测与探针
 
 - 自由生成：`eval-reasoning -answer-format proof|direct`，贪心、`-tokens 64`、严格解析、按 `group` 统计整组。

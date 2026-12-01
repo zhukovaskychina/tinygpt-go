@@ -16,6 +16,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PYTHON="${PYTHON:-python}"
+# AutoDL 的非交互 SSH 往往没有 conda 在 PATH；有就自动回退。
+if ! command -v "$PYTHON" >/dev/null 2>&1 && [ -x /root/miniconda3/bin/python ]; then
+  PYTHON=/root/miniconda3/bin/python
+fi
 RUN="${RUN:-out/l0-copy-expand}"
 DATA="${DATA:-data/l0-copy-expand/v1/train-all.jsonl}"
 INIT_TGPT="${INIT_TGPT:-weights/tinygpt-base-v2-f64.tgpt}"

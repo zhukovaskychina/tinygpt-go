@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "train_ratio": 0.8,
+  "styles": {
+    "sentence": {
+      "train": {
+        "pairs": 96,
+        "rows": 384,
+        "sha256": "5f7eb73c267350202c943a9ba141dfd2ffb204757d2a7af96a9e2eb097fa19db"
+      },
+      "dev-same": {
+        "pairs": 24,
+        "rows": 96,
+        "sha256": "3ee514e0feb63e2a1ef28c135fa3a56d2e9132d75f3fdebf881084d312038813"
+      },
+      "dev-new": {
+        "pairs": 28,
+        "rows": 112,
+        "sha256": "a830438fe8837e4b2e740a047f2c9508a6edb4f3a9cec410938cb0ce51c1fced"
+      }
+    },
+    "structured": {
+      "train": {
+        "pairs": 96,
+        "rows": 384,
+        "sha256": "419d55f25cda2efae2012478f5a705ae1e9e6d4ad7b884504f7edc3e4ac72937"
+      },
+      "dev-same": {
+        "pairs": 24,
+        "rows": 96,
+        "sha256": "349bc516eb468392d24c9126785be4c2fa60639f05eb44c8d3011ce64882e7e7"
+      },
+      "dev-new": {
+        "pairs": 28,
+        "rows": 112,
+        "sha256": "505d9b8a3eee42f84726b0b642ca1dd9fd4203dc4671fc8e2af784e7e6aa061e"
+      }
+    }
+  }
+}

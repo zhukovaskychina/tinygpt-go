@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-systems-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "sum-diff",
+    "diff-sum"
+  ],
+  "rows": 200000,
+  "unique_questions": 190262,
+  "counts": {
+    "sum-diff": {
+      "train": 94955,
+      "dev": 5045
+    },
+    "diff-sum": {
+      "train": 94932,
+      "dev": 5068
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10113,
+      "sha256": "1d0083a42893c4b0083be7f08882bebf384e604210f8fe7c98cdf834916ec287"
+    },
+    "train.direct.jsonl": {
+      "rows": 189887,
+      "sha256": "5f129b54dc3fa501126cae578120399a755d5046ab1c0270127b0f146684aaf4"
+    }
+  }
+}

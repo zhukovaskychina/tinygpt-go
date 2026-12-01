@@ -110,6 +110,84 @@ func (m *GPT) ForwardMasked(t *autograd.Tape, ids []int, mask []bool) (autograd.
 	return m.forward(t, ids, mask)
 }
 
+// Hidden returns the final LayerNorm hidden state for each token, without the
+// vocabulary projection. It is the readout input for the pointer head.
+func (m *GPT) Hidden(ids []int) (autograd.Matrix, error) {
+	t := &autograd.Tape{}
+	c := m.Config
+	t.Fused = c.Fused
+	if len(ids) == 0 || len(ids) > c.Context {
+		return nil, fmt.Errorf("input length must be in [1,%d]", c.Context)
+	}
+	x := make(autograd.Matrix, len(ids))
+	for pos, id := range ids {
+		if id < 0 || id >= c.VocabSize {
+			return nil, fmt.Errorf("token ID %d outside vocabulary", id)
+		}
+		if c.ALiBi {
+			x[pos] = m.Token[id]
+		} else {
+			x[pos] = autograd.AddVectors(t, m.Token[id], m.Position[pos])
+		}
+	}
+	var slopes []float64
+	if c.ALiBi {
+		slopes = ALiBiSlopes(c.Heads)
+	}
+	for _, b := range m.Blocks {
+		q, k, v := make(autograd.Matrix, len(ids)), make(autograd.Matrix, len(ids)), make(autograd.Matrix, len(ids))
+		for pos := range x {
+			normalized := autograd.LayerNorm(t, x[pos], b.Gamma1, b.Beta1)
+			q[pos], k[pos], v[pos] = autograd.Linear(t, normalized, b.Q), autograd.Linear(t, normalized, b.K), autograd.Linear(t, normalized, b.V)
+		}
+		width := c.Dim / c.Heads
+		var fusedContext autograd.Matrix
+		if t.Fused {
+			fusedContext = autograd.FusedCausalAttention(t, q, k, v, c.Heads, slopes)
+		}
+		for pos := range x {
+			combined := make([]*autograd.Value, c.Dim)
+			if t.Fused {
+				combined = fusedContext[pos]
+			} else {
+				for h := 0; h < c.Heads; h++ {
+					start, end := h*width, (h+1)*width
+					scores := make([]*autograd.Value, pos+1)
+					for j := range scores {
+						scores[j] = t.Scale(t.Dot(q[pos][start:end], k[j][start:end]), 1/math.Sqrt(float64(width)))
+						if slopes != nil {
+							scores[j] = t.Add(scores[j], &autograd.Value{Data: -slopes[h] * float64(pos-j)})
+						}
+					}
+					attention := t.Softmax(scores)
+					for channel := start; channel < end; channel++ {
+						sum := &autograd.Value{}
+						for j, weight := range attention {
+							sum = t.Add(sum, t.Mul(weight, v[j][channel]))
+						}
+						combined[channel] = sum
+					}
+				}
+			}
+			x[pos] = autograd.AddVectors(t, x[pos], autograd.Linear(t, combined, b.Out))
+			hidden := autograd.Linear(t, autograd.LayerNorm(t, x[pos], b.Gamma2, b.Beta2), b.FC)
+			activated := make([]*autograd.Value, len(hidden))
+			for i := range hidden {
+				if c.GELU {
+					activated[i] = t.GELU(hidden[i])
+				} else {
+					activated[i] = t.ReLU(hidden[i])
+				}
+			}
+			x[pos] = autograd.AddVectors(t, x[pos], autograd.Linear(t, activated, b.Proj))
+		}
+	}
+	for pos := range x {
+		x[pos] = autograd.LayerNorm(t, x[pos], m.FinalGamma, m.FinalBeta)
+	}
+	return x, nil
+}
+
 func (m *GPT) forward(t *autograd.Tape, ids []int, predict []bool) (autograd.Matrix, error) {
 	c := m.Config
 	t.Fused = c.Fused

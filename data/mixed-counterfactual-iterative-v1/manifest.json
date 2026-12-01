@@ -1,0 +1,51 @@
+{
+  "schema": "mixed-counterfactual-iterative-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "rows": 1200000,
+  "composition": {
+    "counterfactual": 350000,
+    "iterative_proof": 250000,
+    "attribute_arith": 200000,
+    "transaction_arith": 200000,
+    "number_chain": 100000,
+    "entity_extract": 100000
+  },
+  "sources": {
+    "counterfactual": "data\\reasoning-counterfactual-7m\\v1\\train.jsonl",
+    "counterfactual_sha256": "b21fe68841d922d893bfe5e900b4d2b3ebb3862df81240a83010108660816e69",
+    "iterative": "data\\reasoning-iterative-proof\\v1\\train.jsonl",
+    "iterative_sha256": "ab1c0cbbdac4d1567bc7b2319850ab88072612d9337b9f2021acb963ea20ecd0",
+    "attribute": "data\\reasoning-attribute-arith\\v1\\train.jsonl",
+    "attribute_sha256": "08d4961349f9f30cf71c2044b236aa22b2342ff7442aad3e537f933f3283690d",
+    "transaction": "data\\reasoning-transaction-arith\\v1\\train.jsonl",
+    "transaction_sha256": "a0a6f38690240d38fca92ad6de86a83398ecae9ade1b82fc5b702689ebab0029",
+    "number_chain": "data\\reasoning-number-chain\\v1\\train.jsonl",
+    "number_chain_sha256": "759de8b276fd1b6f778f5835046d7d04261c0ee83d69eaeedfded06897857ca6",
+    "entity_extract": "data\\reasoning-entity-extract\\v1\\train.jsonl",
+    "entity_extract_sha256": "00b40dff6a073a8a6c9057284f8e9282979720d5098a26ab370f98a11463a8e6"
+  },
+  "tasks": {
+    "size": 201267,
+    "transaction-arith": 200000,
+    "attribute-arith": 200000,
+    "entity-extract": 100000,
+    "number-chain": 100000,
+    "iterative-proof": 250000,
+    "information": 118544,
+    "composition": 30189
+  },
+  "answers_3class": {
+    "否": 127609,
+    "无法确定": 89978,
+    "是": 132413
+  },
+  "answer_formats": {
+    "size/information/composition": "是/否/无法确定",
+    "iterative-proof": "derived fact phrase",
+    "attribute-arith": "integer"
+  },
+  "file_hashes": {
+    "train.jsonl": "b0766f2dfabdbb3dd8c8550956cd0a67730d4582ebd259433f236795be83b630"
+  }
+}

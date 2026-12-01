@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-volumes-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "cuboid-volume",
+    "cube-volume"
+  ],
+  "rows": 200000,
+  "unique_questions": 95026,
+  "counts": {
+    "cuboid-volume": {
+      "train": 95011,
+      "dev": 4989
+    },
+    "cube-volume": {
+      "train": 93000,
+      "dev": 7000
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 11989,
+      "sha256": "9d22cba449c6b47d949f848dcaa533d5da678f0861f5047be95b114b297951db"
+    },
+    "train.direct.jsonl": {
+      "rows": 188011,
+      "sha256": "3b6c7d985065306e1629808da5a5d1b0b8d2b664c6928b2cd6ad0395e1fe431d"
+    }
+  }
+}

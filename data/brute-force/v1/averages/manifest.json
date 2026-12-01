@@ -1,0 +1,37 @@
+{
+  "schema": "brute-force-averages-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "avg-3",
+    "avg-4",
+    "avg-5"
+  ],
+  "rows": 200000,
+  "unique_questions": 193825,
+  "counts": {
+    "avg-3": {
+      "train": 63333,
+      "dev": 3334
+    },
+    "avg-4": {
+      "train": 63338,
+      "dev": 3329
+    },
+    "avg-5": {
+      "train": 63361,
+      "dev": 3305
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9968,
+      "sha256": "842d6f6c7010784c0ffd3b9f2f58613419d762b1d7d2528142570d2cdb1b65be"
+    },
+    "train.direct.jsonl": {
+      "rows": 190032,
+      "sha256": "fd89b78287b72262df1e08563121cd8b0adb1405eb01a022b5cb8453b21e8052"
+    }
+  }
+}

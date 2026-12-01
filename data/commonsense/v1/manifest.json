@@ -1,0 +1,18 @@
+{
+  "every": 5,
+  "categories": {
+    "commonsense-自然": 40,
+    "commonsense-安全": 40,
+    "commonsense-礼貌": 40,
+    "commonsense-地理": 40,
+    "commonsense-健康": 40
+  },
+  "rows": {
+    "train": 160,
+    "dev": 40
+  },
+  "sha256": {
+    "train": "19b9a48f2c8d1736c51d9dd55e5f1be00d00e5abdd48424df39d1ee96195012f",
+    "dev": "239f26e8c64c4a038bf804cec27cd6992f4d2f69695cbbc26a9fd77f64cf0b46"
+  }
+}

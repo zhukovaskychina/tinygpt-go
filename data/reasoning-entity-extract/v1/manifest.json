@@ -1,0 +1,32 @@
+{
+  "schema": "reasoning-entity-extract-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "pools": {
+    "train": 1200,
+    "dev": 500,
+    "holdout": 500
+  },
+  "counts": {
+    "train": 100000,
+    "dev": 5000,
+    "holdout": 5000
+  },
+  "train_attributes": [
+    "apple",
+    "book",
+    "candy",
+    "ball",
+    "money"
+  ],
+  "holdout_attributes": [
+    "age"
+  ],
+  "design": "people/value/max/min extraction from short stories with optional distractor attribute",
+  "prompt": "【抽取】",
+  "file_hashes": {
+    "train.jsonl": "00b40dff6a073a8a6c9057284f8e9282979720d5098a26ab370f98a11463a8e6",
+    "dev.jsonl": "f98cc593ba861e01472944f6d019ceceac1914a9031a1acc36e1df3d1a1d7e96",
+    "holdout.jsonl": "b5128e97f1329fae111706bff9262feb2566df1d2b09549d96c5cc819a2c00a9"
+  }
+}

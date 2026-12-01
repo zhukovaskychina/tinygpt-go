@@ -1,0 +1,65 @@
+{
+  "schema": "multiturn-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "kinds": {
+    "followup": 60000,
+    "correction": 50000,
+    "ellipsis": 40000,
+    "topic-return": 30000,
+    "persona": 20000
+  },
+  "counts": {
+    "followup": {
+      "train": 53748,
+      "dev": 3090,
+      "gen": 3134
+    },
+    "correction": {
+      "train": 44791,
+      "dev": 2466,
+      "gen": 2404
+    },
+    "ellipsis": {
+      "train": 35904,
+      "dev": 2059,
+      "gen": 1963
+    },
+    "topic-return": {
+      "train": 25966,
+      "dev": 1400,
+      "gen": 1399
+    },
+    "persona": {
+      "train": 9284,
+      "dev": 523,
+      "gen": 541
+    }
+  },
+  "unique_dialogues": 188672,
+  "split_policy": "full-dialogue hash % 20: 0 -> gen, 1 -> dev, else train",
+  "eval_policy": "20 dialogues per kind sampled from gen",
+  "prefix": "【对话】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 9538,
+      "sha256": "576bd52dc0fbd9321de47ba4ed8543ff732875c4c5d4b38f06f06b6d87d33d89"
+    },
+    "eval.jsonl": {
+      "rows": 100,
+      "sha256": "936b9ddbc62366efb029b2a2b0656de21bba69a72ef743b20769b5efa6f53c18"
+    },
+    "gen.jsonl": {
+      "rows": 9441,
+      "sha256": "98eece32f39dee846c853994cd1bae87bb9d2c9b14ab348caa027c16e00bf78f"
+    },
+    "train.jsonl": {
+      "rows": 169693,
+      "sha256": "87ab7f3161a60cf28fd8d724a60c2f91221e62e491e3581d314eee0f6dbfecee"
+    }
+  },
+  "notes": [
+    "all characters checked against the 4,161-char unified vocabulary",
+    "answers are generated, so exact-match checks are meaningful for math turns"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "name-pool-capacity-v1",
+  "status": "frozen-before-training",
+  "hypothesis": "Once the training set exceeds what the model can fit, a large entity-name pool can no longer be solved by memorisation and must be solved by structural binding.",
+  "intervention": "Same template, balanced labels and update budget across arms; only the entity name pool differs. Row count is 20,000, ten times the previous course.",
+  "seed": 20261130,
+  "rows_per_arm": 20000,
+  "label_counts": {
+    "是": 6666,
+    "否": 6667,
+    "无法确定": 6667
+  },
+  "source_names": [
+    "丁球",
+    "丙球",
+    "乙球",
+    "己球",
+    "庚球",
+    "戊球",
+    "甲球",
+    "辛球"
+  ],
+  "arms": {
+    "pool008": {
+      "pool_size": 8,
+      "distinct_names_in_rows": 8,
+      "distinct_questions": 784
+    },
+    "pool3200": {
+      "pool_size": 3200,
+      "distinct_names_in_rows": 3200,
+      "distinct_questions": 19998
+    },
+    "real": {
+      "pool_size": 462,
+      "distinct_names_in_rows": 462,
+      "distinct_questions": 19807
+    }
+  },
+  "holdouts": {
+    "synthetic": "data/reasoning-diagnostics/name-pool-scaling-v2/new-name-holdout.direct.jsonl",
+    "synthetic_sha256": "dd140be285a96ff5a590e5b4073951abda375413e9bf3dccf9fbfbc814e85291",
+    "real": "data/reasoning-diagnostics/name-pool-capacity-v1/real-name-holdout.direct.jsonl",
+    "real_sha256": "a023e6d6a9c5a11d84df8949df28a64ca3d679935eb40f27c25c07a9abac9892",
+    "real_holdout_names": [
+      "上地",
+      "于程",
+      "于静",
+      "向文",
+      "吴光",
+      "吴力",
+      "吴好",
+      "周公",
+      "周平",
+      "如东",
+      "小飞",
+      "工体",
+      "布什",
+      "广西",
+      "开来",
+      "意西",
+      "成都",
+      "海口",
+      "离石",
+      "远东",
+      "银行",
+      "高平",
+      "高洁",
+      "黄明"
+    ]
+  },
+  "pool_sources": {
+    "pool008": "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl",
+    "pool3200": "data/reasoning-diagnostics/name-pool-scaling-v2/train.pool3200.jsonl",
+    "real": [
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\msra.txt",
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\cluener_train_full.txt",
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\boson.txt",
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\train.txt",
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\weibo_ner_train.txt",
+      "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\people_daily_ner.txt"
+    ]
+  },
+  "real_corpora": {
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\msra.txt": "965a921c3243f2a99ce94cb47880acc9084d0010f974b54bc5c287767a9e84f2",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\cluener_train_full.txt": "2ddf21ad29271ae2cc840ec8f83b5d329dd44e72b12f508c1009adde7fc3787a",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\boson.txt": "083996823c776e5280714562a20ff76f054bf563b5f48f7c5f8abe1541c5d594",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\train.txt": "8a5029ae4d476afa319e0541f27d59c4d357477e22149a42cdb4ef2f88738c38",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\weibo_ner_train.txt": "bfa532d85db1c8c79de4f4dd234c5d535af2f4372a90603a9a31612c5ca5ef51",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\people_daily_ner.txt": "6d239843ff28d0012cd53c7a6c6fd7dbdcaf1e2e407ea2e1da4cc88009b1dd6d"
+  },
+  "real_names_mined": 486,
+  "file_hashes": {
+    "train.pool008.jsonl": "fe7db80d8a650001c45835e7ff40a0ffd0b9ba70c652bc0b644c27aa65f5357a",
+    "fit-probe.pool008.jsonl": "923259a0bb2df3af1bb69e16a29cf17254164a8b784ea826f5025a5dd069ee7f",
+    "train.pool3200.jsonl": "cd0f7a1e9b87b3d9b2e97aeb49e5e55404c39f9126d52118cdc0aa8af622ad60",
+    "fit-probe.pool3200.jsonl": "724a1ec2ec516c066e932ccf4d09b3a318324a7c988d78f7d972d2b1123412ad",
+    "train.real.jsonl": "6dda10a3c40d69329cfb09e0b86bd2d465b54e6585cf9a8f9cf9081b211e9e24",
+    "fit-probe.real.jsonl": "8b5d9b039d64d870d683f81f943ada6b1bf363fdaa3215d13b5dfd327bb732c1",
+    "real-name-holdout.direct.jsonl": "a023e6d6a9c5a11d84df8949df28a64ca3d679935eb40f27c25c07a9abac9892"
+  },
+  "limitations": [
+    "labels are balanced here, unlike the 95% unknown source course; this is necessary so positive comparisons also exceed the memorisation budget",
+    "pool008 has far fewer distinct questions than the other arms, so pool size and distinct-surface count co-vary",
+    "the source NER corpora carry their own upstream licences, which this repository does not restate; the corpora are not committed"
+  ]
+}

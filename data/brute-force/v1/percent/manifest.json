@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-percent-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "percent-of",
+    "percent-ratio"
+  ],
+  "rows": 200000,
+  "unique_questions": 16376,
+  "counts": {
+    "percent-of": {
+      "train": 95327,
+      "dev": 4673
+    },
+    "percent-ratio": {
+      "train": 94999,
+      "dev": 5001
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9674,
+      "sha256": "ca351f60dc2cfb29f8667395e89df8ff175e61af3e8400507a8ea89b12ddb900"
+    },
+    "train.direct.jsonl": {
+      "rows": 190326,
+      "sha256": "f97f0e8528217c25fe34bf6aabea4f906a57408bcfe59f13ee59e406428b26e5"
+    }
+  }
+}

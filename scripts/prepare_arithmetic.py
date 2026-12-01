@@ -112,8 +112,18 @@ def main():
                              ("s1", s1, chain_sub), ("s2", s2, chain_sub),
                              ("m1", m1, chain_mul)):
         items = sorted(items)
-        cut = int(len(items) * (1 - args.dev_ratio))
-        for name, subset in (("train", items[:cut]), ("dev", items[cut:])):
+        if level in ("a1", "a2", "m1"):
+            # 加法与乘法可交换，(a,b) 与 (b,a) 是同一个事实，必须切在同一侧；
+            # 按有序对切会让开发集大量出现训练里见过的数对（实测 m1 为 13/16）。
+            keys = sorted({(min(a, b), max(a, b)) for a, b in items})
+            cut = int(len(keys) * (1 - args.dev_ratio))
+            by_side = {"train": set(keys[:cut]), "dev": set(keys[cut:])}
+            splits = {name: [p for p in items if (min(p), max(p)) in by_side[name]]
+                      for name in ("train", "dev")}
+        else:
+            cut = int(len(items) * (1 - args.dev_ratio))
+            splits = {"train": items[:cut], "dev": items[cut:]}
+        for name, subset in splits.items():
             rows = build(level, subset, fn)
             verify_targets(rows)
             path = root / f"{level}-{name}.proof.jsonl"

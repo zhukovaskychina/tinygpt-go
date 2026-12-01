@@ -1,0 +1,646 @@
+{
+  "schema": "brute-force-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "arith_levels": [
+    "add-1d",
+    "add-2d",
+    "add-3d",
+    "sub-1d",
+    "sub-2d",
+    "sub-3d",
+    "mul-1x1",
+    "mul-2x1",
+    "mul-2x2",
+    "div-exact-1x1",
+    "div-exact-2x1",
+    "div-remainder-2x1",
+    "mixed-precedence"
+  ],
+  "equation_tiers": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "compare_levels": [
+    "compare-1d",
+    "compare-2d",
+    "compare-3d",
+    "compare-6d",
+    "compare-signed",
+    "compare-signed-6d",
+    "compare-equal",
+    "max-of-3",
+    "min-of-3"
+  ],
+  "split_rule": "sha256(question)[:8] mod 20 == 0 -> dev; a question never appears in both splits",
+  "answer_formats": {
+    "arithmetic": "plain integer; div-remainder-2x1 uses 'q余r'",
+    "equations": "x=<integer>",
+    "comparison": "大于/小于/等于; max/min levels answer the number itself"
+  },
+  "counts": {
+    "arithmetic": {
+      "add-1d": {
+        "train": 54703,
+        "dev": 6836
+      },
+      "add-2d": {
+        "train": 58463,
+        "dev": 3076
+      },
+      "add-3d": {
+        "train": 58434,
+        "dev": 3105
+      },
+      "sub-1d": {
+        "train": 59156,
+        "dev": 2383
+      },
+      "sub-2d": {
+        "train": 58827,
+        "dev": 2712
+      },
+      "sub-3d": {
+        "train": 58539,
+        "dev": 3000
+      },
+      "mul-1x1": {
+        "train": 59299,
+        "dev": 2239
+      },
+      "mul-2x1": {
+        "train": 59629,
+        "dev": 1909
+      },
+      "mul-2x2": {
+        "train": 58336,
+        "dev": 3202
+      },
+      "div-exact-1x1": {
+        "train": 60675,
+        "dev": 863
+      },
+      "div-exact-2x1": {
+        "train": 58393,
+        "dev": 3145
+      },
+      "div-remainder-2x1": {
+        "train": 58840,
+        "dev": 2698
+      },
+      "mixed-precedence": {
+        "train": 58735,
+        "dev": 2803
+      }
+    },
+    "equations": {
+      "e1": {
+        "train": 75963,
+        "dev": 4037
+      },
+      "e2": {
+        "train": 76121,
+        "dev": 3879
+      },
+      "e3": {
+        "train": 76026,
+        "dev": 3974
+      },
+      "e4": {
+        "train": 76018,
+        "dev": 3982
+      },
+      "e5": {
+        "train": 75960,
+        "dev": 4040
+      }
+    },
+    "comparison": {
+      "compare-1d": {
+        "train": 43111,
+        "dev": 1334
+      },
+      "compare-2d": {
+        "train": 42305,
+        "dev": 2140
+      },
+      "compare-3d": {
+        "train": 42189,
+        "dev": 2256
+      },
+      "compare-6d": {
+        "train": 42202,
+        "dev": 2243
+      },
+      "compare-signed": {
+        "train": 42321,
+        "dev": 2123
+      },
+      "compare-signed-6d": {
+        "train": 42230,
+        "dev": 2214
+      },
+      "compare-equal": {
+        "train": 42165,
+        "dev": 2279
+      },
+      "max-of-3": {
+        "train": 42178,
+        "dev": 2266
+      },
+      "min-of-3": {
+        "train": 42166,
+        "dev": 2278
+      }
+    }
+  },
+  "files": {
+    "arithmetic/dev.direct.jsonl": {
+      "rows": 37971,
+      "sha256": "1d30535661c2f467bf3b230297b23da9d2643c950215ce5f2e45ab4f972b2441"
+    },
+    "arithmetic/train.direct.jsonl": {
+      "rows": 762029,
+      "sha256": "6223591325e446a796860b2c1eede85dd04e00a0e6917497a17ae3dd38bf138f"
+    },
+    "comparison/dev.direct.jsonl": {
+      "rows": 19133,
+      "sha256": "41f192380383be23026171530538b3ac7ddfb36c56fcef5d82cb7d8d98b23fc6"
+    },
+    "comparison/train.direct.jsonl": {
+      "rows": 380867,
+      "sha256": "615a79560545752c4d067c90cc302d55460904292828d3ff822473273f25550f"
+    },
+    "equations/dev.direct.jsonl": {
+      "rows": 19912,
+      "sha256": "5dbacdfed87f2d0d07f39217745ab8f8f7a05d662532a684ee03a7448d94211d"
+    },
+    "equations/train.direct.jsonl": {
+      "rows": 380088,
+      "sha256": "3cf4da30b6ef1aeda2f834d03f16e04f5969c9d8a5879103696cf12bd0031a0b"
+    },
+    "comparison/seed.direct.jsonl": {
+      "rows": 20,
+      "sha256": "92edf6d060409ef4da47ed92b9a904cf9eb7c8d8d7d927d287ec879ab40d0706"
+    },
+    "geometry/dev.direct.jsonl": {
+      "rows": 19058,
+      "sha256": "0d1c404b66ba99a3cb8fffc1fb99d7f014e9de276076f08003211f309a50a50f"
+    },
+    "geometry/train.direct.jsonl": {
+      "rows": 380942,
+      "sha256": "8b3668a0a1f2ab00129667f124cfd8bd4b191e11a85eb1c98e43bd9188306be0"
+    },
+    "precedence/dev.direct.jsonl": {
+      "rows": 15061,
+      "sha256": "9c0718818ca940754e6fd5d78ebc841a7e73ce3ffe4e6c7757225b650a0b1cbb"
+    },
+    "precedence/train.direct.jsonl": {
+      "rows": 284939,
+      "sha256": "84f1a6a0815bfa38a18f9cf7397140a467dd8f3903685d54ab079f1f4f1c084a"
+    },
+    "fractions/dev.direct.jsonl": {
+      "rows": 14833,
+      "sha256": "20528167a12cafb6d166f8b46c3702ac878237c41f91c572bf577b97ca43a863"
+    },
+    "fractions/train.direct.jsonl": {
+      "rows": 285167,
+      "sha256": "9a34a59538428a26b0b4cae3fe71b4c0195b01da0f911a0ce16c65b6f70b386e"
+    },
+    "inequalities/dev.direct.jsonl": {
+      "rows": 10294,
+      "sha256": "19e7c76fd20a2ef558a8ac75b3f59f64b5cda87a471cbc75dbc24ad9a3f1ee40"
+    },
+    "inequalities/train.direct.jsonl": {
+      "rows": 189706,
+      "sha256": "d33fc320f6a5ac882c23f93f58fb91da1a0f98764ee6450da7a1cb5816b9d697"
+    },
+    "systems/dev.direct.jsonl": {
+      "rows": 10113,
+      "sha256": "1d0083a42893c4b0083be7f08882bebf384e604210f8fe7c98cdf834916ec287"
+    },
+    "systems/train.direct.jsonl": {
+      "rows": 189887,
+      "sha256": "5f129b54dc3fa501126cae578120399a755d5046ab1c0270127b0f146684aaf4"
+    },
+    "percent/dev.direct.jsonl": {
+      "rows": 9674,
+      "sha256": "ca351f60dc2cfb29f8667395e89df8ff175e61af3e8400507a8ea89b12ddb900"
+    },
+    "percent/train.direct.jsonl": {
+      "rows": 190326,
+      "sha256": "f97f0e8528217c25fe34bf6aabea4f906a57408bcfe59f13ee59e406428b26e5"
+    },
+    "averages/dev.direct.jsonl": {
+      "rows": 9968,
+      "sha256": "842d6f6c7010784c0ffd3b9f2f58613419d762b1d7d2528142570d2cdb1b65be"
+    },
+    "averages/train.direct.jsonl": {
+      "rows": 190032,
+      "sha256": "fd89b78287b72262df1e08563121cd8b0adb1405eb01a022b5cb8453b21e8052"
+    },
+    "volumes/dev.direct.jsonl": {
+      "rows": 11989,
+      "sha256": "9d22cba449c6b47d949f848dcaa533d5da678f0861f5047be95b114b297951db"
+    },
+    "volumes/train.direct.jsonl": {
+      "rows": 188011,
+      "sha256": "3b6c7d985065306e1629808da5a5d1b0b8d2b664c6928b2cd6ad0395e1fe431d"
+    },
+    "sequences/dev.direct.jsonl": {
+      "rows": 10094,
+      "sha256": "7ceeb891d5cfb8e187c2ca1825488b0eeadc10619a2088891e5d0cc0529d5fa5"
+    },
+    "sequences/train.direct.jsonl": {
+      "rows": 189906,
+      "sha256": "56c2c211308ee4c45afd3510e39b2737793ec10d3f361328453f9c8eb7eb315e"
+    },
+    "conversions/dev.direct.jsonl": {
+      "rows": 9725,
+      "sha256": "bf9e1616230d84326bd05652bc68850ec2e95730615032422c62053e5be7b07e"
+    },
+    "conversions/train.direct.jsonl": {
+      "rows": 190275,
+      "sha256": "c71e548ae0365e13f79ca7254d5e31707cc0af7622f15d22d6d3c9f35cad2692"
+    },
+    "square-root/dev.direct.jsonl": {
+      "rows": 8139,
+      "sha256": "8f72e4692d853f733cb182483062fe265cbaad96ca23ef0641188b3991b2a028"
+    },
+    "square-root/train.direct.jsonl": {
+      "rows": 191861,
+      "sha256": "29c03418965e420116554f12a476f66e3e0d64aa46bf4b3842fa148cd69def0c"
+    },
+    "gcd-lcm/dev.direct.jsonl": {
+      "rows": 10063,
+      "sha256": "ab27cce762e65c2335f27a036ed158146316fa0ae96ef73f16d569d80d4540a4"
+    },
+    "gcd-lcm/train.direct.jsonl": {
+      "rows": 189937,
+      "sha256": "78d35da0691e6bdc8a2dccb769faa2c79f272bde7641020c870b8a7055097f47"
+    },
+    "tools/dev.direct.jsonl": {
+      "rows": 15233,
+      "sha256": "74506d546672e00219675f280b7e8febe3a3957a50b51dc5162e056d7dd8efff"
+    },
+    "tools/train.direct.jsonl": {
+      "rows": 284767,
+      "sha256": "e8e6ac65c0f3176ae0ad0340b3bc145275102d264e53b100120d0118084463bb"
+    },
+    "decimals/dev.direct.jsonl": {
+      "rows": 10270,
+      "sha256": "6b3fdb6393e96798352b3900fb46b418e9fb9f1d1e23c89d9b5477da5a7eab19"
+    },
+    "decimals/train.direct.jsonl": {
+      "rows": 189730,
+      "sha256": "59f30bf5f3043fc1924c0db98d702838e2e821d66a12544cc83bc9466db0d2aa"
+    },
+    "mixed-numbers/dev.direct.jsonl": {
+      "rows": 9719,
+      "sha256": "9e48d6b23d0bf78674093740c39fe30092c38c684d8ec0896456432080de7109"
+    },
+    "mixed-numbers/train.direct.jsonl": {
+      "rows": 190281,
+      "sha256": "74bf3fb67f14a4532d8e888f54c43e14ffaf63eae8fd37c734c919f6f88afacd"
+    },
+    "areas/dev.direct.jsonl": {
+      "rows": 10079,
+      "sha256": "3643faa7ec67fffedb3cad24fc425009a78ac7a062c5fb5504bb61848c59dd8b"
+    },
+    "areas/train.direct.jsonl": {
+      "rows": 189921,
+      "sha256": "c1c4b0bdfed7dc3c8f1e5f579e73f3c7b99db88b1d25e695177e0f6aa3afcf32"
+    },
+    "ratios/dev.direct.jsonl": {
+      "rows": 9973,
+      "sha256": "f8e89f515b289e73f1f6173c3fdc17c78f86af362947bdf13888c585932d17a2"
+    },
+    "ratios/train.direct.jsonl": {
+      "rows": 190027,
+      "sha256": "1b3a32dda54b7b85f31bf4f72e5a6b6c33c158f23987b7bb776374b3b064c5b8"
+    },
+    "word-problems/dev.direct.jsonl": {
+      "rows": 9677,
+      "sha256": "7721c63c98a0c3d751aa8e74c44d61e38200672f358397157e66c0f957c4cd04"
+    },
+    "word-problems/train.direct.jsonl": {
+      "rows": 190323,
+      "sha256": "b3098bc3ae882db5bce4e7cf5522cd8a31e3c6ff14aefd1a548825cf6141af5b"
+    }
+  },
+  "note": "direct answers only; proof-chain corpora remain in data/arithmetic and data/equations",
+  "logic_reference": {
+    "babi_v1": {
+      "path": "data/babi-zh-stage12/v1",
+      "rows_estimate": 133940,
+      "manifest_sha256": "60fd8207a8a27966d8fb080ae80753ab1ee54d7d3db24aba0e255c5779a60ed5"
+    },
+    "babi_v2_large": {
+      "path": "data/babi-zh-stage12/v2-large",
+      "rows": 58896,
+      "manifest_sha256": "51fe89f93f1bd2aef0566c0af25e8a2fd96baf1214879e83565af30110909afb"
+    },
+    "note": "not duplicated into this package; see each package manifest for hashes"
+  },
+  "geometry": {
+    "levels": [
+      "rect-area",
+      "rect-perimeter",
+      "square-area",
+      "square-perimeter",
+      "triangle-area",
+      "triangle-angle",
+      "right-triangle-hypotenuse",
+      "right-triangle-leg",
+      "circle-circumference",
+      "circle-area"
+    ],
+    "rows": 400000,
+    "unique_questions": 143467,
+    "blocked": {
+      "concepts": [
+        "勾股定理",
+        "斜边",
+        "平行四边形",
+        "半径",
+        "3.14"
+      ],
+      "reason": "勾/股/斜/四/径 and '.' are absent from the checkpoint vocabulary"
+    },
+    "approximation": "circle tasks state 圆周率是3 and use integer answers",
+    "manifest": "data/brute-force/v1/geometry/manifest.json"
+  },
+  "totals": {
+    "train": 5419022,
+    "dev": 280978
+  },
+  "precedence": {
+    "levels": [
+      "pm",
+      "md",
+      "add-mul",
+      "mul-add",
+      "div-add",
+      "sub-mul",
+      "paren-add-mul",
+      "paren-add-div",
+      "three-ops",
+      "paren-two"
+    ],
+    "rows": 300000,
+    "unique_questions": 169964
+  },
+  "fractions": {
+    "levels": [
+      "frac-add",
+      "frac-sub",
+      "frac-mul",
+      "frac-div",
+      "frac-compare",
+      "frac-simplify"
+    ],
+    "rows": 300000,
+    "unique_questions": 86960
+  },
+  "vocabulary_requirement": {
+    "base_649": [
+      "arithmetic (excluding remainder rows)",
+      "geometry",
+      "precedence",
+      "fractions",
+      "averages",
+      "volumes",
+      "sequences",
+      "inequalities"
+    ],
+    "requires_extension": [
+      "equations (uses \"=\")",
+      "comparison (negative numbers use \"-\")",
+      "arithmetic remainder rows (uses \"余\")",
+      "systems",
+      "percent",
+      "conversions",
+      "square-root",
+      "gcd-lcm"
+    ],
+    "extension_file": "data/brute-force/v1/vocab-extension.txt",
+    "extension_chars": 48,
+    "requires_unified_vocab": [
+      "tools (JSON syntax needs the 4,161-char unified vocabulary)"
+    ]
+  },
+  "inequalities": {
+    "levels": [
+      "add-gt",
+      "add-lt",
+      "mul-gt",
+      "mul-lt",
+      "sub-gt"
+    ],
+    "rows": 200000,
+    "unique_questions": 47788
+  },
+  "systems": {
+    "levels": [
+      "sum-diff",
+      "diff-sum"
+    ],
+    "rows": 200000,
+    "unique_questions": 190262
+  },
+  "percent": {
+    "levels": [
+      "percent-of",
+      "percent-ratio"
+    ],
+    "rows": 200000,
+    "unique_questions": 16376
+  },
+  "averages": {
+    "levels": [
+      "avg-3",
+      "avg-4",
+      "avg-5"
+    ],
+    "rows": 200000,
+    "unique_questions": 193825
+  },
+  "volumes": {
+    "levels": [
+      "cuboid-volume",
+      "cube-volume"
+    ],
+    "rows": 200000,
+    "unique_questions": 95026
+  },
+  "sequences": {
+    "levels": [
+      "seq-up",
+      "seq-down"
+    ],
+    "rows": 200000,
+    "unique_questions": 181485
+  },
+  "conversions": {
+    "levels": [
+      "week-day",
+      "day-hour",
+      "hour-minute",
+      "minute-second",
+      "hour-second",
+      "day-second",
+      "meter-centimeter",
+      "meter-millimeter",
+      "centimeter-millimeter",
+      "kilometer-meter",
+      "kilogram-gram",
+      "liter-milliliter"
+    ],
+    "rows": 200000,
+    "unique_questions": 97314
+  },
+  "square-root": {
+    "levels": [
+      "square",
+      "square-plus"
+    ],
+    "rows": 200000,
+    "unique_questions": 96110
+  },
+  "gcd-lcm": {
+    "levels": [
+      "gcd",
+      "lcm"
+    ],
+    "rows": 200000,
+    "unique_questions": 190325
+  },
+  "tools": {
+    "kinds": {
+      "add": 90000,
+      "mul": 60000,
+      "time": 40000,
+      "weather": 60000,
+      "no-call": 30000,
+      "error": 20000
+    },
+    "counts": {
+      "add": {
+        "train": 85499,
+        "dev": 4501
+      },
+      "mul": {
+        "train": 56992,
+        "dev": 3008
+      },
+      "time": {
+        "train": 38036,
+        "dev": 1964
+      },
+      "weather": {
+        "train": 57017,
+        "dev": 2983
+      },
+      "no-call": {
+        "train": 28443,
+        "dev": 1557
+      },
+      "error": {
+        "train": 18780,
+        "dev": 1220
+      }
+    },
+    "unique_trajectories": 115470,
+    "tools": {
+      "add": {
+        "arguments": {
+          "a": "integer",
+          "b": "integer"
+        }
+      },
+      "multiply": {
+        "arguments": {
+          "a": "integer",
+          "b": "integer"
+        }
+      },
+      "get_time": {
+        "arguments": {}
+      },
+      "get_weather": {
+        "arguments": {
+          "city": "上海|北京|广州|成都|杭州|南京|武汉|西安|天津|苏州"
+        }
+      }
+    },
+    "format": "user question; assistant '调用：<json>'; user '结果：<value>'; assistant final answer. No-call rows have two messages.",
+    "host_contract": "the host parses and validates the call, executes the real tool, appends the result; the model never executes tools",
+    "manifest": "data/brute-force/v1/tools/manifest.json"
+  },
+  "decimals": {
+    "levels": [
+      "add-1dp",
+      "sub-1dp",
+      "mul-1dp-int",
+      "mul-1dp",
+      "div-1dp-int",
+      "compare-1dp",
+      "compare-2dp"
+    ],
+    "rows": 200000,
+    "unique_questions": 136738
+  },
+  "mixed-numbers": {
+    "levels": [
+      "improper-to-mixed",
+      "mixed-to-improper",
+      "mixed-add",
+      "mixed-sub",
+      "mixed-compare"
+    ],
+    "rows": 200000,
+    "unique_questions": 33775
+  },
+  "areas": {
+    "levels": [
+      "parallelogram-area",
+      "trapezoid-area",
+      "parallelogram-perimeter"
+    ],
+    "rows": 200000,
+    "unique_questions": 195614
+  },
+  "ratios": {
+    "levels": [
+      "missing-term",
+      "simplify",
+      "divide"
+    ],
+    "rows": 200000,
+    "unique_questions": 193400
+  },
+  "word-problems": {
+    "levels": [
+      "shopping-total",
+      "shopping-change",
+      "share",
+      "distance",
+      "reading",
+      "work",
+      "two-step"
+    ],
+    "rows": 200000,
+    "unique_questions": 105318
+  },
+  "elementary_gaps_filled": [
+    "decimals",
+    "mixed-numbers",
+    "areas (parallelogram/trapezoid)",
+    "ratios",
+    "word-problems"
+  ]
+}

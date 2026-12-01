@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "train_ratio": 0.8,
+  "levels": {
+    "o1": {
+      "train": {
+        "triples": 96,
+        "rows": 192,
+        "directions": {
+          "desc": 96,
+          "asc": 96
+        },
+        "sha256": "d3892a2e23d6b7cba80c86ed9779f5e6c569d57e3124481ba8dcef52e26829e9"
+      },
+      "dev": {
+        "triples": 24,
+        "rows": 48,
+        "directions": {
+          "desc": 24,
+          "asc": 24
+        },
+        "sha256": "2f0cf2c1ffc6e1bc15b241ac081a611683ec9cc3b80c302e3576292d5924293f"
+      }
+    },
+    "o2": {
+      "train": {
+        "triples": 400,
+        "rows": 800,
+        "directions": {
+          "desc": 400,
+          "asc": 400
+        },
+        "sha256": "6eebdc66110a627bcf8a8190f2cccc6741f13599fe6bd063deaa57f63ccdee6d"
+      },
+      "dev": {
+        "triples": 100,
+        "rows": 200,
+        "directions": {
+          "desc": 100,
+          "asc": 100
+        },
+        "sha256": "6ac69a2862ba3750a06acb8b95bf6113d9a7a19f7e3467e6101b4317c205c149"
+      }
+    }
+  }
+}

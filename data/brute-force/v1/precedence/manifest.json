@@ -1,0 +1,72 @@
+{
+  "schema": "brute-force-precedence-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "pm",
+    "md",
+    "add-mul",
+    "mul-add",
+    "div-add",
+    "sub-mul",
+    "paren-add-mul",
+    "paren-add-div",
+    "three-ops",
+    "paren-two"
+  ],
+  "rows": 300000,
+  "unique_questions": 169964,
+  "counts": {
+    "pm": {
+      "train": 28430,
+      "dev": 1570
+    },
+    "md": {
+      "train": 28525,
+      "dev": 1475
+    },
+    "add-mul": {
+      "train": 28635,
+      "dev": 1365
+    },
+    "mul-add": {
+      "train": 28387,
+      "dev": 1613
+    },
+    "div-add": {
+      "train": 28463,
+      "dev": 1537
+    },
+    "sub-mul": {
+      "train": 28494,
+      "dev": 1506
+    },
+    "paren-add-mul": {
+      "train": 28511,
+      "dev": 1489
+    },
+    "paren-add-div": {
+      "train": 28499,
+      "dev": 1501
+    },
+    "three-ops": {
+      "train": 28518,
+      "dev": 1482
+    },
+    "paren-two": {
+      "train": 28477,
+      "dev": 1523
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 15061,
+      "sha256": "9c0718818ca940754e6fd5d78ebc841a7e73ce3ffe4e6c7757225b650a0b1cbb"
+    },
+    "train.direct.jsonl": {
+      "rows": 284939,
+      "sha256": "84f1a6a0815bfa38a18f9cf7397140a467dd8f3903685d54ab079f1f4f1c084a"
+    }
+  }
+}

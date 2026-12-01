@@ -1,0 +1,36 @@
+{
+  "schema": "poetry-v1",
+  "status": "frozen-before-training",
+  "sources": {
+    "repo": "https://github.com/chinese-poetry/chinese-poetry",
+    "license": "MIT (repository); classical texts are public domain",
+    "dirs": [
+      "全唐诗/poet.tang.*.json",
+      "宋词/ci.song.*.json",
+      "元曲/yuanqu.json"
+    ],
+    "conversion": "OpenCC TSPhrases + TSCharacters (Apache-2.0)"
+  },
+  "seed": 20261201,
+  "per_source": 300,
+  "selected": {
+    "tang": 300,
+    "ci": 300,
+    "yuanqu": 300
+  },
+  "base_vocab_chars": 4158,
+  "poetry_vocab_chars": 8158,
+  "added_chars": 4000,
+  "rows": {
+    "train": 1440,
+    "dev": 180,
+    "holdout": 180
+  },
+  "file_hashes": {
+    "train.jsonl": "251de403b110bdf7503e325f7255976046962a396f7190eb403b0331235b7b51",
+    "dev.jsonl": "19d08036ce690363fa815684bd5ecf1290fd4f4fe0a95ba9da38212d8c3ddceb",
+    "holdout.jsonl": "d315389f1db696ad0f75a25b4d0a50fe7ace5ec01496570ad72e8c4c1aa541b5"
+  },
+  "vocabulary": "vocabulary-poetry.txt",
+  "split_rule": "shuffle once with seed, then 80/10/10 by poem; all tasks of one poem stay in one split"
+}

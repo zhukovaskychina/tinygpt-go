@@ -1,0 +1,64 @@
+{
+  "schema": "name-pool-dose-v1",
+  "status": "frozen-before-training",
+  "hypothesis": "Holding rows, labels and budget fixed, holdout transfer should improve with pool size until the pool stops being fittable, then decline.",
+  "intervention": "Nested subsets of one 3200-name synthetic family; identical 20,000 rows, balanced labels, template, init and update budget.",
+  "seed": 20261130,
+  "rows_per_arm": 20000,
+  "label_counts": {
+    "是": 6666,
+    "否": 6667,
+    "无法确定": 6667
+  },
+  "pool_family": "sorted distinct names of name-pool-scaling-v2 train.pool3200.jsonl",
+  "arms": {
+    "dose008": {
+      "pool_size": 8,
+      "distinct_questions": 784,
+      "distinct_names_in_rows": 8
+    },
+    "dose040": {
+      "pool_size": 40,
+      "distinct_questions": 9566,
+      "distinct_names_in_rows": 40
+    },
+    "dose160": {
+      "pool_size": 160,
+      "distinct_questions": 18363,
+      "distinct_names_in_rows": 160
+    },
+    "dose640": {
+      "pool_size": 640,
+      "distinct_questions": 19899,
+      "distinct_names_in_rows": 640
+    },
+    "dose3200": {
+      "pool_size": 3200,
+      "distinct_questions": 19998,
+      "distinct_names_in_rows": 3200
+    }
+  },
+  "holdouts": {
+    "synthetic": "data/reasoning-diagnostics/name-pool-scaling-v2/new-name-holdout.direct.jsonl",
+    "synthetic_sha256": "dd140be285a96ff5a590e5b4073951abda375413e9bf3dccf9fbfbc814e85291",
+    "real": "data/reasoning-diagnostics/name-pool-capacity-v1/real-name-holdout.direct.jsonl",
+    "real_sha256": "a023e6d6a9c5a11d84df8949df28a64ca3d679935eb40f27c25c07a9abac9892"
+  },
+  "file_hashes": {
+    "train.dose008.jsonl": "8f60a325b6debe6d3d34ca167e71fcccaa56e0787245afa8b9f182346ad1cc92",
+    "fit-probe.dose008.jsonl": "956487bb905c6052bf5a6288976349a8aea13c112c03b5e5f1aea1ce4a2a7db4",
+    "train.dose040.jsonl": "c896e9497d92a4d83e15874084e684205c86261a6c181f64a3536238ed12935c",
+    "fit-probe.dose040.jsonl": "6e22b3e41c74ad8b2302d4fb8aee4a86e790dbaf3552e9d23205296cf405d713",
+    "train.dose160.jsonl": "7aaf9f05528c4edd74ac4a57f45bee388f35ea234be03295db80d3875e3b99eb",
+    "fit-probe.dose160.jsonl": "e8436570277216993b5fe838190314182c08bc81628973fb81272aec19feb3c6",
+    "train.dose640.jsonl": "592f211a44fa09ef2b3247cfe3ce12cf907832072f0f4c6c48a5f797c71f8a68",
+    "fit-probe.dose640.jsonl": "374a7d5ff79808e3c1df9db8404626cfd775de3326f1048fd6bcbbcd5da3de87",
+    "train.dose3200.jsonl": "f78868187762815289bf52834e9fa1dbb2fad9f2a8592fce26f364770de85d9b",
+    "fit-probe.dose3200.jsonl": "fc3b1c84918ded770ce69ceea30e790952d3a4f1ff9bf8d63a9f70a35caf3b61"
+  },
+  "limitations": [
+    "the family is shuffled once with the package seed; prefixes are nested random subsets",
+    "dose008 uses synthetic names, not the source 甲乙丙丁 names, so it is not directly comparable to name-pool-capacity-v1 pool008"
+  ],
+  "family_order": "sorted then shuffled with seed 20261130 before taking nested prefixes"
+}

@@ -6,6 +6,7 @@
 - `elementary/train.txt`：2,295 条基础问答；`eval.txt`：237 条同题组隔离的算术评估样本；`starter.txt`：74 条入门题。算术答案由整数运算产生，基础事实为自行编写的短问答。生成器是 `cmd/corpus`，不是网络数据或真人标注数据的冒名替代。
 - `essays/original.txt`：16 篇 AI 原创小学风格短文。用于快速训练和观察背诵/重组现象，不能冒称真实学生作文或经过教师评分的优秀范文。
 - `persona/`：用户指定角色的合成对话，包含身份、基础知识、承认不会和解释后的追问。不是儿童真实对话或人工偏好标注集，训练时不读取留出集。细节见 `persona/README.md`。
+- `commonsense/v1/`：200 条对话格式常识问答（160 训练 / 40 开发，自然、安全、礼貌、地理、健康各 40 条）。项目原创改写，不是任何数据集的整包下载；条目限于课本级别的稳定常识，刻意避开人口、物价等会变动的数字。生成器 `scripts/build_commonsense_qa.py`，核验器 `scripts/verify_commonsense.py`。与 `china-basic-qa-30` 并存、不覆盖后者。
 
 ## 北师大小学生正式考试作文
 
@@ -80,3 +81,37 @@
     - `task_seven_objects.json`（1,818,680 字节）`29126218e7354afda8f50ab2a44daaefdd63cc2bc23123c6b260b27dea3590a2`
 
 **重要限制**：以上数据全部是英文，与项目当前的字符级中文 649 词表不匹配。若要作为训练语料，必须先决定"翻译成中文并扩充词表"或"改用字节级/BPE 编码"，这属于另一次实验，不能直接混入现有训练。在此之前它们只能用于设计参考与离线协议校验。
+
+## 作为实体名来源的人民日报 1998 语料（2026-11-30）
+
+- 文件：用户提供 `renmin.txt`，10,648,033 字节，SHA256 `ef95b454656b9580a28753245317b2d8f1088269b44c6015308d25c90647d3b0`。UTF-8，带词性标注（`词/词性`），含 nr 人名、ns 地名、nt 机构名。
+- 用途：只作为**实体名字符串来源**，供 `data/reasoning-diagnostics/name-pool-scaling-v1/` 的 `real173` 臂与真实名留出集使用。没有把语料句子、标注或上下文送入训练；只合并相邻 nr/ns/nt 得到二字实体名，并要求全部字符在 649 字检查点词表内、且不含提示词或解析器字符。
+- 提取结果：13,012 个不同实体提及，其中二字且在词表内的 197 个（173 个训练池 + 24 个留出），逐条频次见 `real-name-source.jsonl`。
+- 许可：该语料的公开许可未能独立确认，商用授权需另行核实。仓库不提交 10 MB 原文件，只保存派生的名字列表；原文件路径与 SHA256 已固定。
+- 限制：1998 年新闻语料，人名/地名分布不代表现代口语；仅作为「真实名字 vs 合成名字」的对照。
+
+## 外部 NER 语料（2026-11-30 下载，只抽实体名）
+
+来源仓库：`https://github.com/GuocaiL/nlp_corpus`（用户提供，无仓库级 LICENSE）。只读解析其中的 JSONL `entity_list`，抽取二字人名/地名/机构名；语料原文、句子和上下文均未进入训练，也未提交到本仓库。
+
+| 上游路径 | 本地文件 | 字节 | SHA256 |
+|---|---|---|---|
+| `open_ner_data/MSRA/msra.txt` | `msra.txt` | 11,917,184 | `965a921c3243f2a99ce94cb47880acc9084d0010f974b54bc5c287767a9e84f2` |
+| `open_ner_data/cluener_public/train.txt` | `cluener_train_full.txt` | 3,693,564 | `2ddf21ad29271ae2cc840ec8f83b5d329dd44e72b12f508c1009adde7fc3787a` |
+| `open_ner_data/boson/boson.txt` | `boson.txt` | 3,860,478 | `083996823c776e5280714562a20ff76f054bf563b5f48f7c5f8abe1541c5d594` |
+| `open_ner_data/ResumeNER/train.txt` | `train.txt` | 1,778,072 | `8a5029ae4d476afa319e0541f27d59c4d357477e22149a42cdb4ef2f88738c38` |
+| `open_ner_data/weibo/weibo_ner_train.txt` | `weibo_ner_train.txt` | 317,844 | `bfa532d85db1c8c79de4f4dd234c5d535af2f4372a90603a9a31612c5ca5ef51` |
+| `open_ner_data/people_daily/people_daily_ner.txt` | `people_daily_ner.txt` | 11,709,985 | `6d239843ff28d0012cd53c7a6c6fd7dbdcaf1e2e407ea2e1da4cc88009b1dd6d` |
+
+- 过滤条件：实体类型属于人名/地名/机构类；长度恰为 2 个汉字；全部字符在 649 字检查点词表内；不含提示词与严格解析器字符。
+- 结果：合并后 486 个可用于训练的真实名（另 24 个留出），明细在 `data/reasoning-diagnostics/name-pool-capacity-v1/manifest.json` 的 `real_corpora` 与名字池中。
+- **许可**：该仓库没有 LICENSE 文件，上游各数据集（MSRA、CLUENER、Boson、Resume、Weibo、人民日报）的许可也没有在仓库中统一声明。按“许可未确认”处理：仅用于本地研究/教学，不再分发；商用前必须逐一核实上游许可。
+
+## 唐诗宋词元曲（2026-12-01，简体，只抽 900 篇）
+
+- 仓库：`https://github.com/chinese-poetry/chinese-poetry`，commit `b8594f81a89752241442f2ce267d6f66f96704ee`，仓库 MIT；古典文本本身为公版。
+- 使用目录：`全唐诗/poet.tang.*.json`、`宋词/ci.song.*.json`、`元曲/yuanqu.json`。仓库约 227MB，本轮用稀疏检出只取这三个目录（约 167MB）。
+- 繁简转换：OpenCC `TSPhrases.txt`（Apache-2.0，SHA256 `1b1e60a3d50492bc088bcd4372152570b5f0ccbe2ded0b66c90b6b8eeb5f849f`）与 `TSCharacters.txt`（SHA256 `9ff46a7d30e5765375eb13d33f2b03a34d298913caf2b120380679f33ae1642d`）。
+- 选集：每源 300 篇（唐 300 / 宋词 300 / 元曲 300），2–8 行、8–120 字、全部字符为汉字或中文标点；按篇 80/10/10 切分，篇目零重叠。
+- 产出：`data/poetry/v1/`，词表 `vocabulary-poetry.txt` 共 8,158 字（原 4,158 + 新增 4,000）。文件 SHA256 见 `manifest.json` 与 `docs/logs/2026-12-01-poetry-corpus.md`。
+- 限制：字符级转换可能有个别短语级错误；仓库不提交原始语料，只保存派生出的 900 篇简体文本。

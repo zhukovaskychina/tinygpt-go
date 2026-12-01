@@ -1,0 +1,70 @@
+{
+  "schema": "transitive-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261206,
+  "kinds": {
+    "chain": 50000,
+    "mixed-direction": 50000,
+    "incomparable": 40000,
+    "branch": 30000,
+    "distractor": 30000
+  },
+  "counts": {
+    "chain": {
+      "train": 50000,
+      "dev": 1000,
+      "gen": 1000
+    },
+    "mixed-direction": {
+      "train": 50000,
+      "dev": 1000,
+      "gen": 1000
+    },
+    "incomparable": {
+      "train": 40000,
+      "dev": 1000,
+      "gen": 1000
+    },
+    "branch": {
+      "train": 30000,
+      "dev": 1000,
+      "gen": 1000
+    },
+    "distractor": {
+      "train": 30000,
+      "dev": 1000,
+      "gen": 1000
+    }
+  },
+  "unique_questions": 210000,
+  "train_entities": "甲乙丙丁戊己庚辛",
+  "gen_entities": "东西南北中上下",
+  "train_chain_edges": [
+    2,
+    3
+  ],
+  "gen_chain_edges": [
+    4,
+    5,
+    6
+  ],
+  "prefix": "【推理】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 5000,
+      "sha256": "3c9a6223a5b6148cd5d89b1a0ad74258d1b4dc9b9bc498727faaa9f988c46d9b"
+    },
+    "gen.jsonl": {
+      "rows": 5000,
+      "sha256": "cffdf9a4267a10918f086d5c86d477e18ac1e4dfe3d9e1eef3219fee8b9cdc67"
+    },
+    "train.jsonl": {
+      "rows": 200000,
+      "sha256": "25c058ece91ba4f7cadde6575f930b15f81f1bbd6ea00af159d48fbd7b7dc702"
+    }
+  },
+  "notes": [
+    "answers computed by graph reachability",
+    "gen combines longer chains and unseen entity names"
+  ]
+}

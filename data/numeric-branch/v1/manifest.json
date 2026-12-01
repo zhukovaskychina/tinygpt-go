@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "train_ratio": 0.8,
+  "levels": {
+    "train": {
+      "pairs": 636,
+      "rows": 1199,
+      "branches": {
+        "same-tens": 642,
+        "equal": 73,
+        "diff-tens": 484
+      },
+      "answers": {
+        "小于": 563,
+        "大于": 563,
+        "相等": 73
+      },
+      "sha256": "91dd1b6a09097953004369d32e0a41c0b7a9aecca4c3e0ea17fe36c1ebc2adba"
+    },
+    "dev": {
+      "pairs": 159,
+      "rows": 301,
+      "branches": {
+        "diff-tens": 116,
+        "same-tens": 168,
+        "equal": 17
+      },
+      "answers": {
+        "小于": 142,
+        "大于": 142,
+        "相等": 17
+      },
+      "sha256": "5d97060c5743414e2ac91954aa5b219df408d275e5272f349064fad92eba92ce"
+    }
+  }
+}

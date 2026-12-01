@@ -1,0 +1,57 @@
+{
+  "schema": "brute-force-word-problems-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "dev_rate": 0.05,
+  "levels": [
+    "shopping-total",
+    "shopping-change",
+    "share",
+    "distance",
+    "reading",
+    "work",
+    "two-step"
+  ],
+  "rows": 200000,
+  "unique_questions": 105318,
+  "counts": {
+    "shopping-total": {
+      "train": 27217,
+      "dev": 1355
+    },
+    "shopping-change": {
+      "train": 27340,
+      "dev": 1232
+    },
+    "share": {
+      "train": 27159,
+      "dev": 1413
+    },
+    "distance": {
+      "train": 27180,
+      "dev": 1391
+    },
+    "reading": {
+      "train": 27118,
+      "dev": 1453
+    },
+    "work": {
+      "train": 27183,
+      "dev": 1388
+    },
+    "two-step": {
+      "train": 27126,
+      "dev": 1445
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9677,
+      "sha256": "7721c63c98a0c3d751aa8e74c44d61e38200672f358397157e66c0f957c4cd04"
+    },
+    "train.direct.jsonl": {
+      "rows": 190323,
+      "sha256": "b3098bc3ae882db5bce4e7cf5522cd8a31e3c6ff14aefd1a548825cf6141af5b"
+    }
+  }
+}

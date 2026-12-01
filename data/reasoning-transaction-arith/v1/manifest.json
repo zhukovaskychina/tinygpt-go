@@ -1,0 +1,32 @@
+{
+  "schema": "reasoning-transaction-arith-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "pools": {
+    "train": 1200,
+    "dev": 500,
+    "holdout": 500
+  },
+  "counts": {
+    "train": 200001,
+    "dev": 8000,
+    "holdout": 8000
+  },
+  "train_attributes": [
+    "apple",
+    "book",
+    "candy",
+    "ball"
+  ],
+  "holdout_attributes": [
+    "money"
+  ],
+  "design": "transaction/backward/equation-word with explicit 推导 chain; counterfactual siblings change the amount",
+  "prompt": "【推导】",
+  "target": "推导：...；答案：{n}。",
+  "file_hashes": {
+    "train.jsonl": "a0a6f38690240d38fca92ad6de86a83398ecae9ade1b82fc5b702689ebab0029",
+    "dev.jsonl": "36d46b6bc7b1020cd3e3f405333040632ee16775650449a872c27b4578ba9a8f",
+    "holdout.jsonl": "47c89e51c481144a79c08e04ce7464f393d5327bd9324b85036c2771a94fa032"
+  }
+}

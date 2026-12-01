@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""生成数字比较课程 D1–D3（0–99），带小学式的位值推导链。
+"""生成数字大小比较课程（D1–D3），带可核验的位值推导链路。
 
-三档共用同一问句模板与三分类答案（大于/小于/相等），只改变需要判断的位值层数：
+按小学顺序隔离三种能力，只改"需要几次位值判断"：
 
-  D1  0–9 与 0–9        个位查表
-  D2  两位数与一位数      位数不同 -> 位数多的更大
-  D3  两位数与两位数      位数相同 -> 先比十位，十位相同再比个位
+  D1  0–9  vs 0–9        一位数直接比
+  D2  两位数 vs 一位数    先比位数：位数多的更大
+  D3  两位数 vs 两位数    位数相同 → 从十位比起；十位相同再比个位
 
-每对数字的两个顺序成一组，答案相反，因此"数字对 -> 答案"的记忆无法通过整组指标。
-拆分以无序数字对为单位，训练与开发的数字对互斥。
+拆分按**无序数字对**做，正反两个顺序同组，所以开发集里不会出现训练时见过的数字对。
+
+只造数据，不训练；比较器只在离线造 gold 时使用，不进入运行时。
 """
 
 import argparse
@@ -17,85 +18,80 @@ import json
 import random
 from pathlib import Path
 
-PREFIX = "请比较{}和{}的大小。"
-ANSWER = "推导：{}；答案：{}。"
+
+def rel(a, b):
+    return "大于" if a > b else ("小于" if a < b else "相等")
 
 
-def rel(x, y):
-    if x > y:
-        return "大于"
-    if x < y:
-        return "小于"
-    return "相等"
+def digits(n):
+    s = str(n)
+    return s[0], s[1] if len(s) == 2 else None
 
 
-def chain_d1(a, b):
-    return f"{a}和{b}都是一位数，{a}{rel(a, b)}{b}"
-
-
-def chain_d2(x, y):
-    return f"{x}是两位数，{y}是一位数。位数多的数大，所以{x}{rel(x, y)}{y}"
-
-
-def chain_d3(a, b):
-    ta, tb = a // 10, b // 10
-    da, db = a % 10, b % 10
+def rationale(a, b):
+    """返回 (推导文本, 答案)。全部按位值逐步写出。"""
+    answer = rel(a, b)
     if a == b:
-        return f"{a}和{b}都是两位数。十位都是{ta}，个位都是{da}，两个数相等"
+        if a < 10:
+            return f"推导：{a}和{b}都是一位数，两个数相等；答案：相等。", answer
+        ta, ua = digits(a)
+        return f"推导：{a}和{b}都是两位数，十位都是{ta}，个位都是{ua}。两个数相等；答案：相等。", answer
+    if a < 10 and b < 10:
+        return f"推导：{a}和{b}都是一位数，直接比较：{a}{rel(a, b)}{b}；答案：{answer}。", answer
+    a_two, b_two = a >= 10, b >= 10
+    if a_two != b_two:
+        big, small = (a, b) if a_two else (b, a)
+        return (
+            f"推导：{big}是两位数，{small}是一位数。位数多的数大，所以{a}{answer}{b}；答案：{answer}。",
+            answer,
+        )
+    ta, ua = digits(a)
+    tb, ub = digits(b)
     if ta != tb:
         return (
-            f"{a}和{b}都是两位数。位数相同，从十位比起："
-            f"{a}的十位是{ta}，{b}的十位是{tb}。{ta}{rel(ta, tb)}{tb}，所以{a}{rel(a, b)}{b}"
+            f"推导：{a}和{b}都是两位数。位数相同，从十位比起：{a}的十位是{ta}，{b}的十位是{tb}。"
+            f"{ta}{rel(int(ta), int(tb))}{tb}，所以{a}{answer}{b}；答案：{answer}。",
+            answer,
         )
-    return f"{a}和{b}都是两位数。十位都是{ta}，比个位：{da}{rel(da, db)}{db}，所以{a}{rel(a, b)}{b}"
+    return (
+        f"推导：{a}和{b}都是两位数。十位都是{ta}，比个位：{ua}和{ub}。"
+        f"{ua}{rel(int(ua), int(ub))}{ub}，所以{a}{answer}{b}；答案：{answer}。",
+        answer,
+    )
 
 
-def row(level, group, x, y, chain):
-    question = PREFIX.format(x, y)
-    answer = rel(x, y)
+PREFIX = "请比较 {a} 和 {b} 的大小。"
+
+
+def make_row(level, a, b, group):
+    text, answer = rationale(a, b)
     return {
-        "id": f"{level}-{group}-{hashlib.sha256((level + group + question).encode()).hexdigest()[:12]}",
-        "category": f"numeric-{level}",
-        "task": f"numeric-{level}",
-        "difficulty": level,
-        "question": question,
+        "id": f"{level}-{a}-{b}",
+        "category": level,
+        "task": level,
+        "difficulty": "basic",
+        "question": PREFIX.format(a=a, b=b),
         "answer": answer,
-        "group": f"{level}-{group}",
-        "scene_group": f"{level}-{group}",
+        "group": group,
+        "scene_group": group,
         "source": "project-original",
         "source_version": "numeric-compare-v1",
-        "license": "project-original; generated for the numeric comparison curriculum",
-        "facts": [],
-        "rules": [],
-        "support": None,
-        "proof_depth": 0,
-        "template": 0,
-        "template_family": "compare-0",
-        "query_a": str(x),
-        "query_b": str(y),
-        "query_negated": False,
+        "license": "project-original; generated offline for the capability plan",
+        "split": "train" if "train" in group else "dev",
         "messages": [
-            {"role": "user", "content": question},
-            {"role": "assistant", "content": ANSWER.format(chain, answer)},
+            {"role": "user", "content": PREFIX.format(a=a, b=b)},
+            {"role": "assistant", "content": text},
         ],
     }
 
 
-def build_level(level, pairs, chain_fn):
-    rows = []
-    for i, (x, y) in enumerate(pairs):
-        group = f"{i:05d}"
-        rows.append(row(level, group, x, y, chain_fn(x, y)))
-        rows.append(row(level, group, y, x, chain_fn(y, x)))
-    return rows
-
-
-def verify_targets(rows):
-    """严格解析器要求恰好一个「；答案：」且以句号结尾，任何偏差都会让判分全部失败。"""
-    for item in rows:
-        text = item["messages"][1]["content"]
-        if text.count("；答案：") != 1 or not text.startswith("推导：") or not text.endswith("。"):
-            raise SystemExit(f"bad target format: {text!r}")
+def pairs_for(level):
+    if level == "d1":
+        vals = range(10)
+        return sorted({tuple(sorted((a, b))) for a in vals for b in vals})
+    if level == "d2":
+        return sorted({tuple(sorted((x, y))) for x in range(10, 100) for y in range(10) if x != y})
+    return sorted({tuple(sorted((a, b))) for a in range(10, 100) for b in range(10, 100)})
 
 
 def main():
@@ -105,39 +101,38 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
-    rng = random.Random(args.seed)
     root = Path(args.out)
     root.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed)
+    manifest = {"seed": args.seed, "dev_ratio": args.dev_ratio, "splits": {}}
 
-    d1 = [(a, b) for a in range(10) for b in range(a, 10)]
-    d2 = [(x, y) for x in range(10, 100) for y in range(10)]
-    d3 = [(a, b) for a in range(10, 100) for b in range(a, 100)]
-
-    manifest = {"seed": args.seed, "dev_ratio": args.dev_ratio, "levels": {}}
-    for level, pairs, fn in (("d1", d1, chain_d1), ("d2", d2, chain_d2), ("d3", d3, chain_d3)):
+    for level in ("d1", "d2", "d3"):
+        pairs = pairs_for(level)
         rng.shuffle(pairs)
         cut = int(len(pairs) * (1 - args.dev_ratio))
-        for name, subset in (("train", pairs[:cut]), ("dev", pairs[cut:])):
-            rows = build_level(level, subset, fn)
-            verify_targets(rows)
-            path = root / f"{level}-{name}.proof.jsonl"
+        splits = {"train": pairs[:cut], "dev": pairs[cut:]}
+        for split, chosen in splits.items():
+            rows = []
+            for a, b in chosen:
+                group = f"{level}-{split}-{a}-{b}"
+                rows.append(make_row(level, a, b, group))
+                rows.append(make_row(level, b, a, group))
+            path = root / f"{level}-{split}.jsonl"
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                for item in rows:
-                    fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-            answers = {}
-            for item in rows:
-                answers[item["answer"]] = answers.get(item["answer"], 0) + 1
-            manifest["levels"][path.name] = {
+                for row in rows:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            counts = {}
+            for row in rows:
+                counts[row["answer"]] = counts.get(row["answer"], 0) + 1
+            manifest["splits"][path.name] = {
                 "rows": len(rows),
-                "pairs": len(subset),
-                "answers": answers,
+                "pairs": len(chosen),
+                "answers": counts,
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
-            print(path, len(rows), "rows", len(subset), "pairs", answers)
+            print(path, len(rows), counts)
 
-    (root / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

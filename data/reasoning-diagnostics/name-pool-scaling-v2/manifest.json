@@ -1,0 +1,133 @@
+{
+  "schema": "name-pool-scaling-v2",
+  "status": "frozen-before-training",
+  "hypothesis": "Scaling the entity-name pool past the point where its combinations can be memorised forces the model to bind fact/query pairs by structure instead of by name identity.",
+  "intervention": "Same 1600 source rows, ids, labels, categories, order, question template and update budget. Only entity surface strings differ: A keeps 8 names, B gives each counterfactual group its own 8-name world (160 names), C draws a per-row mapping from a 3200-name synthetic pool, D draws a per-row mapping from 173 real two-character People's Daily names.",
+  "seed": 20261130,
+  "training_source": "data/reasoning-single-fact-semantic/v2/size/train.direct.jsonl",
+  "training_source_sha256": "a1ff95e6889d8467be6ad99144edde7bd3cd42959338672d33c833d75b221bf6",
+  "training_source_rows": 1600,
+  "source_names": [
+    "丁球",
+    "丙球",
+    "乙球",
+    "己球",
+    "庚球",
+    "戊球",
+    "甲球",
+    "辛球"
+  ],
+  "counterfactual_groups": 20,
+  "real_name_source": {
+    "path": "C:\\Users\\zx187\\Downloads\\renmin.txt",
+    "sha256": "ef95b454656b9580a28753245317b2d8f1088269b44c6015308d25c90647d3b0",
+    "extraction": "merge consecutive nr/ns/nt tokens from the 1998 People's Daily POS corpus; keep two-character mentions whose characters are all in the init checkpoint vocabulary and none in the prompt/parser blocklist; rank by frequency",
+    "distinct_usable_names": 197,
+    "note": "the 10 MB corpus is not committed; extracted names with frequencies are stored in real-name-source.jsonl, and the corpus path plus SHA256 pin the input"
+  },
+  "arms": {
+    "pool008": {
+      "pool_size": 8,
+      "renaming_unit": "none (source rows)",
+      "distinct_names": 8
+    },
+    "pool0160": {
+      "pool_size": 160,
+      "renaming_unit": "counterfactual_group",
+      "distinct_names": 160
+    },
+    "pool3200": {
+      "pool_size": 3200,
+      "renaming_unit": "row",
+      "distinct_names": 3200
+    },
+    "real173": {
+      "pool_size": 173,
+      "renaming_unit": "row",
+      "distinct_names": 173
+    }
+  },
+  "holdouts": {
+    "synthetic": {
+      "names": [
+        "丁房",
+        "丁绳",
+        "上木",
+        "丙火",
+        "中银",
+        "夏园",
+        "夏苹",
+        "小兔",
+        "小花",
+        "少星",
+        "庚天",
+        "廊甲",
+        "杯新",
+        "果春",
+        "桥乙",
+        "河少",
+        "猫上",
+        "球丙",
+        "石雪",
+        "线少",
+        "草丙",
+        "蕉乙",
+        "西楼",
+        "西珠"
+      ],
+      "rows": 48
+    },
+    "real": {
+      "names": [
+        "许可",
+        "路明",
+        "辛美",
+        "通什",
+        "道光",
+        "那色",
+        "金城",
+        "金平",
+        "金春",
+        "金桥",
+        "金风",
+        "钟安",
+        "长子",
+        "长安",
+        "阳城",
+        "高台",
+        "高成",
+        "高歌",
+        "高远",
+        "高都",
+        "高风",
+        "黄义",
+        "黄钟",
+        "黑水"
+      ],
+      "rows": 48
+    }
+  },
+  "holdout_names_absent_from_all_arms": true,
+  "init_checkpoint": "out/reasoning-expansion/single-fact-refinement-v1/size-views/size-direct-s42/step000500.json",
+  "init_sha256": "c65474ca6d0e8622b267286e6d560a2dcd83bdd49b18738140214e3b74e87198",
+  "vocabulary_source": "embedded in init checkpoint",
+  "file_hashes": {
+    "train.pool008.jsonl": "a1ff95e6889d8467be6ad99144edde7bd3cd42959338672d33c833d75b221bf6",
+    "fit-probe.pool008.jsonl": "d6a371523594b9dfdf6adf1efc8466db8abb003f09a7c6a07661e9cf482e9dad",
+    "train.pool0160.jsonl": "3b4930e6e8a0e59282e7bee95821f2f031f462fe736b12f2bbe1a2b54473802c",
+    "fit-probe.pool0160.jsonl": "cb12ddd8d5651bc029a8b70d63820df3c1a8dd2366cd9979ba1e6bb02a1ab4d4",
+    "train.pool3200.jsonl": "ef48baf57d6b3997790f501071f866738e1ed80c9eeb8d607f6efadd6e586146",
+    "fit-probe.pool3200.jsonl": "74138a51fcc4529347de1894f5110617d15d458fe4e60220a627942a9417aebf",
+    "train.real173.jsonl": "62eacee434c2129969295d901be3d2d2136febc13d91d1313e885f44d64c366a",
+    "fit-probe.real173.jsonl": "cd42f9b40faeb0d26926052e2bf3a452549499bec60fb8993052929888b62ae5",
+    "new-name-holdout.direct.jsonl": "dd140be285a96ff5a590e5b4073951abda375413e9bf3dccf9fbfbc814e85291",
+    "real-name-holdout.direct.jsonl": "f478d8f1029277e4e7c36fffe772c1267ab4a5dd05852601855bfd056b22ab19",
+    "real-name-source.jsonl": "b930c70182275d2ef0c331e9eac586774418e3af5bf911ca8f052451d6165c1c"
+  },
+  "limitations": [
+    "arm C changes renaming grain as well as pool size, because 20 counterfactual groups is the maximum group-level granularity",
+    "arm D reuses 173 real names across rows; its distinct-string count matches C but its name set is much smaller",
+    "fit-probe files are samples of each arm's own training rows and measure fit, not generalization",
+    "one seed and one fixed update budget cannot establish broad generalization"
+  ]
+}

@@ -19,6 +19,12 @@
 bash scripts/train-l0-copy-expand-gpu.sh
 ```
 
+AutoDL 的非交互 SSH 可能没有 conda 在 PATH；脚本会自动回退到 `/root/miniconda3/bin/python`，也可显式：
+
+```bash
+PYTHON=/root/miniconda3/bin/python bash scripts/train-l0-copy-expand-gpu.sh
+```
+
 脚本会：
 
 1. 校验 manifest SHA；

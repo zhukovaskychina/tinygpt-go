@@ -1,0 +1,61 @@
+{
+  "schema": "reasoning-counterfactual-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "pools": {
+    "train": 1200,
+    "dev": 500,
+    "holdout": 500
+  },
+  "counts": {
+    "train": {
+      "rows": 1153728,
+      "answers": {
+        "是": 436305,
+        "否": 420868,
+        "无法确定": 296555
+      },
+      "tasks": {
+        "size": 663579,
+        "information": 390149,
+        "composition": 100000
+      }
+    },
+    "dev": {
+      "rows": 11840,
+      "answers": {
+        "是": 4491,
+        "否": 4501,
+        "无法确定": 2848
+      },
+      "tasks": {
+        "size": 6615,
+        "information": 5225
+      }
+    },
+    "holdout": {
+      "rows": 10614,
+      "answers": {
+        "是": 4286,
+        "否": 4271,
+        "无法确定": 2057
+      },
+      "tasks": {
+        "size": 6614,
+        "composition": 4000
+      }
+    }
+  },
+  "prompt": "【推理】请根据已知信息回答。",
+  "target": "推导：根据已知事实判断；答案：{}。",
+  "design": "counterfactual siblings: same scene, query reversal or one flipped fact; every answer recomputed by closure",
+  "holdout_ops": [
+    ">=",
+    "=<"
+  ],
+  "file_hashes": {
+    "train.jsonl": "b21fe68841d922d893bfe5e900b4d2b3ebb3862df81240a83010108660816e69",
+    "dev.jsonl": "8763ec08139ec1ae96b9b5cc8a183aacb0ec483fe090229ec7e3f0af6d4c124c",
+    "holdout.jsonl": "3e5dc0822809296e486bd3303f32799dcaf408abde36b79143b963c9f6747bed"
+  }
+}

@@ -1,155 +1,147 @@
 #!/usr/bin/env python3
-"""生成小学方程课程 E1–E5，答案形式固定为 x=<整数>。
+"""生成阶段 4.4 的一元一次方程课程 E1–E5，带可核验的逆运算链路与代回检验。
 
-  E1  x + b = c              两边同时减 b
-  E2  a*x = c                两边同时除以 a
-  E3  a*x + b = c            先减 b，再除以 a
-  E4  a*(x + b) = c          先除以 a，再减 b
-  E5  a*x + b = c*x + d      两边都有 x：先减 c*x，再减 b，再除以 (a-c)
+E1  x+5=12                一步逆运算（减）
+E2  3x=12                 一步逆运算（除）
+E3  2x+5=13               两步：先减再除
+E4  2(x+3)=14             括号：先除再去括号
+E5  3x+2=x+8              移项变号，两边都有 x   ← 分水岭
 
-所有解都限定为正整数。每道题的解唯一，推导链只写等式两边同时做的运算。
+链路按课本顺序写，每步都是对等式两边做同一件事；答案走 `-answer-format equation`
+的 `x=N` 形式，沿用 `；答案：` 分隔符。
+
+每条样本额外带 `verify` 字段：把解代回原式后左右两边的值。判分器必须先验算这一步，
+再比最终答案，这样"答案蒙对但步骤错"不会被算对。
 """
 
 import argparse
 import hashlib
 import json
+import random
 from pathlib import Path
 
-ANSWER = "推导：{}；答案：{}。"
+ANSWER = "推导：{}；答案：x={}。"
 
 
-def row(level, group, question, chain, variable_value):
-    answer = f"x={variable_value}"
-    return {
-        "id": f"{level}-{hashlib.sha256((level + group + question).encode()).hexdigest()[:12]}",
-        "category": f"equation-{level}",
-        "task": f"equation-{level}",
-        "difficulty": level,
+def build(tier, p):
+    """返回 (题面, 链路步骤, 解, 代回左右值)。"""
+    if tier == "e1":
+        a, b = p
+        x = b - a
+        return f"x加{a}等于{b}，求x。", [f"x加{a}等于{b}", f"两边同时减{a}：x等于{x}"], x, (x + a, b)
+    if tier == "e2":
+        a, x = p
+        b = a * x
+        return f"{a}x等于{b}，求x。", [f"{a}x等于{b}", f"两边同时除以{a}：x等于{x}"], x, (a * x, b)
+    if tier == "e3":
+        a, x, c = p
+        b = a * x + c
+        return (
+            f"{a}x加{c}等于{b}，求x。",
+            [f"{a}x加{c}等于{b}", f"两边同时减{c}：{a}x等于{a * x}", f"两边同时除以{a}：x等于{x}"],
+            x,
+            (a * x + c, b),
+        )
+    if tier == "e4":
+        a, x, c = p
+        d = a * (x + c)
+        return (
+            f"{a}(x加{c})等于{d}，求x。",
+            [f"{a}(x加{c})等于{d}", f"两边同时除以{a}：x加{c}等于{x + c}", f"两边同时减{c}：x等于{x}"],
+            x,
+            (a * (x + c), d),
+        )
+    if tier == "e5":
+        a, c, x, b = p
+        d = (a - c) * x + b
+        return (
+            f"{a}x加{b}等于{c}x加{d}，求x。",
+            [
+                f"{a}x加{b}等于{c}x加{d}",
+                f"两边同时减{c}x：{a - c}x加{b}等于{d}",
+                f"两边同时减{b}：{a - c}x等于{d - b}",
+                f"两边同时除以{a - c}：x等于{x}",
+            ],
+            x,
+            (a * x + b, c * x + d),
+        )
+    raise AssertionError(tier)
+
+
+def problems(tier):
+    if tier == "e1":
+        return [(a, b) for a in range(1, 10) for b in range(a + 1, 21)]
+    if tier == "e2":
+        return [(a, x) for a in range(2, 10) for x in range(1, 10)]
+    if tier == "e3":
+        return [(a, x, c) for a in range(2, 10) for x in range(1, 10) for c in range(1, 10)]
+    if tier == "e4":
+        return [(a, x, c) for a in range(2, 10) for x in range(1, 10) for c in range(1, 10)]
+    if tier == "e5":
+        # 只保留 a > c：这样"两边同时减 c*x"之后 x 的系数为正，链路形状唯一。
+        return [(a, c, x, b) for a in range(2, 10) for c in range(1, a) for x in range(1, 10) for b in range(1, 10)]
+    raise AssertionError(tier)
+
+
+def make_row(tier, p):
+    question, steps, x, (lhs, rhs) = build(tier, p)
+    assert lhs == rhs, (tier, p, lhs, rhs)
+    chain = "。".join(steps)
+    row = {
+        "id": f"{tier}-{'-'.join(map(str, p))}-{hashlib.sha256(question.encode()).hexdigest()[:12]}",
+        "category": f"equation-{tier}",
+        "task": f"equation-{tier}",
+        "difficulty": "basic",
         "question": question,
-        "answer": answer,
-        "group": f"{level}-{group}",
-        "scene_group": f"{level}-{group}",
+        "answer": f"x={x}",
+        "group": f"{tier}-{'-'.join(map(str, p))}",
+        "scene_group": f"{tier}-{'-'.join(map(str, p))}",
         "source": "project-original",
-        "source_version": "equation-v1",
+        "source_version": "equations-v1",
         "license": "project-original; generated for the equation curriculum",
-        "facts": [],
-        "rules": [],
-        "support": None,
-        "proof_depth": 0,
-        "template": 0,
-        "template_family": "solve-0",
-        "query_a": f"x={variable_value}",
-        "query_b": "",
-        "query_negated": False,
+        "params": list(p),
+        "solution": x,
+        "verify": {"lhs": lhs, "rhs": rhs},
         "messages": [
             {"role": "user", "content": question},
-            {"role": "assistant", "content": ANSWER.format(chain, answer)},
+            {"role": "assistant", "content": ANSWER.format(chain, x)},
         ],
     }
-
-
-def e1(x, b):
-    c = x + b
-    q = f"请解方程。x加{b}等于{c}。"
-    chain = f"x加{b}等于{c}。两边同时减{b}：x等于{c}减{b}，即x等于{x}"
-    return q, chain, x
-
-
-def e2(a, x):
-    c = a * x
-    q = f"请解方程。{a}x等于{c}。"
-    chain = f"{a}x等于{c}。两边同时除以{a}：x等于{c}除以{a}，即x等于{x}"
-    return q, chain, x
-
-
-def e3(a, b, x):
-    c = a * x + b
-    q = f"请解方程。{a}x加{b}等于{c}。"
-    chain = (
-        f"{a}x加{b}等于{c}。两边同时减{b}：{a}x等于{c - b}。"
-        f"两边同时除以{a}：x等于{c - b}除以{a}，即x等于{x}"
-    )
-    return q, chain, x
-
-
-def e4(a, b, x):
-    c = a * (x + b)
-    q = f"请解方程。{a}乘(x加{b})等于{c}。"
-    chain = (
-        f"{a}乘(x加{b})等于{c}。两边同时除以{a}：x加{b}等于{c // a}。"
-        f"两边同时减{b}：x等于{c // a}减{b}，即x等于{x}"
-    )
-    return q, chain, x
-
-
-def xterm(coef):
-    return "x" if coef == 1 else f"{coef}x"
-
-
-def e5(a, c, b, x):
-    d = (a - c) * x + b
-    left, right = f"{xterm(a)}加{b}", f"{xterm(c)}加{d}"
-    q = f"请解方程。{left}等于{right}。"
-    moved = f"{xterm(a - c)}加{b}"
-    chain = (
-        f"{left}等于{right}。两边同时减{xterm(c)}：{moved}等于{d}。"
-        f"两边同时减{b}：{xterm(a - c)}等于{d - b}。"
-        f"两边同时除以{a - c}：x等于{d - b}除以{a - c}，即x等于{x}"
-    )
-    return q, chain, x
-
-
-def build(level, params, fn):
-    rows = []
-    for i, args in enumerate(params):
-        q, chain, v = fn(*args)
-        rows.append(row(level, f"{i:05d}", q, chain, v))
-    return rows
-
-
-def verify_targets(rows):
-    for item in rows:
-        text = item["messages"][1]["content"]
-        if text.count("；答案：") != 1 or not text.startswith("推导：") or not text.endswith("。"):
-            raise SystemExit(f"bad target format: {text!r}")
-        if not item["answer"].startswith("x="):
-            raise SystemExit(f"bad answer: {item['answer']!r}")
+    return row
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/equations/v1")
-    ap.add_argument("--dev-ratio", type=float, default=0.2)
+    ap.add_argument("--train-ratio", type=float, default=0.8)
+    ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
+
     root = Path(args.out)
     root.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed)
+    manifest = {"seed": args.seed, "train_ratio": args.train_ratio, "tiers": {}}
 
-    levels = {
-        "e1": ([(x, b) for x in range(1, 10) for b in range(1, 10)], e1),
-        "e2": ([(a, x) for a in range(2, 10) for x in range(1, 10)], e2),
-        "e3": ([(a, b, x) for a in range(2, 6) for b in range(1, 10) for x in range(1, 10)], e3),
-        "e4": ([(a, b, x) for a in range(2, 6) for b in range(1, 6) for x in range(1, 7)], e4),
-        "e5": ([(a, c, b, x) for a in range(2, 6) for c in range(1, a) for b in range(1, 10) for x in range(1, 7)], e5),
-    }
-
-    manifest = {"dev_ratio": args.dev_ratio, "levels": {}}
-    for level, (params, fn) in levels.items():
-        cut = int(len(params) * (1 - args.dev_ratio))
-        for name, subset in (("train", params[:cut]), ("dev", params[cut:])):
-            rows = build(level, subset, fn)
-            verify_targets(rows)
-            path = root / f"{level}-{name}.proof.jsonl"
+    for tier in ("e1", "e2", "e3", "e4", "e5"):
+        items = problems(tier)
+        rng.shuffle(items)
+        cut = int(len(items) * args.train_ratio)
+        for split, subset in (("train", items[:cut]), ("dev", items[cut:])):
+            rows = [make_row(tier, p) for p in subset]
+            path = root / f"{tier}-{split}.equation.jsonl"
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                for item in rows:
-                    fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-            manifest["levels"][path.name] = {
+                for row in rows:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            manifest["tiers"].setdefault(tier, {})[split] = {
+                "problems": len(subset),
                 "rows": len(rows),
-                "params": len(subset),
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
-            print(path, len(rows), "rows", len(subset), "params")
+            print(f"{path}  problems={len(subset)} rows={len(rows)}")
 
-    (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    (root / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+{
+  "schema": "brute-force-ratios-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "dev_rate": 0.05,
+  "levels": [
+    "missing-term",
+    "simplify",
+    "divide"
+  ],
+  "rows": 200000,
+  "unique_questions": 193400,
+  "counts": {
+    "missing-term": {
+      "train": 63317,
+      "dev": 3350
+    },
+    "simplify": {
+      "train": 63364,
+      "dev": 3303
+    },
+    "divide": {
+      "train": 63346,
+      "dev": 3320
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9973,
+      "sha256": "f8e89f515b289e73f1f6173c3fdc17c78f86af362947bdf13888c585932d17a2"
+    },
+    "train.direct.jsonl": {
+      "rows": 190027,
+      "sha256": "1b3a32dda54b7b85f31bf4f72e5a6b6c33c158f23987b7bb776374b3b064c5b8"
+    }
+  }
+}

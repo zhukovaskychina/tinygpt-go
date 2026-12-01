@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-square-root-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "square",
+    "square-plus"
+  ],
+  "rows": 200000,
+  "unique_questions": 96110,
+  "counts": {
+    "square": {
+      "train": 96834,
+      "dev": 3166
+    },
+    "square-plus": {
+      "train": 95027,
+      "dev": 4973
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 8139,
+      "sha256": "8f72e4692d853f733cb182483062fe265cbaad96ca23ef0641188b3991b2a028"
+    },
+    "train.direct.jsonl": {
+      "rows": 191861,
+      "sha256": "29c03418965e420116554f12a476f66e3e0d64aa46bf4b3842fa148cd69def0c"
+    }
+  }
+}

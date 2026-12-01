@@ -1,0 +1,57 @@
+{
+  "schema": "brute-force-decimals-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "dev_rate": 0.05,
+  "levels": [
+    "add-1dp",
+    "sub-1dp",
+    "mul-1dp-int",
+    "mul-1dp",
+    "div-1dp-int",
+    "compare-1dp",
+    "compare-2dp"
+  ],
+  "rows": 200000,
+  "unique_questions": 136738,
+  "counts": {
+    "add-1dp": {
+      "train": 27092,
+      "dev": 1480
+    },
+    "sub-1dp": {
+      "train": 27080,
+      "dev": 1492
+    },
+    "mul-1dp-int": {
+      "train": 27159,
+      "dev": 1413
+    },
+    "mul-1dp": {
+      "train": 26922,
+      "dev": 1649
+    },
+    "div-1dp-int": {
+      "train": 27209,
+      "dev": 1362
+    },
+    "compare-1dp": {
+      "train": 27110,
+      "dev": 1461
+    },
+    "compare-2dp": {
+      "train": 27158,
+      "dev": 1413
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10270,
+      "sha256": "6b3fdb6393e96798352b3900fb46b418e9fb9f1d1e23c89d9b5477da5a7eab19"
+    },
+    "train.direct.jsonl": {
+      "rows": 189730,
+      "sha256": "59f30bf5f3043fc1924c0db98d702838e2e821d66a12544cc83bc9466db0d2aa"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "mixed-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "vocab_file": "data/vocab/unified-v1/vocabulary.txt",
+  "vocab_chars": 4158,
+  "capabilities": {
+    "math": {
+      "prefix": "【解题】",
+      "train": 600000,
+      "dev": 30000,
+      "gen": 0,
+      "pool_train": 600000,
+      "pool_dev": 30000,
+      "dropped": 0
+    },
+    "reasoning": {
+      "prefix": "【推理】",
+      "train": 120000,
+      "dev": 6000,
+      "gen": 0,
+      "pool_train": 229662,
+      "pool_dev": 8596,
+      "dropped": 0
+    },
+    "chat": {
+      "prefix": "【对话】",
+      "train": 200000,
+      "dev": 10000,
+      "gen": 14944,
+      "pool_train": 301248,
+      "pool_dev": 0,
+      "dropped": 0
+    },
+    "essay": {
+      "prefix": "【作文】",
+      "train": 50000,
+      "dev": 363,
+      "gen": 323,
+      "pool_train": 6969,
+      "pool_dev": 0,
+      "dropped": 1150
+    },
+    "tools": {
+      "prefix": "【工具】",
+      "train": 300000,
+      "dev": 15000,
+      "gen": 0,
+      "pool_train": 560701,
+      "pool_dev": 30634,
+      "dropped": 0
+    },
+    "cot": {
+      "prefix": "【推导】",
+      "train": 120000,
+      "dev": 5000,
+      "gen": 0,
+      "pool_train": 68533,
+      "pool_dev": 6170,
+      "dropped": 0
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "rows": 1390000,
+      "sha256": "1e71908497e5bd3f88c33c22dcf8d27f42a009434a356067c1003eaf19aea94c"
+    },
+    "dev.jsonl": {
+      "rows": 66363,
+      "sha256": "f2b5c276d28f9d8f0aee60c737168f2bb0c46a055f8f47e3f2948e0c230beca1"
+    },
+    "gen.jsonl": {
+      "rows": 15267,
+      "sha256": "8cd99943402a05abd1dfec189917bb96297b9819a1eec6d569cc094b5c77c0a2"
+    }
+  },
+  "filters": "all chars must be in the unified vocabulary; total message chars <= 900",
+  "task_prefix": "the tag is prepended to the first user message only",
+  "notes": [
+    "BELLE rows are only vocabulary/length filtered; child-tone curation is still pending",
+    "math uses 30k rows from each of the 20 brute-force families",
+    "essays are capped at 800 chars to fit context 1024 with the persona prefix"
+  ]
+}

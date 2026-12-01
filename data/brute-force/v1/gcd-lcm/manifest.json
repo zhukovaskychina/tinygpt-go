@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-gcd-lcm-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "gcd",
+    "lcm"
+  ],
+  "rows": 200000,
+  "unique_questions": 190325,
+  "counts": {
+    "gcd": {
+      "train": 94962,
+      "dev": 5038
+    },
+    "lcm": {
+      "train": 94975,
+      "dev": 5025
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10063,
+      "sha256": "ab27cce762e65c2335f27a036ed158146316fa0ae96ef73f16d569d80d4540a4"
+    },
+    "train.direct.jsonl": {
+      "rows": 189937,
+      "sha256": "78d35da0691e6bdc8a2dccb769faa2c79f272bde7641020c870b8a7055097f47"
+    }
+  }
+}

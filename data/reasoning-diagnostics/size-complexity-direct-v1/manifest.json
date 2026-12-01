@@ -1,0 +1,12 @@
+{
+  "schema": "size-complexity-direct-v1",
+  "status": "frozen-before-training",
+  "purpose": "proof target replaced by direct target; questions, answers and rows unchanged",
+  "source": "data/reasoning-diagnostics/size-complexity-v1/train.jsonl",
+  "source_sha256": "7b44087a99ddd8ef9997b4f000ac44b822bd2540249c1205e764265ae8aa801a",
+  "rows": 20000,
+  "answer_format": "direct",
+  "file_hashes": {
+    "train.jsonl": "76d4f36c8ce0afd59b003c7855c95b28abb3b598b35cb7e033f63df0cd53e9d2"
+  }
+}

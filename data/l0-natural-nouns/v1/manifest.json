@@ -1,0 +1,376 @@
+{
+  "seed": 42,
+  "purpose": "natural 2-3 char nouns; bare vs suffix; separate category probe",
+  "nouns": {
+    "train": [
+      "梅花",
+      "桃花",
+      "菊花",
+      "兰花",
+      "荷花",
+      "桂花",
+      "玫瑰",
+      "牡丹",
+      "芍药",
+      "茉莉",
+      "麻雀",
+      "燕子",
+      "喜鹊",
+      "乌鸦",
+      "老鹰",
+      "鸽子",
+      "孔雀",
+      "天鹅",
+      "鹦鹉",
+      "黄鹂",
+      "鲤鱼",
+      "鲫鱼",
+      "草鱼",
+      "金鱼",
+      "鲨鱼",
+      "带鱼",
+      "鳗鱼",
+      "鲢鱼",
+      "章鱼",
+      "墨鱼",
+      "蚂蚁",
+      "蜜蜂",
+      "蝴蝶",
+      "蜻蜓",
+      "蚊子",
+      "苍蝇",
+      "螳螂",
+      "蟋蟀",
+      "甲虫",
+      "知了",
+      "老虎",
+      "狮子",
+      "犀牛",
+      "狐狸",
+      "野狼",
+      "小鹿",
+      "黑熊",
+      "猎豹",
+      "猴子",
+      "兔子"
+    ],
+    "dev": [
+      "杜鹃",
+      "水仙",
+      "百合",
+      "康乃馨",
+      "画眉",
+      "白鹤",
+      "翠鸟",
+      "海鸥",
+      "鲸鱼",
+      "鳄鱼",
+      "甲鱼",
+      "黄花鱼",
+      "萤火虫",
+      "蜗牛",
+      "蚯蚓",
+      "瓢虫",
+      "骏马",
+      "黄牛",
+      "绵羊",
+      "松鼠"
+    ],
+    "categories": {
+      "花": {
+        "train": [
+          "梅花",
+          "桃花",
+          "菊花",
+          "兰花",
+          "荷花",
+          "桂花",
+          "玫瑰",
+          "牡丹",
+          "芍药",
+          "茉莉"
+        ],
+        "dev": [
+          "杜鹃",
+          "水仙",
+          "百合",
+          "康乃馨"
+        ]
+      },
+      "鸟": {
+        "train": [
+          "麻雀",
+          "燕子",
+          "喜鹊",
+          "乌鸦",
+          "老鹰",
+          "鸽子",
+          "孔雀",
+          "天鹅",
+          "鹦鹉",
+          "黄鹂"
+        ],
+        "dev": [
+          "画眉",
+          "白鹤",
+          "翠鸟",
+          "海鸥"
+        ]
+      },
+      "鱼": {
+        "train": [
+          "鲤鱼",
+          "鲫鱼",
+          "草鱼",
+          "金鱼",
+          "鲨鱼",
+          "带鱼",
+          "鳗鱼",
+          "鲢鱼",
+          "章鱼",
+          "墨鱼"
+        ],
+        "dev": [
+          "鲸鱼",
+          "鳄鱼",
+          "甲鱼",
+          "黄花鱼"
+        ]
+      },
+      "虫": {
+        "train": [
+          "蚂蚁",
+          "蜜蜂",
+          "蝴蝶",
+          "蜻蜓",
+          "蚊子",
+          "苍蝇",
+          "螳螂",
+          "蟋蟀",
+          "甲虫",
+          "知了"
+        ],
+        "dev": [
+          "萤火虫",
+          "蜗牛",
+          "蚯蚓",
+          "瓢虫"
+        ]
+      },
+      "兽": {
+        "train": [
+          "老虎",
+          "狮子",
+          "犀牛",
+          "狐狸",
+          "野狼",
+          "小鹿",
+          "黑熊",
+          "猎豹",
+          "猴子",
+          "兔子"
+        ],
+        "dev": [
+          "骏马",
+          "黄牛",
+          "绵羊",
+          "松鼠"
+        ]
+      }
+    }
+  },
+  "dev_char_overlap": {
+    "杜鹃": {
+      "all_chars_seen": false,
+      "missing": [
+        "杜",
+        "鹃"
+      ]
+    },
+    "水仙": {
+      "all_chars_seen": false,
+      "missing": [
+        "水",
+        "仙"
+      ]
+    },
+    "百合": {
+      "all_chars_seen": false,
+      "missing": [
+        "百",
+        "合"
+      ]
+    },
+    "康乃馨": {
+      "all_chars_seen": false,
+      "missing": [
+        "康",
+        "乃",
+        "馨"
+      ]
+    },
+    "画眉": {
+      "all_chars_seen": false,
+      "missing": [
+        "画",
+        "眉"
+      ]
+    },
+    "白鹤": {
+      "all_chars_seen": false,
+      "missing": [
+        "白",
+        "鹤"
+      ]
+    },
+    "翠鸟": {
+      "all_chars_seen": false,
+      "missing": [
+        "翠",
+        "鸟"
+      ]
+    },
+    "海鸥": {
+      "all_chars_seen": false,
+      "missing": [
+        "海",
+        "鸥"
+      ]
+    },
+    "鲸鱼": {
+      "all_chars_seen": false,
+      "missing": [
+        "鲸"
+      ]
+    },
+    "鳄鱼": {
+      "all_chars_seen": false,
+      "missing": [
+        "鳄"
+      ]
+    },
+    "甲鱼": {
+      "all_chars_seen": true,
+      "missing": []
+    },
+    "黄花鱼": {
+      "all_chars_seen": true,
+      "missing": []
+    },
+    "萤火虫": {
+      "all_chars_seen": false,
+      "missing": [
+        "萤",
+        "火"
+      ]
+    },
+    "蜗牛": {
+      "all_chars_seen": false,
+      "missing": [
+        "蜗"
+      ]
+    },
+    "蚯蚓": {
+      "all_chars_seen": false,
+      "missing": [
+        "蚯",
+        "蚓"
+      ]
+    },
+    "瓢虫": {
+      "all_chars_seen": false,
+      "missing": [
+        "瓢"
+      ]
+    },
+    "骏马": {
+      "all_chars_seen": false,
+      "missing": [
+        "骏",
+        "马"
+      ]
+    },
+    "黄牛": {
+      "all_chars_seen": true,
+      "missing": []
+    },
+    "绵羊": {
+      "all_chars_seen": false,
+      "missing": [
+        "绵",
+        "羊"
+      ]
+    },
+    "松鼠": {
+      "all_chars_seen": false,
+      "missing": [
+        "松",
+        "鼠"
+      ]
+    }
+  },
+  "styles": {
+    "bare": "no suffix",
+    "suffix": "noun + 球 (anchor control)"
+  },
+  "splits": {
+    "train": "800 held-in noun pairs; t00 1000 single + 1000 concat rows",
+    "dev-same": "200 held-out pairs of train nouns; t00 concat only",
+    "dev-new": "20 new nouns; all 190 pairs ×2 orders; t00 20 singles + 380 concats",
+    "category": "t05 separate: train 50, dev-seen 50 (fit check), dev-new 20"
+  },
+  "files": {
+    "bare/t00-train.jsonl": "6ef54450ff60eb63e3f3dddb234df0716dc4a3bf0d36ded698229de0f0b907f5",
+    "bare/t00-dev-same.jsonl": "ff14105f8737c36c1d95d441c84970d4974fe2d012c5f96b929aee52f1dc225c",
+    "bare/t00-dev-new.jsonl": "cfbe793b80115f9e443ee3a305573e79f18ed98bf9ff9379ba8e30c7f8340d34",
+    "bare/t01-train.jsonl": "06b91aa871474bfddd3c21075e0a7ca078a0db144800b1c2166f80595f9e69a9",
+    "bare/t01-dev-same.jsonl": "a8b3fada296212d2f2fab6cd02d01e5f1d2266a57f34604c1d6f1951db530407",
+    "bare/t01-dev-new.jsonl": "369ae7340afdbfcf4d8fb3193f83e79a14f71dcbf3317f5878162a2514014d3e",
+    "bare/t02-train.jsonl": "ef7077a502449ae31b178c777e2421453aee318b8e8d338879305804cd5b01e3",
+    "bare/t02-dev-same.jsonl": "07447e834751759dba1815d86a9b4ecd9ac09640308c18821b34489b3c2eec22",
+    "bare/t02-dev-new.jsonl": "e85b34dc76b5f418324a8220c5b2ba169097d177e46e001d1d16520c6a6bc6ce",
+    "bare/train-all.jsonl": "3a94ac549ad4c8594a7abed376f85d4d9fc8efb4c59f128d86abc6bb7e82cbbe",
+    "bare/dev-all.jsonl": "4070b2f91c05160059274d47442bce8950352888792d777217d64318022552db",
+    "suffix/t00-train.jsonl": "65d62fe0cbf4842b3c47539708bbf6afdaaab16d0d152d895f9798d9d4a5fedc",
+    "suffix/t00-dev-same.jsonl": "637786c0b9b7390551b0fdbc6fe8705e1fe985983629cccd0a489e60c4dd85c1",
+    "suffix/t00-dev-new.jsonl": "2bc2cbba85bcb42d379c4a76d3d5d281a5cdab93d0d4d9566950464830aab447",
+    "suffix/t01-train.jsonl": "514963c4d6f8ddb4bfed83fd97a98779b803f77a6b15ba2891768b6860349bf7",
+    "suffix/t01-dev-same.jsonl": "7403d4ca7d2fbc44f5b5d1062a109dc8f5b80fb940afb4472befc90084f3dc01",
+    "suffix/t01-dev-new.jsonl": "7a06473a0fceef186601237a2bd6ada2554363c440904c87aae6d2248d790cea",
+    "suffix/t02-train.jsonl": "498ff951b525b0e3fa2c6efa79cffaa9513a7c5fa70fa99c795137aaa82e881a",
+    "suffix/t02-dev-same.jsonl": "a9cf2adb670453d1c6825191eb86e2e3e13fef6b85419b6f32db1ffc69d2c496",
+    "suffix/t02-dev-new.jsonl": "50ec218c271f582dd0f1c8e6e2949d625be790f466ab52c1abdd986a564bac01",
+    "suffix/train-all.jsonl": "d3e54b41dc4f2e005b0cd49e66545716239d0b5aacf45601525aac69c6f7470a",
+    "suffix/dev-all.jsonl": "73db5ae22d5ed1c6e4466aa8d8181114913a87d5eafabbb00e6a5540ca4dd49e",
+    "category/t05-train.jsonl": "6758756158de49aaf1415fcf5b4722d10f3fd0a3e1e05b93c3b9feac0ad8d909",
+    "category/t05-dev-seen.jsonl": "d40e4a6db69e6ed96a3f43e8fb65ed99085b3640943ea61830ffe7df06d84f23",
+    "category/t05-dev-new.jsonl": "081f445a855fafa34969f0608440c40f26e1665aae6e19e67adeac9e5b2a04a4"
+  },
+  "rows": {
+    "bare/t00-train.jsonl": 2000,
+    "bare/t00-dev-same.jsonl": 400,
+    "bare/t00-dev-new.jsonl": 400,
+    "bare/t01-train.jsonl": 1600,
+    "bare/t01-dev-same.jsonl": 400,
+    "bare/t01-dev-new.jsonl": 380,
+    "bare/t02-train.jsonl": 1600,
+    "bare/t02-dev-same.jsonl": 400,
+    "bare/t02-dev-new.jsonl": 380,
+    "bare/train-all.jsonl": 5200,
+    "bare/dev-all.jsonl": 2360,
+    "suffix/t00-train.jsonl": 2000,
+    "suffix/t00-dev-same.jsonl": 400,
+    "suffix/t00-dev-new.jsonl": 400,
+    "suffix/t01-train.jsonl": 1600,
+    "suffix/t01-dev-same.jsonl": 400,
+    "suffix/t01-dev-new.jsonl": 380,
+    "suffix/t02-train.jsonl": 1600,
+    "suffix/t02-dev-same.jsonl": 400,
+    "suffix/t02-dev-new.jsonl": 380,
+    "suffix/train-all.jsonl": 5200,
+    "suffix/dev-all.jsonl": 2360,
+    "category/t05-train.jsonl": 50,
+    "category/t05-dev-seen.jsonl": 50,
+    "category/t05-dev-new.jsonl": 20
+  }
+}

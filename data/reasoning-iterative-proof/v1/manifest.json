@@ -1,0 +1,27 @@
+{
+  "schema": "reasoning-iterative-proof-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "pools": {
+    "train": 1200,
+    "dev": 500,
+    "holdout": 500
+  },
+  "counts": {
+    "train": 314949,
+    "dev": 7330,
+    "holdout": 7303
+  },
+  "design": "one rule application per sample; later steps include the derived fact; harness appends model output at inference",
+  "heldout_ops": [
+    ">=",
+    "=<"
+  ],
+  "prompt": "【推导】已知：",
+  "format": "[Fi] fact. -> 推导：由Fi、Fj得X比Y大。",
+  "file_hashes": {
+    "train.jsonl": "ab1c0cbbdac4d1567bc7b2319850ab88072612d9337b9f2021acb963ea20ecd0",
+    "dev.jsonl": "183467842f8c9306f3b4f7104f6caccb30cba9e3eaff629ac144f8739bb5e0cd",
+    "holdout.jsonl": "4502bece9d736cde59bf80636be4862e1d7d8782c98a7fd82f2508a21dbe5d06"
+  }
+}

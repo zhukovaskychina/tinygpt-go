@@ -1,0 +1,66 @@
+{
+  "schema": "toolchain3-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261204,
+  "kinds": {
+    "three-math": 30000,
+    "temp-sum": 30000,
+    "fact-gather": 30000,
+    "error-recover-two": 10000
+  },
+  "counts": {
+    "three-math": {
+      "train": 26837,
+      "dev": 1539,
+      "gen": 1568
+    },
+    "temp-sum": {
+      "train": 26532,
+      "dev": 1510,
+      "gen": 1485
+    },
+    "fact-gather": {
+      "train": 21651,
+      "dev": 1263,
+      "gen": 1239
+    },
+    "error-recover-two": {
+      "train": 8899,
+      "dev": 490,
+      "gen": 506
+    }
+  },
+  "unique_dialogues": 93519,
+  "split_policy": "full-dialogue hash % 20: 0 -> gen, 1 -> dev, else train",
+  "eval_policy": "25 dialogues per kind sampled from gen",
+  "prefix": "【工具】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 4802,
+      "sha256": "92e6c656253333d225214e0ec0a2b59328b0ee148c7e0a14de43d5f73d7701a6"
+    },
+    "eval.jsonl": {
+      "rows": 100,
+      "sha256": "22924df434873d4291ec1016c169e60f60be5b84ef49bf3a2d93da18a7d9ea1d"
+    },
+    "gen.jsonl": {
+      "rows": 4798,
+      "sha256": "c713b89266fa5fc340722594a5e16595062bb90ca20771462a66b55331e321e5"
+    },
+    "train.jsonl": {
+      "rows": 83919,
+      "sha256": "67b60fb0d6ba54790596624b91e7ca08f4fb05977e5e0d9a032a38bc5ffb9226"
+    }
+  },
+  "tools": [
+    "add",
+    "multiply",
+    "get_time",
+    "get_weather",
+    "get_temperature"
+  ],
+  "notes": [
+    "three tool calls per dialogue",
+    "the last answer combines earlier results"
+  ]
+}

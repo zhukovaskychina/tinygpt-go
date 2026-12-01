@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "dev_ratio": 0.2,
+  "splits": {
+    "d4a-train.jsonl": {
+      "rows": 176,
+      "pairs": 44,
+      "answers": {
+        "否": 72,
+        "是": 104
+      },
+      "sha256": "9f16a7ad7bc995241e888f091f0159ca121ac851a2927a2ff7938f28a58d021f"
+    },
+    "d4a-dev.jsonl": {
+      "rows": 44,
+      "pairs": 11,
+      "answers": {
+        "是": 26,
+        "否": 18
+      },
+      "sha256": "1d0526dba6f90fe01dd50ec1ecc4dce3a7ca504761f450e13ea686f29444ec29"
+    },
+    "d4b-train.jsonl": {
+      "rows": 2880,
+      "pairs": 720,
+      "answers": {
+        "否": 1440,
+        "是": 1440
+      },
+      "sha256": "b3d639fd57bf34b37a09fc400b33d686dc3975ae609437f72be45b59afe35eb0"
+    },
+    "d4b-dev.jsonl": {
+      "rows": 720,
+      "pairs": 180,
+      "answers": {
+        "否": 360,
+        "是": 360
+      },
+      "sha256": "5d96812496ab198aa44207acfe7c44104f12cc5fdddc27d921cf13bea054e500"
+    },
+    "d4c-train.jsonl": {
+      "rows": 13104,
+      "pairs": 3276,
+      "answers": {
+        "否": 6402,
+        "是": 6702
+      },
+      "sha256": "e98e7305c07827db4e33b900dd611eefa664f0b7bec607fd5ac11bbea9fe6f9b"
+    },
+    "d4c-dev.jsonl": {
+      "rows": 3276,
+      "pairs": 819,
+      "answers": {
+        "否": 1608,
+        "是": 1668
+      },
+      "sha256": "cf7baca51265db79446f2fde2acfd15dfbbb50289cc9b5fdcb886ee83eaa8abb"
+    }
+  }
+}

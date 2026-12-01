@@ -1,55 +1,66 @@
 {
-  "dev_ratio": 0.2,
-  "levels": {
-    "e1-train.proof.jsonl": {
-      "rows": 64,
-      "params": 64,
-      "sha256": "ae4a2821b44894e114db8e06106e0841178caf1c3b0e32b34475d7220b9b9dcf"
+  "seed": 42,
+  "train_ratio": 0.8,
+  "tiers": {
+    "e1": {
+      "train": {
+        "problems": 108,
+        "rows": 108,
+        "sha256": "2aa7d6bba249d7219954e4e6454dd54db37591a8c73acfea3bdf55bac680e1d3"
+      },
+      "dev": {
+        "problems": 27,
+        "rows": 27,
+        "sha256": "02b70c282a9bca20486ddb856055bdefff1aab5bbfdd0869f86c3d5704361445"
+      }
     },
-    "e1-dev.proof.jsonl": {
-      "rows": 17,
-      "params": 17,
-      "sha256": "79d1412e01f2d2a4f1b474cb2af8f23f63276ee41b5f41cf105bc13cf841322d"
+    "e2": {
+      "train": {
+        "problems": 57,
+        "rows": 57,
+        "sha256": "95ec83a0ea9b33cf44a1e354c524c1d785a75bf4c8ba69d0dfc13393fd033557"
+      },
+      "dev": {
+        "problems": 15,
+        "rows": 15,
+        "sha256": "babca1e9969afca30d2501fce06029ee465d0e3684f45f4a7de0913f8239d54f"
+      }
     },
-    "e2-train.proof.jsonl": {
-      "rows": 57,
-      "params": 57,
-      "sha256": "c225878f75bda40f7a4fd21688e20ecadbdfee7b22e3d67adecbf92090d654b7"
+    "e3": {
+      "train": {
+        "problems": 518,
+        "rows": 518,
+        "sha256": "642906a8e165731ee3258ab60c9cd0d3f171b9122d744bf80b90686af3c2f630"
+      },
+      "dev": {
+        "problems": 130,
+        "rows": 130,
+        "sha256": "c00b4545ef5e4d84764ad0c5ef77a85997e41f558731aeeb197824bd5671a162"
+      }
     },
-    "e2-dev.proof.jsonl": {
-      "rows": 15,
-      "params": 15,
-      "sha256": "5def5f17bc50b9b97d37cf27c4f70e9056dccbd839410859785fa222a5332cbb"
+    "e4": {
+      "train": {
+        "problems": 518,
+        "rows": 518,
+        "sha256": "3bef06d148e4034cf127aa3608a71415ae6d1f25fadaa5b61dc940a261cfeb05"
+      },
+      "dev": {
+        "problems": 130,
+        "rows": 130,
+        "sha256": "c8e8c0724a6f41ebae4226db0dc4a497b9540d983386e9cbd49162dd7b28d239"
+      }
     },
-    "e3-train.proof.jsonl": {
-      "rows": 259,
-      "params": 259,
-      "sha256": "c12ce1ae635bccf4ff20010d12a6e405f68625b1443f1d78e5ba7c63266edc2e"
-    },
-    "e3-dev.proof.jsonl": {
-      "rows": 65,
-      "params": 65,
-      "sha256": "101a2255a566e95ca6989ff68cb7719517f99fd3306ba2dfba27bfb6274d5c19"
-    },
-    "e4-train.proof.jsonl": {
-      "rows": 96,
-      "params": 96,
-      "sha256": "508c140093d2e0a54cc5ddc063e10209a8e289b040b555f2630cb0e44f77a667"
-    },
-    "e4-dev.proof.jsonl": {
-      "rows": 24,
-      "params": 24,
-      "sha256": "cf3e26c60951937149546db580bb205bf6c3a28405fbe9b7b54e8207e5cf930d"
-    },
-    "e5-train.proof.jsonl": {
-      "rows": 432,
-      "params": 432,
-      "sha256": "20ca55a5fa9c36cafb8462bea356363e904fac8fe99995a2087660dbd54bd98b"
-    },
-    "e5-dev.proof.jsonl": {
-      "rows": 108,
-      "params": 108,
-      "sha256": "9ab01c5cf42f4b637a669b406feb281df4f27c6e455bc171354ea938a2afdcfd"
+    "e5": {
+      "train": {
+        "problems": 2332,
+        "rows": 2332,
+        "sha256": "39a4c538a030f49e7cd9109b861af9da68de7c215b96ef8d481e91d29dbf1d1c"
+      },
+      "dev": {
+        "problems": 584,
+        "rows": 584,
+        "sha256": "65c44ad4307ae98d97c49006b6dc0e3f5f129596e19818f1961a161c561c8ad2"
+      }
     }
   }
 }

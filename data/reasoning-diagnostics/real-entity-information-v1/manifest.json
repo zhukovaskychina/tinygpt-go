@@ -1,0 +1,50 @@
+{
+  "schema": "real-entity-information-v1",
+  "status": "frozen-before-training",
+  "hypothesis": "A 649-vocabulary information checkpoint extended to 4,161 and briefly fine-tuned on real entity names should retain the information rule and transfer to unseen real entities.",
+  "seed": 20261130,
+  "rows": 20000,
+  "label_counts": {
+    "是": 6666,
+    "否": 6667,
+    "无法确定": 6667
+  },
+  "entity_pool": 18570,
+  "holdout_entities": [
+    "河南金鑫",
+    "洛杉矶",
+    "黄谷人",
+    "马内",
+    "今日美国",
+    "北京景山",
+    "魏小安",
+    "路坦",
+    "英国警方",
+    "宝珍商城",
+    "张家界",
+    "怀化",
+    "马向东",
+    "中共党",
+    "浮翼",
+    "南山路"
+  ],
+  "holdout_rows": 48,
+  "locations": [
+    "0地",
+    "1地",
+    "2地",
+    "3地",
+    "4地",
+    "5地",
+    "6地",
+    "7地",
+    "8地",
+    "9地"
+  ],
+  "task_family": "reasoning-information-or-focus (verified on all 1,792 rows)",
+  "file_hashes": {
+    "train.jsonl": "8cffbd8e8445bea66f3519a13a8cbbfa4e552fccb9aa39f9feaf365f3f4e91eb",
+    "fit-probe.jsonl": "c0e24b7efc0563ce67778f06fdc344cce019e7a4104b0a7232f8f00a12d22aab",
+    "holdout.direct.jsonl": "efc98c3a8ed0ce59cc6710ed16b4b990b298ef609739ae6b51235d372ecea7da"
+  }
+}

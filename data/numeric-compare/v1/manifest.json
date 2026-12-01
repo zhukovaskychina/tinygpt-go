@@ -1,8 +1,8 @@
 {
   "seed": 42,
   "dev_ratio": 0.2,
-  "levels": {
-    "d1-train.proof.jsonl": {
+  "splits": {
+    "d1-train.jsonl": {
       "rows": 88,
       "pairs": 44,
       "answers": {
@@ -10,9 +10,9 @@
         "大于": 36,
         "相等": 16
       },
-      "sha256": "ac7bd9352a072ba38dae068852c297c195918e5e47dcc6a5844fd456ee99fd25"
+      "sha256": "fb2d45d79db49cd0218c59e48a61c5246d27f1bc0ea344a2ed2a3412337c3f1c"
     },
-    "d1-dev.proof.jsonl": {
+    "d1-dev.jsonl": {
       "rows": 22,
       "pairs": 11,
       "answers": {
@@ -20,27 +20,27 @@
         "小于": 9,
         "大于": 9
       },
-      "sha256": "51007fa45e91fbf845c3141310ba2004ba98d65a3de69ea2691e62ff2d80bbda"
+      "sha256": "d352eab17c3f749257e77722cd0c258461973d415ed195fd7b64ad4e9aad774b"
     },
-    "d2-train.proof.jsonl": {
+    "d2-train.jsonl": {
       "rows": 1440,
       "pairs": 720,
       "answers": {
-        "大于": 720,
-        "小于": 720
+        "小于": 720,
+        "大于": 720
       },
-      "sha256": "66d2093fd3341140ca10b47555f295d1e641745a574899fe23eb4bc888cc62fe"
+      "sha256": "85cb4e408cc6e4665b91c72056c0e654dfd0365368fc41f3ea217b51682c55a9"
     },
-    "d2-dev.proof.jsonl": {
+    "d2-dev.jsonl": {
       "rows": 360,
       "pairs": 180,
       "answers": {
-        "大于": 180,
-        "小于": 180
+        "小于": 180,
+        "大于": 180
       },
-      "sha256": "d3d1e887d49f59eb585f24cdcad2d41ab41feddf41cdacca12c702009a5a2a12"
+      "sha256": "0cda7d027f5390fd44674639cdc6e603a99e0c1ae70a2b15a20a6f0e91ab9e8d"
     },
-    "d3-train.proof.jsonl": {
+    "d3-train.jsonl": {
       "rows": 6552,
       "pairs": 3276,
       "answers": {
@@ -48,9 +48,9 @@
         "大于": 3201,
         "相等": 150
       },
-      "sha256": "58333fe657223b6d6de9ad5418466dc25892030e72234dd5ff449b9a8b41414c"
+      "sha256": "ee69012a14a179eb69aaff7305b6a563f45cbfceec378cbf42b665ff2f9922c5"
     },
-    "d3-dev.proof.jsonl": {
+    "d3-dev.jsonl": {
       "rows": 1638,
       "pairs": 819,
       "answers": {
@@ -58,7 +58,7 @@
         "大于": 804,
         "相等": 30
       },
-      "sha256": "83ebfd349f0dbde1b056e84b1bd0000998968ad09303c83e56e357fdadda39e3"
+      "sha256": "f8e581b15f4123f9239546957607b18433ef2d02f2728d126096d40ddd9bbbc4"
     }
   }
 }

@@ -1,0 +1,81 @@
+{
+  "schema": "real-entity-bigvocab-v1",
+  "status": "frozen-before-training",
+  "hypothesis": "With all names drawn from real NER corpora and the vocabulary expanded to cover them, increasing the number of distinct real entities should stop name lookup and force structural binding.",
+  "intervention": "Nested random prefixes of one shuffled real-entity family under the 4,159-character vocabulary; identical 20,000 rows, balanced labels, template, init and update budget.",
+  "seed": 20261130,
+  "rows_per_arm": 20000,
+  "label_counts": {
+    "是": 6666,
+    "否": 6667,
+    "无法确定": 6667
+  },
+  "vocabulary": "data/vocab/unified-v1/vocabulary.txt",
+  "vocabulary_chars": 4158,
+  "family_size": 22342,
+  "arms": {
+    "real0008": {
+      "pool_size": 8,
+      "distinct_questions": 784,
+      "distinct_names_in_rows": 8
+    },
+    "real0064": {
+      "pool_size": 64,
+      "distinct_questions": 13162,
+      "distinct_names_in_rows": 64
+    },
+    "real0256": {
+      "pool_size": 256,
+      "distinct_questions": 19336,
+      "distinct_names_in_rows": 256
+    },
+    "real1024": {
+      "pool_size": 1024,
+      "distinct_questions": 19961,
+      "distinct_names_in_rows": 1024
+    },
+    "real4096": {
+      "pool_size": 4096,
+      "distinct_questions": 20000,
+      "distinct_names_in_rows": 4096
+    },
+    "realall": {
+      "pool_size": 22342,
+      "distinct_questions": 20000,
+      "distinct_names_in_rows": 19571
+    }
+  },
+  "holdouts": {
+    "synthetic": "data/reasoning-diagnostics/name-pool-scaling-v2/new-name-holdout.direct.jsonl",
+    "synthetic_sha256": "dd140be285a96ff5a590e5b4073951abda375413e9bf3dccf9fbfbc814e85291",
+    "real": "data/reasoning-diagnostics/name-pool-capacity-v1/real-name-holdout.direct.jsonl",
+    "real_sha256": "a023e6d6a9c5a11d84df8949df28a64ca3d679935eb40f27c25c07a9abac9892"
+  },
+  "corpora": {
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\msra.txt": "965a921c3243f2a99ce94cb47880acc9084d0010f974b54bc5c287767a9e84f2",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\cluener_train_full.txt": "2ddf21ad29271ae2cc840ec8f83b5d329dd44e72b12f508c1009adde7fc3787a",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\boson.txt": "083996823c776e5280714562a20ff76f054bf563b5f48f7c5f8abe1541c5d594",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\train.txt": "8a5029ae4d476afa319e0541f27d59c4d357477e22149a42cdb4ef2f88738c38",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\weibo_ner_train.txt": "bfa532d85db1c8c79de4f4dd234c5d535af2f4372a90603a9a31612c5ca5ef51",
+    "C:\\Users\\zx187\\Downloads\\nlp_corpus_data\\people_daily_ner.txt": "6d239843ff28d0012cd53c7a6c6fd7dbdcaf1e2e407ea2e1da4cc88009b1dd6d"
+  },
+  "file_hashes": {
+    "train.real0008.jsonl": "e9d7eeab63f2c1eb929a23cc2087195fbbbf1665df22360687d9b6abe6269234",
+    "fit-probe.real0008.jsonl": "51dde2e8ba5cfafa9fd5e18b33eea913df673264673d5d23e0c54f5e9bd7eeb1",
+    "train.real0064.jsonl": "86d625bc50254d86da67c42dc354d10dadefed436b70933563adaf2652dd376c",
+    "fit-probe.real0064.jsonl": "9134703a1b392c241abc46eeca3f88aa5bcb88f20bc9d71489d35a42d7fab0a8",
+    "train.real0256.jsonl": "6e56af399201ae25e21e6b48fa5d833449d90696b5cbb58f1113b8c920d68621",
+    "fit-probe.real0256.jsonl": "cc4e0364a80c7b4219cb1783ef0bcf372d25db876b4cdc4ffb25f69858763c91",
+    "train.real1024.jsonl": "7d98786cc8f4a0e47eb66d92247f3f950b33564299780f51890e2351474334eb",
+    "fit-probe.real1024.jsonl": "71be406f27a60b6e1cdf5077ba1a6ff64ccf9ac27c80a8d1a861470d9e3b8704",
+    "train.real4096.jsonl": "6f33b341a220a534dcbd2ae16a1709cdf9a99ee9fc5528de4cdb7f6283df2ee0",
+    "fit-probe.real4096.jsonl": "471f9453b16c96706a0c202f9ebb6e7713427734dff46a029b75dc3a6fe37a6a",
+    "train.realall.jsonl": "91b2426fb79c2ccd13d71942e4cd0206ec817faa7e7325887da225174951daa9",
+    "fit-probe.realall.jsonl": "ee0a19a9f1976dd73e7e7fec065180a1ca40a0094d7464fc528bf8064f19e488"
+  },
+  "limitations": [
+    "the expanded vocabulary requires a fresh random init; nothing carries over from the 649-character checkpoints",
+    "entity strings are 2-4 characters, so sequence lengths differ from the earlier 2-character courses",
+    "the source NER corpora carry their own upstream licences, which this repository does not restate; the corpora are not committed"
+  ]
+}

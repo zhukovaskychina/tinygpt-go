@@ -1,0 +1,96 @@
+{
+  "schema": "size-complexity-v1",
+  "status": "frozen-before-training",
+  "purpose": "match the public size-test complexity distribution (2/4/6/8/10 facts) with entities disjoint from the public test",
+  "seed": 20261201,
+  "fact_counts": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "fact_weights": [
+    36,
+    60,
+    180,
+    132,
+    120
+  ],
+  "entities": {
+    "train": 78,
+    "heldout": 24,
+    "public_test": [
+      "丁球",
+      "丙球",
+      "乙球",
+      "小丁球",
+      "小丙球",
+      "小乙球",
+      "小己球",
+      "小庚球",
+      "小戊球",
+      "小甲球",
+      "小辛球",
+      "己球",
+      "庚球",
+      "戊球",
+      "甲球",
+      "辛球"
+    ]
+  },
+  "counts": {
+    "train": 20000,
+    "dev": 2000,
+    "test": 2000
+  },
+  "fact_distribution": {
+    "train": {
+      "facts-2": 1347,
+      "facts-4": 2408,
+      "facts-6": 6777,
+      "facts-8": 5006,
+      "facts-10": 4462
+    },
+    "dev": {
+      "facts-2": 133,
+      "facts-4": 226,
+      "facts-6": 683,
+      "facts-8": 495,
+      "facts-10": 463
+    },
+    "test": {
+      "facts-2": 127,
+      "facts-4": 243,
+      "facts-6": 677,
+      "facts-8": 523,
+      "facts-10": 430
+    }
+  },
+  "answer_distribution": {
+    "train": {
+      "是": 6667,
+      "否": 6667,
+      "无法确定": 6666
+    },
+    "dev": {
+      "是": 667,
+      "否": 667,
+      "无法确定": 666
+    },
+    "test": {
+      "是": 667,
+      "否": 667,
+      "无法确定": 666
+    }
+  },
+  "file_hashes": {
+    "train.jsonl": "7b44087a99ddd8ef9997b4f000ac44b822bd2540249c1205e764265ae8aa801a",
+    "dev.jsonl": "07a7726fa5b2f24b32d6316967220afa0c3c23b6d17c4523a094dbaa11ed2972",
+    "test.jsonl": "d7829db9c37d3e43ff90f8050d6bcea7c09acdbef5a8ce122974a0113055a7bb"
+  },
+  "limitations": [
+    "the public 528 is used as the evaluation target, so it is not a sealed holdout",
+    "the new distribution keeps the same template family and entity surface form (X球 / 小X球)"
+  ]
+}

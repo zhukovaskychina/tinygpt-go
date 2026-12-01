@@ -1,0 +1,18 @@
+{
+  "schema": "reasoning-number-chain-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "counts": {
+    "train": 150000,
+    "dev": 6000,
+    "holdout": 6000
+  },
+  "design": "numeric difference chains; diff query sums the chain, relation query uses transitivity; counterfactual sibling adds 3 to the top",
+  "heldout": "three-step chains and numbers above 50",
+  "target": "推导：...；答案：{n} / 是。",
+  "file_hashes": {
+    "train.jsonl": "759de8b276fd1b6f778f5835046d7d04261c0ee83d69eaeedfded06897857ca6",
+    "dev.jsonl": "2650e97e844bc3bbf234ae6e0e42e91708985d56f3fd80f89f97f5a49d1109ab",
+    "holdout.jsonl": "e1d4033d45a3b0877ee5c5cf89a2345bff74937cbd870730b195c3827bf8a067"
+  }
+}

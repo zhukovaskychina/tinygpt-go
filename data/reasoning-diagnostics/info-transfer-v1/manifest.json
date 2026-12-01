@@ -1,0 +1,52 @@
+{
+  "schema": "info-transfer-v1",
+  "status": "frozen-before-training",
+  "purpose": "transfer the comparison-trained 4,161-vocabulary checkpoint to the information-insufficiency task",
+  "source": "data/reasoning-v4/{train,dev,test}.jsonl, task=information only",
+  "source_sha256": {
+    "train": "a7fcf0b562337be3cb8e73e2df74661be43e81c40b90f21fa62992544813777a",
+    "dev": "488e1e4bd2e37d69e70ad452389e4555621935e20d7e102228ed5ddee8345d13",
+    "test": "ce9155d845d6c9c0ce4a928ee74ea5007811fce4926b8ea2ee592c48e741e48d"
+  },
+  "counts": {
+    "train": {
+      "rows": 2000,
+      "categories": {
+        "information-basic": 600,
+        "information-three": 600,
+        "information-two": 600,
+        "information-variation": 200
+      }
+    },
+    "dev": {
+      "rows": 200,
+      "categories": {
+        "information-basic": 50,
+        "information-three": 50,
+        "information-two": 50,
+        "information-variation": 50
+      }
+    },
+    "test": {
+      "rows": 400,
+      "categories": {
+        "information-basic": 100,
+        "information-three": 100,
+        "information-two": 100,
+        "information-variation": 100
+      }
+    }
+  },
+  "answer_format": "proof",
+  "init_checkpoint": "out/reasoning-expansion/real-bigvocab-gpu/warm-realall-5k.json",
+  "init_sha256": "8b07061c3239fe69782124b03348dcd30dee0566599cd28fc176d3edad64b3a5",
+  "file_hashes": {
+    "train.information.proof.jsonl": "6fc8dab74b842e39b9fc11bd6aeb996d2336077501ecca1eb90c3dfb0a70fef8",
+    "dev.information.proof.jsonl": "f63ef916569c67a74436b4b0c7d20d8b573e58340457ac0ea9409c2a5f614451",
+    "test.information.proof.jsonl": "1479e6d6bef3e629f6b7fe25e97671b5fc31fb7d86cdeb8655ba12cf83c4f47a"
+  },
+  "limitations": [
+    "the dev and test splits are the project's existing public splits, not a newly sealed holdout",
+    "proof-format targets include the derivation text, so the comparison with direct-format size runs is not one-to-one"
+  ]
+}

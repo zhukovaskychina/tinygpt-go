@@ -1,0 +1,65 @@
+{
+  "schema": "multiturn-long-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261202,
+  "kinds": {
+    "math-chain": 24000,
+    "identity-chain": 24000,
+    "story-chain": 24000,
+    "persona-long": 24000,
+    "mixed-topic": 24000
+  },
+  "counts": {
+    "math-chain": {
+      "train": 21645,
+      "dev": 1103,
+      "gen": 1252
+    },
+    "identity-chain": {
+      "train": 21568,
+      "dev": 1176,
+      "gen": 1234
+    },
+    "story-chain": {
+      "train": 21642,
+      "dev": 1209,
+      "gen": 1134
+    },
+    "persona-long": {
+      "train": 19442,
+      "dev": 1015,
+      "gen": 1077
+    },
+    "mixed-topic": {
+      "train": 21509,
+      "dev": 1248,
+      "gen": 1243
+    }
+  },
+  "unique_dialogues": 117497,
+  "split_policy": "full-dialogue hash % 20: 0 -> gen, 1 -> dev, else train",
+  "eval_policy": "20 dialogues per kind sampled from gen",
+  "prefix": "【对话】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 5751,
+      "sha256": "bbb0fcfb4433642ae2c93e00759e62811669d5446d90c1f1a259a850459e6065"
+    },
+    "eval.jsonl": {
+      "rows": 100,
+      "sha256": "d4b000279ccfbe96a8b362369d3b1f1a1a00bea5b2a991f81415896f5429d77f"
+    },
+    "gen.jsonl": {
+      "rows": 5940,
+      "sha256": "688b388c12dc5ee138f9aa1c2c874965c253cf0bd5aa1f414b1bd0223576e262"
+    },
+    "train.jsonl": {
+      "rows": 105806,
+      "sha256": "8a94d86da1b5d6929361fa581900bc010ff1e808cbac064828022316853f0735"
+    }
+  },
+  "notes": [
+    "4-6 turns per dialogue",
+    "all characters checked against the unified vocabulary"
+  ]
+}

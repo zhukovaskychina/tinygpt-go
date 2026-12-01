@@ -1,0 +1,85 @@
+{
+  "schema": "toolchain-7m-v1",
+  "status": "frozen-before-training",
+  "seed": 20261203,
+  "kinds": {
+    "temp-compare": 40000,
+    "weather-followup": 40000,
+    "math-chain": 40000,
+    "error-recover": 10000
+  },
+  "counts": {
+    "temp-compare": {
+      "train": 35413,
+      "dev": 2050,
+      "gen": 1942
+    },
+    "weather-followup": {
+      "train": 32624,
+      "dev": 1850,
+      "gen": 1766
+    },
+    "math-chain": {
+      "train": 35382,
+      "dev": 1884,
+      "gen": 1924
+    },
+    "error-recover": {
+      "train": 6251,
+      "dev": 329,
+      "gen": 343
+    }
+  },
+  "unique_dialogues": 121758,
+  "split_policy": "full-dialogue hash % 20: 0 -> gen, 1 -> dev, else train",
+  "eval_policy": "25 dialogues per kind sampled from gen",
+  "prefix": "【工具】",
+  "files": {
+    "dev.jsonl": {
+      "rows": 6113,
+      "sha256": "b5a4db79a577cacd1457c56d963462ab956af205d935e708b29432f5462d8e12"
+    },
+    "eval.jsonl": {
+      "rows": 100,
+      "sha256": "ec3f575e1a32cd6fdd2e1b9386415ea0d08983df460955c51c2a19c9d6c0139b"
+    },
+    "gen.jsonl": {
+      "rows": 5975,
+      "sha256": "fd5eeee6e783c098675a4c4ca8c06bfb960ef2bec8a461583038c0a50c9ec2e2"
+    },
+    "train.jsonl": {
+      "rows": 109670,
+      "sha256": "f65ffbe909d075c71a7ee207f05e4b143b0562fac49572ff33e5efdf051c4e57"
+    }
+  },
+  "tools": {
+    "get_weather": {
+      "arguments": {
+        "city": "上海|北京|广州|成都|杭州|南京|武汉|西安|天津|苏州"
+      }
+    },
+    "get_temperature": {
+      "arguments": {
+        "city": "same ten cities"
+      },
+      "result": "integer degrees"
+    },
+    "add": {
+      "arguments": {
+        "a": "integer",
+        "b": "integer"
+      }
+    },
+    "multiply": {
+      "arguments": {
+        "a": "integer",
+        "b": "integer"
+      }
+    }
+  },
+  "notes": [
+    "two tool calls per dialogue, or one error plus one recovery",
+    "host must implement get_temperature returning an integer",
+    "the final comparison answer uses history, not a new tool"
+  ]
+}

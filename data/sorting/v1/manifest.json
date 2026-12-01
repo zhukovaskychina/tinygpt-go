@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "train_ratio": 0.8,
+  "levels": {
+    "o1": {
+      "train": {
+        "triples": 96,
+        "rows": 192,
+        "styles": {
+          "plain": 192
+        },
+        "sha256": "505daa6d8458719d8c7dd0ec63d1da0b5c3503ce5ff837f71b7d46d6171c515f"
+      },
+      "dev": {
+        "triples": 24,
+        "rows": 48,
+        "styles": {
+          "plain": 48
+        },
+        "sha256": "33474d196ece6e0d5771f938054cb44a19cdb60a560a10994ff59355dab1b904"
+      }
+    },
+    "o2": {
+      "train": {
+        "triples": 400,
+        "rows": 800,
+        "styles": {
+          "tens": 266,
+          "place": 262,
+          "plain": 272
+        },
+        "sha256": "3a287e826f4f0fd6609235225df4cf5bd14ec4570a02f489503e5d5c71eade4d"
+      },
+      "dev": {
+        "triples": 100,
+        "rows": 200,
+        "styles": {
+          "place": 72,
+          "plain": 60,
+          "tens": 68
+        },
+        "sha256": "a31fe1099a566929e9cca969a316e65acccfb3a59e7e5ac0016add51b8ec93f3"
+      }
+    },
+    "o3": {
+      "dev": {
+        "sha256": "8890515c83b67e447dbc9f2b3c160307a114e2ac195b51d48f0c0b02c91b1130",
+        "rows": 168
+      },
+      "train": {
+        "sha256": "5844031db212c36dbbdb2131d312f9a16d214a19e9e4ddd7dd2a81b28769688f",
+        "rows": 672
+      }
+    },
+    "o4": {
+      "dev": {
+        "sha256": "050443d319d642d2a99b65b4b8dbf240f91c761ad167a4117de2d249815edb91",
+        "rows": 66
+      },
+      "train": {
+        "sha256": "9c35946dfa069e34c96f0ee4e9cf37aca5f08bb4299fbfd217d1f9f352a04423",
+        "rows": 234
+      }
+    }
+  }
+}

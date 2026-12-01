@@ -1,0 +1,37 @@
+{
+  "schema": "brute-force-areas-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "dev_rate": 0.05,
+  "levels": [
+    "parallelogram-area",
+    "trapezoid-area",
+    "parallelogram-perimeter"
+  ],
+  "rows": 200000,
+  "unique_questions": 195614,
+  "counts": {
+    "parallelogram-area": {
+      "train": 63294,
+      "dev": 3373
+    },
+    "trapezoid-area": {
+      "train": 63349,
+      "dev": 3318
+    },
+    "parallelogram-perimeter": {
+      "train": 63278,
+      "dev": 3388
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10079,
+      "sha256": "3643faa7ec67fffedb3cad24fc425009a78ac7a062c5fb5504bb61848c59dd8b"
+    },
+    "train.direct.jsonl": {
+      "rows": 189921,
+      "sha256": "c1c4b0bdfed7dc3c8f1e5f579e73f3c7b99db88b1d25e695177e0f6aa3afcf32"
+    }
+  }
+}

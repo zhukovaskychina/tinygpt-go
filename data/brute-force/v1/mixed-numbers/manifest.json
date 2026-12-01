@@ -1,0 +1,47 @@
+{
+  "schema": "brute-force-mixed-numbers-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "dev_rate": 0.05,
+  "levels": [
+    "improper-to-mixed",
+    "mixed-to-improper",
+    "mixed-add",
+    "mixed-sub",
+    "mixed-compare"
+  ],
+  "rows": 200000,
+  "unique_questions": 33775,
+  "counts": {
+    "improper-to-mixed": {
+      "train": 38521,
+      "dev": 1479
+    },
+    "mixed-to-improper": {
+      "train": 37606,
+      "dev": 2394
+    },
+    "mixed-add": {
+      "train": 38163,
+      "dev": 1837
+    },
+    "mixed-sub": {
+      "train": 38176,
+      "dev": 1824
+    },
+    "mixed-compare": {
+      "train": 37815,
+      "dev": 2185
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9719,
+      "sha256": "9e48d6b23d0bf78674093740c39fe30092c38c684d8ec0896456432080de7109"
+    },
+    "train.direct.jsonl": {
+      "rows": 190281,
+      "sha256": "74bf3fb67f14a4532d8e888f54c43e14ffaf63eae8fd37c734c919f6f88afacd"
+    }
+  }
+}

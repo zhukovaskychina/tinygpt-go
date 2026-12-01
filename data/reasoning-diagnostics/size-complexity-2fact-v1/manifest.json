@@ -1,0 +1,76 @@
+{
+  "schema": "size-complexity-2fact-v1",
+  "status": "frozen-before-training",
+  "purpose": "match the public size-test complexity distribution (2/4/6/8/10 facts) with entities disjoint from the public test",
+  "seed": 20261201,
+  "fact_counts": [
+    2
+  ],
+  "fact_weights": [
+    1
+  ],
+  "entities": {
+    "train": 78,
+    "heldout": 24,
+    "public_test": [
+      "丁球",
+      "丙球",
+      "乙球",
+      "小丁球",
+      "小丙球",
+      "小乙球",
+      "小己球",
+      "小庚球",
+      "小戊球",
+      "小甲球",
+      "小辛球",
+      "己球",
+      "庚球",
+      "戊球",
+      "甲球",
+      "辛球"
+    ]
+  },
+  "counts": {
+    "train": 20000,
+    "dev": 2000,
+    "test": 2000
+  },
+  "fact_distribution": {
+    "train": {
+      "facts-2": 20000
+    },
+    "dev": {
+      "facts-2": 2000
+    },
+    "test": {
+      "facts-2": 2000
+    }
+  },
+  "answer_distribution": {
+    "train": {
+      "是": 6667,
+      "否": 6667,
+      "无法确定": 6666
+    },
+    "dev": {
+      "是": 667,
+      "否": 667,
+      "无法确定": 666
+    },
+    "test": {
+      "是": 667,
+      "否": 667,
+      "无法确定": 666
+    }
+  },
+  "file_hashes": {
+    "train.jsonl": "bbe10be5bb56f1e57c0994b0f93be8e00d9eb9255d4c4dc15e74bdc257383981",
+    "dev.jsonl": "f2b44ffc37ee92e49703bd65fa0edf6579d59a74b4853ceb8aabf7918fb0ae08",
+    "test.jsonl": "cad5b29b1e6d393d85868bd38ef14c75fbeaa2cf9c254df6a909112af1ce43a8"
+  },
+  "limitations": [
+    "the public 528 is used as the evaluation target, so it is not a sealed holdout",
+    "the new distribution keeps the same template family and entity surface form (X球 / 小X球)"
+  ]
+}

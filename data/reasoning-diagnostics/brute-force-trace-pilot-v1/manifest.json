@@ -1,0 +1,18 @@
+{
+  "schema": "brute-force-trace-pilot-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "families": {
+    "arithmetic": 50000,
+    "fractions": 25000,
+    "equations": 25000
+  },
+  "dev_per_family": 2000,
+  "file_hashes": {
+    "direct/train.jsonl": "2151c7f175be1744f5cedcb4b2835663012fbaef28b44cd51f1c6be449b7193c",
+    "trace/train.jsonl": "aedfbf626e36aac145976fdcc7019069186eae3b8686b471846c4d790225f9f3",
+    "direct/dev.jsonl": "e0372f747e20b68a3577ffad73b11cc616110868be124bbba21c85a59bbc7fa2",
+    "trace/dev.jsonl": "87398661c74561680e5fae4e2d404958ea06eb850a0681f8d0abb3c1dd830894"
+  },
+  "note": "direct and trace rows share ids/questions/answers; only the assistant target differs"
+}

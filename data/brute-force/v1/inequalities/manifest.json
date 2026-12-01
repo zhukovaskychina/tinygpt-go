@@ -1,0 +1,47 @@
+{
+  "schema": "brute-force-inequalities-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "add-gt",
+    "add-lt",
+    "mul-gt",
+    "mul-lt",
+    "sub-gt"
+  ],
+  "rows": 200000,
+  "unique_questions": 47788,
+  "counts": {
+    "add-gt": {
+      "train": 37887,
+      "dev": 2113
+    },
+    "add-lt": {
+      "train": 38014,
+      "dev": 1986
+    },
+    "mul-gt": {
+      "train": 37777,
+      "dev": 2223
+    },
+    "mul-lt": {
+      "train": 38023,
+      "dev": 1977
+    },
+    "sub-gt": {
+      "train": 38005,
+      "dev": 1995
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10294,
+      "sha256": "19e7c76fd20a2ef558a8ac75b3f59f64b5cda87a471cbc75dbc24ad9a3f1ee40"
+    },
+    "train.direct.jsonl": {
+      "rows": 189706,
+      "sha256": "d33fc320f6a5ac882c23f93f58fb91da1a0f98764ee6450da7a1cb5816b9d697"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "brute-force-geometry-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "rect-area",
+    "rect-perimeter",
+    "square-area",
+    "square-perimeter",
+    "triangle-area",
+    "triangle-angle",
+    "right-triangle-hypotenuse",
+    "right-triangle-leg",
+    "circle-circumference",
+    "circle-area"
+  ],
+  "rows": 400000,
+  "unique_questions": 143467,
+  "counts": {
+    "rect-area": {
+      "train": 38018,
+      "dev": 1982
+    },
+    "rect-perimeter": {
+      "train": 38006,
+      "dev": 1994
+    },
+    "square-area": {
+      "train": 38240,
+      "dev": 1760
+    },
+    "square-perimeter": {
+      "train": 38002,
+      "dev": 1998
+    },
+    "triangle-area": {
+      "train": 38064,
+      "dev": 1936
+    },
+    "triangle-angle": {
+      "train": 37845,
+      "dev": 2155
+    },
+    "right-triangle-hypotenuse": {
+      "train": 39528,
+      "dev": 472
+    },
+    "right-triangle-leg": {
+      "train": 36553,
+      "dev": 3447
+    },
+    "circle-circumference": {
+      "train": 37856,
+      "dev": 2144
+    },
+    "circle-area": {
+      "train": 38830,
+      "dev": 1170
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 19058,
+      "sha256": "0d1c404b66ba99a3cb8fffc1fb99d7f014e9de276076f08003211f309a50a50f"
+    },
+    "train.direct.jsonl": {
+      "rows": 380942,
+      "sha256": "8b3668a0a1f2ab00129667f124cfd8bd4b191e11a85eb1c98e43bd9188306be0"
+    }
+  },
+  "vocabulary_policy": "every template is checked against the 649-char checkpoint vocabulary; blocked concepts are paraphrased",
+  "blocked": {
+    "concepts": [
+      "勾股定理",
+      "斜边",
+      "平行四边形",
+      "半径",
+      "3.14"
+    ],
+    "reason": "勾/股/斜/四/径 and '.' are absent from the checkpoint vocabulary"
+  },
+  "approximation": "circle tasks state 圆周率是3 and use integer answers"
+}

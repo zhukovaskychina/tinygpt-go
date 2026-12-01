@@ -1,0 +1,59 @@
+{
+  "schema": "rule-composition-v1",
+  "status": "frozen-before-training",
+  "design": "two-hop relation chains over {>,=,<}; train on seven ordered pairs; hold out (> then =) and (= then <); test with unseen entities",
+  "seed": 20261201,
+  "ops": [
+    ">",
+    "=",
+    "<"
+  ],
+  "heldout_pairs": [
+    ">=",
+    "=<"
+  ],
+  "train_combos": [
+    ">>",
+    "><",
+    "=>",
+    "==",
+    "<>",
+    "<=",
+    "<<"
+  ],
+  "answers": [
+    "大于",
+    "小于",
+    "等于",
+    "无法确定"
+  ],
+  "counts": {
+    "train": 20000,
+    "seen_test": 1050,
+    "heldout_test": 1000
+  },
+  "entities": {
+    "family_after_filter": 19025,
+    "train_pool": 17025,
+    "test_pool": 2000,
+    "train_used": 16509,
+    "test_used": 1607
+  },
+  "answer_counts": {
+    "train": {
+      "大于": 5000,
+      "小于": 5000,
+      "等于": 5000,
+      "无法确定": 5000
+    }
+  },
+  "file_hashes": {
+    "train.jsonl": "21352250c3024a4d7c2466a3cb96a80db2c681ba07117bf810830ed857beb184",
+    "seen-combos.test.jsonl": "e1b4a5598abcd19e5341966c55420165e351a4e39085ae6d8c5e0724f3aa21ae",
+    "heldout-combos.test.jsonl": "0b8e53aa09bfacc86f95acc866ca95d99d58eb71f142d34cf37d2764af6b5ba4"
+  },
+  "limitations": [
+    "two-hop only; three-hop composition is not covered",
+    "the 462-name real pool and this family share the same corpora, so 'unseen entity' means unseen in this dataset"
+  ]
+}

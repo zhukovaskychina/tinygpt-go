@@ -1,0 +1,35 @@
+{
+  "schema": "reasoning-attribute-arith-v1",
+  "status": "frozen-before-training",
+  "seed": 20261201,
+  "pools": {
+    "train": 1200,
+    "dev": 500,
+    "holdout": 500
+  },
+  "counts": {
+    "train": 300000,
+    "dev": 10000,
+    "holdout": 10000
+  },
+  "train_attributes": [
+    "apple",
+    "book",
+    "candy",
+    "ball",
+    "age",
+    "money",
+    "height"
+  ],
+  "holdout_attributes": [
+    "weight"
+  ],
+  "design": "difference + anchor + optional distractor; counterfactual siblings change the anchor or the first difference",
+  "prompt": "【解题】",
+  "target": "答案：{n}。",
+  "file_hashes": {
+    "train.jsonl": "08d4961349f9f30cf71c2044b236aa22b2342ff7442aad3e537f933f3283690d",
+    "dev.jsonl": "0f2fc1b6a131b75c157652c6a164ab59815b313fe956c41b32d8870ee0ec9e6a",
+    "holdout.jsonl": "5fc63f96db47cf2e3fe8f80be5dd7f4542553df9e8b150558427285c0824da34"
+  }
+}

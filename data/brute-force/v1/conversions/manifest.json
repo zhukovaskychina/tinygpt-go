@@ -1,0 +1,82 @@
+{
+  "schema": "brute-force-conversions-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "week-day",
+    "day-hour",
+    "hour-minute",
+    "minute-second",
+    "hour-second",
+    "day-second",
+    "meter-centimeter",
+    "meter-millimeter",
+    "centimeter-millimeter",
+    "kilometer-meter",
+    "kilogram-gram",
+    "liter-milliliter"
+  ],
+  "rows": 200000,
+  "unique_questions": 97314,
+  "counts": {
+    "week-day": {
+      "train": 15841,
+      "dev": 826
+    },
+    "day-hour": {
+      "train": 15802,
+      "dev": 865
+    },
+    "hour-minute": {
+      "train": 15825,
+      "dev": 842
+    },
+    "minute-second": {
+      "train": 15835,
+      "dev": 832
+    },
+    "hour-second": {
+      "train": 15829,
+      "dev": 838
+    },
+    "day-second": {
+      "train": 15948,
+      "dev": 719
+    },
+    "meter-centimeter": {
+      "train": 15869,
+      "dev": 798
+    },
+    "meter-millimeter": {
+      "train": 15868,
+      "dev": 799
+    },
+    "centimeter-millimeter": {
+      "train": 15805,
+      "dev": 861
+    },
+    "kilometer-meter": {
+      "train": 15919,
+      "dev": 747
+    },
+    "kilogram-gram": {
+      "train": 15875,
+      "dev": 791
+    },
+    "liter-milliliter": {
+      "train": 15859,
+      "dev": 807
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 9725,
+      "sha256": "bf9e1616230d84326bd05652bc68850ec2e95730615032422c62053e5be7b07e"
+    },
+    "train.direct.jsonl": {
+      "rows": 190275,
+      "sha256": "c71e548ae0365e13f79ca7254d5e31707cc0af7622f15d22d6d3c9f35cad2692"
+    }
+  }
+}

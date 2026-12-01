@@ -1,0 +1,32 @@
+{
+  "schema": "brute-force-sequences-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "seq-up",
+    "seq-down"
+  ],
+  "rows": 200000,
+  "unique_questions": 181485,
+  "counts": {
+    "seq-up": {
+      "train": 94965,
+      "dev": 5035
+    },
+    "seq-down": {
+      "train": 94941,
+      "dev": 5059
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 10094,
+      "sha256": "7ceeb891d5cfb8e187c2ca1825488b0eeadc10619a2088891e5d0cc0529d5fa5"
+    },
+    "train.direct.jsonl": {
+      "rows": 189906,
+      "sha256": "56c2c211308ee4c45afd3510e39b2737793ec10d3f361328453f9c8eb7eb315e"
+    }
+  }
+}

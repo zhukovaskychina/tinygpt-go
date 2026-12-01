@@ -1,0 +1,52 @@
+{
+  "schema": "brute-force-fractions-v1",
+  "status": "frozen-before-training",
+  "seed": 20261130,
+  "dev_rate": 0.05,
+  "levels": [
+    "frac-add",
+    "frac-sub",
+    "frac-mul",
+    "frac-div",
+    "frac-compare",
+    "frac-simplify"
+  ],
+  "rows": 300000,
+  "unique_questions": 86960,
+  "counts": {
+    "frac-add": {
+      "train": 47306,
+      "dev": 2694
+    },
+    "frac-sub": {
+      "train": 47583,
+      "dev": 2417
+    },
+    "frac-mul": {
+      "train": 47543,
+      "dev": 2457
+    },
+    "frac-div": {
+      "train": 47424,
+      "dev": 2576
+    },
+    "frac-compare": {
+      "train": 47562,
+      "dev": 2438
+    },
+    "frac-simplify": {
+      "train": 47749,
+      "dev": 2251
+    }
+  },
+  "files": {
+    "dev.direct.jsonl": {
+      "rows": 14833,
+      "sha256": "20528167a12cafb6d166f8b46c3702ac878237c41f91c572bf577b97ca43a863"
+    },
+    "train.direct.jsonl": {
+      "rows": 285167,
+      "sha256": "9a34a59538428a26b0b4cae3fe71b4c0195b01da0f911a0ce16c65b6f70b386e"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "prompt-direct-v1",
+  "status": "frozen-before-evaluation",
+  "purpose": "measure whether a proof-only checkpoint can be prompted into a one-line direct answer",
+  "instruction": "请只输出一行，不要写推导：答案：是。或答案：否。或答案：无法确定。",
+  "source": "data/reasoning-expansion/v2/{size,information}-test.proof.jsonl",
+  "counts": {
+    "size": 528,
+    "information": 816
+  },
+  "file_hashes": {
+    "size-test.prompt-direct.jsonl": "e68348007ede010e9de1ab58cd8bfabbc87229fe310286def6c6e257d1365700",
+    "information-test.prompt-direct.jsonl": "05f3def5e4b6579cab1a504d429c9f0aa96a93feff3dd998fe7f82a163c75b93"
+  },
+  "note": "weights and labels are unchanged; only the user text is extended"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "rule-memorization-v1",
+  "status": "frozen-before-evaluation",
+  "purpose": "rename invariance and held-out entity tests for rule vs memorisation",
+  "source_sha256": {
+    "mixed-7m/dev.jsonl": "f2b5c276d28f9d8f0aee60c737168f2bb0c46a055f8f47e3f2948e0c230beca1",
+    "size-complexity-v1/dev.jsonl": "07a7726fa5b2f24b32d6316967220afa0c3c23b6d17c4523a094dbaa11ed2972"
+  },
+  "rows": {
+    "dev-size2-native": 100,
+    "dev-size2-renamed": 100,
+    "size2-new-entities": 100,
+    "size2-familiar-names": 100
+  },
+  "rename_rules": {
+    "dev-size2-renamed": [
+      "青球",
+      "白球",
+      "黑球",
+      "红球",
+      "绿球",
+      "蓝球",
+      "紫球",
+      "灰球",
+      "青盒",
+      "白盒",
+      "黑盒",
+      "红盒",
+      "绿盒",
+      "蓝盒",
+      "紫盒",
+      "灰盒"
+    ],
+    "size2-familiar-names": [
+      "甲球",
+      "乙球",
+      "丙球",
+      "丁球",
+      "戊球",
+      "己球",
+      "庚球",
+      "辛球",
+      "小甲球",
+      "小乙球",
+      "小丙球",
+      "小丁球",
+      "小戊球",
+      "小己球",
+      "小庚球",
+      "小辛球"
+    ],
+    "order": "first appearance in the question, longest replacement first"
+  },
+  "prompt_format": "persona prefix + '问：' + case.question + '\\n' + '答：'",
+  "decode": "greedy, max 32 tokens, newline stops, parse 是/否/无法确定 after 答案：",
+  "file_hashes": {
+    "dev-size2-native.jsonl": "a2e5cd7fe36641d5ec893afadc994c715c4f93985aa30293dc0b07923cba8621",
+    "dev-size2-renamed.jsonl": "ce8f989c515ddd3a252463a891e4c5bcccf58c3e566e44455bff44d6ba511fad",
+    "size2-new-entities.jsonl": "645512b78fb5b17f07d4f13a6452ed9fab8f0c0178ecc5c8337691e253f6cd5b",
+    "size2-familiar-names.jsonl": "4bacd2f388955dc1f53e3f1f70225e4d3c28f36c670153aba381cbe5768ae194"
+  }
+}
