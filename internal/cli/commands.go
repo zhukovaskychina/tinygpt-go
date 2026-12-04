@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"tinygpt/internal/autograd"
+	dataset "tinygpt/internal/data"
 	"tinygpt/internal/eval"
 	"tinygpt/internal/generate"
 	"tinygpt/internal/model"
@@ -114,6 +115,12 @@ func trainCommand(args []string) error {
 	if err != nil {
 		return err
 	}
+	for i, line := range lines {
+		lines[i] = dataset.NormalizeModelText(line)
+		if strings.TrimSpace(lines[i]) == "" {
+			return fmt.Errorf("example %d is empty after removing task markers", i)
+		}
+	}
 	tok := tokenizer.NewTokenizer(strings.Join(lines, ""))
 	if *context > 256 && !*fused {
 		return fmt.Errorf("contexts above 256 require -fused in this educational implementation")
@@ -182,7 +189,7 @@ func generateCommand(args []string) error {
 	if err != nil {
 		return err
 	}
-	text, err := generate.Generate(m, tok, *prompt, *tokens, *temperature, *seed)
+	text, err := generate.Generate(m, tok, dataset.NormalizeModelText(*prompt), *tokens, *temperature, *seed)
 	if err != nil {
 		return err
 	}

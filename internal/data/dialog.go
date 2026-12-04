@@ -98,6 +98,9 @@ func AnswerWeights(tok *tokenizer.Tokenizer, ids []int, mask []bool, weight floa
 func EncodeDialog(tok *tokenizer.Tokenizer, p Persona, ex DialogExample) ([]int, []bool, error) {
 	ids, mask := []int{tokenizer.BOS}, []bool{false}
 	appendText := func(text string, supervise bool) error {
+		if err := ValidateNoTaskMarkers(text); err != nil {
+			return err
+		}
 		part, err := tok.Encode(text)
 		if err != nil {
 			return err
@@ -108,13 +111,13 @@ func EncodeDialog(tok *tokenizer.Tokenizer, p Persona, ex DialogExample) ([]int,
 		}
 		return nil
 	}
-	if err := appendText(p.Prefix(), false); err != nil {
+	if err := appendText(NormalizeModelText(p.Prefix()), false); err != nil {
 		return nil, nil, err
 	}
 	if len(ex.Messages) == 0 || len(ex.Messages)%2 != 0 {
 		return nil, nil, fmt.Errorf("dialog must contain complete user/assistant pairs")
 	}
-	for i, m := range ex.Messages {
+	for i, m := range NormalizeMessagesForModel(ex.Messages) {
 		expected, label := "user", "问："
 		if i%2 == 1 {
 			expected, label = "assistant", "答："
@@ -133,6 +136,8 @@ func EncodeDialog(tok *tokenizer.Tokenizer, p Persona, ex DialogExample) ([]int,
 }
 
 func ChatPrompt(tok *tokenizer.Tokenizer, p Persona, history []Message, question string, context int) ([]int, error) {
+	question = NormalizeModelText(question)
+	history = NormalizeMessagesForModel(history)
 	if strings.TrimSpace(question) == "" {
 		return nil, fmt.Errorf("empty question")
 	}
@@ -141,18 +146,21 @@ func ChatPrompt(tok *tokenizer.Tokenizer, p Persona, history []Message, question
 	}
 	for {
 		var b strings.Builder
-		b.WriteString(p.Prefix())
+		b.WriteString(NormalizeModelText(p.Prefix()))
 		for i, m := range history {
 			role, label := "user", "问："
 			if i%2 == 1 {
 				role, label = "assistant", "答："
 			}
-			if m.Role != role {
+			if m.Role != role || strings.TrimSpace(m.Content) == "" {
 				return nil, fmt.Errorf("invalid history role")
 			}
 			b.WriteString(label + m.Content + "\n")
 		}
 		b.WriteString("问：" + question + "\n答：")
+		if err := ValidateNoTaskMarkers(b.String()); err != nil {
+			return nil, err
+		}
 		ids, err := tok.EncodeUnknown(b.String())
 		if err != nil {
 			return nil, err

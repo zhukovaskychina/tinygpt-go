@@ -1,0 +1,11 @@
+日期：2026-12-04
+
+问题：用户授权常驻教师无人值守补齐既定数量，远端需本地4214父的去重/计数基线与编码引用，避免上传旧1939原文。
+
+处理：新增scripts/prepare_writing_remote_baseline_summary.py，生成data/balanced-writing-v1/remote-writing-baseline4214-summary-v1。每父仅parent_id、raw/所选单段/去空白body SHA、grade/scope_kind。seen-hashes.json含三类各4214哈希与4547实际QA canonical哈希；无正文、原题、故事梗概、模型权重。persona与run1-vocab从原reference逐字节复制并核SHA，词表BOM不变，仅供远端append-only或实际owning encoder机械长度检查，不迁移学生。
+
+证据：源ledger-v3 parents SHA09e0338050bd454a9735d34e8bf86073fc8c6fce99a6f1ea0c1b7fe08218f7a1，rows SHAc652ffe72c2516697a913f65e51d983d69c109c1577069549f3895fe67102698。摘要parents.hash-only.actual4214.jsonl SHAf239e7d4e680e80981889cd8a9ee70aa110981caabf1780a4cac86ddaae6b128；seen-hashes.json SHA8931dc9ac629793abeaa4f9a64c58fe9b2e5b5f6283cc0df3bc0c1f19c493c32；manifest SHA1880e38316a619a70f8d2068f1ae643a84629c0bf581d5878f187c38fd5da39d。persona SHA14c3598857e8112fcaa60e7fe80198addc51303e55bb036e51f4ebf921351f51、vocab SHA07bf6fe8ca7f61f8e84f5ba7531eda053a879194fc7ee6cfa2dce1fe8bea31ab。统计4214父/4547QA，高年级声明完整1741，距6000父剩1786、距3000高年级完整声明剩1259；该scope仅按来源声明，不作内容认证。
+
+验证：独立CPU readback再次逐4214父对照所选源全文计算三哈希并核grade/scope；严格白名单字段确认无正文/题目，所有文件SHA和字节数、seen集合、1939旧父身份数、persona/vocab原字节均一致。未做内容审稿、抽样、校字、教师judge或新门；原ledger与历史冻结不改。
+
+状态：摘要包冻结完成，已发主任务用于远端持久队列。未由本任务上传原文、启动GPU/学生训练或部署。未来生成的实际EOS/格式/标签/精确去重/父来源/编码长度仍由远端机械驱动核算；最终词表与课程拆分曝光由主任务冻结。ready/deployment=false，无生产代码改动，不运行Go测试。

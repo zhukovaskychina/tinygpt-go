@@ -1,0 +1,12 @@
+# 阅读理解原标遮蔽的100题检查准备
+
+日期：2026-12-04。
+问题：reading旧库存在不代表内容已核；原标显示给教师再看agreement不能证明独立作答，且部分CMRC段落偏专业。
+根因：3000条均只完成连续span机械验证，仍缺适读性、问答语义与独立分层证据；未定位完整质量分布。
+处理：从base-review-v2/review-candidates.jsonl（SHA049e9bb2f03f6304c19ebcaecaa71b7a95a6fba3dc23b26e620acf60ea96c6fc）实际读取3000reading、1798context。全文字符分位min/25/50/75/90/99/max=195/350/447/621/804/960/978；首次按>1000长度抽样失败发生于写冻结目录之前，改按实际库存分层而不是补造长样本。<=300/301–600/601–1000分别210/1967/823候选，固定seed20261204100抽20/40/40、100互异context。
+教师只看固定审核system+原user短文问题，原assistant/gold_span仅在local-only索引保留，未拼入system/prompt；这些原标文本本来可自然出现于短文，不假装短文里也要移除答案。输出difficulty/answer/连续evidence/reason，未知如实报，未当模型标签正确性专家认证或全局盲测。
+输入冻结data/legacy-reviewed-course-v1/reading-answer-independent-pilot100-v1/，jobs SHAa9958694a6b9942d3d784e151ddba6cc0677d0e002dea5177f89923c7d5ffc59，local source-index9a4550db76457f740fdad5129fa93c7460ce28ef49cbb4b116d0d5171491c96d。100实际身份/continuous旧span/无标签/640检查通过，final学生codec尚未跑；长度预估不是编码通过。
+0025于2026-12-04T06:36:04+08:00启动，首行已确认reused=True/ready0.0s，唯一v5教师仍load_count1，未启动第二副本。T0/batch12/seed20261204/rep1.05/native nonthinking，固定日志/root/autodl-tmp/elementary-balanced-20261203-v1/teacher-queue-v5-omp1-control/requests/0025_reading_answer_pilot100/worker.log。
+状态：准备及入队完成，实际raw/比对/分层全文复核pending；100题是已打开pilot，不称盲测；尚无新增正式reading选入，training_ready=false/deployment=false，无学生训练。
+
+阶段：实际于06:37:09+08:00完成，100EOS/8740tokens，同instance/load1。raw aff79326cb55fd6bb0d41b7a30b271f8fbc12802ffee16435a0823d1426e8c42；meta40055c04443c19df16c5c86b57ff2f7fec4ea095ce3a4a3b5ec4bc3321e86d93，archive5a70f0e27eef21c1ff9e04b6d938a277c160e34e991d1a40ab5bd9b052e74a68。初次取结果时仍72/100，done尚不存在所以collector拒绝，没有部分冻结；只读确认进度后完成再取成功。机械100JSON合法，92elementary/8advanced；strict答案/证据连续字面65/52，空白归一后94/92，旧参考exact33/归一46，不能把格式差异当内容错误。比较成品SHA41c443191b1e290f9595577ae9d0aaf26515a68c3b528de986930f0af85504f5。root实际全文20分层(5/5/10)，4可做表层提取/16范围或格式待处理，非全100独审；source1成人性暴力全文却被teacher判elementary、source81进程调度专业也被判elementary、source65答案只报空难时点而漏政府撤名原因，足以拒绝自动扩全3000。收据4fe8fee329b5c73d86ce6eb0e75d325389840d742c88a71983b8d9f6df9046cb。多数hold原标本身仍有文内支持，未偷换为16旧答案全错。其余80未独审，本pilot不作为整库通过。下一步优先以已审小学原文构造真实阅读Q/A，再按给定材料及独立分层核验；保同父分组，不增加作文篇数或独立原文字符。

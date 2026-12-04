@@ -1,0 +1,15 @@
+import json,hashlib,pathlib,collections
+B=pathlib.Path('data/balanced-writing-v1/body-batch-v9');H=lambda s:hashlib.sha256(s.encode()).hexdigest();files={}
+def read(rel):
+ p=B/rel;files[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest();return [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines()]
+old=read('second100-natural-query93-candidate-v1/pairs.actual93.candidate.jsonl');new=read('second100-natural-query-followup4-v2/pairs.actual4.candidate.jsonl');oldreviews=read('second100-natural-query93-independent-v1/reviews.actual93.jsonl');newreviews=read('second100-natural-query-followup4-independent-v1/reviews.actual4.jsonl');byold={x['parent_document_id']:x for x in old};bynew={x['parent_document_id']:x for x in new};selected={}
+for rel,rs,source in [('second100-natural-query93-independent-v1/reviews.actual93.jsonl',oldreviews,byold),('second100-natural-query-followup4-independent-v1/reviews.actual4.jsonl',newreviews,bynew)]:
+ for i,v in enumerate(rs,1):
+  if v['decision']!='accepted':continue
+  parent=v['parent_document_id'];x=source[parent];assert parent not in selected;assert v['actual_question_and_entire_body_read'] and v['full_actual_pair']==x
+  assert v['question_sha256']==x['question_sha256']==H(x['question']);assert v['raw_body_sha256']==x['body_raw_sha256']==H(x['body_raw']);assert v['derived_body_sha256']==x['derived_single_paragraph_sha256']==H(x['derived_single_paragraph_body']);assert x['messages']==[dict(role='user',content=x['question']),dict(role='assistant',content=x['derived_single_paragraph_body'])]
+  y=dict(x);y.update(query_review_pass=True,pair_review_pass=True,query_independently_reviewed=True,query_body_approval_receipt=dict(file=str(B/rel),file_sha256=files[str(B/rel)],line=i,parent_document_id=parent,question_sha256=v['question_sha256'],raw_body_sha256=v['raw_body_sha256'],derived_body_sha256=v['derived_body_sha256']),training_ready=False,deployment=False)
+  assert not any(t in m['content'] for t in ('【对话】','【作文】','【解题】','【推理】','【工具】','【推导】') for m in y['messages']);selected[parent]=y
+assert len(selected)==len(byold)==93 and set(selected)==set(byold)
+assert len({x['question_sha256'] for x in selected.values()})==93
+D=B/'second100-natural-query93-reviewed-v3';D.mkdir();p=D/'pairs.actual93.content-and-query-reviewed.jsonl';p.write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in sorted(selected.values(),key=lambda x:x['sequence'])),encoding='utf-8');m=dict(rows=93,parents=93,independent_pair_acceptances=93,original_question_acceptances=89,latest_followup_question_acceptances=4,body_changes_in_this_merge=0,source_sha256=files,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),unique_question_hashes=93,six_task_marker_count=0,raw_body_characters=sum(len(x['body_raw']) for x in selected.values()),formal_training_ready=0,global_near_duplicate_review_complete=False,exposure_frozen=False,student_Go_encoding_verified=False);(D/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({k:v for k,v in m.items() if k!='source_sha256'},ensure_ascii=False))

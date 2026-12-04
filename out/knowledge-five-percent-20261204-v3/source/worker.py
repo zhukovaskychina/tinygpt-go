@@ -1,0 +1,94 @@
+"""One resident teacher; balanced content stopping, immutable raw receipts."""
+import argparse,collections,json,math,os,re,signal,time,traceback
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from knowledge_checks import admit,canonical,digest,question_key,parse_card
+from teacher_course_worker import load_native_teacher,teacher_generation_contract,effective_eos_token_ids,sha
+
+SYSTEM='你编写中国小学生基础知识问答。最终答复只输出严格JSON数组，包含8个不同问答对象，每个对象仅有question和answer两个中文字符串字段。每题只问指定领域和主题中的一个简单知识点，不强制套场景。语文题必须确实考词义、句式、标点或表达，不能改成道德教育。自然科学题只写清楚、稳妥的基础事实，避免绝对化与没有条件的因果。生活和社会题区分合理建议与唯一规则，不能把个人偏好说成硬性标准。问题要自足、自然、对象清楚；答案用一至三句给出必要事实或条件，不为了凑字数增添理由。避开医学疾病、法律、时事、复杂统计、未经核实的历史引文。不把淋雨与生病简单等同，不把疑问词谁误说成代词指代不清，不编造必须储存到地下室之类场景外要求。不出让人强行批评正常表达的题。不会就换一道同主题的简单题。只输出问答，不输出思考、Markdown、题型标签或其他字段。'
+def now():return datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds')
+def put(path,value):
+    temporary=path.with_suffix('.tmp');temporary.write_text(canonical(value)+'\n',encoding='utf-8');os.replace(temporary,path)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--batch',type=int,default=256);args=p.parse_args()
+    root=args.root;manifest=json.loads((root/'input-manifest.json').read_text());out=root/'outputs';out.mkdir(exist_ok=False)
+    state={'started_at':now(),'status':'verifying','pid':os.getpid(),'student_training_started':False,'deployment':False,'model_load_count':0,'accepted_rows':0,'accepted_characters':0,'attempted':0,'rejections':{},'buckets':{},'batch':args.batch};started=time.monotonic();stop=False
+    def progress(status=None):
+        if status:state['status']=status
+        state.update(updated_at=now(),elapsed_seconds=round(time.monotonic()-started,1));put(root/'progress.json',state);print('progress='+canonical(state),flush=True)
+    def stopping(*_):
+        nonlocal stop
+        stop=True
+    for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,stopping)
+    progress()
+    try:
+        for name,item in manifest['files'].items():
+            if sha(root/'inputs'/name)!=item['sha256']:raise ValueError('input SHA drift '+name)
+        model_manifest=args.model.parent/'verified-model.json'
+        if sha(model_manifest)!=manifest['teacher_manifest_sha256']:raise ValueError('model manifest SHA')
+        model_info=json.loads(model_manifest.read_text())
+        if Path(model_info['local_model_path']).resolve()!=args.model.resolve():raise ValueError('model path')
+        for item in model_info['files']:
+            path=args.model/item['file']
+            if path.stat().st_size!=item['bytes'] or sha(path)!=item['sha256']:raise ValueError('model integrity '+str(path))
+        state.update(model_manifest_sha256=sha(model_manifest),input_manifest_sha256=sha(root/'input-manifest.json'),code_sha256={p.name:sha(p) for p in (root/'source').glob('*.py')});progress('loading_model')
+        torch,tok,model=load_native_teacher(args.model);state['model_load_count']=1;torch.manual_seed(manifest['seed'])
+        contract=teacher_generation_contract(model,True);eos=effective_eos_token_ids(model,tok);state['generation_contract']=contract;state['effective_eos_token_ids']=eos
+        jobs=[json.loads(line) for line in (root/'inputs/jobs.jsonl').open()];existing=json.loads((root/'inputs/existing-knowledge.json').read_text());seen_questions={r['question'] for r in existing};seen_rows={r['messages_sha256'] for r in existing};seen_answers=set()
+        forbidden=re.compile('|'.join(map(re.escape,json.loads((root/'inputs/forbidden-entities.json').read_text()))));bucket_chars=collections.Counter();rejects=collections.Counter();pos=0;pilot=True;tokens=0;gen_seconds=0.;batch_size=24
+        progress('pilot')
+        with (out/'raw-generations.jsonl').open('x',buffering=1) as raw,(out/'candidates.jsonl').open('x',buffering=1) as good,(out/'rejected.jsonl').open('x',buffering=1) as bad:
+            while pos<len(jobs) and not stop:
+                if len(bucket_chars)==manifest['buckets'] and min(bucket_chars.values())>=manifest['bucket_content_target']:break
+                batch=[];batch_start=pos
+                while pos<len(jobs) and len(batch)<batch_size:
+                    job=jobs[pos];pos+=1;key=str(job['grade'])+':'+job['domain']
+                    if bucket_chars[key]<manifest['bucket_content_target']:batch.append(job)
+                if not batch:continue
+                prompts=[];requests=[]
+                for job in batch:
+                    prompt=f"编写8道{job['grade']}年级基础知识问答。领域：{job['domain']}；共同主题：{job['topic']}。这8道题从定义、用途、条件、日常例子等不同方面提问，不是同一句话改写。题目约20至60字，答案约35至90字，简短准确，不凑字数。参考角度：{job['angle']}。仔细核对概念、前提与因果，尤其别把冷热传递方向写反，别把疑问词谁当成指代不清。无需长篇思考，完成必要核对后给出最终JSON数组。"
+                    messages=[{'role':'system','content':SYSTEM},{'role':'user','content':prompt}];requests.append(messages);prompts.append(tok.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,**contract['chat_template_kwargs']))
+                encoded=tok(prompts,padding=True,return_tensors='pt').to('cuda');width=encoded.input_ids.shape[1];t=time.monotonic()
+                options={'max_new_tokens':2048,'do_sample':True,'temperature':0.75,'top_p':0.9,'repetition_penalty':1.05,'pad_token_id':tok.pad_token_id,'eos_token_id':eos,'use_cache':True}
+                if contract['last_logits_argument']:options[contract['last_logits_argument']]=1
+                try:
+                    with torch.inference_mode():sequences=model.generate(**encoded,**options)
+                except torch.cuda.OutOfMemoryError:
+                    del encoded;torch.cuda.empty_cache()
+                    if batch_size==1:raise
+                    pos=batch_start;batch_size=max(1,batch_size//2);state['batch']=batch_size;progress('oom_retry');continue
+                elapsed=time.monotonic()-t;batch_tokens=0;gen_seconds+=elapsed
+                for index,job in enumerate(batch):
+                    ids=sequences[index,width:].tolist();end=next((i for i,x in enumerate(ids) if x in eos),None);actual=ids[:end] if end is not None else ids;finish='eos' if end is not None else 'length';text=tok.decode(actual,skip_special_tokens=False)
+                    receipt={'id':job['id'],'job':job,'input_messages':requests[index],'input_sha256':digest(requests[index]),'raw_text':tok.decode(ids[:end+1] if end is not None else ids,skip_special_tokens=False),'parse_text':text,'generation_prompt_text':prompts[index],'generated_token_ids':ids[:end+1] if end is not None else ids,'finish_reason':finish,'observed_stop_token_id':ids[end] if end is not None else None,'completion_tokens':len(actual),'batch_elapsed_seconds':elapsed,'actual_batch_size':len(batch),'generated_at':now()};raw.write(canonical(receipt)+'\n');batch_tokens+=len(actual);state['attempted']+=1
+                    try:
+                        if finish!='eos':raise ValueError('truncated card')
+                        final,items=parse_card(text)
+                    except (ValueError,TypeError) as error:
+                        rejects['card:'+str(error)]+=1;bad.write(canonical({'id':job['id'],'reason':str(error)})+'\n');continue
+                    for qa_index,item in enumerate(items,1):
+                        try:
+                            messages=admit(canonical(item),finish,forbidden);signature=digest(messages);qkey=question_key(messages[0]['content']);akey=digest([job['grade'],job['domain'],job['topic'],messages[1]['content']])
+                            if qkey in seen_questions or signature in seen_rows:raise ValueError('duplicate question/row')
+                            if akey in seen_answers:raise ValueError('duplicate same-topic answer')
+                            row={'id':job['id']+'-q'+str(qa_index),'capability':'knowledge','subject':'knowledge','category':'knowledge5-'+job['domain'],'format':'direct','source_document_id':job['parent'],'fact_id':'question:'+digest(messages[0]['content']),'source_origin_class':'new','messages':messages,'split':'construction-open; final topic-group split pending','quality_status':'teacher-distilled-not-independently-content-audited','training_ready':False,'deployment':False,'metadata':{'grade':job['grade'],'domain':job['domain'],'topic':job['topic'],'angle':job['angle'],'scene':job['scene'],'synthetic':True,'independent_fact_certified':False,'same_topic_parent_split_required':True,'teacher':'Qwen/Qwen3.5-9B','raw_generation_id':job['id'],'raw_qa_index':qa_index,'semantic_content_independently_audited':False}}
+                            good.write(canonical(row)+'\n');seen_questions.add(qkey);seen_rows.add(signature);seen_answers.add(akey);count=sum(len(m['content']) for m in messages);key=str(job['grade'])+':'+job['domain'];bucket_chars[key]+=count;state['accepted_rows']+=1;state['accepted_characters']+=count
+                        except (ValueError,TypeError,KeyError) as error:
+                            rejects[str(error)]+=1;bad.write(canonical({'id':job['id']+'-q'+str(qa_index),'reason':str(error),'raw_receipt_id':job['id']})+'\n')
+                tokens+=batch_tokens;del encoded,sequences
+                state.update(rejections=dict(rejects),buckets=dict(bucket_chars),generated_tokens=tokens,generation_seconds=round(gen_seconds,2),last_batch_tokens_per_second=round(batch_tokens/elapsed,1),accepted_characters_per_generation_second=round(state['accepted_characters']/gen_seconds,2),gpu_peak_memory_mib=round(torch.cuda.max_memory_allocated()/2**20),batch=batch_size)
+                progress()
+                if pilot:
+                    pilot=False;state['pilot_accepted']=state['accepted_rows'];state['pilot_attempted']=state['attempted'];progress('pilot_ready')
+                    while not (root/'continue.flag').exists() and not stop:time.sleep(2)
+                    if stop:break
+                    batch_size=args.batch;progress('running')
+        complete=len(bucket_chars)==manifest['buckets'] and min(bucket_chars.values())>=manifest['bucket_content_target']
+        state.update(finished_at=now(),status='complete' if complete else 'stopped' if stop else 'insufficient_after_jobs',output_sha256={p.name:sha(p) for p in out.glob('*.jsonl')});progress();put(root/'completed.meta.json',state)
+    except BaseException:
+        state.update(status='failed',finished_at=now(),error=traceback.format_exc());progress();put(root/'completed.meta.json',state);raise
+    finally:print('finished_at='+now(),flush=True)
+if __name__=='__main__':main()

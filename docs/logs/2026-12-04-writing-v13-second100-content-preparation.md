@@ -1,0 +1,16 @@
+# v13后100生成与前50实际题文审查
+
+日期：2026-12-04。
+
+问题：继续补高年级完整写作，不能把卡片数、EOS或教师自审代替实际题文质量。
+
+生成：0021原jobs SHA `ea1a0ec10f22df88a5e594cf297555a8057145f3d73175af056f77509269aa4f`，同一常驻v5于05:51:09–05:53:39+08完成100 EOS/33208新token。raw SHA `243b3d0af1b42147ed20fcfb201bba985d09ae1f85986e10feec345ab31fbebd`，meta `9840030d46cdb89eff0212df4acf40aa23e9ffb7adc3bf3acf7860ef843a5a38`。固定进度日志`/root/autodl-tmp/elementary-balanced-20261203-v1/teacher-queue-v5-omp1-control/requests/0021_writing_v13_second100/worker.log`，首日志已30秒内确认reuse=True/ready0。生成与新问题按父ID确切join，all paired SHA `571e15207531ddb4d6999dff5f6181fe8b3c0b7ba9de25ec1e2f605919a7bcbb`，不是依scheduler顺序硬配。
+
+root实际完整读1101–1150的所有Q/raw正文/情境brief/年级scope/subtype，50篇中25原稿接受、25局部编辑候选、0隔离。25minor包含指代或动作清楚化与标点，不等于25个原严重内容失败。新数据的明确问题包括足球守门却持木棍、青虫留蜗牛式痕迹、同音老师/老湿却说舌头打结听错、布文具包混成装课本书包、读者grade变成未给六年级3班等。普通修辞/幻想能力、合理省略、未给大小或场地不据此判物理不可能；未增医学、食品、道德或专业场地规则审核门。
+
+原审`1101-1150-root-joint-independent-v1/reviews.actual50.joint.jsonl` SHA `4fc973520dbc8c71569354ec34902b720c6a189002792265291e618396bcbdbf`；显式25编辑`1101-1150-root-editor25-v1/pairs.actual25.candidate.jsonl` SHA **`bdcb284cf410eb335c9c49fd42e1cc6a3076ba988b9bf8bfa0c1ee0d5db91a6f`**，均在`data/balanced-writing-v1/body-batch-v13/`。原新全文、前后操作坐标、SHA、完整diff及原源都保留，逐操作正反重放通过。helper `review_edit_v13_1101_1150_root.py`实际执行成功。
+
+分工：25新编辑交comprehensive非作者审；1151–1200原50由legacy审，root尚未读，不重复彼此活动源。正文审批不自动推实际Go编码、停止、全局剧情独立性/源分组、配比曝光通过。所有training_ready=false/deployment=false；无学生迁移、训练或生产运行代码改动，没有重复无关Go测试。
+
+局部完成阶段：root前50原审25A/25minor、comprehensive对25编辑全文独审全部A，收据adc956b0f84870f3fd80fd578c588346e3f46646a4820a0d5d71dd533dd37cb7；1103原审核理由把姑姑解释为年长同辈不妥，按独立erratum bbe9b45c1377507a275a9375c454a243f5cfdb641522160299b1d832ba8e111f改为同场另一长辈解释，正文不变。legacy后50实际26A/19minor/5hold收据d13657e4deb9c26918b5bd2926ff7c05cd72ff5b96c0ea9929753f889840541d，19作者编辑稿14be1adbb24aa1cadb7b2e8d5254f91f0d77d0db0ed04edb88964eb2e9f9b41f由root完整当前Q/body/brief+全部旧editspans实际读完19A，收据b70b89f4d8e8a703246d957c2b48875e6cc7f98ec50c83b3b0d3334813ea067c；程序正逆/阶段SHA/原输入和Q一致全过。1195作者另提5字短语由信怎么折好→信是否折过，实际3字符改变，root仅看新操作与已读上下文，继承已通过底稿，非19全文重读，收据2bf2135a8281e249421853e9b4e2c18c52afd440cad17ae9f42381a27f808ee8。
+实际merge_v13_second100_reviewed95.py通过，95父95QA，51原正文/44编辑正文，Q变化0，holds1153/1188/1194/1197/1198，G4/5/6=25/30/40，raw48807字符。成品data/balanced-writing-v1/body-batch-v13/1101-1200-content-and-query-reviewed95-v1/pairs.actual95.content-and-query-reviewed.jsonl SHA761c0afabca9e9716beea05acd6833397d93c422852ba133bb129966af8341e7。实际消息六标记/封存640实体0。v13两批局部题文合计191/200，不当191模型能力通过或全库剧情独立证明；最终编码/来源分组/曝光仍未冻结，无学生训练。

@@ -1,0 +1,19 @@
+# 十池机械来源与来源回放统计
+
+日期：2026-12-04。问题：B正确性已验证，但实际十池来源、格式、唯一行/父/fact和来源old/new并未冻结，不能看文件存在或replay_ratio就宣称已覆盖旧能力。
+
+用户最新流程覆盖优先：不做任何新人工/教师内容审计或judge。中途按用户最高优先级实现无人值守driver（另日志2026-12-04-unattended-teacher-batch-driver.md），旧oracle/库存后台自然完成；未GPU/模型载入/学生训练。
+
+处理：新目录out/balanced-course-training-20261203/ten-pool-mechanical-source-inventory-v1。27实际源全部流式读取，记录真实SHA/行数/消息与语义内容字符/监督tokens/编码/OOV、六标签规范化、已有oracle身份、精确去重、原split、父/fact字段。v2另按明确字段映射与选择索引重新核数。作文账本保持另一owner所有；无新写作父或新题生成。
+
+旧来源：主仓库mixed-7m/v1/train.jsonl实际860900137bytes、1390000行，SHA1e71908497e5bd3f88c33c22dcf8d27f42a009434a356067c1003eaf19aea94c与原manifest精确相同。只对其训练行复用既有curate_legacy_course.verify_math/verify_size离线重算，剥六labels、held640/当前已打开eval context/精确去重/实际Go2048编码，得到315568 math（7760862内容字符）和2418 reasoning（145536字符）。old视图逐行保sourceSHA、原行bytes/canonical SHA/id/行号，init_seen_claim=false表示没有作init曝光断言，实际是否见过仍unknown。math视图SHA2d64ee3adbdf0223151889761faeaee28c1d4e96ee0903e91778604535a0fb1f；reasoning视图SHAe86b2cfe5892dc1d8abac167ec80c1c0470288e9a58a9d7f603d62c7ef76261b。未接受多数为校验器不支持语法或重复，不等于已证明原源错。原始generalization评测源未变训练；未新扫更大brute-force库强加量。
+
+新来源身份：本次新dictionary/pinyin/Belle分页/唐诗派生按new保守分类，只有有本地旧项目源血缘的部分old；unknown如实保留接口。old仅来源统计，与init已见和六能力旧技能覆盖均不同，没有新增sourceold≥40%开训门。
+
+实际数：math601724、reasoning600000、state147359（原150000有2641实际messages命中held640）、poetry14064/320作品、tools8911（legacy1024/new7887）、knowledge21761（known84科学hold排除、继承1原有答案修正）、普通来源chat3828、reading42/22父、cot旧68533完整proof。另old math315568、reasoning2418、reading3000为可选库存。chat旧Belle2990与base2739精确重复2193，按源顺序只保797额外；3828行有3742精确首pair组，不称全库情节独立。Belle新分页2988历史粗分类150中16普通/134其他，2838宽桶未细分类另列，不按旧质量verdict重启审稿。natural16有3个LF格式待办，不改raw或冒编码通过。对应code/line索引和所有源SHA在候选表。
+
+预算与曝光：无正式S选择。当前九池主候选总1466222行、完整语义行精确去重后101867221字符（排工具schema/transport/results）；不含essay，未自动通过最终packer预算。prospective词表6289char，D384L9H12C2048条件参数21557760/最低43115520；未迁移。阅读最小42限制必要S≤42；示例S100/500/1500仅说明阅读还差58/458/1458，不新增正式目标。known9 old目标系数占完整十池权重15.5433%–15.6911%，但原始九池行约4.998%；作文来源尚待owner，所以不伪报完整十池比例。可选全部旧库存时范围/原始份额另表，绝非自动选入；source系数也不等于实际数值loss或梯度贡献。
+
+证据：inputs.v2.candidate.json SHAd96293a98a63c300de265e42f5e072cf37b217b317b8e1ec889df89a3e50ea47；summary.v2.json SHA cbcba6b856c8a94c530a4d2d64c23989aa31f51d9308c9f5c8746b46b73ce3dc；README、27profiles、source descriptors、legacy-views.report、finite-source-weight-intervals、选择line.u32及artifact-sha256.v2。v1原件保留；v2明确修正chat小计文字并计算映射父/fact，不覆盖源。原始full-cot source SHA d2ea4d97fbc1369c800317d5f6db6e9b0ed474c5e0bd5a6705724f8a2a9156ee，68533行，只作完整旧协议库存；未找到完整独立trace oracle，不能只看最终数字宣称过程对。
+
+状态：机械库存/来源可行性已完成并可供root冻结选择，非正式recipe。inputs不是直接可执行打包配置：student_init/steps为空；仍需essay来源、物化选择索引、最终source-split与global joint vocab、真正初始化/参数数复核。所有gates_passed/training_ready/deployment=false。无新内容审稿、无GPU/学生训练、无权重或冻结历史改动。

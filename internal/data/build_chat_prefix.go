@@ -15,8 +15,8 @@ func BuildChatPrefix(tok *tokenizer.Tokenizer, p Persona, messages []Message) ([
 		return nil, fmt.Errorf("messages must end with user after complete turns")
 	}
 	var b strings.Builder
-	b.WriteString(p.Prefix())
-	for i, message := range messages {
+	b.WriteString(NormalizeModelText(p.Prefix()))
+	for i, message := range NormalizeMessagesForModel(messages) {
 		role, label := "user", "问："
 		if i%2 == 1 {
 			role, label = "assistant", "答："
@@ -29,6 +29,9 @@ func BuildChatPrefix(tok *tokenizer.Tokenizer, p Persona, messages []Message) ([
 		b.WriteByte('\n')
 	}
 	b.WriteString("答：")
+	if err := ValidateNoTaskMarkers(b.String()); err != nil {
+		return nil, err
+	}
 	ids, err := tok.EncodeUnknown(b.String())
 	if err != nil {
 		return nil, err

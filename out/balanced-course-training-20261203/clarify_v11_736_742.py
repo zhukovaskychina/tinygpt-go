@@ -1,0 +1,9 @@
+import pathlib,json,hashlib,difflib
+B=pathlib.Path('data/balanced-writing-v1/body-batch-v11');P=B/'701-750-root-editor20-v1/pairs.actual20.candidate.jsonl';F=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();H=lambda s:hashlib.sha256(s.encode()).hexdigest();assert F(P)=='be63326f373f4fefa6419844b48d910f696e574643161491280b18916e18f145';changes={736:('靠窗的长桌上，几个同学正排着队','靠窗的长桌旁，几个同学正排着队'),742:('明天还要和它们一起玩呢','明天还要和小明一起玩飞盘呢')};out=[]
+for line,x in enumerate(map(json.loads,P.read_text(encoding='utf-8').splitlines()),1):
+ k=x['sequence']
+ if k not in changes:continue
+ before=x['body_raw'];old,new=changes[k];assert before.count(old)==1;after=before.replace(old,new,1);assert after.replace(new,old,1)==before;flat=''.join(after.splitlines());y=dict(x);y.update(body_raw=after,body_raw_sha256=H(after),derived_single_paragraph_body=flat,derived_single_paragraph_sha256=H(flat),prior_candidate_file=str(P),prior_candidate_file_sha256=F(P),prior_candidate_line=line,prior_body_raw=before,prior_body_raw_sha256=H(before),operations_from_prior=[dict(before=old,after=new)],full_prior_root_candidate=x,editor='root AI; not independent approver of own two followups',reason='comprehensive全文复核指出的桌旁位置/同伴与飞盘代词清楚化；原编辑及本次新增均显式留链',independent_editorial_review_pass=False);y['operations']=x['operations']+[dict(before=old,after=new)];y['original_to_current_full_diff']=''.join(difflib.unified_diff(x['body_before_raw'].splitlines(True),after.splitlines(True),fromfile='teacher original',tofile='root final followup2'));s=x['body_before_raw']
+ for op in y['operations']:assert s.count(op['before'])==1;s=s.replace(op['before'],op['after'],1)
+ assert s==after;out.append(y)
+assert len(out)==2;D=B/'701-750-root-followup2-v1';D.mkdir();p=D/'pairs.actual2.candidate.jsonl';p.write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in out),encoding='utf-8');print(F(p))

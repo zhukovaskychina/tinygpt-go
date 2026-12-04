@@ -1,0 +1,7 @@
+# v14后100常驻教师生成
+
+日期：2026-12-04。
+问题：按原6000作品/3000高年级scope范围继续补量，避免反复载入教师。
+输入：1301–1400-frozen-v1/jobs.body.jsonl SHA 48210d54555cc1d8974bf5a3d3c12a37fca77f82308ae8511143010e2043bac1；cards ffe8d1af2d71a8de7eef64d76c022a784d8d0e4cb100c598ae13c42e80e19ed6；Q ed07260281793975cccb4b2958fd9b9467f836c964a1437061f71648714a28c3。root已全量核验父身份/hash/640/标签及owning wholejob合同100条，实际抽看5篇文书提示；不当全100卡语义独审。
+处理/证据：verify_v14_second100_inputs.py和owning validate_teacher_job_contract实际100通过；submit_resident_teacher_v5.py入0024既有队列，首行在启动后马上确认reused=True/ready0.0s。2026-12-04T06:30:49至06:33:21+08:00，100观测EOS，33362生成tokens，同一model_instance8d438529d44442548a2a6acf528da1f5-model1/load_count1。raw SHA de9dbd7b4b5f3e4f3a1143e1dee48ffdd75a7fdb33c1a7978a5f28f56d206e11；meta4d400a3de4b429046751b0f0319d5be66b1bbaff6c6cf0be1eeecc8cd0abc747；archive d995da051b9061ddab5740a694ae2570b76eaa3ca79f59d34040967ab5fc7604。collection保存在data/balanced-writing-v1/body-batch-v14/1301-1400-full-review-input-v1/collection.json；固定远端日志/root/autodl-tmp/elementary-balanced-20261203-v1/teacher-queue-v5-omp1-control/requests/0024_writing_v14_second100/worker.log。
+状态：生成完成，题文绑定与实际正文复核pending，不能当100合格作品；未改训练调度/开训/部署，training_ready=false/deployment=false。

@@ -1,0 +1,12 @@
+import pathlib,json,hashlib,difflib
+B=pathlib.Path('data/balanced-writing-v1/legacy-lines111-200-local-editor-v1');P=B/'editor138-149-followup2-v3/bodies.actual2.local-only.candidate.jsonl';F=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();H=lambda s:hashlib.sha256(s.encode()).hexdigest();assert F(P)=='2f2da3875f2b95833d8fa6194fa3cc0dc5a0a3ed0fd1fac38dd6b50f1687ec7b';A=[json.loads(l) for l in P.read_text(encoding='utf-8').splitlines()]
+def replay(t,ops):
+ for op in ops:
+  assert H(t)==op['before_body_sha256'];s=op['apply_current_offset'];assert t[s:s+len(op['before'])]==op['before'];t=t[:s]+op['after']+t[s+len(op['before']):];assert H(t)==op['after_body_sha256']
+ return t
+out=[]
+for i,x in enumerate(A,1):
+ assert H(x['original_body'])==x['original_body_sha256'];assert H(x['prior_candidate_body'])==x['prior_candidate_body_sha256'];assert replay(x['original_body'],x['operations'])==replay(x['prior_candidate_body'],x['operations_from_prior'])==x['body_raw'];assert H(x['body_raw'])==x['body_raw_sha256']
+ prior=pathlib.Path(x['prior_candidate_file']);prior=prior if prior.exists() else B/prior;assert F(prior)==x['prior_candidate_file_sha256'];row=json.loads(prior.read_text(encoding='utf-8').splitlines()[x['prior_candidate_line']-1]);assert row['body_raw']==x['prior_candidate_body'] and row['parent_document_id']==x['parent_document_id']
+ k=x['upload_source_line_one_based'];out.append(dict(source_line=k,parent_document_id=x['parent_document_id'],source_candidate_file=str(P),source_candidate_sha256=F(P),source_candidate_line=i,original_body_sha256=x['original_body_sha256'],prior_body_sha256=x['prior_candidate_body_sha256'],body_raw_sha256=x['body_raw_sha256'],decision='accept_explicit_local_followup',reason='138只移除提前认桃谓语，未踢后才认出的角色知识状态清晰，原果源/智慧打败/分桃结尾保留。' if k==138 else '149已按妹妹/姐姐/两个兔/含熊动物群明确指代，观察回忆报信抬脚对象清楚，未新造妹妹右脚、双胞胎或替换相认线索。',actual_entire_new_body_and_all_prior_before_after_edit_read=True,original_and_prior_operation_chains_replayed=True,reviewer='root AI independent of legacy_review new editor',new_teacher_generation=False,local_only=True,not_for_gpu_or_external_upload=True,course_content_pass=None,query_review_pass=None,privacy_and_split_gate=None,training_ready=False,deployment=False,new_parent_count=0))
+D=B/'editor138-149-root-independent-v1';D.mkdir();p=D/'reviews.actual2.local-only.jsonl';p.write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in out),encoding='utf-8');print(F(p))

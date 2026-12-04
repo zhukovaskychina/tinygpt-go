@@ -1,0 +1,21 @@
+# v13 1101–1150中root25改稿独立全文复核
+
+日期：2026-12-04。
+
+问题：root已读1101–1150原50并编辑25稿，编辑者不能自批当前题文。新scope只这25，不接legacy拥有的1151–1200，不重开已收尾v12，不把25minor说成25原实质错误。
+
+处理：非编辑者逐篇完整读当前body/Q/sourcebrief/job及三种实际system合同，全部40个原before/after editspans实读；原未改段只随当前正文读一次，原始全文由完整source/ops正反重建，不再次重复print全文。原/当前raw段落及derived单段全部保留，未编辑任何学生正文或问题。
+
+结果：25当前题文接受，无需新正文跟进。grade4十四、grade5五、grade6六；写人10/写景4/状物4/记叙6/应用文1；1124阅读反思和1126文书实际读。两手比画、软肉、下课时点、纸飞机、一面魔方/放桌拍手、布笔包、粉笔用后擦粉、守门手套、小门折粘、爸爸线、蜗牛银痕、父亲错怪对象、姥姥误喊、拼图迟疑、接力棒擦尘、饭碗、归位车、土路与回响、字迹和对奶奶等修复均有当前字面依据。只引号稿亦看当前全文与原修改，但不再要求无变旧段第二遍复审。
+
+边界：普通虚构允许一致姓名/年纪与合理场面省略，不以sourcegrade强定人物年龄。纸飞机影长→短未给午后不判必错；彩色铅笔可属于铅笔，不凭未限定黑铅强判红线不可能；手势动物与香气画线属想象比喻；接力正文的开场/回忆可为倒叙，短段练习改比赛只列source适配，不认证正式比赛规程；粉笔具体压痕材质和体育技法不作专家认证，不因没写每个接触角度新增专业硬门。开放Q接受不等source卡每一字段全原样覆盖。
+
+审核理由元数据勘误：1103原收据理由误列“姑姑或为叙述者身份”作为可能解释，这与表弟是同辈不合；阅读年级不同不取消亲属辈分。追加review-reason-erratum.actual1.json，明确合法解释为聚餐同场另有姑姑，叙述者夹肉/逗问与表弟转问长辈无需同一人。正文未限定只有两人，该省略不构成已证实角色反。原receipt冻结不覆盖，判定仍accept，无新全文/新父；final-summary要求消费这条理由勘误。没有为了理由错误去改root正文。
+
+来源元数据另注：original_to_current_full_diff的tofile固定字符串仍是root editorial17，本批实际文件25行，完整diff内容与当前原文逐项吻合。收据明确标这是旧helper字符串，不把17当本批行数，也未原地重写源header。
+
+证据：候选data/balanced-writing-v1/body-batch-v13/1101-1150-root-editor25-v1/pairs.actual25.candidate.jsonl SHAbdcb284cf410eb335c9c49fd42e1cc6a3076ba988b9bf8bfa0c1ee0d5db91a6f；root原审SHA4fc973520dbc8c71569354ec34902b720c6a189002792265291e618396bcbdbf。新1101-1150-root-editor25-independent-v1/reviews.actual25.joint.jsonl SHAadc956b0f84870f3fd80fd578c588346e3f46646a4820a0d5d71dd533dd37cb7；理由勘误SHAbbe9b45c1377507a275a9375c454a243f5cfdb641522160299b1d832ba8e111f；final-summary.actual25.json SHA741d522b1b77f2662cb89ad39f5293b0b234c8a0d6a48f39f2d71d5de1195d80；artifact-index SHA5b3f4760c43e8e944b69d22e47a024d43727ae7b40045d2d412196765a16fb4a。
+
+校验：输入sourcefile SHA/原input规范rowSHA/父/实际jobs/raw/Q文件与记录/原当前bodySHA/derivedSHA、40ops顺序offset及前后hash、正逆重放与full unifieddiff全部核。独立readback全部原/新正文及Q六标签/持出640名0，逐字evidence offset、原25EOS未cap、25唯一父、root原审full_original_input与source逐字等同、脚本ast语法检查通过。原EOS不是编辑后Go停止或实际模型能力通过。
+
+状态：这25非作者当前题文内容门完成，training_ready=false/deployment=false、零新父。不声称50新作品或全局独立合格；最终Go编码、split、全局去重/预算/曝光及正式学生六能力仍待。AI审稿非专家/非盲测/非学生成绩，无GPU/模型/训练/迁移/部署。没有修改来源或生产代码。

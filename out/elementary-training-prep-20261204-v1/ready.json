@@ -1,0 +1,26 @@
+{
+  "finished_at": "2026-12-04T18:36:56+08:00",
+  "training_preparation_complete": true,
+  "training_ready": true,
+  "formal_training_started": false,
+  "formal_student_updates": 0,
+  "deployment": false,
+  "delivery_ready": false,
+  "notify_user_before_training": true,
+  "manifest": "package/manifest.training-v2.json",
+  "manifest_sha256": "ee88a0d0e7c1861fd14d73e364d652d34a1db161b635ff3051783903f7cd6009",
+  "frozen_inputs": "frozen-inputs-v2.json",
+  "frozen_inputs_sha256": "73bc5555edbd07ea0b5b947ca5b4dc8ab9e7f2d4af702dd5b36bf8042249d656",
+  "baseline_report": "baseline-final-v2/report.json",
+  "baseline_report_sha256": "7cdbd93ba77003cb3138c5498b3cf965b9210b535874a20a946e8663b3daaa44",
+  "launch_script_sha256": "c2a74b204d66a5ca4349ef45b476502cadb8e962fc0e844b5d4f9d0fd8978242",
+  "verification": {
+    "remote_frozen_preflight": "passed",
+    "local_frozen_preflight": "passed",
+    "actual_full_reader": "passed",
+    "go_build_exit": 0,
+    "go_vet_exit": 0,
+    "go_test_exit": 0
+  },
+  "local_init_sha256": "0d2e629ae3574dc5cf91284db1ec61a7eaa20d48407ad77934f0cdcdef15970a"
+}

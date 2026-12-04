@@ -1,0 +1,27 @@
+"""Explicit local candidates; edited prose awaits a different full-text reviewer."""
+import difflib
+from datetime import datetime
+from review_writing_v11_751800 import INPUT,EXPECTED,OUT,rows,sha,tsha,dig,canon,write
+EDITS={752: [('他用力一抛', '他轻轻一抛'), ('小熊也笑了，他看着手中不再沉重的沙包', '小熊也笑了。他从小鹿手里接过沙包，看着手中不再沉重的沙包')], 753: [('洒在这条叶子上', '洒在这条叶子铺成的小路上')], 754: [('他们细心地把垃圾包好，埋进雪堆里，让冰原恢复干净的样子。', '他们细心地把垃圾包好，收好垫子，准备把这些东西一起带回家。'), ('发出“嘎——嘎——"的短促歌声', '发出“嘎——嘎——”的短促歌声')], 757: [('第二轮则换成动物、交通工具、文具', '第二轮仍按动物、交通工具、文具的顺序')], 759: [('那张画在纸上的纸条特别有趣', '那张画着笑话的纸条特别有趣')], 760: [('沉浸在“创造”的快乐中', '沉浸在玩雪的快乐中'), ('帮我按住伤口', '帮那位同学按住伤口')], 761: [('，连最后一片枯叶都没放过。这是我能确定的事实，因为文字清楚地写了他们“清开”了路。', '。梗概写到他们清开了这一段路，这件事已经完成了。'), ('他们明明已经努力了很久，为什么还要继续往前走呢？', '他们清开这段路以后，还会不会继续往前走呢？'), ('我会不会像故事里一样，虽然看不清远方，却依然迈开步子？', '我会不会在看不清远方时，仍愿意再向前走几步？')], 763: [('我重新拿起书', '我重新拿起写着自己小段的本子')], 766: [('“林浩，你那个问题……"', '“那个问题……”')], 768: [('“刚才最后那一圈，是不是觉得腿像灌了铅？”他忽然开口，语气平淡得像在讨论今天的天气。\n\n我愣了一下，没想到他会这么问。还没等我组织语言，他又接着说：“那会儿心里是不是特别想放弃，但身体还在往前冲？”\n\n我点点头，眼眶有点热：“是，我想停下来，可脚不听使唤。”', '走了一会儿，我先开了口：“刚才最后一圈，我特别想停下来，可脚还在往前迈。”\n\n林浩没有打断，只把步子放慢，等我把话说完。'), ('只是紧紧攥着那颗糖，甜味慢慢化开', '把那颗糖放进嘴里，甜味慢慢化开')], 769: [('“唰——唰——"', '“唰——唰——”'), ('声音，那是新的一天即将开始的信号。', '声音。')], 771: [('刚才那段上坡路，风是从左边吹过来的，现在右边有股凉气，这说明我们要往高处走了。', '刚才那段上坡路，咱们没有急着跑，就看清了路边的树。等会儿也慢慢走，能记住更多风景。')], 774: [('瓶壁上的水珠顺着指缝滴落', '阿婆从篮里拿起水瓶，瓶壁上的水珠顺着她的指缝滴落'), ('这片被汗水浸透又充满希望的田野', '这片被汗水浸透又充满希望的场地')], 775: [('既然门变矮了', '既然门旁的积木变矮了')], 779: [('指尖触到旗杆底部', '指尖拂过旗布边角'), ('连太阳中心', '连花心'), ('线头也安分地贴在旗杆上', '线头也安分地贴在旗角上')], 780: [('墨迹还没干透就被我揉成一团扔进了废纸篓', '后来又换了个开头，旧句子也还留在纸上')], 787: [('一下课就“当——"地催促大家跑向操场，一下课又“叮铃铃”地催着大家回家。', '一下课就“当——”地催促大家跑向操场，一放学又“叮铃铃”地催着大家回家。'), ('第二天清晨，第一缕阳光刚爬上窗台，老钟便准时响起了。起初是熟悉的“当——"', '第二天傍晚，放学的时间到了，老钟准时响起。起初是熟悉的“当——”')], 789: [('虽然里面没有声音，但我仿佛又听到了那句“没关系”', '纸页间轻轻传出那句“没关系”')], 790: [('这一次，我在新的一页空白处，飞快地画出了一条蜿蜒的小路，连接着树林和大海。小人儿们顺着我的笔触', '这一次，小人儿们在新的一页空白处，画出了一条蜿蜒的小路，连接着树林和大海。他们顺着自己画下的线条'), ('当目光落在第三页时', '当我翻到那张新画了回路的纸页时')], 791: [('所以……"', '所以……”')], 793: [('嘴里念叨着“你看我画得怎么样”。', '我想象她也许会问：“你看我画得怎么样？”'), ('她没有急着展示整幅画，而是先问朋友：“你想先看哪一部分？”', '我想象她会先问朋友：“你想先看哪一部分？”'), ('朋友不再是被动地接受评判', '朋友不再只是被动接过画、等着给出评语')], 796: [('故事里，小杰背着行囊想去远方探险，而阿明则系上围裙', '读着梗概，我把两个伙伴想象成小杰和阿明：小杰背着行囊想去远方，阿明则系上围裙'), ('故事里提到他一路观察', '在我的想象里，小杰一路观察')], 798: [('《同一张照片外的声音》\n\n', ''), ('就像那个声音的来源一样，被轻轻留在了未知的角落', '这一点仍被轻轻留在未知的角落')], 799: [('也许他会听到同伴喊他的名字，那一刻他是会分心，还是会更加专注？', '同伴已经喊过他的名字，那声呼喊会让他分心，还是让他更加专注呢？'), ('作者没有急着给出结局，就是想把这份紧张和期待完整地交给我们去感受。', '故事没有急着给出结局，让我觉得这份紧张和期待一直停留在心里。')], 800: [('《急做与停看带来的感受》\n\n', ''), ('故事的前半段，小男孩的动作非常快。他抓起书包', '根据梗概，我想象小男孩做事时动作很快：他抓起书包')]}
+
+
+def main():
+    assert sha(INPUT)==EXPECTED; source={r['sequence']:r for r in rows(INPUT)}
+    review={r['sequence']:r for r in rows(OUT/'reviews.actual50.joint.jsonl')}
+    assert set(EDITS)=={s for s,r in review.items() if r['decision']=='minor'}
+    dest=OUT/'local-editor25-v1';dest.mkdir(exist_ok=False);output=[]
+    for seq,changes in sorted(EDITS.items()):
+        r=source[seq];m=r['job']['metadata'];old=r['body_raw'];b=old;ops=[]
+        for before,after in changes:
+            assert b.count(before)==1,(seq,before);a=b.index(before);h=tsha(b)
+            b=b[:a]+after+b[a+len(before):]
+            ops.append(dict(before=before,after=after,start_in_previous_text=a,end_in_previous_text=a+len(before),before_sha256=h,after_sha256=tsha(b)))
+        diff=[dict(tag=t,before_start=a,before_end=z,after_start=j,after_end=k,before=old[a:z],after=b[j:k]) for t,a,z,j,k in difflib.SequenceMatcher(None,old,b,autojunk=False).get_opcodes() if t!='equal']
+        derived=''.join(b.splitlines())
+        output.append(dict(sequence=seq,parent_document_id=r['parent_document_id'],source_grade=m['grade'],source_genre=m['genre'],source_scope=m['artifact_scope'],source_title=m['title'],full_original_input=r,source_input_sha256=EXPECTED,source_input_row_sha256=dig(r),source_body_raw_sha256=tsha(old),body_before_raw=old,body_after_raw=b,body_after_raw_sha256=tsha(b),derived_single_paragraph_body=derived,derived_single_paragraph_sha256=tsha(derived),question=r['question'],question_sha256=r['question_sha256'],question_unchanged=True,proposed_messages=[dict(role='user',content=r['question']),dict(role='assistant',content=derived)],editing_operations=ops,complete_character_diff=diff,full_unified_diff=''.join(difflib.unified_diff(old.splitlines(True),b.splitlines(True),fromfile='original-raw',tofile='local-editor25-v1')),semantic_bridge_not_just_punctuation=seq in [752,754,760,761,763,766,768,771,774,775,779,780,787,789,790,793,796,798,799,800],editor='comprehensive_trainer',edit_identity='explicit synthetic local editorial version; not Qwen original',independent_approval=None,independent_full_body_and_question_review_required=True,body_review_pass=False,query_review_pass=False,student_codec_verified=False,original_review_decision='minor',new_parent_count=0,training_ready=False,deployment=False))
+    p=dest/'bodies.actual25.candidate.jsonl'
+    with p.open('x',encoding='utf8') as f:
+        for r in output:f.write(canon(r)+'\n')
+    write(dest/'manifest.json',dict(created_at=datetime.now().astimezone().isoformat(timespec='seconds'),source_input_sha256=EXPECTED,rows=25,source_review_sha256=sha(OUT/'reviews.actual50.joint.jsonl'),candidate_sha256=sha(p),code_sha256=sha(__import__('pathlib').Path(__file__)),all_questions_unchanged=True,independent_approval_pending=True,new_parent_count=0,training_ready=False,deployment=False))
+    print(canon(dict(path=str(p),sha256=sha(p),rows=25)))
+if __name__=='__main__':main()
