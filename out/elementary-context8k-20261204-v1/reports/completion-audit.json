@@ -1,0 +1,229 @@
+{
+  "status": "passed",
+  "checkpoint": "/root/autodl-tmp/elementary-context8k-20261204-v1/student-training-v1/mixed-2026-12-04-194549-comprehensive-balanced-course.json",
+  "checkpoint_sha256": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6",
+  "steps": 512,
+  "started_at": "2026-12-04T19:25:30+08:00",
+  "finished_at": "2026-12-04T19:46:11+08:00",
+  "final_loss": 1.5954908761195838,
+  "actual_parameters": 23071488,
+  "train_rows": 546544,
+  "visited_unique_rows": 546544,
+  "new_visits": 549888,
+  "prior_visits": 97461,
+  "cumulative_visits": 647349,
+  "cumulative_max": 2,
+  "per_component": {
+    "math.old": {
+      "rows": 30427,
+      "visits": 30720,
+      "current_distribution": {
+        "1": 30134,
+        "2": 293
+      },
+      "cumulative_distribution": {
+        "1": 24674,
+        "2": 5753
+      }
+    },
+    "reasoning.old": {
+      "rows": 2327,
+      "visits": 2560,
+      "current_distribution": {
+        "2": 233,
+        "1": 2094
+      },
+      "cumulative_distribution": {
+        "2": 688,
+        "1": 1639
+      }
+    },
+    "dialogue.old": {
+      "rows": 2630,
+      "visits": 3072,
+      "current_distribution": {
+        "1": 2188,
+        "2": 442
+      },
+      "cumulative_distribution": {
+        "2": 988,
+        "1": 1642
+      }
+    },
+    "tools.old": {
+      "rows": 980,
+      "visits": 1024,
+      "current_distribution": {
+        "1": 936,
+        "2": 44
+      },
+      "cumulative_distribution": {
+        "1": 754,
+        "2": 226
+      }
+    },
+    "cot.old": {
+      "rows": 65783,
+      "visits": 66048,
+      "current_distribution": {
+        "1": 65518,
+        "2": 265
+      },
+      "cumulative_distribution": {
+        "1": 53779,
+        "2": 12004
+      }
+    },
+    "essay.old": {
+      "rows": 1832,
+      "visits": 2048,
+      "current_distribution": {
+        "1": 1616,
+        "2": 216
+      },
+      "cumulative_distribution": {
+        "2": 580,
+        "1": 1252
+      }
+    },
+    "dialogue.new": {
+      "rows": 6853,
+      "visits": 7168,
+      "current_distribution": {
+        "1": 6538,
+        "2": 315
+      },
+      "cumulative_distribution": {
+        "1": 5264,
+        "2": 1589
+      }
+    },
+    "essay.new": {
+      "rows": 4088,
+      "visits": 4096,
+      "current_distribution": {
+        "1": 4080,
+        "2": 8
+      },
+      "cumulative_distribution": {
+        "1": 3352,
+        "2": 736
+      }
+    },
+    "knowledge.new": {
+      "rows": 22955,
+      "visits": 23040,
+      "current_distribution": {
+        "1": 22870,
+        "2": 85
+      },
+      "cumulative_distribution": {
+        "1": 18775,
+        "2": 4180
+      }
+    },
+    "math.new": {
+      "rows": 194467,
+      "visits": 194560,
+      "current_distribution": {
+        "1": 194374,
+        "2": 93
+      },
+      "cumulative_distribution": {
+        "1": 159794,
+        "2": 34673
+      }
+    },
+    "poetry.new": {
+      "rows": 13456,
+      "visits": 13824,
+      "current_distribution": {
+        "1": 13088,
+        "2": 368
+      },
+      "cumulative_distribution": {
+        "1": 10631,
+        "2": 2825
+      }
+    },
+    "reading.new": {
+      "rows": 705,
+      "visits": 1024,
+      "current_distribution": {
+        "2": 319,
+        "1": 386
+      },
+      "cumulative_distribution": {
+        "2": 501,
+        "1": 204
+      }
+    },
+    "reasoning.new": {
+      "rows": 121565,
+      "visits": 121856,
+      "current_distribution": {
+        "1": 121274,
+        "2": 291
+      },
+      "cumulative_distribution": {
+        "1": 99616,
+        "2": 21949
+      }
+    },
+    "tools.new": {
+      "rows": 8630,
+      "visits": 8704,
+      "current_distribution": {
+        "1": 8556,
+        "2": 74
+      },
+      "cumulative_distribution": {
+        "1": 7009,
+        "2": 1621
+      }
+    },
+    "user_state.new": {
+      "rows": 68310,
+      "visits": 68608,
+      "current_distribution": {
+        "1": 68012,
+        "2": 298
+      },
+      "cumulative_distribution": {
+        "1": 55818,
+        "2": 12492
+      }
+    },
+    "reading.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "current_distribution": {
+        "1": 512
+      },
+      "cumulative_distribution": {
+        "1": 512
+      }
+    },
+    "user_state.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "current_distribution": {
+        "1": 512
+      },
+      "cumulative_distribution": {
+        "1": 512
+      }
+    },
+    "tools.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "current_distribution": {
+        "1": 512
+      },
+      "cumulative_distribution": {
+        "1": 512
+      }
+    }
+  },
+  "deployment": false
+}

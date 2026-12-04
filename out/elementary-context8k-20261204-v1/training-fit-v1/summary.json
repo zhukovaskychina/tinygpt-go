@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-12-04T21:15:11.118162+08:00",
+  "model_sha256": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6",
+  "inputs_sha256": {
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/student-training-v1/mixed-2026-12-04-194549-comprehensive-balanced-course.json": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/reference/persona.json": "14c3598857e8112fcaa60e7fe80198addc51303e55bb036e51f4ebf921351f51",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/scripts/eval_units_contract.py": "d495ed6af260ce5160ac5d947b87617ed3254aa4a6aa3f53734d296b212beac3",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/scripts/prompt_contract.py": "ec3a79640f5a8c9989eca0fe03a468ea5414a377087325b6cd1216474c50ddbb",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/scripts/score_retention_math.py": "d520b2f261e3b6a1b3495595a77734d06ae840965e169ca42024178ba41d9906",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/reference/eval-tools/torch_gpt.py": "0ddce756da3fb498ec33e0485345cea20478e6c3487bb3083aa559ed748f8b15",
+    "/root/autodl-tmp/elementary-training-prep-20261204-v1/reference/eval_six_abilities.py": "145b9fe4957473cd0e91b285d3346352e78cc98f0fae54785934dc8035fefae1",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/math.generalization.jsonl": "2def6a9e036629aa1dc1cfcfba4a5985e2cd8b9838bb5f7abd3add1c0a3d6f17",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/reasoning.generalization.jsonl": "e1ca6ce2be75a9f1f9e79dd49a19d8d9875b8765c304dc9abd0c0260312f5a97",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/chat.generalization.jsonl": "6c17c1e2353d4be9a061abe9cded45740251f6919e895b2cdfaacee4f4194299",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/essay.generalization.jsonl": "193a126e066ff390e10ea1c8f03122326a5cbc353487fc97e40abdbd4d6bcd39",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/tools.generalization.jsonl": "af77fb38a5b85fba72ae928dd65bcd8f7276247dae9a984be0366179f26a1797",
+    "/root/autodl-tmp/elementary-context8k-20261204-v1/training-fit-cases/cot.generalization.jsonl": "7faabf987d693bb29453292695c2f37d65901665085f996354c732bcc7b68e61"
+  },
+  "config": {
+    "vocab_size": 5190,
+    "context": 8192,
+    "dim": 384,
+    "heads": 12,
+    "layers": 9,
+    "fused": true,
+    "gelu": true
+  },
+  "dtype": "FP32",
+  "decode": "greedy",
+  "units_max_new": 128,
+  "task_labels": "strip",
+  "six_format": "strip-task-labels, rolling tools/chat",
+  "units": {},
+  "six": {
+    "math": {
+      "rows": 100,
+      "scorable": 14,
+      "unscorable_review": 86,
+      "known_content_correct": 1,
+      "missing_unit_rows": 0,
+      "known_unit_complete_with_stop_correct": 1,
+      "stop_evidence_pending_rows": 86,
+      "gate_score": null,
+      "gate_status": "pending unsupported response/question or incomplete observed stop evidence",
+      "metric_profile": "opened-retention-math-unit-complete-stop-v1",
+      "oracle_sha256": "d520b2f261e3b6a1b3495595a77734d06ae840965e169ca42024178ba41d9906",
+      "runtime_solver": false,
+      "exact": 16,
+      "legacy_diagnostic_score": 16,
+      "stops": {
+        "newline": 100
+      },
+      "length_cap_rows": 0,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    },
+    "reasoning": {
+      "rows": 100,
+      "exact": 100,
+      "gate_score": null,
+      "legacy_diagnostic_score": 100,
+      "gate_status": "pending independent source/premise, derivation and conclusion content review; conditional answer CE and explicit same-scene group gates also required",
+      "stops": {
+        "newline": 100
+      },
+      "length_cap_rows": 0,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    },
+    "chat": {
+      "rows": 100,
+      "exact": 13,
+      "rubric_mean": 57.35,
+      "legacy_diagnostic_score": 13,
+      "gate_score": null,
+      "gate_status": "pending frozen semantic rubric and independent review",
+      "stops": {
+        "newline": 235,
+        "length_cap": 20,
+        "eos": 7
+      },
+      "length_cap_rows": 19,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    },
+    "essay": {
+      "rows": 100,
+      "exact": 0,
+      "rubric_mean": 74.76,
+      "truncated": 18,
+      "legacy_diagnostic_score": 74.76,
+      "gate_score": null,
+      "gate_status": "length/punctuation proxy is diagnostic only; content review pending",
+      "stops": {
+        "newline": 41,
+        "eos": 41,
+        "length_cap": 18
+      },
+      "length_cap_rows": 18,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    },
+    "tools": {
+      "mode": "rolling",
+      "rows": 100,
+      "full_correct": 67,
+      "final_correct": 71,
+      "turns_checked": 200,
+      "legacy_diagnostic_score": 67,
+      "gate_score": null,
+      "gate_status": "pending actual tool execution and result-binding closed-loop evaluation",
+      "stops": {
+        "newline": 200
+      },
+      "length_cap_rows": 0,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    },
+    "cot": {
+      "rows": 100,
+      "exact": 17,
+      "gate_score": null,
+      "legacy_diagnostic_score": 17,
+      "gate_status": "pending premise, derivation and conclusion content review",
+      "stops": {
+        "newline": 100
+      },
+      "length_cap_rows": 0,
+      "task_labels": "strip",
+      "contract_violation_rows": 0,
+      "skipped_polluted_history_turns": 0
+    }
+  },
+  "finished_at": "2026-12-04T21:19:35.697121+08:00",
+  "elapsed_seconds": 263.7429443486035
+}

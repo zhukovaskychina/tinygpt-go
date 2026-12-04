@@ -1,0 +1,9 @@
+{
+  "source_checkpoint": "/root/autodl-tmp/elementary-training-prep-20261204-v1/student-training-v1/course.stopped.step91.json",
+  "source_sha256": "d4719f62a55afbf83f7fe3e9a72123329e23d0b185e8d21e6ca8810671bf89c3",
+  "source_steps": 91,
+  "selected_name": "mixed-2026-12-04-191259-stop91-context-eight-k-init.json",
+  "remote_root": "/root/autodl-tmp/elementary-context8k-20261204-v1",
+  "interpreter": "/root/autodl-tmp/elementary-balanced-20261203-v1/teacher-qwen35-quality-control-v1/env/bin/python",
+  "deployment": false
+}

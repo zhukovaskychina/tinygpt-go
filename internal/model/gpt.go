@@ -20,6 +20,9 @@ type Config struct {
 	GELU      bool `json:"gelu,omitempty"`
 }
 
+// MaxContext bounds accepted checkpoints before allocating model memory.
+const MaxContext = 8192
+
 type Block struct {
 	Q, K, V, Out                 autograd.Matrix
 	FC, Proj                     autograd.Matrix
@@ -36,8 +39,8 @@ type GPT struct {
 
 // parameterCount 检查正维度及整数溢出；checkpoint 在分配内存之前复用此检查。
 func (c Config) ParameterCount() (int, error) {
-	if c.VocabSize < 3 || c.Context < 1 || c.Context > 4096 || c.Dim < 2 || c.Heads < 1 || c.Layers < 1 || c.Dim%c.Heads != 0 {
-		return 0, fmt.Errorf("invalid config: vocab>=3, context in [1,4096], dim>=2, heads>=1, layers>=1, and dim%%heads=0 required")
+	if c.VocabSize < 3 || c.Context < 1 || c.Context > MaxContext || c.Dim < 2 || c.Heads < 1 || c.Layers < 1 || c.Dim%c.Heads != 0 {
+		return 0, fmt.Errorf("invalid config: vocab>=3, context in [1,%d], dim>=2, heads>=1, layers>=1, and dim%%heads=0 required", MaxContext)
 	}
 	total := uint64(0)
 	for _, factors := range [][]int{{2, c.VocabSize, c.Dim}, {c.Context, c.Dim}, {12, c.Layers, c.Dim, c.Dim}, {4, c.Layers, c.Dim}, {2, c.Dim}} {

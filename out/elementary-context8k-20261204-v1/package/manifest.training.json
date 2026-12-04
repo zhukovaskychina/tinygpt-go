@@ -1,0 +1,655 @@
+{
+  "schema": "balanced-course-package-v2",
+  "curriculum_layout": "source-components-context8k-v1",
+  "training_mode": "fixed-pool-mean-v2",
+  "pools": {
+    "math.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/math.old.jsonl",
+      "rows": 30427,
+      "sha256": "b7b8c3095f344b366a54ce7b0138371cf223c203b2c8a41b46ffa7ef171ef445",
+      "capability": "math",
+      "replay_class": "old"
+    },
+    "reasoning.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/reasoning.old.jsonl",
+      "rows": 2327,
+      "sha256": "c3dc57e59f9dd1f5a8eb13e8478aecaa63df319d3fcae115fa66cfa02eaad90b",
+      "capability": "reasoning",
+      "replay_class": "old"
+    },
+    "dialogue.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/dialogue.old.jsonl",
+      "rows": 2630,
+      "sha256": "b4dfe3348b78decb89d9550ea595a20c6e52ba6be369e63c819fc4e5a07a3dcb",
+      "capability": "dialogue",
+      "replay_class": "old"
+    },
+    "tools.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/tools.old.jsonl",
+      "rows": 980,
+      "sha256": "c9903cbe7f4ad50af7329e3c608eb2ac7fe5badaadb0e67bea40d91d46936f80",
+      "capability": "tools",
+      "replay_class": "old"
+    },
+    "cot.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/cot.old.jsonl",
+      "rows": 65783,
+      "sha256": "a16621aacbe49279d6850a0c62c35435d4cf32c7a066b7d46bd0d0d08a0e4ece",
+      "capability": "cot",
+      "replay_class": "old"
+    },
+    "essay.old": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/essay.old.jsonl",
+      "rows": 1832,
+      "sha256": "158d4c84ca5f481172435d48398cb9c0d0d202d3d492e821aaf1e345976abeca",
+      "capability": "essay",
+      "replay_class": "old"
+    },
+    "dialogue.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/dialogue.new.jsonl",
+      "rows": 6853,
+      "sha256": "d13abda118dfd07c4878783d1e96c2f1454deea6c4512f531f365f07fdff020e",
+      "capability": "dialogue",
+      "replay_class": "new"
+    },
+    "essay.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/essay.new.jsonl",
+      "rows": 4088,
+      "sha256": "d0591ca089a0b0072699795fdc798e19373c5fae2ec038366025a2d5a6124771",
+      "capability": "essay",
+      "replay_class": "new"
+    },
+    "knowledge.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/knowledge.new.jsonl",
+      "rows": 22955,
+      "sha256": "df5ef70247e14bac2b45a38bbb20dc10d02d097cb83772500906714525e5b05d",
+      "capability": "knowledge",
+      "replay_class": "new"
+    },
+    "math.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/math.new.jsonl",
+      "rows": 194467,
+      "sha256": "ea4045adeefb0a4dc6b9e3ce5f4cf1f40fecb000e609c580d72bd1f76b53b107",
+      "capability": "math",
+      "replay_class": "new"
+    },
+    "poetry.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/poetry.new.jsonl",
+      "rows": 13456,
+      "sha256": "ec3d01d124bcc7fbe7429e68e9a852ad78c63b4beaa25b507a4516a6e7673618",
+      "capability": "poetry",
+      "replay_class": "new"
+    },
+    "reading.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/reading.new.jsonl",
+      "rows": 705,
+      "sha256": "a563126cf1f048d4431e40b08b679ce9bab10c1cc0f85ddd2261c6d210d18428",
+      "capability": "reading",
+      "replay_class": "new"
+    },
+    "reasoning.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/reasoning.new.jsonl",
+      "rows": 121565,
+      "sha256": "e7ddfeea7541f3df786a8078c2299e4d5749bd3d363379c9aff2cbc6eef559a8",
+      "capability": "reasoning",
+      "replay_class": "new"
+    },
+    "tools.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/tools.new.jsonl",
+      "rows": 8630,
+      "sha256": "0d191faff7410f3d76656310e352db8ac6acacd76b66085f609bb4f32de6b623",
+      "capability": "tools",
+      "replay_class": "new"
+    },
+    "user_state.new": {
+      "path": "../../elementary-training-prep-20261204-v1/package/train/user_state.new.jsonl",
+      "rows": 68310,
+      "sha256": "46154f2aeb202db2f09ee43bfb20a0af126bbeb54e8957d6398998e64edadeb3",
+      "capability": "user_state",
+      "replay_class": "new"
+    },
+    "reading.long.new": {
+      "path": "../long-course-v2/reading.train.jsonl",
+      "sha256": "369243badc71c30c8b7dc13982ce9ae0ae6e7455dd9b8233abe4c9d2a870304b",
+      "rows": 512,
+      "capability": "reading",
+      "replay_class": "new"
+    },
+    "user_state.long.new": {
+      "path": "../long-course-v2/user_state.train.jsonl",
+      "sha256": "4ec8fddf791fcbd80b55fb7b7d82d903ebee7b7e15f24ce468bb5ac662bde42c",
+      "rows": 512,
+      "capability": "user_state",
+      "replay_class": "new"
+    },
+    "tools.long.new": {
+      "path": "../long-course-v2/tools.train.jsonl",
+      "sha256": "bc19a4d771e87d0df4bf16b36a9f798ba870010710643dffc4b5193119e083cb",
+      "rows": 512,
+      "capability": "tools",
+      "replay_class": "new"
+    }
+  },
+  "component_weights": {
+    "cot.old": 0.06666666666666667,
+    "dialogue.old": 0.06666666666666667,
+    "essay.old": 0.06666666666666667,
+    "math.old": 0.06666666666666667,
+    "reasoning.old": 0.06666666666666667,
+    "tools.old": 0.06666666666666667,
+    "knowledge.new": 0.12,
+    "dialogue.new": 0.03428571428571429,
+    "essay.new": 0.05714285714285714,
+    "math.new": 0.03428571428571429,
+    "poetry.new": 0.017142857142857144,
+    "reading.new": 0.03428571428571429,
+    "reasoning.new": 0.022857142857142854,
+    "tools.new": 0.011428571428571427,
+    "user_state.new": 0.02857142857142857,
+    "reading.long.new": 0.08,
+    "user_state.long.new": 0.12,
+    "tools.long.new": 0.04
+  },
+  "source_registry": {
+    "2d64ee3adbdf0223151889761faeaee28c1d4e96ee0903e91778604535a0fb1f": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\math.oracle-normalized.candidate.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\math.oracle-normalized.candidate.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "e86b2cfe5892dc1d8abac167ec80c1c0470288e9a58a9d7f603d62c7ef76261b": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\reasoning.oracle-normalized.candidate.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\reasoning.oracle-normalized.candidate.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "800cc5eff1d4ef6a9b01ca674aaccb9f428b931d75ca81b1c2befdf2d5236f89": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\legacy-ordinary-dialogue.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\legacy-ordinary-dialogue.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "f3ea2fcd00a06ff293e007d12e5c8fcae0f3a1e67197e075f0c84ef86939fa04": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\tools-legacy-origin.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\tools-legacy-origin.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "abfac73f49be0939c951c78c2bebc04ad9045a95f6a6e56f99e1a768bc909c50": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\cot.old.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\cot.old.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "364e3e73b037438b6903161a2dd8d4e6865a900a428f1a64d799987c2db3aacd": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.old.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.old.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "a8194d400d83872c935ec90f4cf294bab4c5ea70bd737c8fac7b84c7204df021": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\dialogue.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\dialogue.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "05673601405a46e5dc91974080be6d0cbafb693b9e9a0a4b57aa52dd62a16359": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "2e707f4582d929d1026ab34b78621e26b19686c15bbf7a6e32c23c022b33c6e4": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\knowledge.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\knowledge.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "5d65a2e24473e9e624ab156533d6fa9e8bd868893f085a35b3fbe9720d3025ec": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\math.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\math.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "1ab8848cacb7ae3cb9fc7e7037e9dd0a4c663b8c022b4e8df87964eb8d0a2cb6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\poetry.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\poetry.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "cec684d7d3a7bf98e93bae6ba30b98439a7d1ce3adecff9c06b14948af4c7ab3": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reading.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reading.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "1b8b7f5e0ac23509efd35a4634688bd8e62221f80f5cf2bc9ccc79d228f42cc6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reasoning.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reasoning.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "451cb6bc42f8c1dce30f1fc94de1c99ee473f5a81b76bb1d725949a9e4647a7d": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\tools.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\tools.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "80cc6a9d17d691fce86fb8238745b0b462223384b5b0f8a73ee6ec3eeb8fa5a6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\user_state.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\user_state.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "afffeb26a41bab38d1201dab3ae726f41811e5b3d132d0e527c9d3e7e6b67994": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "cfef063f671b851982eacfc9fb503ec9a37399473c32a28012a959365521495c": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "7eb2a4760c0a49dec1c3ac0e8757f5a67f8e76a16e3281a1d317e4e4b360283e": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "623e7113aed39987081b439b563f3c3c7914d0b85c2fda061c3e8e37143a1411": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "786a256134e02aed611b23429108425dc88faaebfbabf96cbb4e0ac885fc6e7b": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "5410fb33017e9e53fe5cbe0ee3a98e7d53be467be16eefdb3cdfec94b8290ec6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "35d67064926594ffafe11bfbaad7252732663d0d3de4079bd96edacdfe789027": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "2ce459ead9a833ea313358effe3a49c72e819e69d18f60d288b7b15a4c8b3783": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "df38e527db2b9994c7f9cb23bfe1e1eebfa3212e185f88c836ce55a626cf5ef0": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    }
+  },
+  "prior_exposures": {
+    "math.old": {
+      "path": "../prior/math.old.exposure.u8",
+      "sha256": "db38d3fba74011b923f02091dcec338973c89cdbaf383a727200823b0367b541",
+      "rows": 30427,
+      "visits": 5460
+    },
+    "reasoning.old": {
+      "path": "../prior/reasoning.old.exposure.u8",
+      "sha256": "e2c10766eac4e9ed9a7be27810ee6a008ef7db3014d4a585b22c4bf663960e3b",
+      "rows": 2327,
+      "visits": 455
+    },
+    "dialogue.old": {
+      "path": "../prior/dialogue.old.exposure.u8",
+      "sha256": "92c3edc1c214b62d43457578292282d9a79fb120c7c31fe7453304e70775c0f2",
+      "rows": 2630,
+      "visits": 546
+    },
+    "tools.old": {
+      "path": "../prior/tools.old.exposure.u8",
+      "sha256": "0ea103451913fcf2bc47078373a2cdd03bee686ae00e88d75e0628c2e5b1891c",
+      "rows": 980,
+      "visits": 182
+    },
+    "cot.old": {
+      "path": "../prior/cot.old.exposure.u8",
+      "sha256": "d06721513847e41ca32b0bbd7c1cf568fcaa1eb58379b9a796cc759eee04c840",
+      "rows": 65783,
+      "visits": 11739
+    },
+    "essay.old": {
+      "path": "../prior/essay.old.exposure.u8",
+      "sha256": "b22d502f27dc275fd06bd855770e8ccb48b9cb8dacce8711793ac53f7120d10b",
+      "rows": 1832,
+      "visits": 364
+    },
+    "dialogue.new": {
+      "path": "../prior/dialogue.new.exposure.u8",
+      "sha256": "0bd6b38cc83a2b88e0a3a15fd54558bcd480b8f5c93bf2f0af10e85576cc214f",
+      "rows": 6853,
+      "visits": 1274
+    },
+    "essay.new": {
+      "path": "../prior/essay.new.exposure.u8",
+      "sha256": "6be1878cf3cde1b1e7239f834194fd41d8b066382d2254b6f747ab6617a8ff2f",
+      "rows": 4088,
+      "visits": 728
+    },
+    "knowledge.new": {
+      "path": "../prior/knowledge.new.exposure.u8",
+      "sha256": "8146b07a86917f4b1f836c8766da90dc5381b9b04398b70481ca4e1bb0e297be",
+      "rows": 22955,
+      "visits": 4095
+    },
+    "math.new": {
+      "path": "../prior/math.new.exposure.u8",
+      "sha256": "9a58b2a9b4c4cb7ab49978484042e0395bd19807c4e364f513ae6d13bb3cd00a",
+      "rows": 194467,
+      "visits": 34580
+    },
+    "poetry.new": {
+      "path": "../prior/poetry.new.exposure.u8",
+      "sha256": "828e89745bdda5d5714386e0c82ba19d402949519973a967ad732fe4790cfb86",
+      "rows": 13456,
+      "visits": 2457
+    },
+    "reading.new": {
+      "path": "../prior/reading.new.exposure.u8",
+      "sha256": "2dd887710888e4e794d9bf4f3324adce9495569d7834a0a48d35f4627dd11046",
+      "rows": 705,
+      "visits": 182
+    },
+    "reasoning.new": {
+      "path": "../prior/reasoning.new.exposure.u8",
+      "sha256": "de4bf11263c8e67d28848106a0f7a35357ef96c1e9bab81dcfd549133558def1",
+      "rows": 121565,
+      "visits": 21658
+    },
+    "tools.new": {
+      "path": "../prior/tools.new.exposure.u8",
+      "sha256": "3fa1286a3c1543edff3056f83321b4b180ff32ef8e4f85504f202108d809d6c5",
+      "rows": 8630,
+      "visits": 1547
+    },
+    "user_state.new": {
+      "path": "../prior/user_state.new.exposure.u8",
+      "sha256": "eedbc48864ac24ed70effceabb7b5069b7fe5450168abd1f07b6fc4ae9b14ed2",
+      "rows": 68310,
+      "visits": 12194
+    }
+  },
+  "content_characters": 63359373,
+  "gates_passed": true,
+  "deployment": false,
+  "replay_ratio": 0.4,
+  "excluded_categories": [],
+  "student_budget": {
+    "actual_student_parameters": 23071488,
+    "minimum_semantic_content_characters": 46142976,
+    "parameter_formula": "12*L*D^2+4*L*D+2*D+2*V*D+C*D",
+    "architecture_scope": "Go GPT learned positions, separate token/head, bias-free linear layers, trainable LayerNorm scale/bias",
+    "student_config": {
+      "dim": 384,
+      "layers": 9,
+      "heads": 12,
+      "vocab_size": 5190,
+      "context": 8192
+    },
+    "gelu": true
+  },
+  "plan": {
+    "mode": "fixed-pool-mean-v2",
+    "schema": "balanced-course-schedule-v2",
+    "resume_supported": false,
+    "batch": 1074,
+    "quotas": {
+      "cot.old": 129,
+      "dialogue.old": 6,
+      "essay.old": 4,
+      "math.old": 60,
+      "reasoning.old": 5,
+      "tools.old": 2,
+      "knowledge.new": 45,
+      "dialogue.new": 14,
+      "essay.new": 8,
+      "math.new": 380,
+      "poetry.new": 27,
+      "reading.new": 2,
+      "reasoning.new": 238,
+      "tools.new": 17,
+      "user_state.new": 134,
+      "reading.long.new": 1,
+      "user_state.long.new": 1,
+      "tools.long.new": 1
+    },
+    "pool_weights": {
+      "cot.old": 0.06666666666666667,
+      "dialogue.old": 0.06666666666666667,
+      "essay.old": 0.06666666666666667,
+      "math.old": 0.06666666666666667,
+      "reasoning.old": 0.06666666666666667,
+      "tools.old": 0.06666666666666667,
+      "knowledge.new": 0.12,
+      "dialogue.new": 0.03428571428571429,
+      "essay.new": 0.05714285714285714,
+      "math.new": 0.03428571428571429,
+      "poetry.new": 0.017142857142857144,
+      "reading.new": 0.03428571428571429,
+      "reasoning.new": 0.022857142857142854,
+      "tools.new": 0.011428571428571427,
+      "user_state.new": 0.02857142857142857,
+      "reading.long.new": 0.08,
+      "user_state.long.new": 0.12,
+      "tools.long.new": 0.04
+    },
+    "row_coefficients": {
+      "cot.old": 0.0005167958656330749,
+      "dialogue.old": 0.011111111111111112,
+      "essay.old": 0.016666666666666666,
+      "math.old": 0.0011111111111111111,
+      "reasoning.old": 0.013333333333333332,
+      "tools.old": 0.03333333333333333,
+      "knowledge.new": 0.0026666666666666666,
+      "dialogue.new": 0.002448979591836735,
+      "essay.new": 0.007142857142857143,
+      "math.new": 9.022556390977444e-05,
+      "poetry.new": 0.0006349206349206349,
+      "reading.new": 0.017142857142857144,
+      "reasoning.new": 9.603841536614644e-05,
+      "tools.new": 0.0006722689075630251,
+      "user_state.new": 0.00021321961620469082,
+      "reading.long.new": 0.08,
+      "user_state.long.new": 0.12,
+      "tools.long.new": 0.04
+    },
+    "feasible_steps": [
+      1,
+      512
+    ],
+    "steps": 512,
+    "pools": {
+      "cot.old": {
+        "rows": 65783,
+        "quota": 129,
+        "visits": 66048,
+        "epochs": 1.0040283963942052,
+        "second_pass_rows": 265,
+        "first_pass_tail": 122
+      },
+      "dialogue.old": {
+        "rows": 2630,
+        "quota": 6,
+        "visits": 3072,
+        "epochs": 1.1680608365019012,
+        "second_pass_rows": 442,
+        "first_pass_tail": 2
+      },
+      "essay.old": {
+        "rows": 1832,
+        "quota": 4,
+        "visits": 2048,
+        "epochs": 1.1179039301310043,
+        "second_pass_rows": 216,
+        "first_pass_tail": 0
+      },
+      "math.old": {
+        "rows": 30427,
+        "quota": 60,
+        "visits": 30720,
+        "epochs": 1.00962960528478,
+        "second_pass_rows": 293,
+        "first_pass_tail": 7
+      },
+      "reasoning.old": {
+        "rows": 2327,
+        "quota": 5,
+        "visits": 2560,
+        "epochs": 1.1001289213579717,
+        "second_pass_rows": 233,
+        "first_pass_tail": 2
+      },
+      "tools.old": {
+        "rows": 980,
+        "quota": 2,
+        "visits": 1024,
+        "epochs": 1.0448979591836736,
+        "second_pass_rows": 44,
+        "first_pass_tail": 0
+      },
+      "knowledge.new": {
+        "rows": 22955,
+        "quota": 45,
+        "visits": 23040,
+        "epochs": 1.0037028969723372,
+        "second_pass_rows": 85,
+        "first_pass_tail": 5
+      },
+      "dialogue.new": {
+        "rows": 6853,
+        "quota": 14,
+        "visits": 7168,
+        "epochs": 1.0459652706843718,
+        "second_pass_rows": 315,
+        "first_pass_tail": 7
+      },
+      "essay.new": {
+        "rows": 4088,
+        "quota": 8,
+        "visits": 4096,
+        "epochs": 1.0019569471624266,
+        "second_pass_rows": 8,
+        "first_pass_tail": 0
+      },
+      "math.new": {
+        "rows": 194467,
+        "quota": 380,
+        "visits": 194560,
+        "epochs": 1.0004782302395778,
+        "second_pass_rows": 93,
+        "first_pass_tail": 287
+      },
+      "poetry.new": {
+        "rows": 13456,
+        "quota": 27,
+        "visits": 13824,
+        "epochs": 1.0273483947681332,
+        "second_pass_rows": 368,
+        "first_pass_tail": 10
+      },
+      "reading.new": {
+        "rows": 705,
+        "quota": 2,
+        "visits": 1024,
+        "epochs": 1.4524822695035462,
+        "second_pass_rows": 319,
+        "first_pass_tail": 1
+      },
+      "reasoning.new": {
+        "rows": 121565,
+        "quota": 238,
+        "visits": 121856,
+        "epochs": 1.0023937811047587,
+        "second_pass_rows": 291,
+        "first_pass_tail": 185
+      },
+      "tools.new": {
+        "rows": 8630,
+        "quota": 17,
+        "visits": 8704,
+        "epochs": 1.0085747392815758,
+        "second_pass_rows": 74,
+        "first_pass_tail": 11
+      },
+      "user_state.new": {
+        "rows": 68310,
+        "quota": 134,
+        "visits": 68608,
+        "epochs": 1.0043624652320304,
+        "second_pass_rows": 298,
+        "first_pass_tail": 104
+      },
+      "reading.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      },
+      "user_state.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      },
+      "tools.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      }
+    },
+    "tail_policy": "Complete shuffled first pass then explicit shuffled partial second pass; fixed full updates. Second-pass fraction may approach one."
+  },
+  "semantic_content_characters": 50712127,
+  "gate_semantic_content_characters": 50700404,
+  "readiness_scope": "8K loading, data, finite cumulative exposure and numerical preflight; model ability remains unaccepted"
+}

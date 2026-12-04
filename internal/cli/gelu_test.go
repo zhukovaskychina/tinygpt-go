@@ -207,9 +207,9 @@ func TestGELU4096ContextAndRollingCache(t *testing.T) {
 	if _, err := m.Forward(&autograd.Tape{}, append(ids, 2)); err == nil {
 		t.Fatal("full forward accepted 4097 positions")
 	}
-	c.Context++
+	c.Context = model.MaxContext + 1
 	if _, err := model.NewGPT(c, 42); err == nil {
-		t.Fatal("GELU config accepted context >4096")
+		t.Fatal("GELU config accepted context above supported maximum")
 	}
 
 	c.Context, c.Dim, c.Heads, c.Layers = 4, 8, 2, 2

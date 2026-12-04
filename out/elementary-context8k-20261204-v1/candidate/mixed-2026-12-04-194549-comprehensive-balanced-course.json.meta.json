@@ -1,0 +1,1925 @@
+{
+  "manifest": {
+    "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/package/manifest.training.json",
+    "sha256": "05b4b17ba2fb6ff85db5a266d9ea0d1d72dea9a8aee16a3ee7cfe1076afb8ae8"
+  },
+  "sources": {
+    "cot.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/cot.old.jsonl",
+      "sha256": "a16621aacbe49279d6850a0c62c35435d4cf32c7a066b7d46bd0d0d08a0e4ece",
+      "rows": 65783,
+      "content_characters": 5059934,
+      "supervised_tokens": 2619821,
+      "dialogue_turn_distribution": {
+        "1": 65783
+      },
+      "content_budget": {
+        "content_characters": 5059934,
+        "semantic_content_characters": 5059934,
+        "unique_semantic_text_characters": 4469587,
+        "document_max_row_semantic_characters": 5059934,
+        "unique_semantic_rows": 65783,
+        "gate_semantic_content_characters": 5059934,
+        "unique_semantic_texts": 107821,
+        "semantic_message_occurrences": 131566,
+        "repeated_semantic_text_occurrences": 23745,
+        "repeated_semantic_characters": 590347,
+        "original_documents": 65783,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 65755,
+        "repeated_fact_rows": 28,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "dialogue.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/dialogue.old.jsonl",
+      "sha256": "b4dfe3348b78decb89d9550ea595a20c6e52ba6be369e63c819fc4e5a07a3dcb",
+      "rows": 2630,
+      "content_characters": 411562,
+      "supervised_tokens": 311676,
+      "dialogue_turn_distribution": {
+        "2": 827,
+        "3": 917,
+        "4": 486,
+        "1": 400
+      },
+      "content_budget": {
+        "content_characters": 411562,
+        "semantic_content_characters": 411562,
+        "unique_semantic_text_characters": 395840,
+        "document_max_row_semantic_characters": 411562,
+        "unique_semantic_rows": 2630,
+        "gate_semantic_content_characters": 411562,
+        "unique_semantic_texts": 12125,
+        "semantic_message_occurrences": 13498,
+        "repeated_semantic_text_occurrences": 1373,
+        "repeated_semantic_characters": 15722,
+        "original_documents": 2630,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 2590,
+        "repeated_fact_rows": 40,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "essay.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/essay.old.jsonl",
+      "sha256": "158d4c84ca5f481172435d48398cb9c0d0d202d3d492e821aaf1e345976abeca",
+      "rows": 1832,
+      "content_characters": 1059320,
+      "supervised_tokens": 1028019,
+      "dialogue_turn_distribution": {
+        "1": 1832
+      },
+      "content_budget": {
+        "content_characters": 1059320,
+        "semantic_content_characters": 1059320,
+        "unique_semantic_text_characters": 1059320,
+        "document_max_row_semantic_characters": 1059320,
+        "unique_semantic_rows": 1832,
+        "gate_semantic_content_characters": 1059320,
+        "unique_semantic_texts": 3664,
+        "semantic_message_occurrences": 3664,
+        "repeated_semantic_text_occurrences": 0,
+        "repeated_semantic_characters": 0,
+        "original_documents": 1832,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 1832,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "math.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/math.old.jsonl",
+      "sha256": "b7b8c3095f344b366a54ce7b0138371cf223c203b2c8a41b46ffa7ef171ef445",
+      "rows": 30427,
+      "content_characters": 748530,
+      "supervised_tokens": 294529,
+      "dialogue_turn_distribution": {
+        "1": 30427
+      },
+      "content_budget": {
+        "content_characters": 748530,
+        "semantic_content_characters": 748530,
+        "unique_semantic_text_characters": 631126,
+        "document_max_row_semantic_characters": 748530,
+        "unique_semantic_rows": 30427,
+        "gate_semantic_content_characters": 748530,
+        "unique_semantic_texts": 42999,
+        "semantic_message_occurrences": 60854,
+        "repeated_semantic_text_occurrences": 17855,
+        "repeated_semantic_characters": 117404,
+        "original_documents": 30427,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 30424,
+        "repeated_fact_rows": 3,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "reasoning.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/reasoning.old.jsonl",
+      "sha256": "c3dc57e59f9dd1f5a8eb13e8478aecaa63df319d3fcae115fa66cfa02eaad90b",
+      "rows": 2327,
+      "content_characters": 140321,
+      "supervised_tokens": 16289,
+      "dialogue_turn_distribution": {
+        "1": 2327
+      },
+      "content_budget": {
+        "content_characters": 140321,
+        "semantic_content_characters": 140321,
+        "unique_semantic_text_characters": 128696,
+        "document_max_row_semantic_characters": 71576,
+        "unique_semantic_rows": 2327,
+        "gate_semantic_content_characters": 140321,
+        "unique_semantic_texts": 2329,
+        "semantic_message_occurrences": 4654,
+        "repeated_semantic_text_occurrences": 2325,
+        "repeated_semantic_characters": 11625,
+        "original_documents": 1187,
+        "repeated_document_rows": 1140,
+        "max_tasks_per_document": 10,
+        "original_facts": 2327,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "tools.old": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/tools.old.jsonl",
+      "sha256": "c9903cbe7f4ad50af7329e3c608eb2ac7fe5badaadb0e67bea40d91d46936f80",
+      "rows": 980,
+      "content_characters": 1252078,
+      "supervised_tokens": 74226,
+      "dialogue_turn_distribution": {
+        "2": 980
+      },
+      "content_budget": {
+        "content_characters": 1252078,
+        "semantic_content_characters": 81860,
+        "unique_semantic_text_characters": 81342,
+        "document_max_row_semantic_characters": 81860,
+        "unique_semantic_rows": 980,
+        "gate_semantic_content_characters": 81860,
+        "unique_semantic_texts": 2926,
+        "semantic_message_occurrences": 2940,
+        "repeated_semantic_text_occurrences": 14,
+        "repeated_semantic_characters": 518,
+        "original_documents": 980,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 962,
+        "repeated_fact_rows": 18,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "knowledge.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/knowledge.new.jsonl",
+      "sha256": "df5ef70247e14bac2b45a38bbb20dc10d02d097cb83772500906714525e5b05d",
+      "rows": 22955,
+      "content_characters": 944690,
+      "supervised_tokens": 372777,
+      "dialogue_turn_distribution": {
+        "1": 22955
+      },
+      "content_budget": {
+        "content_characters": 944690,
+        "semantic_content_characters": 944690,
+        "unique_semantic_text_characters": 901732,
+        "document_max_row_semantic_characters": 524061,
+        "unique_semantic_rows": 22955,
+        "gate_semantic_content_characters": 944690,
+        "unique_semantic_texts": 33857,
+        "semantic_message_occurrences": 45910,
+        "repeated_semantic_text_occurrences": 12053,
+        "repeated_semantic_characters": 42958,
+        "original_documents": 10221,
+        "repeated_document_rows": 12734,
+        "max_tasks_per_document": 64,
+        "original_facts": 22783,
+        "repeated_fact_rows": 172,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "dialogue.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/dialogue.new.jsonl",
+      "sha256": "d13abda118dfd07c4878783d1e96c2f1454deea6c4512f531f365f07fdff020e",
+      "rows": 6853,
+      "content_characters": 3882817,
+      "supervised_tokens": 2115053,
+      "dialogue_turn_distribution": {
+        "1": 48,
+        "2": 912,
+        "3": 240,
+        "7": 1118,
+        "4": 1155,
+        "6": 1142,
+        "8": 1097,
+        "5": 1141
+      },
+      "content_budget": {
+        "content_characters": 3882817,
+        "semantic_content_characters": 3882817,
+        "unique_semantic_text_characters": 3764248,
+        "document_max_row_semantic_characters": 3771119,
+        "unique_semantic_rows": 6853,
+        "gate_semantic_content_characters": 3882817,
+        "unique_semantic_texts": 67503,
+        "semantic_message_occurrences": 72742,
+        "repeated_semantic_text_occurrences": 5239,
+        "repeated_semantic_characters": 118569,
+        "original_documents": 5665,
+        "repeated_document_rows": 1188,
+        "max_tasks_per_document": 100,
+        "original_facts": 6853,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "essay.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/essay.new.jsonl",
+      "sha256": "d0591ca089a0b0072699795fdc798e19373c5fae2ec038366025a2d5a6124771",
+      "rows": 4088,
+      "content_characters": 2022104,
+      "supervised_tokens": 1878737,
+      "dialogue_turn_distribution": {
+        "1": 4088
+      },
+      "content_budget": {
+        "content_characters": 2022104,
+        "semantic_content_characters": 2022104,
+        "unique_semantic_text_characters": 1931814,
+        "document_max_row_semantic_characters": 1933063,
+        "unique_semantic_rows": 4088,
+        "gate_semantic_content_characters": 2022104,
+        "unique_semantic_texts": 7639,
+        "semantic_message_occurrences": 8176,
+        "repeated_semantic_text_occurrences": 537,
+        "repeated_semantic_characters": 90290,
+        "original_documents": 3806,
+        "repeated_document_rows": 282,
+        "max_tasks_per_document": 2,
+        "original_facts": 3833,
+        "repeated_fact_rows": 255,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "math.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/math.new.jsonl",
+      "sha256": "ea4045adeefb0a4dc6b9e3ce5f4cf1f40fecb000e609c580d72bd1f76b53b107",
+      "rows": 194467,
+      "content_characters": 10850422,
+      "supervised_tokens": 2736263,
+      "dialogue_turn_distribution": {
+        "1": 194467
+      },
+      "content_budget": {
+        "content_characters": 10850422,
+        "semantic_content_characters": 10850422,
+        "unique_semantic_text_characters": 10626523,
+        "document_max_row_semantic_characters": 10850422,
+        "unique_semantic_rows": 194467,
+        "gate_semantic_content_characters": 10850422,
+        "unique_semantic_texts": 316451,
+        "semantic_message_occurrences": 388934,
+        "repeated_semantic_text_occurrences": 72483,
+        "repeated_semantic_characters": 223899,
+        "original_documents": 194467,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 194467,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "poetry.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/poetry.new.jsonl",
+      "sha256": "ec3d01d124bcc7fbe7429e68e9a852ad78c63b4beaa25b507a4516a6e7673618",
+      "rows": 13456,
+      "content_characters": 1273083,
+      "supervised_tokens": 198466,
+      "dialogue_turn_distribution": {
+        "1": 13456
+      },
+      "content_budget": {
+        "content_characters": 1273083,
+        "semantic_content_characters": 1273083,
+        "unique_semantic_text_characters": 1146641,
+        "document_max_row_semantic_characters": 35658,
+        "unique_semantic_rows": 13456,
+        "gate_semantic_content_characters": 1273083,
+        "unique_semantic_texts": 17187,
+        "semantic_message_occurrences": 26912,
+        "repeated_semantic_text_occurrences": 9725,
+        "repeated_semantic_characters": 126442,
+        "original_documents": 306,
+        "repeated_document_rows": 13150,
+        "max_tasks_per_document": 484,
+        "original_facts": 3976,
+        "repeated_fact_rows": 9480,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "reading.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/reading.new.jsonl",
+      "sha256": "a563126cf1f048d4431e40b08b679ce9bab10c1cc0f85ddd2261c6d210d18428",
+      "rows": 705,
+      "content_characters": 308064,
+      "supervised_tokens": 16451,
+      "dialogue_turn_distribution": {
+        "1": 705
+      },
+      "content_budget": {
+        "content_characters": 308064,
+        "semantic_content_characters": 308064,
+        "unique_semantic_text_characters": 305992,
+        "document_max_row_semantic_characters": 157013,
+        "unique_semantic_rows": 705,
+        "gate_semantic_content_characters": 308064,
+        "unique_semantic_texts": 1223,
+        "semantic_message_occurrences": 1410,
+        "repeated_semantic_text_occurrences": 187,
+        "repeated_semantic_characters": 2072,
+        "original_documents": 353,
+        "repeated_document_rows": 352,
+        "max_tasks_per_document": 2,
+        "original_facts": 705,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "reasoning.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/reasoning.new.jsonl",
+      "sha256": "e7ddfeea7541f3df786a8078c2299e4d5749bd3d363379c9aff2cbc6eef559a8",
+      "rows": 121565,
+      "content_characters": 8133248,
+      "supervised_tokens": 1030564,
+      "dialogue_turn_distribution": {
+        "1": 121565
+      },
+      "content_budget": {
+        "content_characters": 8133248,
+        "semantic_content_characters": 8133248,
+        "unique_semantic_text_characters": 7822400,
+        "document_max_row_semantic_characters": 2845180,
+        "unique_semantic_rows": 121565,
+        "gate_semantic_content_characters": 8133248,
+        "unique_semantic_texts": 144679,
+        "semantic_message_occurrences": 243130,
+        "repeated_semantic_text_occurrences": 98451,
+        "repeated_semantic_characters": 310848,
+        "original_documents": 40891,
+        "repeated_document_rows": 80674,
+        "max_tasks_per_document": 3,
+        "original_facts": 121565,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "tools.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/tools.new.jsonl",
+      "sha256": "0d191faff7410f3d76656310e352db8ac6acacd76b66085f609bb4f32de6b623",
+      "rows": 8630,
+      "content_characters": 10191789,
+      "supervised_tokens": 958239,
+      "dialogue_turn_distribution": {
+        "3": 3027,
+        "1": 937,
+        "2": 4154,
+        "4": 512
+      },
+      "content_budget": {
+        "content_characters": 10191789,
+        "semantic_content_characters": 1191281,
+        "unique_semantic_text_characters": 992223,
+        "document_max_row_semantic_characters": 1153934,
+        "unique_semantic_rows": 8560,
+        "gate_semantic_content_characters": 1180511,
+        "unique_semantic_texts": 19598,
+        "semantic_message_occurrences": 31104,
+        "repeated_semantic_text_occurrences": 11506,
+        "repeated_semantic_characters": 199058,
+        "original_documents": 8251,
+        "repeated_document_rows": 379,
+        "max_tasks_per_document": 2,
+        "original_facts": 8622,
+        "repeated_fact_rows": 8,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "user_state.new": {
+      "path": "/root/autodl-tmp/elementary-training-prep-20261204-v1/package/train/user_state.new.jsonl",
+      "sha256": "46154f2aeb202db2f09ee43bfb20a0af126bbeb54e8957d6398998e64edadeb3",
+      "rows": 68310,
+      "content_characters": 9681635,
+      "supervised_tokens": 3831010,
+      "dialogue_turn_distribution": {
+        "6": 4477,
+        "2": 16946,
+        "3": 16884,
+        "8": 3315,
+        "5": 3233,
+        "7": 3442,
+        "4": 3383,
+        "12": 4109,
+        "11": 4098,
+        "10": 4307,
+        "9": 4116
+      },
+      "content_budget": {
+        "content_characters": 9681635,
+        "semantic_content_characters": 9681635,
+        "unique_semantic_text_characters": 3784537,
+        "document_max_row_semantic_characters": 9681635,
+        "unique_semantic_rows": 68310,
+        "gate_semantic_content_characters": 9681635,
+        "unique_semantic_texts": 156160,
+        "semantic_message_occurrences": 732434,
+        "repeated_semantic_text_occurrences": 576274,
+        "repeated_semantic_characters": 5897098,
+        "original_documents": 68310,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 68087,
+        "repeated_fact_rows": 223,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "reading.long.new": {
+      "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/long-course-v2/reading.train.jsonl",
+      "sha256": "369243badc71c30c8b7dc13982ce9ae0ae6e7455dd9b8233abe4c9d2a870304b",
+      "rows": 512,
+      "content_characters": 2598400,
+      "supervised_tokens": 5012,
+      "dialogue_turn_distribution": {
+        "1": 512
+      },
+      "content_budget": {
+        "content_characters": 2598400,
+        "semantic_content_characters": 2598400,
+        "unique_semantic_text_characters": 2595650,
+        "document_max_row_semantic_characters": 649600,
+        "unique_semantic_rows": 512,
+        "gate_semantic_content_characters": 2598400,
+        "unique_semantic_texts": 657,
+        "semantic_message_occurrences": 1024,
+        "repeated_semantic_text_occurrences": 367,
+        "repeated_semantic_characters": 2750,
+        "original_documents": 128,
+        "repeated_document_rows": 384,
+        "max_tasks_per_document": 4,
+        "original_facts": 128,
+        "repeated_fact_rows": 384,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "user_state.long.new": {
+      "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/long-course-v2/user_state.train.jsonl",
+      "sha256": "4ec8fddf791fcbd80b55fb7b7d82d903ebee7b7e15f24ce468bb5ac662bde42c",
+      "rows": 512,
+      "content_characters": 2207620,
+      "supervised_tokens": 5777,
+      "dialogue_turn_distribution": {
+        "40": 128,
+        "99": 59,
+        "158": 127,
+        "217": 46,
+        "98": 69,
+        "216": 82,
+        "159": 1
+      },
+      "content_budget": {
+        "content_characters": 2207620,
+        "semantic_content_characters": 2207620,
+        "unique_semantic_text_characters": 1341971,
+        "document_max_row_semantic_characters": 2207620,
+        "unique_semantic_rows": 512,
+        "gate_semantic_content_characters": 2207620,
+        "unique_semantic_texts": 43119,
+        "semantic_message_occurrences": 131284,
+        "repeated_semantic_text_occurrences": 88165,
+        "repeated_semantic_characters": 865649,
+        "original_documents": 512,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 512,
+        "repeated_fact_rows": 0,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    },
+    "tools.long.new": {
+      "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/long-course-v2/tools.train.jsonl",
+      "sha256": "bc19a4d771e87d0df4bf16b36a9f798ba870010710643dffc4b5193119e083cb",
+      "rows": 512,
+      "content_characters": 2593756,
+      "supervised_tokens": 80661,
+      "dialogue_turn_distribution": {
+        "3": 182,
+        "1": 114,
+        "2": 119,
+        "4": 97
+      },
+      "content_budget": {
+        "content_characters": 2593756,
+        "semantic_content_characters": 117236,
+        "unique_semantic_text_characters": 105561,
+        "document_max_row_semantic_characters": 117236,
+        "unique_semantic_rows": 507,
+        "gate_semantic_content_characters": 116283,
+        "unique_semantic_texts": 1559,
+        "semantic_message_occurrences": 1872,
+        "repeated_semantic_text_occurrences": 313,
+        "repeated_semantic_characters": 11675,
+        "original_documents": 512,
+        "repeated_document_rows": 0,
+        "max_tasks_per_document": 1,
+        "original_facts": 509,
+        "repeated_fact_rows": 3,
+        "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+        "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+      }
+    }
+  },
+  "init": {
+    "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/init/mixed-2026-12-04-191259-stop91-context-eight-k-init.json",
+    "sha256": "ed807ffb7b7718860abc071544f16419823d198bdef2646793cbebc2611aa6ce"
+  },
+  "persona": {
+    "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/reference/persona.json",
+    "sha256": "14c3598857e8112fcaa60e7fe80198addc51303e55bb036e51f4ebf921351f51"
+  },
+  "vocabulary_sha256": "b34d04c192e79e1c2d556289cd0625a4e4cdd73bd9a56c12b5a9ff8005cb0490",
+  "code_sha256": "465d305fec7bcc54eb410969a9b1798a44ec99c10a5a83c74d56048a504be271",
+  "model_code_sha256": "21407a384640ebfc7882cbd3adaee1813b1ecf82e0d69c4f8cbe19a05be87e36",
+  "content_budget_code_sha256": "a94082220a01f033360167df404a1eb798ea800ae67300d632e54fd3872a2749",
+  "deployment": false,
+  "plan": {
+    "mode": "fixed-pool-mean-v2",
+    "schema": "balanced-course-schedule-v2",
+    "resume_supported": false,
+    "batch": 1074,
+    "quotas": {
+      "cot.old": 129,
+      "dialogue.old": 6,
+      "essay.old": 4,
+      "math.old": 60,
+      "reasoning.old": 5,
+      "tools.old": 2,
+      "knowledge.new": 45,
+      "dialogue.new": 14,
+      "essay.new": 8,
+      "math.new": 380,
+      "poetry.new": 27,
+      "reading.new": 2,
+      "reasoning.new": 238,
+      "tools.new": 17,
+      "user_state.new": 134,
+      "reading.long.new": 1,
+      "user_state.long.new": 1,
+      "tools.long.new": 1
+    },
+    "pool_weights": {
+      "cot.old": 0.06666666666666667,
+      "dialogue.old": 0.06666666666666667,
+      "essay.old": 0.06666666666666667,
+      "math.old": 0.06666666666666667,
+      "reasoning.old": 0.06666666666666667,
+      "tools.old": 0.06666666666666667,
+      "knowledge.new": 0.12,
+      "dialogue.new": 0.03428571428571429,
+      "essay.new": 0.05714285714285714,
+      "math.new": 0.03428571428571429,
+      "poetry.new": 0.017142857142857144,
+      "reading.new": 0.03428571428571429,
+      "reasoning.new": 0.022857142857142854,
+      "tools.new": 0.011428571428571427,
+      "user_state.new": 0.02857142857142857,
+      "reading.long.new": 0.08,
+      "user_state.long.new": 0.12,
+      "tools.long.new": 0.04
+    },
+    "row_coefficients": {
+      "cot.old": 0.0005167958656330749,
+      "dialogue.old": 0.011111111111111112,
+      "essay.old": 0.016666666666666666,
+      "math.old": 0.0011111111111111111,
+      "reasoning.old": 0.013333333333333332,
+      "tools.old": 0.03333333333333333,
+      "knowledge.new": 0.0026666666666666666,
+      "dialogue.new": 0.002448979591836735,
+      "essay.new": 0.007142857142857143,
+      "math.new": 9.022556390977444e-05,
+      "poetry.new": 0.0006349206349206349,
+      "reading.new": 0.017142857142857144,
+      "reasoning.new": 9.603841536614644e-05,
+      "tools.new": 0.0006722689075630251,
+      "user_state.new": 0.00021321961620469082,
+      "reading.long.new": 0.08,
+      "user_state.long.new": 0.12,
+      "tools.long.new": 0.04
+    },
+    "feasible_steps": [
+      1,
+      512
+    ],
+    "steps": 512,
+    "pools": {
+      "cot.old": {
+        "rows": 65783,
+        "quota": 129,
+        "visits": 66048,
+        "epochs": 1.0040283963942052,
+        "second_pass_rows": 265,
+        "first_pass_tail": 122
+      },
+      "dialogue.old": {
+        "rows": 2630,
+        "quota": 6,
+        "visits": 3072,
+        "epochs": 1.1680608365019012,
+        "second_pass_rows": 442,
+        "first_pass_tail": 2
+      },
+      "essay.old": {
+        "rows": 1832,
+        "quota": 4,
+        "visits": 2048,
+        "epochs": 1.1179039301310043,
+        "second_pass_rows": 216,
+        "first_pass_tail": 0
+      },
+      "math.old": {
+        "rows": 30427,
+        "quota": 60,
+        "visits": 30720,
+        "epochs": 1.00962960528478,
+        "second_pass_rows": 293,
+        "first_pass_tail": 7
+      },
+      "reasoning.old": {
+        "rows": 2327,
+        "quota": 5,
+        "visits": 2560,
+        "epochs": 1.1001289213579717,
+        "second_pass_rows": 233,
+        "first_pass_tail": 2
+      },
+      "tools.old": {
+        "rows": 980,
+        "quota": 2,
+        "visits": 1024,
+        "epochs": 1.0448979591836736,
+        "second_pass_rows": 44,
+        "first_pass_tail": 0
+      },
+      "knowledge.new": {
+        "rows": 22955,
+        "quota": 45,
+        "visits": 23040,
+        "epochs": 1.0037028969723372,
+        "second_pass_rows": 85,
+        "first_pass_tail": 5
+      },
+      "dialogue.new": {
+        "rows": 6853,
+        "quota": 14,
+        "visits": 7168,
+        "epochs": 1.0459652706843718,
+        "second_pass_rows": 315,
+        "first_pass_tail": 7
+      },
+      "essay.new": {
+        "rows": 4088,
+        "quota": 8,
+        "visits": 4096,
+        "epochs": 1.0019569471624266,
+        "second_pass_rows": 8,
+        "first_pass_tail": 0
+      },
+      "math.new": {
+        "rows": 194467,
+        "quota": 380,
+        "visits": 194560,
+        "epochs": 1.0004782302395778,
+        "second_pass_rows": 93,
+        "first_pass_tail": 287
+      },
+      "poetry.new": {
+        "rows": 13456,
+        "quota": 27,
+        "visits": 13824,
+        "epochs": 1.0273483947681332,
+        "second_pass_rows": 368,
+        "first_pass_tail": 10
+      },
+      "reading.new": {
+        "rows": 705,
+        "quota": 2,
+        "visits": 1024,
+        "epochs": 1.4524822695035462,
+        "second_pass_rows": 319,
+        "first_pass_tail": 1
+      },
+      "reasoning.new": {
+        "rows": 121565,
+        "quota": 238,
+        "visits": 121856,
+        "epochs": 1.0023937811047587,
+        "second_pass_rows": 291,
+        "first_pass_tail": 185
+      },
+      "tools.new": {
+        "rows": 8630,
+        "quota": 17,
+        "visits": 8704,
+        "epochs": 1.0085747392815758,
+        "second_pass_rows": 74,
+        "first_pass_tail": 11
+      },
+      "user_state.new": {
+        "rows": 68310,
+        "quota": 134,
+        "visits": 68608,
+        "epochs": 1.0043624652320304,
+        "second_pass_rows": 298,
+        "first_pass_tail": 104
+      },
+      "reading.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      },
+      "user_state.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      },
+      "tools.long.new": {
+        "rows": 512,
+        "quota": 1,
+        "visits": 512,
+        "epochs": 1.0,
+        "second_pass_rows": 0,
+        "first_pass_tail": 0
+      }
+    },
+    "tail_policy": "Complete shuffled first pass then explicit shuffled partial second pass; fixed full updates. Second-pass fraction may approach one."
+  },
+  "content_characters": 63359373,
+  "configuration": {
+    "manifest": "/root/autodl-tmp/elementary-context8k-20261204-v1/package/manifest.training.json",
+    "init": "/root/autodl-tmp/elementary-context8k-20261204-v1/init/mixed-2026-12-04-191259-stop91-context-eight-k-init.json",
+    "persona": "/root/autodl-tmp/elementary-context8k-20261204-v1/reference/persona.json",
+    "out": "/root/autodl-tmp/elementary-context8k-20261204-v1/student-training-v1",
+    "steps": 512,
+    "batch": null,
+    "mode": "fixed-pool-mean-v2",
+    "resume": null,
+    "microbatch": 64,
+    "seed": 20261204,
+    "max_microbatch_attention": 268435456,
+    "lr": 0.0001,
+    "answer_aux_weight": 0.5,
+    "log_every": 10,
+    "save_every": 128,
+    "device": "cuda",
+    "plan_only": false,
+    "verify_only": false
+  },
+  "content_budget": {
+    "content_characters": 63359373,
+    "semantic_content_characters": 50712127,
+    "unique_semantic_text_characters": 42014802,
+    "document_max_row_semantic_characters": 41213684,
+    "unique_semantic_rows": 546469,
+    "gate_semantic_content_characters": 50700404,
+    "unique_semantic_texts": 980407,
+    "semantic_message_occurrences": 1902108,
+    "repeated_semantic_text_occurrences": 921701,
+    "repeated_semantic_characters": 8697325,
+    "original_documents": 435908,
+    "repeated_document_rows": 110636,
+    "max_tasks_per_document": 484,
+    "original_facts": 535421,
+    "repeated_fact_rows": 11123,
+    "gate_count_policy": "sum of content characters in deduplicated COMPLETE semantic (role,content) training rows; excludes metadata/schema/tool results/transport/persona/boundaries; message/document dedup counts are diagnostics only",
+    "dedup_limits": "Exact messages and declared document mappings only; not proof that all near-duplicate facts or repeated substrings across documents were detected."
+  },
+  "student_budget": {
+    "actual_student_parameters": 23071488,
+    "minimum_semantic_content_characters": 46142976,
+    "parameter_formula": "12*L*D^2+4*L*D+2*D+2*V*D+C*D",
+    "architecture_scope": "Go GPT learned positions, separate token/head, bias-free linear layers, trainable LayerNorm scale/bias",
+    "student_config": {
+      "dim": 384,
+      "layers": 9,
+      "heads": 12,
+      "vocab_size": 5190,
+      "context": 8192
+    },
+    "gelu": true
+  },
+  "effective_loss": "sum per-row existing convex CE/answeraux objective times plan.row_coefficients[pool]; NOT fixed realized loss or gradient share",
+  "training_mode": "fixed-pool-mean-v2",
+  "resume_supported": false,
+  "initialization_identity": "weights only; new Adam/RNG/finite queues, not exact resume",
+  "declared_replay_ratio_unverified": 0.4,
+  "source_registry": {
+    "2d64ee3adbdf0223151889761faeaee28c1d4e96ee0903e91778604535a0fb1f": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\math.oracle-normalized.candidate.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\math.oracle-normalized.candidate.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "e86b2cfe5892dc1d8abac167ec80c1c0470288e9a58a9d7f603d62c7ef76261b": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\reasoning.oracle-normalized.candidate.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\legacy-source-views\\reasoning.oracle-normalized.candidate.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "800cc5eff1d4ef6a9b01ca674aaccb9f428b931d75ca81b1c2befdf2d5236f89": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\legacy-ordinary-dialogue.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\legacy-ordinary-dialogue.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "f3ea2fcd00a06ff293e007d12e5c8fcae0f3a1e67197e075f0c84ef86939fa04": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\tools-legacy-origin.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\balanced-course-training-20261203\\ten-pool-mechanical-source-inventory-v1\\mechanical-source-views\\tools-legacy-origin.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "abfac73f49be0939c951c78c2bebc04ad9045a95f6a6e56f99e1a768bc909c50": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\cot.old.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\cot.old.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "364e3e73b037438b6903161a2dd8d4e6865a900a428f1a64d799987c2db3aacd": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.old.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.old.jsonl"
+      ],
+      "replay_class": "old"
+    },
+    "a8194d400d83872c935ec90f4cf294bab4c5ea70bd737c8fac7b84c7204df021": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\dialogue.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\dialogue.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "05673601405a46e5dc91974080be6d0cbafb693b9e9a0a4b57aa52dd62a16359": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\essay.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "2e707f4582d929d1026ab34b78621e26b19686c15bbf7a6e32c23c022b33c6e4": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\knowledge.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\knowledge.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "5d65a2e24473e9e624ab156533d6fa9e8bd868893f085a35b3fbe9720d3025ec": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\math.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\math.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "1ab8848cacb7ae3cb9fc7e7037e9dd0a4c663b8c022b4e8df87964eb8d0a2cb6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\poetry.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\poetry.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "cec684d7d3a7bf98e93bae6ba30b98439a7d1ce3adecff9c06b14948af4c7ab3": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reading.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reading.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "1b8b7f5e0ac23509efd35a4634688bd8e62221f80f5cf2bc9ccc79d228f42cc6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reasoning.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\reasoning.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "451cb6bc42f8c1dce30f1fc94de1c99ee473f5a81b76bb1d725949a9e4647a7d": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\tools.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\tools.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "80cc6a9d17d691fce86fb8238745b0b462223384b5b0f8a73ee6ec3eeb8fa5a6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\user_state.new.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\knowledge-20pct-stop-20261204-v1\\export-v2\\user_state.new.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "afffeb26a41bab38d1201dab3ae726f41811e5b3d132d0e527c9d3e7e6b67994": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "cfef063f671b851982eacfc9fb503ec9a37399473c32a28012a959365521495c": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "7eb2a4760c0a49dec1c3ac0e8757f5a67f8e76a16e3281a1d317e4e4b360283e": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "623e7113aed39987081b439b563f3c3c7914d0b85c2fda061c3e8e37143a1411": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "786a256134e02aed611b23429108425dc88faaebfbabf96cbb4e0ac885fc6e7b": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "5410fb33017e9e53fe5cbe0ee3a98e7d53be467be16eefdb3cdfec94b8290ec6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "35d67064926594ffafe11bfbaad7252732663d0d3de4079bd96edacdfe789027": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "2ce459ead9a833ea313358effe3a49c72e819e69d18f60d288b7b15a4c8b3783": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "df38e527db2b9994c7f9cb23bfe1e1eebfa3212e185f88c836ce55a626cf5ef0": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    }
+  },
+  "excluded_categories": [],
+  "started_at": "2026-12-04T19:25:30+08:00",
+  "status": "finished",
+  "series": "mixed",
+  "steps": 512,
+  "final_loss": 1.5954908761195838,
+  "dtype": "fp32",
+  "last_complete_checkpoint": {
+    "path": "/root/autodl-tmp/elementary-context8k-20261204-v1/student-training-v1/mixed-2026-12-04-194549-comprehensive-balanced-course.json",
+    "sha256": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6"
+  },
+  "checkpoint_steps": 512,
+  "params": 23071488,
+  "actual_update_rows": 1074,
+  "saved_at": "2026-12-04T19:46:10+08:00",
+  "checkpoint_sha256": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6",
+  "exposure_directory": "mixed-2026-12-04-194549-comprehensive-balanced-course.ledger",
+  "exposure": {
+    "cot.old": {
+      "rows": 65783,
+      "visits": 66048,
+      "distribution": {
+        "1": 65518,
+        "2": 265
+      },
+      "exposure_sha256": "08160be010ef48fbbb647d8851455d8824f2092e1079714cf68a221b106070c3",
+      "exposure_file": "cot.old.exposure.u8",
+      "row_ids_file": "../cot.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.0005167958656330749,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "dialogue.old": {
+      "rows": 2630,
+      "visits": 3072,
+      "distribution": {
+        "1": 2188,
+        "2": 442
+      },
+      "exposure_sha256": "c831086b3b80d46d19fc6ea85840029af0a3b4ca15f46b41bb2e56ce97548cef",
+      "exposure_file": "dialogue.old.exposure.u8",
+      "row_ids_file": "../dialogue.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.011111111111111112,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "essay.old": {
+      "rows": 1832,
+      "visits": 2048,
+      "distribution": {
+        "1": 1616,
+        "2": 216
+      },
+      "exposure_sha256": "b40efdef81f7e84455480c5b17eb25a5cddb7352269a53e0c49cf0898f6922be",
+      "exposure_file": "essay.old.exposure.u8",
+      "row_ids_file": "../essay.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.016666666666666666,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "math.old": {
+      "rows": 30427,
+      "visits": 30720,
+      "distribution": {
+        "1": 30134,
+        "2": 293
+      },
+      "exposure_sha256": "7e672b3bb813af0117983d52d588a7df8d43564a6c1ecba662812831162dc78b",
+      "exposure_file": "math.old.exposure.u8",
+      "row_ids_file": "../math.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.0011111111111111111,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "reasoning.old": {
+      "rows": 2327,
+      "visits": 2560,
+      "distribution": {
+        "2": 233,
+        "1": 2094
+      },
+      "exposure_sha256": "f0a5725d7dcd073d64498e3b1488e85a1079c5436fd7a8e64c98237aee2d088e",
+      "exposure_file": "reasoning.old.exposure.u8",
+      "row_ids_file": "../reasoning.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.013333333333333332,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "tools.old": {
+      "rows": 980,
+      "visits": 1024,
+      "distribution": {
+        "1": 936,
+        "2": 44
+      },
+      "exposure_sha256": "6b352416964ced9ce671f4204de2ad3218b839af628d07eb40b5b583ef985339",
+      "exposure_file": "tools.old.exposure.u8",
+      "row_ids_file": "../tools.old.row-ids.json",
+      "fixed_coefficient_per_visit": 0.03333333333333333,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 34.13333333333333,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "knowledge.new": {
+      "rows": 22955,
+      "visits": 23040,
+      "distribution": {
+        "1": 22870,
+        "2": 85
+      },
+      "exposure_sha256": "82ba2039b84c98598b6b37b2e2cda9c6b0783f0fc045fb6bba7212691ca2a914",
+      "exposure_file": "knowledge.new.exposure.u8",
+      "row_ids_file": "../knowledge.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.0026666666666666666,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 61.44,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "dialogue.new": {
+      "rows": 6853,
+      "visits": 7168,
+      "distribution": {
+        "1": 6538,
+        "2": 315
+      },
+      "exposure_sha256": "4af42228250ff7382a83b06057ed49c75e40af6c5c16c7e87dd5d4056ea9143a",
+      "exposure_file": "dialogue.new.exposure.u8",
+      "row_ids_file": "../dialogue.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.002448979591836735,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 17.554285714285715,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "essay.new": {
+      "rows": 4088,
+      "visits": 4096,
+      "distribution": {
+        "1": 4080,
+        "2": 8
+      },
+      "exposure_sha256": "a28ef9595c9c67742d69072a9299203051469b6c305e2cedd4f5edb8f6b5450d",
+      "exposure_file": "essay.new.exposure.u8",
+      "row_ids_file": "../essay.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.007142857142857143,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 29.257142857142856,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "math.new": {
+      "rows": 194467,
+      "visits": 194560,
+      "distribution": {
+        "1": 194374,
+        "2": 93
+      },
+      "exposure_sha256": "706100f23db6c3dcaf32e6276c05adb361013d0c7324e9f81fb3cd3cda44dac8",
+      "exposure_file": "math.new.exposure.u8",
+      "row_ids_file": "../math.new.row-ids.json",
+      "fixed_coefficient_per_visit": 9.022556390977444e-05,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 17.554285714285715,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "poetry.new": {
+      "rows": 13456,
+      "visits": 13824,
+      "distribution": {
+        "1": 13088,
+        "2": 368
+      },
+      "exposure_sha256": "17412a08fb6a1cdb4490407906c56e9464446dcf12e1dc620bc1fc0e3fe58509",
+      "exposure_file": "poetry.new.exposure.u8",
+      "row_ids_file": "../poetry.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.0006349206349206349,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 8.777142857142858,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "reading.new": {
+      "rows": 705,
+      "visits": 1024,
+      "distribution": {
+        "2": 319,
+        "1": 386
+      },
+      "exposure_sha256": "b9a6c86ae72c22828bdac76bd015af67b277fba4ce9057a2d9553db02c2d33ac",
+      "exposure_file": "reading.new.exposure.u8",
+      "row_ids_file": "../reading.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.017142857142857144,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 17.554285714285715,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "reasoning.new": {
+      "rows": 121565,
+      "visits": 121856,
+      "distribution": {
+        "1": 121274,
+        "2": 291
+      },
+      "exposure_sha256": "18df11dd0201e94067d3be989f1b2565f263201f29900701753cfc73667a0d04",
+      "exposure_file": "reasoning.new.exposure.u8",
+      "row_ids_file": "../reasoning.new.row-ids.json",
+      "fixed_coefficient_per_visit": 9.603841536614644e-05,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 11.702857142857141,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "tools.new": {
+      "rows": 8630,
+      "visits": 8704,
+      "distribution": {
+        "1": 8556,
+        "2": 74
+      },
+      "exposure_sha256": "8bcd7c67e38879d82ceaf6d3d7b21c19435220e11bb0df1f35c9f6f9ddda0f65",
+      "exposure_file": "tools.new.exposure.u8",
+      "row_ids_file": "../tools.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.0006722689075630251,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 5.8514285714285705,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "user_state.new": {
+      "rows": 68310,
+      "visits": 68608,
+      "distribution": {
+        "1": 68012,
+        "2": 298
+      },
+      "exposure_sha256": "c338642c97192e98d88931c088436bf064a6bb95ff6f7143c8b28c7bf54005c6",
+      "exposure_file": "user_state.new.exposure.u8",
+      "row_ids_file": "../user_state.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.00021321961620469082,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 14.628571428571428,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "reading.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "distribution": {
+        "1": 512
+      },
+      "exposure_sha256": "6caf38d537984e261527b8caef5f990fb91415a1db917198821a79ed28997973",
+      "exposure_file": "reading.long.new.exposure.u8",
+      "row_ids_file": "../reading.long.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.08,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 40.96,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "user_state.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "distribution": {
+        "1": 512
+      },
+      "exposure_sha256": "6caf38d537984e261527b8caef5f990fb91415a1db917198821a79ed28997973",
+      "exposure_file": "user_state.long.new.exposure.u8",
+      "row_ids_file": "../user_state.long.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.12,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 61.44,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    },
+    "tools.long.new": {
+      "rows": 512,
+      "visits": 512,
+      "distribution": {
+        "1": 512
+      },
+      "exposure_sha256": "6caf38d537984e261527b8caef5f990fb91415a1db917198821a79ed28997973",
+      "exposure_file": "tools.long.new.exposure.u8",
+      "row_ids_file": "../tools.long.new.row-ids.json",
+      "fixed_coefficient_per_visit": 0.04,
+      "row_cumulative_coefficient": "uint8 exposure times fixed_coefficient_per_visit; repeated rows may have twice the mass",
+      "objective_coefficient_mass": 20.48,
+      "row_order": "JSONL order, zero based, one uint8 exposure per row"
+    }
+  },
+  "pool_statistics": {
+    "cot.old": {
+      "rows": 66048.0,
+      "objective_sum": 16367.894589926931,
+      "ce_sum": 19114.868301130075,
+      "stop_ce_sum": 26.308607713398505,
+      "supervised_tokens_sum": 2630342.0,
+      "answer_tokens_sum": 239418.0,
+      "stop_tokens_sum": 132096.0,
+      "stop_correct_sum": 132093.0,
+      "ce_coefficient_sum": 44032.00131225586,
+      "aux_coefficient_sum": 22016.00065612793,
+      "aux_sum": 10873.947143974008,
+      "aux_rows": 66048.0,
+      "objective_coefficient_sum": 34.13333333333333,
+      "weighted_objective_sum": 8.458860253192205,
+      "weighted_ce_sum": 9.87848491014474,
+      "weighted_aux_sum": 5.619610927118353,
+      "weighted_stop_ce_sum": 0.013596179696846754,
+      "weighted_ce_coefficient_sum": 22.755556233723848,
+      "weighted_aux_coefficient_sum": 11.377778116861924,
+      "objective_ce_contribution_sum": 6.585656803031017,
+      "objective_aux_contribution_sum": 1.8732036981986013,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 66048.0,
+      "old_source_objective_coefficient_mass": 34.13333333333333
+    },
+    "dialogue.old": {
+      "rows": 3072.0,
+      "objective_sum": 7802.451889472577,
+      "ce_sum": 7802.451889472577,
+      "stop_ce_sum": 1061.5425240824327,
+      "supervised_tokens_sum": 360928.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 10914.0,
+      "stop_correct_sum": 10552.0,
+      "ce_coefficient_sum": 3072.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 34.13333333333335,
+      "weighted_objective_sum": 86.69390988302865,
+      "weighted_ce_sum": 86.69390988302865,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 11.794916934249239,
+      "weighted_ce_coefficient_sum": 34.13333333333335,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 86.69390988302865,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 3072.0,
+      "old_source_objective_coefficient_mass": 34.13333333333335
+    },
+    "essay.old": {
+      "rows": 2048.0,
+      "objective_sum": 5797.979014992714,
+      "ce_sum": 5797.979014992714,
+      "stop_ce_sum": 1342.0442682929715,
+      "supervised_tokens_sum": 1151140.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 4096.0,
+      "stop_correct_sum": 3535.0,
+      "ce_coefficient_sum": 2048.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 34.13333333333335,
+      "weighted_objective_sum": 96.63298358321191,
+      "weighted_ce_sum": 96.63298358321191,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 22.36740447154955,
+      "weighted_ce_coefficient_sum": 34.13333333333335,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 96.63298358321191,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 2048.0,
+      "old_source_objective_coefficient_mass": 34.13333333333335
+    },
+    "math.old": {
+      "rows": 30720.0,
+      "objective_sum": 29072.041477102233,
+      "ce_sum": 19366.61960738802,
+      "stop_ce_sum": 0.016143098594174177,
+      "supervised_tokens_sum": 297378.0,
+      "answer_tokens_sum": 113058.0,
+      "stop_tokens_sum": 61440.0,
+      "stop_correct_sum": 61440.0,
+      "ce_coefficient_sum": 20480.000610351562,
+      "aux_coefficient_sum": 10240.000305175781,
+      "aux_sum": 48482.8852289337,
+      "aux_rows": 30720.0,
+      "objective_coefficient_sum": 34.13333333333333,
+      "weighted_objective_sum": 32.30226830789136,
+      "weighted_ce_sum": 21.51846623043115,
+      "weighted_aux_sum": 53.86987247659299,
+      "weighted_stop_ce_sum": 1.7936776215749085e-05,
+      "weighted_ce_coefficient_sum": 22.75555623372387,
+      "weighted_aux_coefficient_sum": 11.377778116861935,
+      "objective_ce_contribution_sum": 14.345644581154271,
+      "objective_aux_contribution_sum": 17.95662469401342,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 30720.0,
+      "old_source_objective_coefficient_mass": 34.13333333333333
+    },
+    "reasoning.old": {
+      "rows": 2560.0,
+      "objective_sum": 160.49048096356273,
+      "ce_sum": 54.06449517229612,
+      "stop_ce_sum": 0.0008798184873661796,
+      "supervised_tokens_sum": 17920.0,
+      "answer_tokens_sum": 2560.0,
+      "stop_tokens_sum": 5120.0,
+      "stop_correct_sum": 5120.0,
+      "ce_coefficient_sum": 1706.6667175292969,
+      "aux_coefficient_sum": 853.3333587646484,
+      "aux_sum": 373.3424518884676,
+      "aux_rows": 2560.0,
+      "objective_coefficient_sum": 34.13333333333335,
+      "weighted_objective_sum": 2.139873079514169,
+      "weighted_ce_sum": 0.7208599356306151,
+      "weighted_aux_sum": 4.977899358512898,
+      "weighted_stop_ce_sum": 1.1730913164882385e-05,
+      "weighted_ce_coefficient_sum": 22.75555623372387,
+      "weighted_aux_coefficient_sum": 11.377778116861935,
+      "objective_ce_contribution_sum": 0.48057330474261056,
+      "objective_aux_contribution_sum": 1.6592998356219548,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 2560.0,
+      "old_source_objective_coefficient_mass": 34.13333333333335
+    },
+    "tools.old": {
+      "rows": 1024.0,
+      "objective_sum": 243.11793072428554,
+      "ce_sum": 243.11793072428554,
+      "stop_ce_sum": 33.55208792842677,
+      "supervised_tokens_sum": 77566.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 3072.0,
+      "stop_correct_sum": 3044.0,
+      "ce_coefficient_sum": 1024.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 34.13333333333335,
+      "weighted_objective_sum": 8.103931024142847,
+      "weighted_ce_sum": 8.103931024142847,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 1.1184029309475578,
+      "weighted_ce_coefficient_sum": 34.13333333333335,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 8.103931024142847,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "old_source_rows": 1024.0,
+      "old_source_objective_coefficient_mass": 34.13333333333335
+    },
+    "knowledge.new": {
+      "rows": 23040.0,
+      "objective_sum": 58926.68803166505,
+      "ce_sum": 55031.10299177468,
+      "stop_ce_sum": 920.2144059465138,
+      "supervised_tokens_sum": 374262.0,
+      "answer_tokens_sum": 67191.0,
+      "stop_tokens_sum": 46080.0,
+      "stop_correct_sum": 46051.0,
+      "ce_coefficient_sum": 17773.33364725113,
+      "aux_coefficient_sum": 5266.666823625565,
+      "aux_sum": 33713.29722462967,
+      "aux_rows": 15800.0,
+      "objective_coefficient_sum": 61.43999999999946,
+      "weighted_objective_sum": 157.13783475110662,
+      "weighted_ce_sum": 146.74960797806582,
+      "weighted_aux_sum": 89.90212593234574,
+      "weighted_stop_ce_sum": 2.4539050825240305,
+      "weighted_ce_coefficient_sum": 47.39555639266964,
+      "weighted_aux_coefficient_sum": 14.044444863001464,
+      "objective_ce_contribution_sum": 127.17046055290655,
+      "objective_aux_contribution_sum": 29.967376203879294,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 23040.0,
+      "new_source_objective_coefficient_mass": 61.43999999999946
+    },
+    "dialogue.new": {
+      "rows": 7168.0,
+      "objective_sum": 30616.96979600191,
+      "ce_sum": 30616.96979600191,
+      "stop_ce_sum": 4841.996679318911,
+      "supervised_tokens_sum": 2211276.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 45200.0,
+      "stop_correct_sum": 42106.0,
+      "ce_coefficient_sum": 7168.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 17.554285714285708,
+      "weighted_objective_sum": 74.98033419429046,
+      "weighted_ce_sum": 74.98033419429046,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 11.857951051393258,
+      "weighted_ce_coefficient_sum": 17.554285714285708,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 74.98033419429046,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 7168.0,
+      "new_source_objective_coefficient_mass": 17.554285714285708
+    },
+    "essay.new": {
+      "rows": 4096.0,
+      "objective_sum": 18101.516721487045,
+      "ce_sum": 18101.516721487045,
+      "stop_ce_sum": 2474.172921717167,
+      "supervised_tokens_sum": 1881973.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 8192.0,
+      "stop_correct_sum": 7539.0,
+      "ce_coefficient_sum": 4096.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 29.257142857142764,
+      "weighted_objective_sum": 129.2965480106218,
+      "weighted_ce_sum": 129.2965480106218,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 17.672663726551203,
+      "weighted_ce_coefficient_sum": 29.257142857142764,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 129.2965480106218,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 4096.0,
+      "new_source_objective_coefficient_mass": 29.257142857142764
+    },
+    "math.new": {
+      "rows": 194560.0,
+      "objective_sum": 364961.1229679943,
+      "ce_sum": 356514.20773127023,
+      "stop_ce_sum": 177162.6178201886,
+      "supervised_tokens_sum": 2737674.0,
+      "answer_tokens_sum": 897799.0,
+      "stop_tokens_sum": 389120.0,
+      "stop_correct_sum": 314024.0,
+      "ce_coefficient_sum": 129706.67053222656,
+      "aux_coefficient_sum": 64853.33526611328,
+      "aux_sum": 381854.9533508486,
+      "aux_rows": 194560.0,
+      "objective_coefficient_sum": 17.55428571428572,
+      "weighted_objective_sum": 32.928823124931874,
+      "weighted_ce_sum": 32.16669543440032,
+      "weighted_aux_sum": 34.45307849782091,
+      "weighted_stop_ce_sum": 15.984597096558355,
+      "weighted_ce_coefficient_sum": 11.702857491629464,
+      "weighted_aux_coefficient_sum": 5.851428745814732,
+      "objective_ce_contribution_sum": 21.444464262028358,
+      "objective_aux_contribution_sum": 11.48435984153422,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 194560.0,
+      "new_source_objective_coefficient_mass": 17.55428571428572
+    },
+    "poetry.new": {
+      "rows": 13824.0,
+      "objective_sum": 82581.85060286522,
+      "ce_sum": 76258.31381058693,
+      "stop_ce_sum": 4485.069444320165,
+      "supervised_tokens_sum": 204417.0,
+      "answer_tokens_sum": 87038.0,
+      "stop_tokens_sum": 27648.0,
+      "stop_correct_sum": 26938.0,
+      "ce_coefficient_sum": 9639.333582758904,
+      "aux_coefficient_sum": 4184.666791379452,
+      "aux_sum": 86739.88579702377,
+      "aux_rows": 12554.0,
+      "objective_coefficient_sum": 8.777142857142854,
+      "weighted_objective_sum": 52.43292101769225,
+      "weighted_ce_sum": 48.417977022594904,
+      "weighted_aux_sum": 55.07294336318972,
+      "weighted_stop_ce_sum": 2.8476631392508938,
+      "weighted_ce_coefficient_sum": 6.120211798577104,
+      "weighted_aux_coefficient_sum": 2.6569312961139286,
+      "objective_ce_contribution_sum": 34.07527409116141,
+      "objective_aux_contribution_sum": 18.357648334830447,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 13824.0,
+      "new_source_objective_coefficient_mass": 8.777142857142854
+    },
+    "reading.new": {
+      "rows": 1024.0,
+      "objective_sum": 2793.650526173413,
+      "ce_sum": 2793.650526173413,
+      "stop_ce_sum": 574.0665243915919,
+      "supervised_tokens_sum": 23975.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 2048.0,
+      "stop_correct_sum": 1847.0,
+      "ce_coefficient_sum": 1024.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 17.554285714285708,
+      "weighted_objective_sum": 47.89115187725851,
+      "weighted_ce_sum": 47.89115187725851,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 9.841140418141581,
+      "weighted_ce_coefficient_sum": 17.554285714285708,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 47.89115187725851,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 1024.0,
+      "new_source_objective_coefficient_mass": 17.554285714285708
+    },
+    "reasoning.new": {
+      "rows": 121856.0,
+      "objective_sum": 83907.75407711603,
+      "ce_sum": 83178.51542129181,
+      "stop_ce_sum": 3585.712813149878,
+      "supervised_tokens_sum": 1033277.0,
+      "answer_tokens_sum": 243980.0,
+      "stop_tokens_sum": 243712.0,
+      "stop_correct_sum": 242254.0,
+      "ce_coefficient_sum": 81237.33575439453,
+      "aux_coefficient_sum": 40618.667877197266,
+      "aux_sum": 85366.23134356248,
+      "aux_rows": 121856.0,
+      "objective_coefficient_sum": 11.702857142857223,
+      "weighted_objective_sum": 8.058367738498527,
+      "weighted_ce_sum": 7.988332813569446,
+      "weighted_aux_sum": 8.1984375840156,
+      "weighted_stop_ce_sum": 0.34436617653300144,
+      "weighted_ce_coefficient_sum": 7.801904994419609,
+      "weighted_aux_coefficient_sum": 3.9009524972098046,
+      "objective_ce_contribution_sum": 5.325555367760207,
+      "objective_aux_contribution_sum": 2.7328126094493577,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 121856.0,
+      "new_source_objective_coefficient_mass": 11.702857142857223
+    },
+    "tools.new": {
+      "rows": 8704.0,
+      "objective_sum": 17120.892119526863,
+      "ce_sum": 17120.892119526863,
+      "stop_ce_sum": 1752.3006268216996,
+      "supervised_tokens_sum": 966390.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 29253.0,
+      "stop_correct_sum": 27309.0,
+      "ce_coefficient_sum": 8704.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 5.8514285714286105,
+      "weighted_objective_sum": 11.509843441698715,
+      "weighted_ce_sum": 11.509843441698715,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 1.178017228115428,
+      "weighted_ce_coefficient_sum": 5.8514285714286105,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 11.509843441698715,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 8704.0,
+      "new_source_objective_coefficient_mass": 5.8514285714286105
+    },
+    "user_state.new": {
+      "rows": 68608.0,
+      "objective_sum": 76639.87933468074,
+      "ce_sum": 60622.89417337626,
+      "stop_ce_sum": 1591.4624182978487,
+      "supervised_tokens_sum": 3846589.0,
+      "answer_tokens_sum": 555270.0,
+      "stop_tokens_sum": 436318.0,
+      "stop_correct_sum": 436158.0,
+      "ce_coefficient_sum": 46105.33467459679,
+      "aux_coefficient_sum": 22502.667337298393,
+      "aux_sum": 104037.38038859144,
+      "aux_rows": 67508.0,
+      "objective_coefficient_sum": 14.628571428571389,
+      "weighted_objective_sum": 16.341125657714446,
+      "weighted_ce_sum": 12.925990228864881,
+      "weighted_aux_sum": 22.18281031739689,
+      "weighted_stop_ce_sum": 0.33933100603365635,
+      "weighted_ce_coefficient_sum": 9.83056176430635,
+      "weighted_aux_coefficient_sum": 4.798010093240573,
+      "objective_ce_contribution_sum": 8.946855787894414,
+      "objective_aux_contribution_sum": 7.394270326165384,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 68608.0,
+      "new_source_objective_coefficient_mass": 14.628571428571389
+    },
+    "reading.long.new": {
+      "rows": 512.0,
+      "objective_sum": 577.7082265727222,
+      "ce_sum": 517.1418780703098,
+      "stop_ce_sum": 144.95950113004074,
+      "supervised_tokens_sum": 5012.0,
+      "answer_tokens_sum": 3988.0,
+      "stop_tokens_sum": 1024.0,
+      "stop_correct_sum": 955.0,
+      "ce_coefficient_sum": 341.3333435058594,
+      "aux_coefficient_sum": 170.6666717529297,
+      "aux_sum": 698.8409269768745,
+      "aux_rows": 512.0,
+      "objective_coefficient_sum": 40.95999999999948,
+      "weighted_objective_sum": 46.21665812581779,
+      "weighted_ce_sum": 41.371350245624825,
+      "weighted_aux_sum": 55.90727415815002,
+      "weighted_stop_ce_sum": 11.596760090403265,
+      "weighted_ce_coefficient_sum": 27.306667480468633,
+      "weighted_aux_coefficient_sum": 13.653333740234316,
+      "objective_ce_contribution_sum": 27.580900985724742,
+      "objective_aux_contribution_sum": 18.635758608105515,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 512.0,
+      "new_source_objective_coefficient_mass": 40.95999999999948
+    },
+    "user_state.long.new": {
+      "rows": 512.0,
+      "objective_sum": 458.29924143478274,
+      "ce_sum": 421.1837077923119,
+      "stop_ce_sum": 1.6883377940903301,
+      "supervised_tokens_sum": 5777.0,
+      "answer_tokens_sum": 4753.0,
+      "stop_tokens_sum": 1024.0,
+      "stop_correct_sum": 1024.0,
+      "ce_coefficient_sum": 341.3333435058594,
+      "aux_coefficient_sum": 170.6666717529297,
+      "aux_sum": 532.5303144194186,
+      "aux_rows": 512.0,
+      "objective_coefficient_sum": 61.43999999999946,
+      "weighted_objective_sum": 54.99590897217395,
+      "weighted_ce_sum": 50.542044935077406,
+      "weighted_aux_sum": 63.90363773033026,
+      "weighted_stop_ce_sum": 0.20260053529083968,
+      "weighted_ce_coefficient_sum": 40.960001220703326,
+      "weighted_aux_coefficient_sum": 20.480000610351663,
+      "objective_ce_contribution_sum": 33.69469762756518,
+      "objective_aux_contribution_sum": 21.301213211602356,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 512.0,
+      "new_source_objective_coefficient_mass": 61.43999999999946
+    },
+    "tools.long.new": {
+      "rows": 512.0,
+      "objective_sum": 1222.1519788503647,
+      "ce_sum": 1222.1519788503647,
+      "stop_ce_sum": 168.78506956766796,
+      "supervised_tokens_sum": 80661.0,
+      "answer_tokens_sum": 0.0,
+      "stop_tokens_sum": 1798.0,
+      "stop_correct_sum": 1500.0,
+      "ce_coefficient_sum": 512.0,
+      "aux_coefficient_sum": 0.0,
+      "aux_sum": 0.0,
+      "aux_rows": 0.0,
+      "objective_coefficient_sum": 20.47999999999974,
+      "weighted_objective_sum": 48.88607915401457,
+      "weighted_ce_sum": 48.88607915401457,
+      "weighted_aux_sum": 0.0,
+      "weighted_stop_ce_sum": 6.751402782706719,
+      "weighted_ce_coefficient_sum": 20.47999999999974,
+      "weighted_aux_coefficient_sum": 0.0,
+      "objective_ce_contribution_sum": 48.88607915401457,
+      "objective_aux_contribution_sum": 0.0,
+      "objective_extra_stop_loss_sum": 0.0,
+      "new_source_rows": 512.0,
+      "new_source_objective_coefficient_mass": 20.47999999999974
+    }
+  },
+  "actual_replay_accounting": {
+    "source_sha256": {
+      "abfac73f49be0939c951c78c2bebc04ad9045a95f6a6e56f99e1a768bc909c50": {
+        "replay_class": "old",
+        "unique_selected_rows": 65783,
+        "visited_unique_rows": 65783,
+        "visits": 66048,
+        "objective_coefficient_mass": 34.13333333330688
+      },
+      "800cc5eff1d4ef6a9b01ca674aaccb9f428b931d75ca81b1c2befdf2d5236f89": {
+        "replay_class": "old",
+        "unique_selected_rows": 2630,
+        "visited_unique_rows": 2630,
+        "visits": 3072,
+        "objective_coefficient_mass": 34.13333333333536
+      },
+      "364e3e73b037438b6903161a2dd8d4e6865a900a428f1a64d799987c2db3aacd": {
+        "replay_class": "old",
+        "unique_selected_rows": 1832,
+        "visited_unique_rows": 1832,
+        "visits": 2048,
+        "objective_coefficient_mass": 34.13333333333294
+      },
+      "2d64ee3adbdf0223151889761faeaee28c1d4e96ee0903e91778604535a0fb1f": {
+        "replay_class": "old",
+        "unique_selected_rows": 30427,
+        "visited_unique_rows": 30427,
+        "visits": 30720,
+        "objective_coefficient_mass": 34.13333333333164
+      },
+      "e86b2cfe5892dc1d8abac167ec80c1c0470288e9a58a9d7f603d62c7ef76261b": {
+        "replay_class": "old",
+        "unique_selected_rows": 2327,
+        "visited_unique_rows": 2327,
+        "visits": 2560,
+        "objective_coefficient_mass": 34.133333333332466
+      },
+      "f3ea2fcd00a06ff293e007d12e5c8fcae0f3a1e67197e075f0c84ef86939fa04": {
+        "replay_class": "old",
+        "unique_selected_rows": 980,
+        "visited_unique_rows": 980,
+        "visits": 1024,
+        "objective_coefficient_mass": 34.1333333333339
+      },
+      "2e707f4582d929d1026ab34b78621e26b19686c15bbf7a6e32c23c022b33c6e4": {
+        "replay_class": "new",
+        "unique_selected_rows": 22955,
+        "visited_unique_rows": 22955,
+        "visits": 23040,
+        "objective_coefficient_mass": 61.44000000003267
+      },
+      "a8194d400d83872c935ec90f4cf294bab4c5ea70bd737c8fac7b84c7204df021": {
+        "replay_class": "new",
+        "unique_selected_rows": 6853,
+        "visited_unique_rows": 6853,
+        "visits": 7168,
+        "objective_coefficient_mass": 17.55428571428352
+      },
+      "05673601405a46e5dc91974080be6d0cbafb693b9e9a0a4b57aa52dd62a16359": {
+        "replay_class": "new",
+        "unique_selected_rows": 4088,
+        "visited_unique_rows": 4088,
+        "visits": 4096,
+        "objective_coefficient_mass": 29.257142857142107
+      },
+      "5d65a2e24473e9e624ab156533d6fa9e8bd868893f085a35b3fbe9720d3025ec": {
+        "replay_class": "new",
+        "unique_selected_rows": 194467,
+        "visited_unique_rows": 194467,
+        "visits": 194560,
+        "objective_coefficient_mass": 17.55428571421577
+      },
+      "1ab8848cacb7ae3cb9fc7e7037e9dd0a4c663b8c022b4e8df87964eb8d0a2cb6": {
+        "replay_class": "new",
+        "unique_selected_rows": 13456,
+        "visited_unique_rows": 13456,
+        "visits": 13824,
+        "objective_coefficient_mass": 8.777142857144968
+      },
+      "cec684d7d3a7bf98e93bae6ba30b98439a7d1ce3adecff9c06b14948af4c7ab3": {
+        "replay_class": "new",
+        "unique_selected_rows": 705,
+        "visited_unique_rows": 705,
+        "visits": 1024,
+        "objective_coefficient_mass": 17.554285714285818
+      },
+      "1b8b7f5e0ac23509efd35a4634688bd8e62221f80f5cf2bc9ccc79d228f42cc6": {
+        "replay_class": "new",
+        "unique_selected_rows": 121565,
+        "visited_unique_rows": 121565,
+        "visits": 121856,
+        "objective_coefficient_mass": 11.702857142851204
+      },
+      "451cb6bc42f8c1dce30f1fc94de1c99ee473f5a81b76bb1d725949a9e4647a7d": {
+        "replay_class": "new",
+        "unique_selected_rows": 8630,
+        "visited_unique_rows": 8630,
+        "visits": 8704,
+        "objective_coefficient_mass": 5.8514285714279675
+      },
+      "80cc6a9d17d691fce86fb8238745b0b462223384b5b0f8a73ee6ec3eeb8fa5a6": {
+        "replay_class": "new",
+        "unique_selected_rows": 68310,
+        "visited_unique_rows": 68310,
+        "visits": 68608,
+        "objective_coefficient_mass": 14.628571428578129
+      },
+      "afffeb26a41bab38d1201dab3ae726f41811e5b3d132d0e527c9d3e7e6b67994": {
+        "replay_class": "new",
+        "unique_selected_rows": 512,
+        "visited_unique_rows": 512,
+        "visits": 512,
+        "objective_coefficient_mass": 40.95999999999948
+      },
+      "cfef063f671b851982eacfc9fb503ec9a37399473c32a28012a959365521495c": {
+        "replay_class": "new",
+        "unique_selected_rows": 512,
+        "visited_unique_rows": 512,
+        "visits": 512,
+        "objective_coefficient_mass": 61.43999999999946
+      },
+      "7eb2a4760c0a49dec1c3ac0e8757f5a67f8e76a16e3281a1d317e4e4b360283e": {
+        "replay_class": "new",
+        "unique_selected_rows": 512,
+        "visited_unique_rows": 512,
+        "visits": 512,
+        "objective_coefficient_mass": 20.47999999999974
+      }
+    },
+    "total_objective_coefficient_mass": 511.9999999991643,
+    "total_visits": 549888,
+    "unknown_objective_coefficient_mass": 0.0,
+    "weighted_old_replay_share": 0.40000000000056185,
+    "raw_old_visit_share": 0.19180633147113593,
+    "unique_selected_old_row_share": 0.19024817763986065,
+    "class_objective_coefficient_mass": {
+      "old": 204.79999999995337,
+      "new": 307.19999999921095,
+      "unknown": 0.0
+    },
+    "class_visits": {
+      "old": 105472,
+      "new": 444416
+    },
+    "note": "Actual committed visits times fixed row coefficients, NOT declared replay_ratio, realized loss or gradient contribution."
+  },
+  "finished_at": "2026-12-04T19:46:11+08:00"
+}
