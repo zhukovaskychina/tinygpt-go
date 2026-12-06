@@ -1,7 +1,10 @@
 {
   "name": "elementary-v0-989c",
   "created_at": "2026-12-06T10:38:00+08:00",
-  "status": "delivery_candidate_v0",
+  "status": "delivered_v0_scoped",
+  "accepted_at": "2026-12-06T10:45:00+08:00",
+  "accepted_by": "user",
+  "production_wiring": "pending",
   "deployment": false,
   "scope": {
     "usable": ["chat", "reasoning", "cot"],
