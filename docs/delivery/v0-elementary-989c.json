@@ -45,6 +45,15 @@
     "new_arithmetic_common_new_panel": "169/800 on the separate 12-05 core panel, not the 100-case six panel",
     "new_arithmetic_explicit_process_panel": "141/800 on the separate 12-05 core panel"
   },
+  "runtime_smoke_test": {
+    "branch": "codex/units-contract-20m",
+    "requires_8k_support": true,
+    "command": "go run . generate -model <package>/model.json -prompt 你好 -tokens 2",
+    "exit_code": 0,
+    "output": "你好放",
+    "elapsed_seconds": 9.5,
+    "note": "Load/forward smoke test only; not a quality evaluation."
+  },
   "source": {
     "run": "elementary-unified-repair-20261204-v1",
     "checkpoint": "mixed-2026-12-05-010743-comprehensive-repair-b128-lr3e4.json",

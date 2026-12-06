@@ -24,6 +24,16 @@
 - 配置：vocab 5190、context 8192、dim 384、heads 12、layers 9、GELU、fused、23,071,488 参数。
 - 没有训练、没有改模型、没有部署；`deployment=false`。
 
+## Go 加载烟测
+
+在 `codex/units-contract-20m` 工作树（含 82876ce 的 8K 支持）实际执行：
+
+```powershell
+go run . generate -model "D:/workspaces/GolandProjects/tinygpt-go/out/delivery-v0-elementary-989c-20261206/model.json" -prompt "你好" -tokens 2
+```
+
+结果：exit 0，输出 `你好放`，耗时约 9.5 秒。该结果只证明 989c 能被 Go 运行时加载并完成前向/贪心生成，不是质量评测。master 的运行时上限仍是 4096，不能直接加载该检查点；必须使用 codex 分支或先合入 82876ce。
+
 ## 六能力与实际边界
 
 面板为已打开的保留集，每项 100 题，“内容正确 + 严格停止”同时通过：

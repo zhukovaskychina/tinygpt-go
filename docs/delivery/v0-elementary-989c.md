@@ -54,6 +54,17 @@
 - 词表 5190，上下文 8192，dim 384，heads 12，layers 9
 - GELU，fused，23,071,488 参数
 - 需要支持 GELU/版本 4 检查点和 8192 上下文的运行时；不要加载到只支持旧 4096 配置的服务里
+- master 的运行时上限仍是 4096；必须使用 `codex/units-contract-20m`（含 82876ce 的 8K 支持）或先把该提交合入
+
+## Go 加载烟测（2026-12-06）
+
+在 `codex/units-contract-20m` 工作树实际执行：
+
+```powershell
+go run . generate -model "D:/workspaces/GolandProjects/tinygpt-go/out/delivery-v0-elementary-989c-20261206/model.json" -prompt "你好" -tokens 2
+```
+
+结果：exit 0，输出 `你好放`，耗时约 9.5 秒。该结果只证明 989c 能被 Go 运行时加载并完成前向/贪心生成，**不是质量评测**，也不能用这两个字判断模型能力。
 
 ## 建议的 v0 产品口径
 
