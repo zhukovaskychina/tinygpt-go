@@ -1,0 +1,72 @@
+{
+  "name": "elementary-v0-989c",
+  "created_at": "2026-12-06T10:38:00+08:00",
+  "status": "delivery_candidate_v0",
+  "deployment": false,
+  "scope": {
+    "usable": ["chat", "reasoning", "cot"],
+    "not_ready": ["essay", "math", "tools"]
+  },
+  "weights": {
+    "path": "model.json",
+    "sha256": "989c6c2b0a1657c8851de0b5dcf19687adb63ebe3f92275d39d4ff118da8fba4",
+    "bytes": 499196584,
+    "meta_path": "model.json.meta.json",
+    "meta_sha256": "c69599195184a90abe69a4c281156974fc4813b5cff662f4a85d66f4d6104c7d",
+    "xz_path": "model.json.xz",
+    "xz_bytes": 174192644
+  },
+  "model_config": {
+    "vocab_size": 5190,
+    "context": 8192,
+    "dim": 384,
+    "heads": 12,
+    "layers": 9,
+    "fused": true,
+    "gelu": true,
+    "parameters": 23071488
+  },
+  "six_abilities": {
+    "panel": "opened retention panel, 100 cases per ability; content plus strict stop must both pass",
+    "chat": 77,
+    "essay": 0,
+    "math": 6,
+    "reasoning": 54,
+    "tools_old_protocol_full_chain": 4,
+    "cot_full_chain": 36
+  },
+  "additional_evidence": {
+    "essay_normal_stop": "89/100",
+    "essay_content": "0/100",
+    "tools_canonical_single_call": "47/100",
+    "tools_planning_1_to_3_step": "0/100",
+    "poetry_trained_question_full_text": "0/306",
+    "poetry_new_question_full_text": "0/306",
+    "new_arithmetic_common_new_panel": "169/800 on the separate 12-05 core panel, not the 100-case six panel",
+    "new_arithmetic_explicit_process_panel": "141/800 on the separate 12-05 core panel"
+  },
+  "source": {
+    "run": "elementary-unified-repair-20261204-v1",
+    "checkpoint": "mixed-2026-12-05-010743-comprehensive-repair-b128-lr3e4.json",
+    "served_as_baseline_for": [
+      "elementary-exposure-policy-20261205-v2",
+      "elementary-learning-unit-repair-20261205-v1",
+      "elementary-core-optimization-20261205-v1",
+      "elementary-core-learning-rate-probe-20261205-v1"
+    ]
+  },
+  "limitations": [
+    "All panels are opened development/retention sets, not sealed blind tests.",
+    "This is not a six-ability deliverable: essay content, math, and old-protocol tool closed-loop are not ready.",
+    "Canonical single-call tool 47/100 must not be presented as multi-step closed-loop; planning is 0/100.",
+    "deployment=false until the user explicitly approves production wiring.",
+    "Do not use another checkpoint to cover essay/math/tools; the single-weight delivery rule remains."
+  ],
+  "evidence": {
+    "six_ability_report": "D:/codex/worktrees/units-contract-20m/tinygpt-go/out/elementary-unified-repair-20261204-v1/content-review-v1/report.json",
+    "annotations": "D:/codex/worktrees/units-contract-20m/tinygpt-go/out/elementary-unified-repair-20261204-v1/content-review-v1/annotations.jsonl",
+    "paired_conditional": "D:/codex/worktrees/units-contract-20m/tinygpt-go/out/elementary-unified-repair-20261204-v1/content-review-v1/paired-conditional.json",
+    "training_log": "docs/logs/2026-12-05-unified-repair-full-course-training.md",
+    "delivery_log": "docs/logs/2026-12-06-delivery-v0-elementary.md"
+  }
+}
