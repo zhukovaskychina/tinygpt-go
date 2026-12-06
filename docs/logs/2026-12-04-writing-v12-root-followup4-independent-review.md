@@ -1,0 +1,13 @@
+# v12四个root局部跟进独立核验
+
+日期：2026-12-04。
+
+问题：824/837两措辞、853题名和899梗概未给否定事件需非作者核验。原文件冻结，不能自批先前本代理编辑的853/899正文。
+
+根因：824每次少一块应为少一点；837领处在走廊，离开教室与空间不符；853换书题名易误实际写书；899梗概未说没争吵而原文当读到的事件。
+
+处理：全文读四个最新实际Q+正文+card及新ops。824少一点、837离开领用处通过；853新题书架也想写一本书与正文一致，body逐字未变，继承root29中body accept；899仅去没有争吵，而是，保真实共同画全景，继承root29对其余全文的准确审阅。四条当前候选接受，零新父。本代理只独审root新增，853/899不重新自批自己的旧编辑正文。短写话不升完整长文，grade阅读目标不等主人公年龄。
+
+证据：small3 SHA1efb6c80493ae64118f212e42904affaafa4e6e4e56f1ca3b71116a40820c761；899 SHA94a483e767ccbe1fc1b27260dd2873cd00e6b6c6a1abcc50163c45fb62e0b180。root29全文收据SHA72299b210846a562f56ed9d5cd8b703580f9187df29391e695f4274d2e26f7cb；本代理原root26收据SHA124a700f0bc3085804156670ed5484b588817c230f3dcd5bf065a56fb0a0cb68。新目录data/balanced-writing-v1/body-batch-v12/root-followup4-independent-v1，reviews.actual4.joint.jsonl SHAb7c1e35ea227bcbab44d9c497cc38ed0830b8f0ec51b45d1a211fbf00ac7c61b。源码scripts/review_writing_v12_followup4.py核全部源file/行/canonicalrow/父/Q/raw/derivedbody SHA及prior->current操作、完整diff；824/837原始->当前ops重放，853Qops重放且body逐字恒同；640持出名及六标签为0。另readback四逐字引句与正文SHA/唯一父、py_compile通过。无模型推理，无GPU，不改旧文件。
+
+状态：四个局部问题已解决；training_ready=false/deployment=false。未认证global independent works、split、Go编码/停止与exposure，未开训或交付权重。AI全文审非专家认证。

@@ -123,6 +123,29 @@ test("sends only supported request fields and reports HTTP protocol errors", asy
   });
 });
 
+test("normalizes all request roles without rewriting stored raw answers or tool JSON", async () => {
+  const tool = '{"call_id":"c1","name":"add","arguments":{"a":2,"b":3}}';
+  const turns = [
+    { question: "【对话】你好【作文】", attempts: [{ text: "【推理】" + tool + "【工具】", status: "completed" }] },
+    { question: "【重点】继【解题】续【推导】", attempts: [] },
+  ];
+  const expected = [{ role: "user", content: "你好" }, { role: "assistant", content: tool }, { role: "user", content: "【重点】继续" }];
+  assert.deepEqual(buildMessages(turns, 1), expected);
+  assert.equal(turns[0].attempts[0].text, "【推理】" + tool + "【工具】");
+  let sent;
+  await assert.rejects(postChat({ baseURL: "/v1", model: "local", messages: [
+    { role: "user", content: "【对话】你好【作文】" },
+    { role: "assistant", content: "【推理】" + tool + "【工具】" },
+    { role: "user", content: "【重点】继【解题】续【推导】" },
+  ] }, async (_, init) => {
+    sent = JSON.parse(init.body).messages;
+    return new Response("<html>not SSE</html>");
+  }), /SSE/);
+  assert.deepEqual(sent, expected);
+  await assert.rejects(postChat({ baseURL: "/v1", model: "local", messages: [{ role: "user", content: "【工具】" }] },
+    async () => { throw new Error("must not send empty normalized request"); }), /消息为空/);
+});
+
 test("a successful response must be SSE", async () => {
   await assert.rejects(postChat({
     baseURL: "/v1", model: "local", messages: [],

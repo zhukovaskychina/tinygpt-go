@@ -1,0 +1,18 @@
+# Typed finite exposure implementation plan
+
+User steering: distinguish memorization, language learning and contextual/rule transfer while retaining one comprehensive model and the existing six capability shares. This implements the scheduler; it does not retrospectively alter the completed one-pass experiment.
+
+Design: explicit per-source learning kind, additional complete passes over eligible rows, cumulative ceilings and frozen prior exposure bytes. Poem recall can repeat more than language examples; rule/context examples retain cumulative maximum2. Do not classify examples at runtime. All source weights stay unchanged; coefficients are S*w/(eligible_rows*passes), so repeat count cannot multiply a capability's total objective share. Shuffle the combined finite visits, retain real partial tail and actual optimizer-commit exposure ledger. Count row/document/fact separately using existing provenance.
+
+Initial reviewable budget, engineering choice rather than proven optimum: poetry3 additional passes, language/dialogue/essay/knowledge2, rules and context1 on rows still below2. Ceilings poetry5, language/knowledge4, rules/context2. No new prose or rule examples. This exceeds the current AGENTS blanket1–2 only for declared memory/language pools; formal execution requires an explicit scoped contract amendment. Proposal/dry-run may proceed without it; no silent fallback or auto-training.
+
+- [x] Write failing tests for cumulative exclusion, deterministic exact visit counts, real tail, preserved objective identity, malformed/unauthorized policy rejection.
+- [x] Implement scripts/typed_exposure_schedule.py and a private trainer adapter using the completed repaired core, without modifying its frozen snapshot.
+- [x] Run local pure accounting tests and remote CPU Torch actual update/Adam/microbatch/ledger comparison; distinguish those from student learning evidence. Remote6passed/no skips, fullTinyGPT/Adam ledger included; Go build/vet/test0.
+- [x] Freeze actual source/policy/prior hashes, compute25-source full-inventory schedule and run real encoder plan-only. v2inventory587542,active499545,visits564813,updates4413,tail77.
+- [x] Document budget, implementation and verification; initial proposal gate was closed pending explicit exposure amendment. User subsequently explicitly approved changing AGENTS and running this experiment; formal manifest and authorization snapshot frozen separately.
+- [x] Execute approved finite mixed training:4413 updates,batch128/tail77,564813 actual visits; completed2026-12-05T07:32:31+08:00,candidate99d140. Verify25 committed/cumulative ledgers and preserved source coefficients, download weight/meta and verify SHA. No deployment.
+- [x] Complete same-weight six-capability semantic/strict-stop acceptance and separate all306-work factual memory, same-structure/new arithmetic, isolated rename pairs, actual single/multistep tools and rolling state. All results/evidence atout/elementary-exposure-policy-20261205-v2/joint-acceptance-v1/report.json and docs/logs/2026-12-05-typed-exposure-comprehensive-training.md.
+- [x] Reject candidate:chat77→70,reasoning54→46 exceed five-point regression; six scores70/0/5/46/1/35. Local gains do not pass joint acceptance. Engineering/training/acceptance complete; elementary model ability unresolved. No additional epochs authorized or scheduled.
+
+Risks: repeating essays can memorize wording; repeat count is not proof of language generalization. Fixed coefficients do not fix gradient conflict. New name proof evidence shows entity binding requires separate diagnosis. Old reference panels stay opened controls, not sealed tests. No automatic parameter expansion, runtime solver, deployment or historical overwrite.

@@ -1,0 +1,112 @@
+{
+  "model_sha256": "0d2e629ae3574dc5cf91284db1ec61a7eaa20d48407ad77934f0cdcdef15970a",
+  "raw_sha256": "d68c6c77d1962c1d74446995a48df228aa26b0a2d424682472a2da379d25746b",
+  "matrix": {
+    "math": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 0,
+      "strict_correct": 0,
+      "content_pct": 0,
+      "strict_pct": 0
+    },
+    "reasoning": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 36,
+      "strict_correct": 36,
+      "content_pct": 36,
+      "strict_pct": 36
+    },
+    "chat": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 45,
+      "strict_correct": 45,
+      "content_pct": 45,
+      "strict_pct": 45
+    },
+    "essay": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 0,
+      "strict_correct": 0,
+      "content_pct": 0,
+      "strict_pct": 0
+    },
+    "tools": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 0,
+      "strict_correct": 0,
+      "content_pct": 0,
+      "strict_pct": 0
+    },
+    "cot": {
+      "rows": 100,
+      "scorable_rows": 100,
+      "content_correct": 7,
+      "strict_correct": 7,
+      "content_pct": 7,
+      "strict_pct": 7
+    }
+  },
+  "measurement_complete": true,
+  "deployment": false,
+  "model_capability_passed": false,
+  "delivery_ready": false,
+  "rubric_sha256": "e03cca67075c5ec41fc128f563a4603b267ea88c23c15953738d2130aebef981",
+  "case_ledger_sha256": "211649e35136fe939b5303340f9d39108279a5311db6cad3f82f6a3d17f85c64",
+  "scoring_code_sha256": "15668df569c18c507421c6d6e382ed06826670bf43ec9025b6a9edb993c52300",
+  "group_and_ce": {
+    "started_at": "2026-12-04T18:19:25.540322+08:00",
+    "finished_at": "2026-12-04T18:19:41.982209+08:00",
+    "model_sha256": "0d2e629ae3574dc5cf91284db1ec61a7eaa20d48407ad77934f0cdcdef15970a",
+    "deployment": false,
+    "student_updates": 0,
+    "ce": {
+      "opened-groups": {
+        "是": 4.294767895165612,
+        "否": 6.48394826931112,
+        "无法确定": 1.1192979952868294
+      },
+      "retention-cot": {
+        "是": 0.33398526708285015,
+        "否": 1.1274385657161474,
+        "无法确定": 0.003385363895645379
+      },
+      "retention-reasoning": {
+        "是": 0.33287471321771944,
+        "否": 2.4253814143519246,
+        "无法确定": 0.1980333465975351
+      }
+    },
+    "opened_group_panel": {
+      "rows": 102,
+      "groups": 34,
+      "all_three_final_correct": 0,
+      "all_three_content_correct": 0,
+      "strict_format_and_stop_correct": 0
+    }
+  },
+  "teacher_attempt": {
+    "receipts": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-training-prep-20261204-v1\\baseline-content-receipts.jsonl",
+    "protocol_valid_jobs": 0,
+    "protocol_invalid_jobs": 304,
+    "used_as_student_zero": false,
+    "used_for_final_scores": false,
+    "resolution": "Actual-output root review and independent question oracles replace invalid teacher judgments. This is not a successfully calibrated automatic teacher judge."
+  },
+  "limitations": [
+    "Opened retention, not blind generalization.",
+    "Root annotations are specific to this exact baseline output; a new candidate needs review of its own outputs under the same rubric.",
+    "Zero baseline in several capabilities is not an absolute delivery threshold. No automatic release is authorized.",
+    "Tool benchmark uses real offline executor responses; no live MCP or live web access is established.",
+    "Tool operational stop profile is eos-or-newline, matching assistant-turn training supervision. Historical EOS-only source claims are retained as diagnostics; newline is not reported as EOS."
+  ],
+  "tools_raw_sha256": "c862a6b2c684fbf5c6b4aad7fb236cae79127b067c21a1ea5798ed6b99e4c8ed",
+  "matrix_case_sources": {
+    "math_reasoning_chat_essay_cot": "baseline-six-v2/raw.jsonl",
+    "tools": "baseline-tools-closedloop/episodes.raw.jsonl"
+  }
+}

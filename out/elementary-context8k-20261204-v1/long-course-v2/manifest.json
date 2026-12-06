@@ -1,0 +1,190 @@
+{
+  "files": {
+    "reading.train": {
+      "path": "long-course-v2/reading.train.jsonl",
+      "sha256": "369243badc71c30c8b7dc13982ce9ae0ae6e7455dd9b8233abe4c9d2a870304b",
+      "rows": 512,
+      "capability": "reading",
+      "replay_class": "new"
+    },
+    "user_state.train": {
+      "path": "long-course-v2/user_state.train.jsonl",
+      "sha256": "4ec8fddf791fcbd80b55fb7b7d82d903ebee7b7e15f24ce468bb5ac662bde42c",
+      "rows": 512,
+      "capability": "user_state",
+      "replay_class": "new"
+    },
+    "tools.train": {
+      "path": "long-course-v2/tools.train.jsonl",
+      "sha256": "bc19a4d771e87d0df4bf16b36a9f798ba870010710643dffc4b5193119e083cb",
+      "rows": 512,
+      "capability": "tools",
+      "replay_class": "new"
+    },
+    "reading.opened-dev": {
+      "path": "long-course-v2/reading.opened-dev.jsonl",
+      "sha256": "f340e4d5524c9c5609ec60b11abd6d9d6f8efd674df90aabbd1eebc776fc3d8b",
+      "rows": 64,
+      "capability": "reading",
+      "replay_class": "new"
+    },
+    "user_state.opened-dev": {
+      "path": "long-course-v2/user_state.opened-dev.jsonl",
+      "sha256": "c4c4052eaa7a29177e3cf92284213e66f6282741d946509f0a9205f7d7ba2cc1",
+      "rows": 64,
+      "capability": "user_state",
+      "replay_class": "new"
+    },
+    "tools.opened-dev": {
+      "path": "long-course-v2/tools.opened-dev.jsonl",
+      "sha256": "7b5ecda0e44ad838e0e6209a367392d73711b0d8b1b0e277dbee2c9172e4c33b",
+      "rows": 64,
+      "capability": "tools",
+      "replay_class": "new"
+    },
+    "reading.sealed": {
+      "path": "long-course-v2/reading.sealed.jsonl",
+      "sha256": "fa108e7d04452ef43d020bc9ac70d2fc05e8c361f19090770ca7c3f23d4606da",
+      "rows": 64,
+      "capability": "reading",
+      "replay_class": "new"
+    },
+    "user_state.sealed": {
+      "path": "long-course-v2/user_state.sealed.jsonl",
+      "sha256": "e00d6d5040743365a814f160e2fa835a01bc9543b43e49d8f25f742e481b1804",
+      "rows": 64,
+      "capability": "user_state",
+      "replay_class": "new"
+    },
+    "tools.sealed": {
+      "path": "long-course-v2/tools.sealed.jsonl",
+      "sha256": "9c98bbcfc3857825beabdcd3370f5f94f23873cdd3e5fa1cfd988ee301cc9853",
+      "rows": 64,
+      "capability": "tools",
+      "replay_class": "new"
+    }
+  },
+  "source_registry": {
+    "afffeb26a41bab38d1201dab3ae726f41811e5b3d132d0e527c9d3e7e6b67994": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "cfef063f671b851982eacfc9fb503ec9a37399473c32a28012a959365521495c": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "7eb2a4760c0a49dec1c3ac0e8757f5a67f8e76a16e3281a1d317e4e4b360283e": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.train.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "623e7113aed39987081b439b563f3c3c7914d0b85c2fda061c3e8e37143a1411": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "786a256134e02aed611b23429108425dc88faaebfbabf96cbb4e0ac885fc6e7b": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "5410fb33017e9e53fe5cbe0ee3a98e7d53be467be16eefdb3cdfec94b8290ec6": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.opened-dev.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "35d67064926594ffafe11bfbaad7252732663d0d3de4079bd96edacdfe789027": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\reading.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "2ce459ead9a833ea313358effe3a49c72e819e69d18f60d288b7b15a4c8b3783": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\user_state.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    },
+    "df38e527db2b9994c7f9cb23bfe1e1eebfa3212e185f88c836ce55a626cf5ef0": {
+      "path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl",
+      "paths": [
+        "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-context8k-20261204-v1\\long-course-v2\\tools.sealed.source.jsonl"
+      ],
+      "replay_class": "new"
+    }
+  },
+  "lengths": {
+    "reading.train": {
+      "2048": 128,
+      "4096": 128,
+      "6144": 128,
+      "8192": 128
+    },
+    "user_state.train": {
+      "2048": 128,
+      "4096": 128,
+      "6144": 128,
+      "8192": 128
+    },
+    "tools.train": {
+      "2048": 128,
+      "4096": 128,
+      "6144": 128,
+      "8192": 128
+    },
+    "reading.opened-dev": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    },
+    "user_state.opened-dev": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    },
+    "tools.opened-dev": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    },
+    "reading.sealed": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    },
+    "user_state.sealed": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    },
+    "tools.sealed": {
+      "2048": 16,
+      "4096": 16,
+      "6144": 16,
+      "8192": 16
+    }
+  },
+  "deployment": false,
+  "note": "Original 545008 rows remain separate and unchanged. Long controls are programmatic and are not proof of natural language mastery."
+}

@@ -27,6 +27,9 @@ type ProtocolGeneration struct {
 // JSON reserialization, or rolling truncation. It is not an MCP client.
 func GenerateProtocol(m *model.GPT, tok *tokenizer.Tokenizer, prompt string, count int, temp float64, seed int64, greedy bool) (ProtocolGeneration, error) {
 	r := ProtocolGeneration{}
+	if err := dataset.ValidateNoTaskMarkers(prompt); err != nil {
+		return r, err
+	}
 	if tok.Size() != m.Config.VocabSize {
 		return r, fmt.Errorf("model/tokenizer mismatch")
 	}
@@ -136,6 +139,9 @@ func inspectProtocolCommand(args []string) error {
 	}
 	raw, err := readProtocolFile(*input, m.Config.Context)
 	if err != nil {
+		return err
+	}
+	if err := dataset.ValidateNoTaskMarkers(string(raw)); err != nil {
 		return err
 	}
 	ids, err := tok.Encode(string(raw))

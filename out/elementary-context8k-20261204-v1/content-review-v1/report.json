@@ -1,0 +1,51 @@
+{
+  "reviewer": "root assistant; question-derived arithmetic/world oracle plus bounded actual-output content review; not independent expert certification",
+  "rubric_path": "D:\\codex\\worktrees\\units-contract-20m\\tinygpt-go\\out\\elementary-training-prep-20261204-v1\\evaluation\\retention\\content-rubric.json",
+  "rubric_sha256": "e03cca67075c5ec41fc128f563a4603b267ea88c23c15953738d2130aebef981",
+  "raw_sha256": {
+    "candidate": "66efb554c5d02853541844205b82f83dde9b93d8c8425c47ec08262eaf92e3aa",
+    "init": "0d7b492a9893046bab62086646e4b5e8d00d5a61d4488040226d98f9c27580a4"
+  },
+  "rows_per_capability": 100,
+  "matrix": {
+    "candidate": {
+      "math": 5,
+      "reasoning": 46,
+      "chat": 84,
+      "essay": 0,
+      "tools": 0,
+      "cot": 19
+    },
+    "init": {
+      "math": 3,
+      "reasoning": 44,
+      "chat": 78,
+      "essay": 0,
+      "tools": 0,
+      "cot": 11
+    }
+  },
+  "project_cold_baseline": {
+    "math": 0,
+    "reasoning": 36,
+    "chat": 45,
+    "essay": 0,
+    "tools": 0,
+    "cot": 7
+  },
+  "chat_sensitivity": {
+    "candidate_strict": 84,
+    "candidate_if_two_repetitions_accepted": 86
+  },
+  "regressions_against_warm_init": [],
+  "acceptance": "not accepted: absolute elementary competence and long-context use not established",
+  "deployment": false,
+  "nonclaims": [
+    "Opened historical cases are not blind tests",
+    "Legacy chat is heavily persona/refusal focused",
+    "No invalid teacher receipt used as a student zero",
+    "Tool carrier replay, length scores and label-only CoT scores are not semantic gates",
+    "Absence of >5-point regression does not establish deliverable quality"
+  ],
+  "receipts_sha256": "a1e60eb36665f515a951e7ceba72ad50d5c34183b64b04e23194043cc6c665e9"
+}

@@ -1,0 +1,3 @@
+# Frozen experiment source snapshots must preserve their recorded byte hashes.
+/out/** -text
+/data/**/*.py -text

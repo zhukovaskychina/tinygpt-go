@@ -1,0 +1,13 @@
+# 持久教师文件队列驱动
+
+日期：2026-12-04，Asia/Shanghai。问题：用户要求100篇/尾实际余数、题全部预写的远端批量生成不依赖本地SSH连接；现有唯一常驻teacher不许重新载入。
+
+处理：新增scripts/teacher_batch_queue_driver.py和5项fakequeue tests；复用既有原子request协议，纯标准库+现纯Python encoder，不import Torch/Transformers、不启动GPU进程。masterplan绑定baseline、每批jobs/Q/parents、SHA、raw路径；预投全部首尝试请求，已有0031/0032等pending/running/done/errors核同源后跳过重复投递。每父原子acceptance journal与raw/正文/显式LF单段/去空白SHA完整保留；只机械检查EOS/非空/标签/编码/精确去重。失败最多一次固定子集retry，仍失败shortfall而非无限造题。达到目标停止，不自动学生训练。detach用Popen新session/DEVNULL/fixed log；STOP只作用driver。
+
+根因与修复：初v1重启时按当前accepted缩小retry子集，可能使部分成功retry后的恢复input改变；v2从首尝试receipt永久冻结retry成员。v1冻结保历史，新v2覆盖实际采用身份，不原地改已冻文件。
+
+证据：out/balanced-course-training-20261203/unattended-writing-driver-v2/frozen-code.tar.xz SHA57fdb4106043fd7ee3b6dc7b232dd321a913eed20862444af6cc36c55bd2d976；driver SHA6b6b531ebcfa308826aaa3eaaf268cfbe90cfd5ddc5d895421db25349e9375ba；test SHAa8ff91125fd94887dd8fce179253c8711427460fbb61d99c43225227f4cb376b。fakequeue-tests.log SHA03ac5d9c375901275741c6d55900b0536591dddd9a82245581af061ac95fad59；5tests exit0，6个Python源compile通过。实际baseline hash-only4214父及去空白正文hash均4214唯一；本轮未读正文审稿。完整CLI/schema在同目录CLI-and-schema.md。
+
+测试覆盖pending/running/done幂等、source漂移拒绝、body去重、1次重试后短缺/部分成功retry再重启、accepted写后receipt前中断重放、raw换行保留及明确单段派生、cap不计、目标停止。均是NOT_A_MODEL_EVAL，不证明教师内容能力或真实断SSH持续；真实上传/启动/断线恢复由root观察。实现未改worker/service/冻结B代码、未新模型加载、未学生训练或部署。
+
+状态：代码已冻结交root采用v2。root已声明前两批实际done，其余预写任务由essay准备；本agent不重复投递或启动远端进程。用户停止内容审稿覆盖继续；后续只机械库存/确定性oracle。

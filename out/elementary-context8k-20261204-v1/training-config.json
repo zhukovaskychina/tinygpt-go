@@ -1,0 +1,16 @@
+{
+  "manifest": "package/manifest.training.json",
+  "init": "init/mixed-2026-12-04-191259-stop91-context-eight-k-init.json",
+  "output": "student-training-v1",
+  "steps": 512,
+  "macro_batch": 1074,
+  "microbatch": 64,
+  "max-microbatch-attention": 268435456,
+  "lr": 0.0001,
+  "answer-aux-weight": 0.5,
+  "seed": 20261204,
+  "log-every": 10,
+  "save-every": 128,
+  "deployment": false,
+  "init_is_weights_only": true
+}

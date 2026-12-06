@@ -211,8 +211,11 @@ func trainChatCommand(args []string) error {
 			return err
 		}
 	}
+	for i := range rows {
+		rows[i].Messages = dataset.NormalizeMessagesForModel(rows[i].Messages)
+	}
 	var vocabulary strings.Builder
-	vocabulary.WriteString(p.Prefix() + "问：答：\n�")
+	vocabulary.WriteString(dataset.NormalizeModelText(p.Prefix()) + "问：答：\n�")
 	for _, r := range rows {
 		for _, m := range r.Messages {
 			vocabulary.WriteString(m.Content)

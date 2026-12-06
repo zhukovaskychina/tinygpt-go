@@ -1,0 +1,13 @@
+# v12六条root跟进独审
+
+日期：2026-12-04。
+
+问题：root五条951–1000基于本代理prior27编辑稿的新改动、以及946仅闭引号修复需非作者审核，不得自批原27。旧原稿/旧收据不覆盖，不接已另派legacy的v13。
+
+处理：完整读当前6题文与源卡并逐条看新ops。976橡皮→铅笔后添文字；996梗概未交代朋友后续使用而非最终去向未知；998分别记得挥手/花与动作执行者不必一致，具体动作与心理为想象/猜测，不把记花解没看门；999未给后事仅限梗概而不宣全文结束；1000花色香未知限梗概，已见花苞与花未开故事结束保持；946中文闭引号修复。6root新操作接受。五条prior27基底只精确继承root已完整当前题文及所有原editspans审阅，不由原编辑者重新自批准；946原root17基底此前已由本代理非编辑者全文审，今原位改号。
+
+证据：951-1000-root-source-followup5-v1/pairs.actual5.candidate.jsonl SHA9bd02b942c63e9f45bbecd6c70f9e63ca68104c91ac24a29f452ec5ae155b59d；901-950-root-946-quote-followup1-v1/pairs.actual1.candidate.jsonl SHA4f2b98ba26f35eaccb89a409ba2986101efc7fffb0e508ce7dfbd8096149d143。root27全文收据SHAe0400ecae0c3d060318312f15b8857b86b66eb58bfcd65236bb4d73236b4fad4；本代理root17原收据SHA7ca4cff5079acdec2d972f101b609c80600c9dd7847171bb8d49376fe1dae7b9。新root-followup6-independent-v1/reviews.actual6.joint.jsonl SHA37195b15bff9b4401342885efa4967f1cd5991c1179a623f3faacb4a47c88760。
+
+校验：新来源/精确priorfile SHA/行、规范rowSHA、父、sourcefullinput、旧/新/Q/derivedSHA继承完整。原source→prior全部ops及prior→root new ops重放，root给定start独立核对、正反重放/full diff一致；逐字引句offset、六标签/640名0；readback6正文SHA/引句/唯一父及归档脚本py_compile通过。核字节/代码不等学生能力通过。
+
+状态：6局部问题已解决，零新父、training_ready=false/deployment=false。不认证global独立作品/split/最终Go编码/exposure或正式课程ready，无GPU/模型/训练/部署。已派队列收尾，不自接v13重复审核。

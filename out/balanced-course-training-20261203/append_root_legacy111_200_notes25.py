@@ -1,0 +1,4 @@
+import pathlib,json
+p=pathlib.Path('out/balanced-course-training-20261203/root-legacy111-200-current67-review-notes.json');a=json.loads(p.read_text(encoding='utf-8'));n={136:['accept_faithful_local_copyedit','强逼损字不解释为枪毙；保六一仍补课后转喜欢课与成绩变化，母亲苛刻声口不擅改温暖情节，孩子累比喻不当医学判断。'],137:['accept_faithful_local_copyedit','仙女变装失效、喝多暂不能飞、被放走后飞属明确童话，未给等待时长不判重量/病理必错，不增疗养细节。'],138:['accept_faithful_local_copyedit_with_source_logic_hold','原事件均保真，但猴先一看是桃子，后想踢再认桃并说以为石头，识别顺序自冲突；后续需显式局部澄清认出时点，不伪称字词校对已解决。智慧打败是概括省略，不据此添暴力细节。'],139:['accept_faithful_local_copyedit','平时无爆米花雨今日破例、十分钟长树是魔法设定；射门不代表已进，未知具体胜负规则不按标准足球比分否定自创童话游戏。'],140:['accept_faithful_local_copyedit','葫芦魔法帮助女孩是明确幻想，不当现实治疗效果或诊断承诺，不编病名医院过错；名字未证真人，仍需最终隐私门而非此时直接虚构病史事实。']}
+for k,v in n.items():assert str(k) not in a['notes'];a['notes'][str(k)]=v;a['actual_entire_current_body_and_before_after_edit_text_read_source_lines'].append(k)
+assert len(a['notes'])==25;p.write_text(json.dumps(a,ensure_ascii=False,indent=2),encoding='utf-8')

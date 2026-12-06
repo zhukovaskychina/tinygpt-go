@@ -4,6 +4,18 @@ const answerStates = new Set(["generating", "completed", "stopped", "error"]);
 
 class APIConnectionError extends Error {}
 
+export function normalizeModelText(text) {
+  return text.replace(/【(?:对话|作文|解题|推理|工具|推导)】/g, "");
+}
+
+function modelMessages(messages) {
+  return messages.map(({ role, content }) => {
+    const normalized = normalizeModelText(content);
+    if (!normalized.trim()) throw new Error("去除历史任务标签后消息为空，请输入正文。");
+    return { role, content: normalized };
+  });
+}
+
 export function buildMessages(turns, targetIndex) {
   const messages = [];
   for (const turn of turns.slice(0, targetIndex)) {
@@ -13,7 +25,7 @@ export function buildMessages(turns, targetIndex) {
     }
   }
   messages.push({ role: "user", content: turns[targetIndex].question });
-  return messages;
+  return modelMessages(messages);
 }
 
 function errorMessage(error, fallback) {
@@ -43,11 +55,12 @@ async function requireOK(response) {
 }
 
 export async function postChat({ baseURL, key, model, messages, signal, onDelta, onUsage }, request = fetch) {
+  const inputMessages = modelMessages(messages);
   const response = await fetchLocal(baseURL + "/chat/completions", {
     method: "POST",
     headers: { ...apiHeaders(key, "text/event-stream"), "Content-Type": "application/json" },
     body: JSON.stringify({
-      model, messages, stream: true, temperature: 0, max_completion_tokens: 128,
+      model, messages: inputMessages, stream: true, temperature: 0, max_completion_tokens: 128,
       stream_options: { include_usage: true },
     }),
     signal,

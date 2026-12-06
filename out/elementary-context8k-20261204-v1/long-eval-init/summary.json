@@ -1,0 +1,83 @@
+{
+  "started_at": "2026-12-04T21:06:30.746012+08:00",
+  "finished_at": "2026-12-04T21:10:43.190436+08:00",
+  "model_sha256": "ed807ffb7b7718860abc071544f16419823d198bdef2646793cbebc2611aa6ce",
+  "scope": "opened controls; supplied history; tools first-response binding only",
+  "input_budget_policy": "Unqueried identifier adjusted to a fixed prompt budget with 32/192 remaining positions independent of target answer length. Original training data are unchanged.",
+  "cells": {
+    "reading|2048": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "user_state|2048": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "reading|4096": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "user_state|4096": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "reading|6144": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "user_state|6144": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "reading|8192": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "user_state|8192": {
+      "rows": 16,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "tools|2048": {
+      "rows": 2,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 2
+    },
+    "tools|4096": {
+      "rows": 2,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "tools|6144": {
+      "rows": 2,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    },
+    "tools|8192": {
+      "rows": 2,
+      "strict_reference_matches": 0,
+      "first_call_binding_pass": 0,
+      "length_cap_rows": 0
+    }
+  },
+  "semantic_gate_score": null,
+  "deployment": false
+}

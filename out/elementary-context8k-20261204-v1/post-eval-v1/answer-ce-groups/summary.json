@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-12-04T21:03:56.319027+08:00",
+  "finished_at": "2026-12-04T21:04:06.430419+08:00",
+  "model_sha256": "8bce84f3412a506b51200398738338845fac1e61c6e0c3c0788eedec37a32de6",
+  "deployment": false,
+  "student_updates": 0,
+  "ce": {
+    "opened-groups": {
+      "是": 0.5274353540119003,
+      "否": 1.8136582672595978,
+      "无法确定": 0.31670630630105734
+    },
+    "retention-cot": {
+      "是": 0.4009266878167788,
+      "否": 0.7799964496729002,
+      "无法确定": 0.0001433887006042465
+    },
+    "retention-reasoning": {
+      "是": 0.29226360442478305,
+      "否": 0.5819739287488177,
+      "无法确定": 0.23998580733314157
+    }
+  },
+  "opened_group_panel": {
+    "rows": 102,
+    "groups": 34,
+    "all_three_final_correct": 0,
+    "all_three_content_correct": 0,
+    "strict_format_and_stop_correct": 30
+  }
+}

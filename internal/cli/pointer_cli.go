@@ -67,12 +67,20 @@ func extractEntityCommand(args []string) error {
 	}
 	report := pointerReport{Model: *modelPath, Head: *headPath, Cases: *casesPath}
 	prefix := persona.Prefix()
+	// Pointer offsets refer to the exact source text. Reject historical course
+	// markers here rather than silently rewriting the source and its offsets.
+	if err := data.ValidateNoTaskMarkers(prefix); err != nil {
+		return err
+	}
 	for _, c := range cases {
 		if *task != "" && c.Task != *task {
 			continue
 		}
 		if *limit > 0 && report.Total >= *limit {
 			break
+		}
+		if err := data.ValidateNoTaskMarkers(c.Question); err != nil {
+			return fmt.Errorf("case %s: %w", c.ID, err)
 		}
 		i := strings.Index(c.Question, "原文：")
 		j := strings.Index(c.Question, "\n问题：")

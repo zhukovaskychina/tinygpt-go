@@ -1,0 +1,22 @@
+{
+  "manifest": "package/manifest.training-v2.json",
+  "init": "init/mixed-2026-12-04-173456-run1-vocab-context-init.json",
+  "persona": "reference/persona.json",
+  "training_output": "student-training-v1",
+  "steps": 512,
+  "macro_batch": 1071,
+  "microbatch": 8,
+  "lr": 0.0001,
+  "answer-aux-weight": 0.5,
+  "seed": 20261204,
+  "log-every": 10,
+  "save-every": 128,
+  "deployment": false,
+  "formal_training_started": false,
+  "notes": [
+    "Batch is the derived source-component macro batch, not the device microbatch.",
+    "Every selected row is visited once or twice; no unbounded cycling.",
+    "Old-source fixed objective coefficient mass is 40%; raw selected old row share is 19.0784%. Neither is a realized gradient share.",
+    "No optimizer exact resume; an init is weights only with fresh Adam and finite queues."
+  ]
+}

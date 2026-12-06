@@ -1,0 +1,7 @@
+# v15首100常驻生成与输入核验
+
+日期：2026-12-04。
+问题：在已批准6000来源作品/3000高年级完整scope范围继续补量，减少跨批重复加载。
+输入：data/balanced-writing-v1/body-batch-v15/1401-1500-frozen-v1/，jobs f05d4185ffa2e6331543a89caef0c1674238d460ddfed161205e5850d824f3a4；cards dcd7c1de13c3c407b7173276bd08b9f7a50321d5dd6f9db756ca0b969b39c7d6；Q880163902a785c2ec2260f1b76e2c13b7921cafa502de398cc45677885ccb845。root全100核父/卡hash/Qhash/grade/brief/640/6标签及owning validate_teacher_job_contract，全通过；实际看5文书完整提示，非全100卡语义独审。
+执行verify_v15_first100_inputs.py及submit_resident_teacher_v5.py入0027。同一teacher v5/model1/load_count1，首行立即确认reused=True/ready0.0s。06:41:13至06:43:51+08:00，100EOS/32882tokens。raw30010c9295d40d8dd5446c5a992a04b659826858203ea07fb40d2fdbc2a31fb7；meta076825e54306a1c17f37230327872e74187f5fc997cfae61a8967f6c62565814；archive7ab8cfb187153be4a19bbb4688bbaac57d10a205ddc1a5aa631aae0a7fd6dba8。固定远端日志/root/autodl-tmp/elementary-balanced-20261203-v1/teacher-queue-v5-omp1-control/requests/0027_writing_v15_first100/worker.log，raw/meta/request日志xz归档已下载。
+原正文按父ID绑定自然Q，完整raw与单段派生并存，六标记0；不以绑定/生成作为100合格。状态：实际题文复核pending，尚未进当前3586父/3919QA账本，未改学生调度/训练/部署，training_ready=false/deployment=false。

@@ -1,0 +1,17 @@
+# 自然32失败17场景显式编修全文独审
+
+日期：2026-12-04。
+
+问题：原始17失败场景由root显式编辑39个回复，用户不动；不能把新历史说成实际rolling已生成，不能自批root编辑或改原始分数。
+
+处理：非编辑者完整读17当前场景102轮，同时核对所有39修改与原始已全文审过的32场景SHA。当前窗边/操场、本人偏好/动机、姐姐、未寄时日、叶/花苞、两个书、交换分工、姑姑尚未问、准备故事请听等角色状态均已忠实修复；弱处额外澄清不增加原始错误计数。27T8明确我标题你边框，不倒改原句说话者歧义为原错误。其余15原始严格候选没有重复全文审。
+
+格式语用校准：06:00:08新v1先将14T5单行说明两行写法标格式待跟进。root指出T5是愿望承接，并未明确只交最终两行；独审接受此解释，06:01:06追加v2限定勘误，不覆盖v1或重跑102轮。T5物理未分行仍作显示备注，不作硬内容/请求错误。T6确实保留两行原字节，满足最终用户请求；整个14仍serialization hold，不能flatten后称学生Go newline-stop通过。全部17学生encoder/stop/split等门仍pending，不报17全strict当前学生合同通过。
+
+结果身份：当前17编辑对话/102轮在内容、最新状态与回应边界可接受；这是离线编辑target审查，非教师或学生新生成分数。原始真实rolling174/192内容、169/192严格、19/32内容整段、15/32严格整段完全不变。原始EOS仅归原实际history，编辑版没有测得EOS/newline/cap。
+
+证据：候选root-editorial-failed17-v1/dialogues.actual17.edited-candidate.jsonl SHAbcdb7c5f32bdd442d6a2fa34f6da9cf28978aed8aa1b331f4b6008d6ded18d6e；原完整reviewinput SHA9603fd43dabe9e80b469c64ff429a918ce07005b5c394c627f459496736c7c3b；原actualraw SHA27c97db84b7449613596d346e7ac39331a5ef851b955a695e9b7c5b96f09f4d6；原32全文收据SHAd0f235220eba25adf230cd00465651ceb20e210e5e3eb83601e22cf0427be10c。新root-editorial-failed17-independent-v2/scene-reviews.actual17.editorial.jsonl SHAd63daf9f353a5eb60ecfc7f8f8efd919fd02b724d8a09544b97f6aa1d6ab3bbf；turn-reviews.actual102.editorial.jsonl SHAaec7e387aaf006273b3d38268429907700b3303d71413cd9c79ae29a3410d9c6；erratum SHAd2560f69a6b72b61d81feb59dbad6f52578b1a93be42fd4cd3421228643701a7。
+
+校验：全部source/world/originalmessage/currmessage规范SHA、用户逐字不变、39edit before/after/hash/索引、正反重放及fullmessage diff均独立重算。102当前prefix用当前实际编辑历史逐轮构造并明确notactualmodelprompt，没借原始raw证明新历史跑过。六标签/640持出名零命中；readback全部102正文SHA/逐字证据/唯一轮/39改动/17源绑定/14两行验证，2新归档脚本py_compile通过。无GPU/模型调用/重跑。
+
+状态：内容编修门完成，14序列化hold，所有formal编码/split/exposure仍待。training_ready=false/deployment=false、零新增场景；不据教师编修target认证学生多轮能力或专家知识。

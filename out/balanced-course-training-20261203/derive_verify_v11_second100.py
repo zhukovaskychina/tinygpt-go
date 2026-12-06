@@ -1,0 +1,5 @@
+from pathlib import Path
+p=Path('out/balanced-course-training-20261203/verify_v11_first100_inputs.py');s=p.read_text(encoding='utf-8');replacements={'601-700-frozen-v1':'701-800-frozen-v1','2945c5ad74ede8f23495560cd12af852f0cb0217fce7f2f786b2c6ce9967cc06':'3761ed478ddcf0ceaa4b0998f6dc7d166578b157cd86b9f753003378218e48b9','8479cbe13ef47f22aad6602f03354578e7d4cdd0f1dcf776f749f256dfeaa5a1':'c38b5985ef6c5a312f57f56c731d60da3e19b4540825d073b3ae6716bc44449f','d425732cda2a21a018d02904b7dad5782e64f066114bfa69b2c76d3f643bdc2e':'4105f0c8d4e2d813253f6d81c6342a5a95c6516d2584c31c655d60d028fa98cc','v11-first100-input-identity-verification-v1':'v11-second100-input-identity-verification-v1'}
+for a,b in replacements.items():assert a in s;s=s.replace(a,b)
+s=s.replace("for x in j:\n", "names=json.loads(pathlib.Path('out/course-expansion-20261203/composition-inputs.json').read_text(encoding='utf-8'))['forbidden_entities']\nfor x in j:\n assert not any(n in x['system']+x['prompt']+q[x['id']]['final_question'] for n in names)\n")
+q=p.with_name('verify_v11_second100_inputs.py');compile(s,str(q),'exec');q.open('x',encoding='utf-8').write(s)
