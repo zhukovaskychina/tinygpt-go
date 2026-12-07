@@ -29,6 +29,8 @@ func ServeCommand(args []string) error {
 	requestTimeout := flags.Duration("request-timeout", 2*time.Minute, "maximum request generation time")
 	writeTimeout := flags.Duration("write-timeout", 15*time.Second, "maximum time to write and flush a completion or SSE frame")
 	key := flags.String("api-key", "", "optional local Bearer key (defaults to TINYGPT_API_KEY)")
+	voiceExecutable := flags.String("voice-worker", "", "optional CPU speech worker executable")
+	voiceConfig := flags.String("voice-config", "", "CPU speech worker JSON configuration")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return nil
@@ -64,6 +66,18 @@ func ServeCommand(args []string) error {
 		ctx: ctx, models: map[string]serverModel{*modelID: model}, apiKey: *key,
 		slots: make(chan struct{}, *maxConcurrent), logger: logger,
 		requestTimeout: *requestTimeout, writeTimeout: *writeTimeout,
+	}
+	if *voiceExecutable != "" {
+		backend, closeWorker, voiceErr := startVoiceWorker(ctx, *voiceExecutable, *voiceConfig)
+		if voiceErr != nil {
+			logger.Error("CPU voice unavailable; text chat remains ready", "error", voiceErr)
+			app.voiceUnavailable = "CPU 语音运行时启动失败，请检查服务日志。"
+		} else {
+			defer closeWorker()
+			app.voice = newVoiceService(backend)
+		}
+	} else {
+		app.voiceUnavailable = "尚未配置本地 CPU 语音运行时。"
 	}
 	gin.SetMode(gin.ReleaseMode)
 	listener, err := net.Listen("tcp", *addr)

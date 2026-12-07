@@ -71,11 +71,12 @@ type serverRequestData struct {
 }
 
 type serverRequest struct {
-	model        string
-	messages     []data.Message
-	stream       bool
-	includeUsage bool
-	options      generate.GenerationOptions
+	model          string
+	messages       []data.Message
+	stream         bool
+	includeUsage   bool
+	includeMetrics bool
+	options        generate.GenerationOptions
 }
 
 // Decode exact field spellings, since encoding/json matches struct fields
@@ -198,12 +199,14 @@ func parseServerRequest(payload []byte) (serverRequest, *serverProblem) {
 			return request, invalidRequest("Stream options require stream=true.", "stream_options")
 		}
 		var streamOptions struct {
-			IncludeUsage bool `json:"include_usage"`
+			IncludeUsage   bool `json:"include_usage"`
+			IncludeMetrics bool `json:"include_metrics"`
 		}
-		if problem := decodeServerObject(raw.StreamOptions, &streamOptions, "stream_options", "include_usage"); problem != nil {
+		if problem := decodeServerObject(raw.StreamOptions, &streamOptions, "stream_options", "include_usage", "include_metrics"); problem != nil {
 			return request, problem
 		}
 		request.includeUsage = streamOptions.IncludeUsage
+		request.includeMetrics = streamOptions.IncludeMetrics
 	}
 	request.options = options
 	return request, nil

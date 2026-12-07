@@ -16,7 +16,8 @@ type GenerationOptions struct {
 	Temperature float64 // zero means deterministic argmax
 	Seed        int64
 	Stop        []string
-	StopTokenID int // -1 disables the profile boundary
+	StopTokenID int                     // -1 disables the profile boundary
+	OnProgress  func(sampled int) error // actual sampled tokens, including buffered UTF-8/stop prefixes
 }
 
 type GenerationResult struct {
@@ -67,6 +68,11 @@ func GenerateStream(ctx context.Context, m *model.GPT, tok *tokenizer.Tokenizer,
 	}
 	var status DecodeStatus
 	_, err := DecodeRun(ctx, m, append([]int{}, prefix...), options.MaxTokens, temp, options.Seed, options.StopTokenID, options.Temperature == 0, &status, tok, func(id int) error {
+		if options.OnProgress != nil {
+			if err := options.OnProgress(status.Sampled); err != nil {
+				return err
+			}
+		}
 		stopped, err := stream.push(id)
 		if err != nil {
 			return err

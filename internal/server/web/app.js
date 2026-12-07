@@ -1,3 +1,7 @@
+import { initDebugger } from "./debug.js";
+import { initVoice } from "./voice.js";
+import { validGenerationMetrics, formatGenerationMetrics, generationMetricsDescription } from "./generation-metrics.js";
+
 const namespace = "http://www.w3.org/2000/svg";
 const storageKey = "tinygpt.chat.v1";
 const answerStates = new Set(["generating", "completed", "stopped", "error"]);
@@ -37,7 +41,7 @@ async function fetchLocal(url, init, request) {
     return await request(url, { ...init, cache: "no-store", redirect: "error" });
   } catch (error) {
     if (init.signal?.aborted) throw error;
-    throw new APIConnectionError("无法连接到 API，请检查服务地址、运行状态和跨域配置。");
+    throw new APIConnectionError("无法连接到本地服务，请确认服务正在运行。");
   }
 }
 
@@ -54,14 +58,14 @@ async function requireOK(response) {
   throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
 }
 
-export async function postChat({ baseURL, key, model, messages, signal, onDelta, onUsage }, request = fetch) {
+export async function postChat({ baseURL, key, model, messages, signal, onDelta, onUsage, onMetrics }, request = fetch) {
   const inputMessages = modelMessages(messages);
   const response = await fetchLocal(baseURL + "/chat/completions", {
     method: "POST",
     headers: { ...apiHeaders(key, "text/event-stream"), "Content-Type": "application/json" },
     body: JSON.stringify({
       model, messages: inputMessages, stream: true, temperature: 0, max_completion_tokens: 128,
-      stream_options: { include_usage: true },
+      stream_options: { include_usage: true, include_metrics: true },
     }),
     signal,
   }, request);
@@ -69,10 +73,10 @@ export async function postChat({ baseURL, key, model, messages, signal, onDelta,
   if (!/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
     throw new Error("服务未返回 SSE 对话流。");
   }
-  return readChatStream(response.body, { onDelta, onUsage });
+  return readChatStream(response.body, { onDelta, onUsage, onMetrics });
 }
 
-export async function readChatStream(body, { onDelta, onUsage } = {}) {
+export async function readChatStream(body, { onDelta, onUsage, onMetrics } = {}) {
   if (!body) throw new Error("服务未返回对话流。");
   const reader = body.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -100,6 +104,7 @@ export async function readChatStream(body, { onDelta, onUsage } = {}) {
     }
     if (event?.error) throw new Error(errorMessage(event.error, "服务报告生成失败。"));
     if (!Array.isArray(event?.choices)) throw new Error("对话流包含无效的响应帧。");
+    if (validGenerationMetrics(event.metrics)) onMetrics?.(event.metrics);
     const choice = event.choices[0];
     if (!choice) {
       if (event.usage) onUsage?.(event.usage);
@@ -187,6 +192,7 @@ function restoreHistory() {
           status: answer.status === "generating" ? "stopped" : answer.status,
           error: typeof answer.error === "string" ? answer.error : undefined,
           finishReason: answer.finishReason === "length" ? "length" : undefined,
+          metrics: validGenerationMetrics(answer.metrics) ? answer.metrics : undefined,
         })),
       })),
     }));
@@ -223,19 +229,6 @@ function iconButton(name, label, action) {
   return button;
 }
 
-function endpoint(value) {
-  const raw = value.trim();
-  if (!raw.startsWith("/") && !/^https?:\/\//i.test(raw)) {
-    throw new Error("请输入 /v1 或完整的 HTTP(S) 地址。");
-  }
-  if (raw.includes("\\")) throw new Error("API 地址不能包含反斜杠。");
-  const url = new URL(raw, window.location.origin);
-  if (raw.startsWith("//") || url.username || url.password || url.search || url.hash) {
-    throw new Error("API 地址不能包含凭据、查询参数或片段。");
-  }
-  return (raw.startsWith("/") ? url.pathname : url.origin + url.pathname).replace(/\/+$/, "") || url.origin;
-}
-
 function formatDateGroup(time) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -255,8 +248,8 @@ function startApp() {
     history: byId("history"), drawer: byId("open-drawer"), backdrop: byId("drawer-backdrop"),
     log: byId("chat-log"), messages: byId("messages"), prompt: byId("prompt"),
     sendStop: byId("send-stop"), retry: byId("retry-last"), bottom: byId("scroll-bottom"),
-    model: byId("model-select"), settings: byId("settings"), confirm: byId("confirm-dialog"),
-    options: byId("chat-options"), result: byId("settings-result"),
+    model: byId("model-select"), confirm: byId("confirm-dialog"),
+    options: byId("chat-options"), empty: byId("empty-state"),
   };
   const mobile = matchMedia("(max-width: 767px)");
   const drafts = new Map();
@@ -268,6 +261,8 @@ function startApp() {
   let preferredModel = current.model;
   let connection = { baseURL: "/v1", key: "", state: "connecting", models: [], error: "" };
   let activeGeneration = null;
+  let voiceController = null;
+  let voiceJob = null;
   let activeCheck = null;
   let confirmation = null;
   let composing = false;
@@ -351,6 +346,7 @@ function startApp() {
   function renderModel() {
     if (!current.turns.length && !connection.models.includes(current.model) && connection.models.length) {
       current.model = connection.models.includes(preferredModel) ? preferredModel : connection.models[0];
+      window.dispatchEvent(new Event("tinygpt:context-changed"));
     }
     const models = [...connection.models];
     if (current.model && !models.includes(current.model)) models.unshift(current.model);
@@ -363,35 +359,30 @@ function startApp() {
 
   function renderControls() {
     const busy = Boolean(activeGeneration);
+    const voiceActive = Boolean(voiceController?.active);
     const available = modelAvailable();
-    ui.sendStop.disabled = !busy && (!available || !ui.prompt.value.trim());
+    byId("toggle-voice").disabled = !available && !voiceActive;
+    ui.sendStop.disabled = voiceActive || (!busy && (!available || !ui.prompt.value.trim()));
+    ui.prompt.disabled = voiceActive;
     const label = busy ? "停止生成" : "发送消息";
     ui.sendStop.setAttribute("aria-label", label);
     ui.sendStop.title = label;
     byId("send-icon").toggleAttribute("hidden", busy);
     byId("stop-icon").toggleAttribute("hidden", !busy);
     ui.retry.hidden = busy || !current.turns.length;
-    ui.retry.disabled = !available;
+    ui.retry.disabled = !available || voiceActive;
     for (const button of ui.messages.querySelectorAll("[data-retry]")) {
-      button.disabled = busy || !available;
+      button.disabled = busy || voiceActive || !available;
     }
     const status = byId("composer-status");
     let hint = "";
-    if (connection.state === "offline") hint = connection.error + " 可在连接设置中重试。";
+    if (connection.state === "offline") hint = connection.error + " 请确认本地服务已启动，然后刷新页面重试。";
     if (connection.state === "online" && !available) hint = "当前会话的模型尚未加载，可以新建会话选择可用模型。";
     status.hidden = !hint;
     status.textContent = hint;
   }
 
   function renderConnection() {
-    const labels = { connecting: "正在连接", offline: "未连接", online: "已连接" };
-    byId("header-status").textContent = labels[connection.state];
-    byId("sidebar-status").textContent = { ...labels, online: "已连接模型" }[connection.state];
-    byId("sidebar-detail").textContent = connection.state === "online" ?
-      "可用模型 " + connection.models.length + " 个" : connection.error || connection.baseURL;
-    for (const dot of document.querySelectorAll("[data-connection-dot]")) {
-      dot.dataset.state = connection.state;
-    }
     renderModel();
     renderControls();
   }
@@ -425,14 +416,6 @@ function startApp() {
     }
     activeCheck = null;
     renderConnection();
-    if (ui.settings.open) showConnectionResult();
-  }
-
-  function showConnectionResult() {
-    ui.result.hidden = false;
-    ui.result.classList.toggle("error", connection.state === "offline");
-    const text = { connecting: "正在测试连接…", online: "已连接，加载了 " + connection.models.length + " 个模型。" };
-    ui.result.textContent = text[connection.state] || connection.error;
   }
 
   async function copyText(value) {
@@ -451,7 +434,7 @@ function startApp() {
     const assistant = role === "assistant";
     const avatar = element("span", assistant ? "avatar assistant-avatar" : "avatar");
     avatar.setAttribute("aria-hidden", "true");
-    avatar.append(assistant ? icon("sprout") : "我");
+    avatar.append(assistant ? icon("girl") : "我");
     const textNode = element("p", "message-text", text);
     body.append(element("div", "message-author", assistant ? "TinyGPT" : "你"), textNode);
     inner.append(avatar, body);
@@ -473,6 +456,9 @@ function startApp() {
     view.row.id = "answer-" + answer.id;
     const status = answerStatus(answer);
     if (status) view.body.append(element("p", "answer-status " + answer.status, status));
+    const metrics = element("p", "answer-metrics", formatGenerationMetrics(answer.metrics));
+    metrics.title = generationMetricsDescription; metrics.hidden = !metrics.textContent;
+    view.body.append(metrics);
     if (answer.status === "generating") return view.row;
 
     const actions = element("div", "answer-actions");
@@ -486,6 +472,8 @@ function startApp() {
 
   function renderConversation() {
     const offset = ui.log.scrollTop;
+    ui.empty.hidden = Boolean(current.turns.length);
+    ui.main.classList.toggle("is-empty", !current.turns.length);
     const fragment = document.createDocumentFragment();
     current.turns.forEach((turn, index) => {
       fragment.append(messageRow("user", turn.question).row);
@@ -514,6 +502,7 @@ function startApp() {
       if (current.turns.length) drafts.set(current.id, ui.prompt.value);
       else conversations = conversations.filter((item) => item !== current);
       current = conversation;
+      window.dispatchEvent(new Event("tinygpt:context-changed"));
       ui.prompt.value = drafts.get(current.id) || "";
       followsOutput = true;
       renderConversation();
@@ -529,14 +518,6 @@ function startApp() {
     const conversation = blankConversation(preferredModel);
     conversations.push(conversation);
     switchTo(conversation);
-  }
-
-  function showSettings() {
-    updateDrawer(false);
-    byId("api-base").value = connection.baseURL;
-    byId("api-key").value = connection.key;
-    showConnectionResult();
-    ui.settings.showModal();
   }
 
   function confirmAction(title, detail, label, action) {
@@ -577,6 +558,7 @@ function startApp() {
       drafts.clear();
       ui.prompt.value = "";
       current = blankConversation(preferredModel);
+      window.dispatchEvent(new Event("tinygpt:context-changed"));
       conversations.push(current);
       followsOutput = true;
       renderConversation();
@@ -603,7 +585,7 @@ function startApp() {
   }
 
   async function generate(turnIndex) {
-    if (activeGeneration || !modelAvailable()) return;
+    if (activeGeneration || voiceController?.active || !modelAvailable()) return;
     const conversation = current;
     const answer = { id: id(), text: "", status: "generating" };
     const job = {
@@ -636,6 +618,13 @@ function startApp() {
         onUsage(usage) {
           if (isCurrent(job)) answer.usage = usage;
         },
+        onMetrics(metrics) {
+          if (!isCurrent(job)) return;
+          answer.metrics = metrics;
+          const node = row.querySelector(".answer-metrics");
+          node.textContent = formatGenerationMetrics(metrics); node.hidden = false;
+          if (followsOutput) moveToBottom();
+        },
       });
       if (!isCurrent(job)) return;
       answer.status = "completed";
@@ -662,7 +651,7 @@ function startApp() {
   }
 
   function retryTurn(index) {
-    if (activeGeneration || !modelAvailable() || !current.turns[index]) return;
+    if (activeGeneration || voiceController?.active || !modelAvailable() || !current.turns[index]) return;
     if (index < current.turns.length - 1) {
       const branch = blankConversation(current.model);
       branch.turns = structuredClone(current.turns.slice(0, index));
@@ -675,7 +664,7 @@ function startApp() {
 
   function send() {
     const question = ui.prompt.value;
-    if (!question.trim() || activeGeneration || !modelAvailable() || composing) return;
+    if (!question.trim() || activeGeneration || voiceController?.active || !modelAvailable() || composing) return;
     current.turns.push({ question, attempts: [] });
     ui.prompt.value = "";
     syncPrompt();
@@ -709,24 +698,6 @@ function startApp() {
   byId("options-new").addEventListener("click", newChat);
   byId("options-delete").addEventListener("click", () => confirmDelete(current));
   byId("clear-chats").addEventListener("click", clearChats);
-  byId("open-settings").addEventListener("click", showSettings);
-  byId("header-settings").addEventListener("click", showSettings);
-  byId("close-settings").addEventListener("click", () => ui.settings.close());
-  ui.settings.addEventListener("close", () => { byId("api-key").value = ""; });
-  byId("settings-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    try {
-      const baseURL = endpoint(byId("api-base").value);
-      const key = byId("api-key").value.trim();
-      stopGeneration();
-      void connect(baseURL, key);
-      showConnectionResult();
-    } catch (error) {
-      ui.result.textContent = errorMessage(error, "无法识别 API 地址。");
-      ui.result.classList.add("error");
-      ui.result.hidden = false;
-    }
-  });
   ui.confirm.addEventListener("close", () => {
     const action = confirmation;
     confirmation = null;
@@ -735,6 +706,7 @@ function startApp() {
   ui.model.addEventListener("change", () => {
     if (current.turns.length || !connection.models.includes(ui.model.value)) return;
     current.model = ui.model.value;
+    window.dispatchEvent(new Event("tinygpt:context-changed"));
     preferredModel = current.model;
     renderControls();
   });
@@ -745,7 +717,7 @@ function startApp() {
     if (ui.options.open && !ui.options.contains(event.target)) ui.options.open = false;
   });
   document.addEventListener("keydown", (event) => {
-    if (event.isComposing || composing || ui.settings.open || ui.confirm.open) return;
+    if (event.isComposing || composing || ui.confirm.open) return;
     if (event.key === "Escape" && drawerOpen) updateDrawer(false);
     if (event.key === "Escape" && ui.options.open) {
       ui.options.open = false;
@@ -757,6 +729,61 @@ function startApp() {
     }
   });
   window.addEventListener("pagehide", () => stopGeneration(false));
+  voiceController = initVoice({
+    beforeStart() { stopGeneration(); },
+    getContext() {
+      const messages = [];
+      for (const turn of current.turns) {
+        const answer = turn.attempts.at(-1);
+        if (answer?.status === "completed" && answer.text.trim()) messages.push({ role: "user", content: turn.question }, { role: "assistant", content: answer.text });
+      }
+      return { baseURL: connection.baseURL, key: connection.key, model: current.model, messages };
+    },
+    onOpen() { renderControls(); },
+    onClose() { renderControls(); },
+    onTranscript(event) {
+      const answer = { id: id(), text: "", status: "generating" };
+      current.turns.push({ question: event.text, attempts: [answer] });
+      current.updatedAt = Date.now();
+      voiceJob = { turnId: event.turn_id, conversationId: current.id, answer };
+      save(); renderConversation();
+    },
+    onDelta(event) {
+      if (voiceJob?.turnId !== event.turn_id || voiceJob.conversationId !== current.id) return;
+      voiceJob.answer.text += event.text;
+      const node = byId("answer-" + voiceJob.answer.id)?.querySelector(".message-text");
+      if (node) node.textContent = voiceJob.answer.text;
+      if (followsOutput) moveToBottom();
+    },
+    onTextDone(event) { if (voiceJob?.turnId === event.turn_id) voiceJob.answer.finishReason = event.finish_reason; },
+    onMetrics(event) {
+      if (voiceJob?.turnId !== event.turn_id || !validGenerationMetrics(event.metrics)) return;
+      voiceJob.answer.metrics = event.metrics;
+      const node = byId("answer-" + voiceJob.answer.id)?.querySelector(".answer-metrics");
+      if (node) { node.textContent = formatGenerationMetrics(event.metrics); node.hidden = false; }
+    },
+    onFinish(event) {
+      if (voiceJob?.turnId !== event.turn_id) return;
+      voiceJob.answer.status = "completed"; voiceJob = null; save(); renderConversation();
+    },
+    onInterrupted(event) {
+      if (voiceJob?.turnId !== event.turn_id) return;
+      if (voiceJob.answer.status === "generating") voiceJob.answer.status = "stopped";
+      voiceJob = null; save(); renderConversation();
+    },
+    onError(message) {
+      if (voiceJob) { voiceJob.answer.status = "error"; voiceJob.answer.error = message; voiceJob = null; save(); renderConversation(); }
+      announce(message);
+    },
+  });
+  byId("toggle-debug").addEventListener("click", () => voiceController.stop());
+  initDebugger(() => ({
+    conversationId: current.id,
+    model: current.model,
+    messages: current.turns.length ? buildMessages(current.turns, current.turns.length - 1) :
+      [{ role: "user", content: ui.prompt.value || "你是谁？" }],
+    busy: Boolean(activeGeneration) || Boolean(voiceController?.active),
+  }));
   if (/Mac/.test(navigator.platform)) byId("new-shortcut").textContent = "⌘ K";
   updateDrawer(false);
   renderConversation();

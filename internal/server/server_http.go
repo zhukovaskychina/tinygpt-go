@@ -32,6 +32,30 @@ var serverStyles []byte
 //go:embed web/app.js
 var serverScript []byte
 
+//go:embed web/generation-metrics.js
+var serverMetricsScript []byte
+
+//go:embed web/voice.js
+var serverVoiceScript []byte
+
+//go:embed web/voice-audio.js
+var serverVoiceAudio []byte
+
+//go:embed web/audio-worklet.js
+var serverAudioWorklet []byte
+
+//go:embed web/voice.css
+var serverVoiceStyles []byte
+
+//go:embed web/debug.js
+var serverDebugScript []byte
+
+//go:embed web/forward-animation.js
+var serverForwardAnimation []byte
+
+//go:embed web/neural-network.js
+var serverNeuralNetwork []byte
+
 type serverGenerate func(context.Context, *model.GPT, *tokenizer.Tokenizer, []int, generate.GenerationOptions, func(string) error) (generate.GenerationResult, error)
 
 type serverModel struct {
@@ -43,14 +67,16 @@ type serverModel struct {
 }
 
 type chatServer struct {
-	ctx            context.Context
-	models         map[string]serverModel
-	apiKey         string
-	slots          chan struct{}
-	requestTimeout time.Duration
-	writeTimeout   time.Duration
-	generate       serverGenerate
-	logger         *slog.Logger
+	voice            *voiceService
+	voiceUnavailable string
+	ctx              context.Context
+	models           map[string]serverModel
+	apiKey           string
+	slots            chan struct{}
+	requestTimeout   time.Duration
+	writeTimeout     time.Duration
+	generate         serverGenerate
+	logger           *slog.Logger
 }
 
 func (s *chatServer) router() *gin.Engine {
@@ -70,6 +96,14 @@ func (s *chatServer) router() *gin.Engine {
 	router.GET("/", serveEmbedded("text/html; charset=utf-8", serverIndex))
 	router.GET("/styles.css", serveEmbedded("text/css; charset=utf-8", serverStyles))
 	router.GET("/app.js", serveEmbedded("text/javascript; charset=utf-8", serverScript))
+	router.GET("/generation-metrics.js", serveEmbedded("text/javascript; charset=utf-8", serverMetricsScript))
+	router.GET("/voice.js", serveEmbedded("text/javascript; charset=utf-8", serverVoiceScript))
+	router.GET("/voice-audio.js", serveEmbedded("text/javascript; charset=utf-8", serverVoiceAudio))
+	router.GET("/audio-worklet.js", serveEmbedded("text/javascript; charset=utf-8", serverAudioWorklet))
+	router.GET("/voice.css", serveEmbedded("text/css; charset=utf-8", serverVoiceStyles))
+	router.GET("/debug.js", serveEmbedded("text/javascript; charset=utf-8", serverDebugScript))
+	router.GET("/forward-animation.js", serveEmbedded("text/javascript; charset=utf-8", serverForwardAnimation))
+	router.GET("/neural-network.js", serveEmbedded("text/javascript; charset=utf-8", serverNeuralNetwork))
 	router.GET("/healthz", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
 	router.GET("/readyz", func(c *gin.Context) {
 		if !s.ready() {
@@ -80,7 +114,13 @@ func (s *chatServer) router() *gin.Engine {
 	})
 	v1 := router.Group("/v1", s.authorize)
 	v1.GET("/models", s.listModels)
+	v1.GET("/debug/model", s.debugModel)
+	v1.POST("/debug/trace", s.debugTrace)
 	v1.POST("/chat/completions", s.complete)
+	v1.GET("/voice/status", s.voiceStatus)
+	v1.POST("/voice/sessions", s.voiceCreate)
+	// Browser WebSockets authenticate with an expiring one-use ticket.
+	router.GET("/v1/voice/stream", s.voiceStream)
 	router.NoRoute(func(c *gin.Context) {
 		if c.Request.URL.Path == "/v1" || strings.HasPrefix(c.Request.URL.Path, "/v1/") {
 			writeServerProblem(c, apiProblem(http.StatusNotFound, "route_not_found", "This API route does not exist.", ""))
@@ -258,7 +298,25 @@ func (s *chatServer) complete(c *gin.Context) {
 	if runGenerate == nil {
 		runGenerate = generate.GenerateStream
 	}
+	generationStarted := time.Now()
+	var lastMetric time.Time
+	if stream != nil && request.includeMetrics {
+		request.options.OnProgress = func(sampled int) error {
+			now := time.Now()
+			if !lastMetric.IsZero() && now.Sub(lastMetric) < 100*time.Millisecond {
+				return nil
+			}
+			lastMetric = now
+			if err := stream.metrics(generationMetrics(sampled, now.Sub(generationStarted), false)); err != nil {
+				writeFailed = true
+				cancel()
+				return err
+			}
+			return nil
+		}
+	}
 	result, err = runGenerate(ctx, model.model, model.tokenizer, prefix, request.options, emit)
+	generationElapsed := time.Since(generationStarted)
 	if err == nil {
 		err = ctx.Err()
 	}
@@ -286,6 +344,13 @@ func (s *chatServer) complete(c *gin.Context) {
 		return
 	}
 	if stream != nil {
+		if request.includeMetrics {
+			if err := stream.metrics(generationMetrics(result.CompletionTokens, generationElapsed, true)); err != nil {
+				errorCode = "stream_write_failed"
+				cancel()
+				return
+			}
+		}
 		if err := stream.finish(result); err != nil {
 			errorCode = "stream_write_failed"
 			cancel()
