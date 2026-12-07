@@ -116,6 +116,7 @@ func (s *chatServer) router() *gin.Engine {
 	v1.GET("/models", s.listModels)
 	v1.GET("/debug/model", s.debugModel)
 	v1.POST("/debug/trace", s.debugTrace)
+	v1.POST("/debug/trace/stream", s.debugTraceStream)
 	v1.POST("/chat/completions", s.complete)
 	v1.GET("/voice/status", s.voiceStatus)
 	v1.POST("/voice/sessions", s.voiceCreate)
