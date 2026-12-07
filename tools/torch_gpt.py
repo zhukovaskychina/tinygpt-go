@@ -107,14 +107,18 @@ class GPT(nn.Module):
         self.final_beta = nn.Parameter(torch.zeros(d))
         self.head = nn.Linear(d, v, bias=False)
 
-    def forward(self, ids):
+    def forward(self, ids, positions=None, pad_mask=None):
         b, t = ids.shape
         d = self.cfg["dim"]
-        pos = torch.arange(t, device=ids.device)
+        pos = positions if positions is not None else torch.arange(t, device=ids.device)[None].expand(b, t)
         x = self.token(ids)
         if not self.cfg.get("alibi", False):
-            x = x + self.position(pos)[None]
+            x = x + self.position(pos)
         mask = torch.triu(torch.full((t, t), float("-inf"), device=ids.device, dtype=x.dtype), 1)
+        if pad_mask is not None:
+            mask = mask[None, None] + torch.where(
+                pad_mask[:, None, None, :], torch.zeros((), device=ids.device, dtype=x.dtype),
+                torch.full((), float("-inf"), device=ids.device, dtype=x.dtype))
         for block in self.blocks:
             x = block(x, mask)
         x = F.layer_norm(x, (d,), self.final_gamma, self.final_beta, LN_EPS)
@@ -216,6 +220,46 @@ def generate(model, enc, prompt_ids, limit, stop_ids, device):
             break
         ids.append(nxt)
     return ids
+
+
+@torch.no_grad()
+def generate_batch(model, enc, prompts, limit, stop_ids, device, batch_size=32):
+    """Greedy decode for a list of prompts; left-padded, positions from the mask.
+
+    Same token-level result as calling generate() per prompt, but one forward
+    pass per step per batch instead of one per prompt.
+    """
+    results = []
+    for start in range(0, len(prompts), batch_size):
+        chunk = prompts[start:start + batch_size]
+        b = len(chunk)
+        t = max(len(p) for p in chunk)
+        ids = torch.full((b, t), EOS, dtype=torch.long, device=device)
+        pad = torch.zeros((b, t), dtype=torch.bool, device=device)
+        seqs = []
+        for i, p in enumerate(chunk):
+            ids[i, t - len(p):] = torch.tensor(p, device=device)
+            pad[i, t - len(p):] = True
+            seqs.append(list(p))
+        finished = [False] * b
+        for _ in range(limit):
+            pos = (torch.cumsum(pad.long(), dim=1) - 1).clamp(min=0)
+            logits = model(ids, positions=pos, pad_mask=pad)[:, -1]
+            nxt = torch.argmax(logits, dim=-1).tolist()
+            if all(finished):
+                break
+            col = []
+            for i, n in enumerate(nxt):
+                if finished[i] or n == EOS or n in stop_ids:
+                    finished[i] = True
+                    col.append(EOS)
+                else:
+                    seqs[i].append(n)
+                    col.append(n)
+            ids = torch.cat([ids, torch.tensor(col, device=device).view(b, 1)], dim=1)
+            pad = torch.cat([pad, torch.ones((b, 1), dtype=torch.bool, device=device)], dim=1)
+        results.extend(seqs)
+    return results
 
 
 def main():

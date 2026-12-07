@@ -3,6 +3,7 @@ package model
 import (
 	"fmt"
 	"math"
+	"slices"
 	"tinygpt/internal/autograd"
 )
 
@@ -48,6 +49,10 @@ func inferNorm(x []float64, gamma, beta []*autograd.Value) []float64 {
 	return y
 }
 func (s *Decoder) Next(id int) ([]float64, error) {
+	return s.next(id, nil)
+}
+
+func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 	m := s.model
 	c := m.Config
 	if id < 0 || id >= c.VocabSize || s.position >= c.Context {
@@ -61,12 +66,26 @@ func (s *Decoder) Next(id int) ([]float64, error) {
 		}
 	}
 	var slopes []float64
+	if trace != nil {
+		trace.Position = s.position
+		trace.Embedding = slices.Clone(x)
+		trace.Blocks = make([]BlockTrace, len(m.Blocks))
+	}
 	if c.ALiBi {
 		slopes = ALiBiSlopes(c.Heads)
 	}
 	for layer, b := range m.Blocks {
+		var snapshot *BlockTrace
+		if trace != nil {
+			snapshot = &trace.Blocks[layer]
+			snapshot.Input = slices.Clone(x)
+			snapshot.Attention = make([][]float64, c.Heads)
+		}
 		normal := inferNorm(x, b.Gamma1, b.Beta1)
 		q, k, v := inferLinear(normal, b.Q), inferLinear(normal, b.K), inferLinear(normal, b.V)
+		if snapshot != nil {
+			snapshot.Normalized, snapshot.Q, snapshot.K, snapshot.V = slices.Clone(normal), slices.Clone(q), slices.Clone(k), slices.Clone(v)
+		}
 		cache := &s.layers[layer]
 		cache.keys = append(cache.keys, k)
 		cache.values = append(cache.values, v)
@@ -99,12 +118,21 @@ func (s *Decoder) Next(id int) ([]float64, error) {
 					combined[channel] += prob[j] * cache.values[j][channel]
 				}
 			}
+			if snapshot != nil {
+				snapshot.Attention[h] = slices.Clone(prob)
+			}
 		}
 		attention := inferLinear(combined, b.Out)
 		for i := range x {
 			x[i] += attention[i]
 		}
-		hidden := inferLinear(inferNorm(x, b.Gamma2, b.Beta2), b.FC)
+		ffnNorm := inferNorm(x, b.Gamma2, b.Beta2)
+		hidden := inferLinear(ffnNorm, b.FC)
+		if snapshot != nil {
+			snapshot.Combined, snapshot.AttentionProjected = slices.Clone(combined), slices.Clone(attention)
+			snapshot.AfterAttention, snapshot.FFNNorm = slices.Clone(x), slices.Clone(ffnNorm)
+			snapshot.FFNPreActivation = slices.Clone(hidden)
+		}
 		for i := range hidden {
 			if c.GELU {
 				hidden[i] *= autograd.GeluCDF(hidden[i])
@@ -116,7 +144,14 @@ func (s *Decoder) Next(id int) ([]float64, error) {
 		for i := range x {
 			x[i] += ffn[i]
 		}
+		if snapshot != nil {
+			snapshot.FFNActivated, snapshot.FFNProjected, snapshot.Output = slices.Clone(hidden), slices.Clone(ffn), slices.Clone(x)
+		}
 	}
 	s.position++
-	return inferLinear(inferNorm(x, m.FinalGamma, m.FinalBeta), m.Head), nil
+	final := inferNorm(x, m.FinalGamma, m.FinalBeta)
+	if trace != nil {
+		trace.FinalNorm = slices.Clone(final)
+	}
+	return inferLinear(final, m.Head), nil
 }

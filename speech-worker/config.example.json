@@ -1,0 +1,14 @@
+{
+  "provider": "cpu",
+  "threads": 8,
+  "asr_model": "models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/model.int8.onnx",
+  "asr_tokens": "models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17/tokens.txt",
+  "vad_model": "models/silero_vad.onnx",
+  "tts_model": "models/kokoro-multi-lang-v1_1/model.onnx",
+  "tts_voices": "models/kokoro-multi-lang-v1_1/voices.bin",
+  "tts_tokens": "models/kokoro-multi-lang-v1_1/tokens.txt",
+  "tts_lexicons": ["models/kokoro-multi-lang-v1_1/lexicon-zh.txt", "models/kokoro-multi-lang-v1_1/lexicon-us-en.txt"],
+  "tts_rules": ["models/kokoro-multi-lang-v1_1/phone-zh.fst", "models/kokoro-multi-lang-v1_1/date-zh.fst", "models/kokoro-multi-lang-v1_1/number-zh.fst"],
+  "speaker": 23
+}
+

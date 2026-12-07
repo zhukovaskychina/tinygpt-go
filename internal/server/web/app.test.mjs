@@ -119,7 +119,7 @@ test("sends only supported request fields and reports HTTP protocol errors", asy
   assert.equal(observed.init.headers.Authorization, "Bearer temporary");
   assert.deepEqual(JSON.parse(observed.init.body), {
     model: "local", messages, stream: true, temperature: 0, max_completion_tokens: 128,
-    stream_options: { include_usage: true },
+    stream_options: { include_usage: true, include_metrics: true },
   });
 });
 
@@ -127,4 +127,15 @@ test("a successful response must be SSE", async () => {
   await assert.rejects(postChat({
     baseURL: "/v1", model: "local", messages: [],
   }, async () => new Response("<html>wrong route</html>")), /SSE/);
+});
+
+test("metrics use server token counts independently of visible deltas and survive fragmentation", async () => {
+  const metrics = {completion_tokens: 9, elapsed_ms: 300, tokens_per_second: 30, final: true};
+  const wire = 'data: '+JSON.stringify({choices:[],metrics})+'\n\n'+finish+done;
+  const observed=[];
+  await readChatStream(fragmentedStream(wire),{onMetrics:m=>observed.push(m),onDelta:()=>assert.fail("metrics are not text")});
+  assert.deepEqual(observed,[metrics]);
+  const {formatGenerationMetrics}=await import('./generation-metrics.js');
+  assert.equal(formatGenerationMetrics(metrics),'平均 30.0 token/s · 9 tokens · 0.30 s');
+  assert.equal(formatGenerationMetrics({...metrics,tokens_per_second:Infinity}),'');
 });
