@@ -4,7 +4,7 @@
 
 ## 项目是什么
 
-纯 Go 实现的 GPT 教学项目：字符级 tokenizer、标量自动微分（`internal/autograd/autograd.go`）+ 融合反传（`internal/autograd/fused.go`）、训练、生成、OpenAI 风格 HTTP 服务与网页聊天。模型计算只用标准库，Gin 只用于 Web。
+Golang 推理 + Python 训练的教学项目：Go 负责 checkpoint 加载、前向、生成、评测、OpenAI 风格 HTTP 服务与网页聊天；Python/PyTorch 负责主训练路径（`tools/torch_train.py`）；Go 的 `train`/`train-chat` 保留为 legacy 教学/兼容路径。推理计算只用标准库，Gin 只用于 Web。
 
 当前研究主线是**推理能力**（大小比较、信息不足），尚未达标。结论与证据见 `docs/reasoning-diagnosis-summary.md`、`docs/reasoning-33pct-diagnosis-and-optimization.md`、`docs/fit-diagnostic-v1.md`。
 
@@ -23,16 +23,24 @@
 ## 常用入口
 
 ```powershell
-go run . train-chat ...      # 训练（--help 查看全部参数）
-go run . eval-reasoning ...  # 严格自由生成评测
+# 主训练路径：Python + PyTorch（GPU 建议）
+python -u tools/torch_train.py --init out/base.json --data data/persona/train-v2.jsonl --out out/next.json --steps 1200 --batch 8 --lr 2e-5 --max-seq 4096 --device cuda
+
+# Go 推理/服务
 go run . serve -addr 127.0.0.1:8080
+go run . eval-reasoning ...
+
+# legacy Go trainer：只用于教学/历史实验/兼容
+go run . train-chat ...
 ```
 
-关键参数语义：
+主训练关键参数（Python）：
 
-- `-data` 对话 JSONL；`-init` + `-tokenizer-from-init` 从检查点继承权重与词表；`-vocab` 从字符表随机初始化。
-- `-batch`：每个 Adam 更新使用的样本数；`-workers`：并行梯度 worker 数，上限 8 且不超过 batch。
-- `-steps`：**更新次数，不是 epoch**。换算：`epochs = steps × batch ÷ 训练行数`。
+- `--init` 初始化 checkpoint；`--data` 课程/对话 JSONL；`--out` 新 checkpoint；`--max-seq` 最大序列。
+- `--batch`：每个 Adam 更新使用的样本数；`--device` 选择 `cuda` 或 `cpu`；`--log-every`、`--save-every` 控制日志与中间检查点。
+- `--steps`：**更新次数，不是 epoch**。换算同样是 `epochs = steps × batch ÷ 训练行数`。
+
+legacy Go trainer 仍使用 `-data`、`-init`、`-batch`、`-workers`、`-steps` 等参数，语义相同；不要把它当作当前主训练路径。
 
 ## 训练预算：先换算 epoch
 
@@ -117,7 +125,7 @@ go run . serve -addr 127.0.0.1:8080
 
 ## 性能现状与瓶颈
 
-实测（i5-13500H，12 物理核）在 `batch=8` 下：
+以下数据来自 legacy Go trainer；当前主训练路径是 GPU/PyTorch，见下方「GPU 训练」。实测（i5-13500H，12 物理核）在 `batch=8` 下：
 
 | 手段 | 结果 |
 |---|---|
@@ -129,7 +137,7 @@ go run . serve -addr 127.0.0.1:8080
 
 结论：**调参没有空间**。瓶颈是教学用的 `*Value` 计算图——每个元素一个堆对象，每次乘加两次随机指针解引用。想显著加速只能换实现。扩大维度在这个实现里代价是超线性的。
 
-## 扁平训练内核（已接入，带开关）
+## 扁平训练内核（legacy Go trainer，带开关）
 
 `internal/training/fastkernel.go` 是训练专用的扁平 `[]float64` 前向/反向实现，绕开 `*Value` 的指针开销。**数学与 Value 路径等价**，由 `internal/training/fastkernel_test.go` 逐参数对照（ReLU / GELU / ALiBi 三种配置，最大梯度差约 2e-16）。
 
@@ -159,7 +167,7 @@ go run . train-chat -fast-kernel -data ... -vocab ... -batch 8 -workers 8 ...
 
 ## GPU 训练（PyTorch + 导出回 Go 格式）
 
-项目训练器是纯 Go；GPU 上训练走 `tools/`，权重仍以同一个 checkpoint JSON 交换。
+**这是当前主训练路径。** 项目用 Python/PyTorch（`tools/torch_train.py`）训练；Go 保留推理与 legacy 训练器。权重仍以同一个 checkpoint JSON 交换。
 
 | 文件 | 作用 |
 |---|---|

@@ -18,7 +18,7 @@ $voiceGo = "$env:USERPROFILE/go/go1.27.2/bin/go.exe"
 
 完整协议见 `docs/voice-protocol.md`，实测及限制见 `docs/logs/2026-12-04-cpu-continuous-voice.md`。这是 VAD 分轮后的句级识别，不承诺逐字增量字幕。真实麦克风/外放回声需在设备上验证；浏览器麦克风要求 localhost 或合适的安全上下文。模型与依赖准备会下载较大文件并核对固定 SHA256，不涉及训练。
 
-服务使用 Gin 路由，模型、前向计算与训练仍为纯 Go。默认检查点 `out/rabbit-ascii-4k.json` 在启动时加载一次；每个请求有独立 K/V 缓存、随机数状态和停止匹配器。浏览器不运行另一个大模型，也不调用 OpenAI 云端。
+服务使用 Gin 路由，模型与前向计算为纯 Go；训练主路径为 Python/PyTorch，Go 的 `train`/`train-chat` 仅保留为 legacy 教学/兼容。默认检查点 `out/rabbit-ascii-4k.json` 在启动时加载一次；每个请求有独立 K/V 缓存、随机数状态和停止匹配器。浏览器不运行另一个大模型，也不调用 OpenAI 云端。
 
 ## 启动
 

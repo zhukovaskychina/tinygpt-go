@@ -23,7 +23,30 @@ import (
 
 func Run(args []string) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "-h" || args[0] == "--help" {
-		fmt.Println("TinyGPT (pure Go, CPU)\n  go run . train -data data/tiny.txt -steps 400\n  go run . generate -model out/model.json -prompt 我 -tokens 40\n  go run . train-chat -data data/persona/train-v2.jsonl\n  go run . chat\n  go run . serve -addr 127.0.0.1:8080\n  go run . eval-chat\n  go run . weights -in out/model.json -out out/model.tgpt\n  go run . extract-entity -model out/pointer-export/model.tgpt -head out/pointer-export/head.json -cases data/l0-admin-entities/v4-multitemplate/plain/dev-new-all.jsonl\n  go run . eval-reasoning\n  go run . extend-vocab\n  go run . inspect-protocol -input data/protocol/mcp-tools-call.json\n  go run . generate-protocol -input data/protocol/mcp-tools-call.json -tokens 0\nUse <command> -h for flags.")
+		fmt.Println(`TinyGPT: Go inference + Python training
+
+Go inference:
+  go run . serve -addr 127.0.0.1:8080
+  go run . chat
+  go run . generate -model out/model.json -prompt 我 -tokens 40
+  go run . eval-chat
+  go run . eval-reasoning
+  go run . inspect-protocol -input data/protocol/mcp-tools-call.json
+  go run . generate-protocol -input data/protocol/mcp-tools-call.json -tokens 0
+
+Python training:
+  python -u tools/torch_train.py --help
+
+Legacy Go trainer (teaching/compat):
+  go run . train -data data/tiny.txt -steps 400
+  go run . train-chat -data data/persona/train-v2.jsonl
+
+Utilities:
+  go run . weights ...
+  go run . extract-entity ...
+  go run . extend-vocab
+
+Use <command> -h for flags.`)
 		return nil
 	}
 	switch args[0] {

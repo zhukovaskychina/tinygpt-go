@@ -1,159 +1,186 @@
-# TinyGPT：纯 Go 训练与生成文本
+<h1 align="center">TinyGPT</h1>
 
-这是一个可以逐行阅读的 GPT 教学项目：随机初始化权重，预测下一个字符，通过反向传播训练，保存权重，然后逐字生成文本。模型计算和训练只使用 Go 标准库，没有外部机器学习库、预训练权重或模型下载；Web 服务另使用 Gin。
+<p align="center"><strong>Golang 推理，Python 训练。</strong></p>
 
-默认配置：单层 Transformer、隐藏维度 16、4 个头、上下文 16、FFN 宽度 64、batch size 1、float64、Adam。线性层省略 bias；LayerNorm 保留可训练的 gamma/beta；FFN 用 ReLU。它保留 GPT 的核心计算机制，并不复刻完整 GPT-2 的配置。
+<p align="center">
+训练在 Python/PyTorch，推理与服务在 Go；两边只交换同一个 checkpoint JSON。<br/>
+一个可以逐行读懂、也能端到端跑通的小型 GPT 项目。
+</p>
 
-## 网页实际聊天
+<p align="center">
+  <img alt="Go 1.25" src="https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white">
+  <img alt="Python + PyTorch" src="https://img.shields.io/badge/Python-PyTorch-3776AB?logo=python&logoColor=white">
+  <img alt="checkpoint JSON" src="https://img.shields.io/badge/checkpoint-JSON-4A5568">
+  <img alt="status research" src="https://img.shields.io/badge/status-research-orange">
+</p>
+
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#架构">架构</a> ·
+  <a href="#python-训练">Python 训练</a> ·
+  <a href="#go-推理">Go 推理</a> ·
+  <a href="#能力现状">能力现状</a> ·
+  <a href="#训练踩坑系列">训练踩坑系列</a> ·
+  <a href="#文档地图">文档地图</a>
+</p>
+
+---
+
+TinyGPT 是一个字符级的小型 GPT 教学项目：从随机初始化开始，训练、保存 checkpoint、加载、生成，再把模型放进 CLI 和 HTTP 服务。它保留 GPT 的核心计算机制，但不复刻 GPT-2 的配置，也不是大规模训练框架。
+
+项目现在的分工是明确的：
+
+- **Python/PyTorch 负责主训练路径**：数据、损失、优化器、GPU 实验都在 `tools/torch_train.py`。
+- **Go 负责推理与服务**：加载 checkpoint，做前向、解码、流式生成、评测和 HTTP 服务；运行时不需要 Python。
+- **Go 的 legacy 训练器保留**：用于教学、历史实验和兼容旧命令，不再作为新训练的主路径。
+
+## 快速开始
+
+### 1. 跑 Go 推理
+
+Windows PowerShell：
 
 ```powershell
 cd D:\workspaces\GolandProjects\tinygpt-go
 .\run.ps1 serve -addr 127.0.0.1:8080
 ```
 
-打开 **http://127.0.0.1:8080**。已用真实本地检查点验证流式回答、多轮历史、停止、复制、重试、刷新恢复和手机抽屉。支持 OpenAI 风格文本 Chat Completions 子集，普通/流式共用真正逐 token 的生成循环，输入+输出预留最多4096。用法、支持字段和代码阅读顺序见 `docs/web-serving.md`；实际成绩与已知限制见 `docs/web-results.md`。原 CLI 和全部旧模型保留。
-
-## 英文、JSON 与 MCP 字符支持
+打开 **http://127.0.0.1:8080**。也可以直接用 `go run .`：
 
 ```powershell
-.\run.ps1 inspect-protocol -input data/protocol/mcp-tools-call.json
-.\run.ps1 generate-protocol -input data/protocol/mcp-tools-call.json -tokens 0
+go run . serve -addr 127.0.0.1:8080
+go run . chat -question "你是谁？" -greedy
 ```
 
-扩展角色检查点完整覆盖 ASCII 和有效 UTF-8。协议原文入口保留空格、换行和转义，超出 4K 总预算明确报错。10 个文件已做实际编码往返、SHA256 和模型前向验证。`tokens=0` 不生成内容，不能当成协议理解成绩。迁移和继续训练说明见 `docs/protocol-text.md`；MCP 客户端与工具学习的后续方案见 `docs/mcp-feasibility.md`。目前没有接通 MCP 工具执行。
+`serve` 加载 `out/rabbit-ascii-4k.json` 作为默认聊天检查点；`chat`、`generate`、`eval-reasoning` 都只依赖 Go 和本地 checkpoint。模型计算使用标准库，Gin 只负责 Web 路由。
 
-## 小学生角色对话：由训练学习“不会”
+### 2. 跑 Python 训练
+
+依赖 Python 3 与 PyTorch；GPU 训练建议使用 CUDA 版。先确认环境里有 torch，再运行：
 
 ```powershell
-cd D:\workspaces\GolandProjects\tinygpt-go
-.\run.ps1 chat -question "你是谁？" -greedy
-.\run.ps1 chat -question "你的爸爸是谁？" -greedy
-.\run.ps1 chat -question "你会微积分吗？" -greedy
-.\out\tinygpt.exe chat -greedy
+python -u tools/torch_train.py --help
 ```
 
-默认加载 `out/rabbit-ascii-4k.json`：上海小学三年级的“乌拉尔的野兔”，爸爸叫 `zhukovasky`。2 层、48 维、340,800 参数，最大上下文 4096。这是旧角色模型保留已有权重、扩充字符后保存的新检查点，新增字符权重尚未专门训练。原始 `out/rabbit-chat-4k.json`（308,928 参数）仍保留。交互输入 `/reset` 清空历史，`/exit` 退出。`-greedy` 用确定性最大概率字符；省略时按温度采样。
-
-回答由模型生成，推理不查问答表、不按微积分等关键词返回固定话术。训练只监督助手回答，统一加入角色资料，保留多轮历史。新检查点完整支持可打印 ASCII、换行/制表及 UTF-8 字节回退，输入不会因缺字静默变成 `�`；旧版检查点继续沿用其原有编码规则。字符可表示不代表已经理解英文或 MCP。
-
-当前新问法检查为 16/20 内容命中，未见多轮问法 0/3；仍会串话、重复或乱答。它演示训练怎样改变应答倾向，尚不能可靠判断所有超纲内容。实际样例、失败及训练记录见 `docs/persona-results.md`；前向/反传机制见 `docs/persona-learning.md`。完整复现执行 `.\scripts\_archive\2026-11-29-go-trainer\train-persona.ps1`，各阶段初始化恢复权重并重置 Adam。
-
-## 三类简单推理实验（独立检查点）
+一个可改路径的示例：
 
 ```powershell
-.\run.ps1 chat -model out/reasoning-4k.json -greedy -question "小甲在厨房。苹果在厨房。小甲拿起苹果。小甲走到教室。苹果现在在哪里？"
-.\run.ps1 eval-reasoning -cases data/reasoning/test.jsonl -out out/reasoning-recheck.json
+python -u tools/torch_train.py `
+  --init out/rabbit-ascii-4k.json `
+  --data data/persona/train-v2.jsonl `
+  --out out/chat-next.json `
+  --steps 1200 --batch 8 --lr 2e-5 `
+  --max-seq 4096 --device cuda `
+  --log-every 100 --save-every 500
 ```
 
-已完成纯 Go 训练与独立严格测评，3 层、64 维、493,568 参数，最大上下文 4096。封存检查 **674/1200（56.17%）**：位置基础 96%、两步 98%，大小关系仍接近机会水平，整体能力目标未达标。**格式正确不代表推理正确**，当前推导字段也主要是模板化依据。完整成绩、基线、配对检查与失败原文见 `docs/reasoning-results.md`。
+参数按显存和数据长度调整；GPU 任务务必用 `python -u`，并把日志落到固定文件，避免 stdout 缓冲后看不到进度。训练产物仍是 Go 可直接加载的 checkpoint JSON，不导出 pickle 或 TorchScript。
 
-生成最终语料：`go run ./cmd/reasoning-data`；重走实验：`.\scripts\_archive\2026-11-29-go-trainer\train-reasoning.ps1`。规则仅在离线造题/判分中使用，聊天没有题型路由或规则求解。推理模型未与角色模型混训，默认 `chat` 继续使用小学生角色模型。
+## 架构
 
-## 后续推理诊断：结果未达标
+```mermaid
+flowchart LR
+    D["课程 / 对话 JSONL"] --> T["Python + PyTorch<br/>训练与实验"]
+    T --> C["checkpoint JSON<br/>config · vocabulary · weights · version"]
+    C --> G["Go 推理<br/>前向 / 解码 / 流式"]
+    G --> CLI["Go CLI<br/>chat / generate / eval"]
+    G --> HTTP["HTTP 服务<br/>网页聊天 / OpenAI 风格 API"]
+    L["Go legacy trainer<br/>仅教学 / 兼容"] -. 不参与主流程 .-> C
+```
 
-按已确认的扩展方案，又完成大小/信息各96条的小样本训练、两种输出格式和两个抽样种子的六组对照。开发集选定后，原始封存成绩分别为 **175/528（33.14%）**、**270/816（33.09%）**，均未表现出可靠泛化，暂不进入其他题型或角色混训。训练题接近或达到全对，不能据此认定学会推理；详细分数、真实深度、失败原文和复现命令见 [推理扩展报告](docs/reasoning-expansion-results.md)。旧推理、角色、作文模型和Web服务均保留，新检查点单独存放于 `out/reasoning-expansion/v2/`。
+| 层 | 主实现 | 入口 | 说明 |
+|---|---|---|---|
+| 训练 | Python + PyTorch | `tools/torch_train.py` | GPU 训练、数据/损失/优化实验；导出 checkpoint JSON |
+| 模型定义 | Python + Go | `tools/torch_gpt.py`、`internal/model/gpt.go` | 参数扁平顺序、注意力、位置编码与 Go 对齐 |
+| 推理 | Go 标准库 | `serve` / `chat` / `generate` | 前向、K/V cache、流式、HTTP；运行时不依赖 Python |
+| 评测 | Go | `eval-reasoning` / `eval-chat` | 严格解析、整组统计、原始输出 |
+| 交换格式 | JSON | `config` / `vocabulary` / `weights` / `version` | 版本 1 默认 / 2 字节回退 / 3 ALiBi / 4 GELU |
+| Go 训练 | Go（legacy） | 不在主流程中使用 | 教学与历史实验；代码保留，但新训练只走 Python |
 
-本轮补齐了可精确恢复Adam/抽样进度的 `train-chat -save-state/-resume-state`，严格成组拆分与配对评测，以及带版本/许可/SHA256的bAbI、PrOntoQA获取工具。后续已完成部分bAbI中文语义转换和独立训练对照；不同课程的分数不能替代原33%题集的成绩，原始问题仍未可靠解决。当前只继续大小与信息不足两项，诊断、实际测评和边界见 [原因与优化进展](docs/reasoning-diagnosis-summary.md)。规则只在离线造题、审计和判分使用；模型、训练、聊天推理保持纯Go，后续离线数据转换和审计也使用Python。旧状态记录与原包归档见 [训练状态](docs/training-state.md)、[原包归档](data/reasoning-sources/v1/README.md)。
+为什么这样分：训练需要自动微分、GPU 和快速迭代，PyTorch 更合适；推理需要单二进制部署、稳定启动和不带 Python 运行时，Go 更合适。两边不共享进程，只共享 checkpoint 合同。合同一旦写错，GPU 训练得越快，错得越快；所以移植与对齐必须单独验证。
 
-## 现在直接试小学作文（4K 配置）
+## Python 训练
+
+### 数据与损失口径
+
+`tools/torch_train.py` 对齐 `internal/data/dialog.go` 与 Go 聊天编码：
+
+- 输入 = `BOS` + persona 前缀 + `问：…\n答：…\n` + `EOS`；
+- 只对 assistant 内容（含结尾换行）与 `EOS` 计算损失；
+- 支持答案位等权损失 `--answer-aux-weight`、token/样本归一化、ALiBi、梯度检查点等开关；
+- 课程数据遵守 `tinygpt-course-row-v1`，工具消息、调用 ID、参数和结果必须可无损还原。
+
+数据合同与生成规则见 [`docs/course-data-contract.md`](docs/course-data-contract.md)。训练前先读数据规模、类别分布、名字池隔离和训练/评测对齐；不要只用“loss 在降”判断学会。
+
+### checkpoint 合同
+
+Python 训练和 Go 推理交换的是同一个 JSON：
+
+- `config`：层数、维度、头数、上下文、GELU/ALiBi；
+- `vocabulary`：字符到 id 的映射；
+- `weights`：固定顺序的扁平数组；
+- `version`：1 默认 / 2 字节回退 / 3 ALiBi / 4 GELU。
+
+Go 与 PyTorch 的参数顺序、线性层转置、每头注意力缩放、4 头 reshape 都必须一致。移植细节和逐字验证见 [`docs/logs/2026-11-30-gpu-torch-port.md`](docs/logs/2026-11-30-gpu-torch-port.md) 与博客第 9 篇。
+
+### GPU 训练必须可跟踪
+
+硬要求：`python -u`、固定日志文件、`--log-every` 不超过 500 步、`--save-every` 必须设置、启动后 30 秒内确认首行日志、结束时写 `finished_at` 和 `.meta.json`。没有完成时间戳的训练视为未完成，不能在后继实验里引用。完整约定见 [`AGENTS.md`](AGENTS.md) 的「GPU 侧必须输出可跟踪的进度」。
+
+### Go legacy trainer
+
+Go 的 legacy 训练代码仍保留，用于教学、历史实验和兼容旧命令；README 不再把它列为训练入口。新的大规模训练、GPU 训练和课程实验只走 Python/PyTorch。
+
+## Go 推理
+
+Go 端负责把 checkpoint 变成可用的推理服务：
+
+- `serve`：网页聊天、流式 SSE、多轮历史、OpenAI 风格 Chat Completions 子集，输入+输出预留最多 4096；
+- `chat`：单轮或交互式聊天，支持贪心与温度采样；
+- `generate`：给定前缀继续生成，支持停止符和 K/V cache；
+- `eval-reasoning`：严格自由生成评测，按 `group` 统计整组，输出原始逐题结果；
+- `inspect-protocol` / `generate-protocol`：协议文本编码检查，**不是 MCP 客户端**。
 
 ```powershell
-cd D:\workspaces\GolandProjects\tinygpt-go
-.\run.ps1 generate -model out/essays-demo-4k.json -prompt "题目：春天来了。正文：" -tokens 180 -temperature 0.5
+go run . eval-reasoning -cases data/reasoning/dev.jsonl -out out/reasoning-recheck.json
+go run . inspect-protocol -input data/protocol/mcp-tools-call.json
 ```
 
-作文演示模型是 2 层、32 维、4 头、最大上下文 **4096**，共 **184,320 个参数**，从随机参数训练。用于这次快速训练的是 `data/essays/original.txt` 中 16 篇 AI 原创短文。另已下载北师大的真实小学作文，并整理为 **7,315 条训练文本、804 条留出文本、128 篇短文子集**；这些真实作文没有冒充已经全量训练，质量也未经逐篇人工校订。
+服务默认加载 `out/rabbit-ascii-4k.json`，每个请求有独立 K/V 缓存、随机数状态和停止匹配器；浏览器不运行另一个大模型，也不调用云端 API。用法见 [`docs/web-serving.md`](docs/web-serving.md)，实测与限制见 [`docs/web-results.md`](docs/web-results.md)。
 
-1500 次更新的平均训练损失为 `6.192753 → 0.033061`。已实测完整生成“春天来了”“我的妈妈”，但基本复现了训练文；未训练标题“美丽的校园”出现跑题。完整样例与失败记录见 `docs/experiment-results.md`，不把背诵当成通用写作能力。
+## 能力现状
 
-重新训练短作文：
+这是一份研究/教学项目，不是能力达标声明。当前状态按真实评测写：
 
-```powershell
-.\run.ps1 train -data data/essays/original.txt -context 4096 -fused -dim 32 -heads 4 -layers 2 -steps 1500 -lr 0.003 -log-every 300 -out out/essays-demo-4k.json
-```
+| 方向 | 现状 |
+|---|---|
+| 角色聊天 | 演示级；新问法 16/20 内容命中，未见多轮问法 0/3，仍会串话、重复或乱答 |
+| 推理（大小/信息） | 原始 33% 题集约 33.1%，未可靠解决；训练行接近全对不能当成学会规则 |
+| 作文 | 演示级；容易复述训练文，未训练标题会跑题，不把背诵当通用写作 |
+| 长上下文 | 8K 是位置表容量；训练覆盖约 800 字，干净 needle 曲线尚未建立 |
+| MCP / 工具调用 | 不支持；能读 MCP 返回 99.0%，但选工具 0/600、重试 0/200 |
+| 单一权重六能力 | 尚未交付；六能力矩阵未同时达标 |
 
-`data/SOURCES.md` 记录所有语料来源、清洗和用途；`docs/context4k.md` 解释真实 4096 输入的前向/反向检查，以及它与“已经学会理解 4K 历史”的区别。当前短文生成容易复述或拼接训练样本，适合观察训练机制，不是通用作文能力的证明。
+研究主线与失败证据见 [`docs/reasoning-diagnosis-summary.md`](docs/reasoning-diagnosis-summary.md)、[`docs/long-context-plan.md`](docs/long-context-plan.md)、[`docs/mcp-feasibility-summary.md`](docs/mcp-feasibility-summary.md)。下面的博客系列把每一次误诊、负结果和边界写成了可复现的记录。
 
-## 基础知识问答（4K 配置）
-
-已训练的 `out/elementary-4k.json` 使用 74 条入门题、6,000 次更新，平均训练损失 `4.836165 → 0.302913`。实测三题：
-
-```powershell
-.\run.ps1 generate -model out/elementary-4k.json -prompt "问：1+1等于几？答：" -temperature 0.1
-.\run.ps1 generate -model out/elementary-4k.json -prompt "问：三角形内角之和是多少？答：" -temperature 0.1
-.\run.ps1 generate -model out/elementary-4k.json -prompt "问：红楼梦的作者是谁？答：" -temperature 0.1
-```
-
-分别输出 `2。`、`180度。`、`曹雪芹。`。这些题在入门训练集中，因此证明的是学习和记忆这些样本，未证明未见题目的计算能力。更多的 2,295 条问答训练语料和 237 条算术留出题已经准备在 `data/elementary/`。
-
-后面的默认小句实验保留 16 上下文和纯标量计算图，方便从最少的计算开始读代码；实际 4K 实验须使用上述显式 `-context 4096 -fused` 配置。
-
-## 最快开始（Windows）
-
-在 GoLand 打开本目录，或在 PowerShell 执行：
-
-```powershell
-cd D:\workspaces\GolandProjects\tinygpt-go
-
-# 从随机参数训练，并打印训练前后的损失与生成样本。
-.\run.ps1 train -steps 800 -log-every 100
-
-# 加载已保存的 out/model.json 生成；输出包含输入前缀。
-.\run.ps1 generate -prompt "我" -seed 42
-.\run.ps1 generate -prompt "每天" -seed 7
-.\run.ps1 generate -prompt "我们" -seed 11
-```
-
-`run.ps1` 会先找 PATH 中的 Go，再找用户目录里的 `go/go1.*` SDK；不会修改系统 PATH。本机验证使用的 SDK 是 `C:\Users\zx187\go\go1.27.2`，也可在 GoLand 中将它设为 GOROOT。包含 Gin 的版本要求 Go 1.25 或以上。
-
-如果 `go` 已在 PATH 中，也可以直接运行：
+## 项目结构
 
 ```text
-go run . train -data data/tiny.txt -steps 800
-go run . generate -model out/model.json -prompt 我 -tokens 40 -temperature 0.7
-go test -v ./...
-go vet ./...
-go build -o out/tinygpt.exe .
+main.go                     CLI 入口
+internal/model/             Go 前向、checkpoint 加载、ALiBi
+internal/generate/          解码、流式、K/V cache
+internal/server/            Gin HTTP 与 OpenAI 风格接口
+internal/eval/              推理/聊天评测
+internal/cli/               Go 命令（推理 + legacy 训练）
+internal/autograd/          Go 标量自动微分（legacy 教学路径）
+internal/training/          Go 训练内核（legacy 教学路径）
+tools/torch_gpt.py          PyTorch 模型、checkpoint 读写
+tools/torch_train.py        Python 主训练入口
+scripts/blog_charts/        博客图表生成脚本
+docs/blog/training-pitfalls/ 训练踩坑系列 11 篇
 ```
 
-## 已验证的训练结果
-
-随项目提供 `data/tiny.txt`：16 条简单中文短句，例如“我喜欢学习。”“我们一起写代码。”“每天进步一点。”。
-
-默认模型只有 **4,448 个参数**，词表是 30 个普通字符加 BOS/EOS，共 32 个 token。
-
-固定种子 42、800 次更新、学习率 0.01：
-
-```text
-initial_mean_loss=3.432289
-final_mean_loss=0.409847
-```
-
-保存的模型实测生成：
-
-```text
-前缀“我”    seed=42 → 我们一起写代码。
-前缀“每天”  seed=7  → 每天进步一点。
-前缀“我们”  seed=11 → 我们一起学习。
-前缀“今天”  seed=42 → 今天你学习数学。
-```
-
-`out/train.log` 保存训练记录；`out/model.json` 保存已训练权重。不同环境的耗时会变化；固定参数和种子可用于复现实验，浮点运算的跨平台末位误差可能影响采样。
-
-这些是小语料上的训练集拟合结果，目的是观察机制，**不能证明通用语言理解或未见文本的泛化能力**。模型学会输出短句，主要说明“数据 → 前向 → 损失 → 反传 → 更新 → 生成”的链路已经打通。
-
-## 推荐阅读顺序
-
-1. `tokenizer.go`：字符如何转换为 ID；同一字符使用同一编号。
-2. `internal/autograd/autograd.go`：`Value`、`Tape.Mul`、`Tape.Backward`，直接对应链式法则。
-3. `gpt.go`：从 Embedding 到 logits 的完整前向过程，重点看 `scores` 的长度。
-4. `main.go`：训练样本错位、训练循环、训练前后损失。
-5. `internal/optim/adam.go` 与 `internal/generate/decode.go`：Adam 实际修改哪个数字；生成如何使用最后一个位置的 logits。
-6. `docs/backprop.md`：带公式的前向/反向讲解及调试断点建议。
-
-看懂标量路径后再读 `internal/autograd/fused.go`：它按同样的链式法则一次反传一组数字，避免为 4K 注意力的每个乘加分配一个图节点；没有调用外部数学库。
-
-## 技术博客：训练踩坑系列（11 篇）
+## 训练踩坑系列
 
 11 篇从真实训练日志出发的复盘，记录这个项目在拟合、数据规模、答案位损失、评测口径、能力遗忘、性能、Go/PyTorch 移植、长上下文和 MCP 上的失败与定位。适合有 Transformer 基础、想了解小模型训练“为什么会错”的读者；它是解释性复盘，不是能力达标声明。
 
@@ -175,45 +202,42 @@ final_mean_loss=0.409847
 
 完整索引、每篇的边界说明、图表来源和复现命令见 [训练踩坑系列 README](docs/blog/training-pitfalls/README.md)；图表数据在 `docs/blog/training-pitfalls/data/`，生成脚本在 `scripts/blog_charts/`。
 
-## 训练样本如何构造
+## 深入阅读
 
-每行是一条样本，内部按 Unicode 码点切分。中文、英文字符和 emoji 都支持；不是 BPE，也不是完整的 Unicode 字素簇分词器。
+**Go 推理路线**：`internal/tokenizer` → `internal/model/gpt.go` → `internal/generate/decode.go` → `internal/server/server_cli.go`。
 
-```text
-原文：我爱学习。
-序列：[BOS, 我, 爱, 学, 习, 。, EOS]
+**Python 训练路线**：`tools/torch_gpt.py`（模型与 checkpoint）→ `tools/torch_train.py`（损失、优化器、训练循环）→ 导出的 JSON → Go 加载。
 
-输入：[BOS, 我, 爱, 学, 习, 。]
-标签：[我,   爱, 学, 习, 。, EOS]
-```
+**legacy Go 训练路线**：`internal/autograd/autograd.go` → `internal/autograd/fused.go` → `internal/training/fastkernel.go` → `internal/cli`。这条路线适合理解标量计算图和反传，不代表当前主训练路径。
 
-模型在每个位置预测后面的一个 token。因果注意力只遍历 `j <= pos`，不会提前读到答案。
+带公式的前向/反向讲解见 [`docs/backprop.md`](docs/backprop.md)。
 
-一条样本超过上下文时，训练随机截取连续的 `Context+1` 个 token，再错位成输入和标签。训练前后的 `mean_loss` 使用每条样本的第一个窗口，再对每句平均损失求平均，保证前后比较相同内容。单条 step loss 会随抽到的句子变化。
-
-## 试着改变实验
+## 验证
 
 ```powershell
-# 对比训练 20 次和 800 次后生成的结果。
-.\run.ps1 train -steps 20 -out out/short.json
-.\run.ps1 generate -model out/short.json -prompt "我"
-.\run.ps1 generate -model out/model.json -prompt "我"
-
-# 增大模型；heads 必须整除 dim。计算和内存开销会增加。
-.\run.ps1 train -dim 32 -heads 4 -layers 2 -steps 800 -out out/larger.json
+go test ./...
+go vet ./...
+go build -o out/tinygpt.exe .
+python -m py_compile tools/torch_gpt.py tools/torch_train.py
 ```
 
-可以修改 `data/tiny.txt` 或新建 UTF-8 文件，每行一句；再用 `-data` 指定。空行跳过，首尾空白去除，句内空格保留。默认每条句子以 EOS 结束，因此一次生成通常在一条句子后停止。
+Go 与 PyTorch 的一致性不是“看起来都在降 loss”：同一份权重下贪心输出应逐字相同，端到端 GPU 训练后的权重回到 Go 仍能复现同一水平。已知错误也逐字复现，才算同一套数学；细节见博客第 9 篇。
 
-基础 v1 的严格 `generate` 只接受已收录字符；扩展 v2 检查点使用 UTF-8 字节回退。融合模型生成使用每次请求独立的 K/V 缓存，CLI 滚动窗口时重建绝对位置；HTTP 与原文协议入口则明确拒绝超出总预算的输入。checkpoint 未保存 Adam 动量；`train` 从随机参数开始，`train-chat -init` 可恢复权重，但重置优化器状态。
+## 文档地图
 
-## 验证什么
+| 文档 | 内容 |
+|---|---|
+| [`docs/blog/training-pitfalls/README.md`](docs/blog/training-pitfalls/README.md) | 11 篇训练踩坑系列的完整索引与图表来源 |
+| [`docs/course-data-contract.md`](docs/course-data-contract.md) | 课程数据合同与生成规则 |
+| [`docs/web-serving.md`](docs/web-serving.md) | Go HTTP 服务、流式与多轮历史 |
+| [`docs/reasoning-diagnosis-summary.md`](docs/reasoning-diagnosis-summary.md) | 推理失败的现象、证据与边界 |
+| [`docs/mcp-feasibility-summary.md`](docs/mcp-feasibility-summary.md) | MCP 为什么标记为不支持 |
+| [`AGENTS.md`](AGENTS.md) | 项目硬性约定、训练预算、六能力与交付规则 |
+| [`docs/logs/`](docs/logs/) | 每次训练与问题解决的原始留档 |
 
-- 手算梯度与共享分支累加；稳定的 Softmax 交叉熵。
-- 对小模型的**全部参数**逐个做有限差分，与反向传播梯度比较。
-- 修改未来 token，前缀 logits 保持不变。
-- 一条固定中文序列训练后损失明显下降。
-- 保存/加载后 logits 和固定种子生成结果一致。
-- v1 未知字符拒绝、v2 无损字节回退；非法 UTF-8、非法配置、非有限温度及损坏 checkpoint 被拒绝。
+## 边界
 
-默认标量路径为每个乘加建立 `Value` 节点，便于理解。融合路径保留输出梯度，在算子内部直接完成乘加和矩阵反传；两条路径已比较单层/双层模型的全部参数梯度。即使有融合路径，这仍是 CPU 教学项目，不是大规模训练框架。
+- 这是研究/教学项目，不是生产级推理框架；没有预训练权重，也不承诺通用语言理解。
+- Go 仍保留训练代码，但它是 legacy/教学路径；新训练以 Python/PyTorch 为准。
+- `out/*.json` 是已发布产物，不在实验中被覆盖；新训练写入新目录，并标 `deployment=false`。
+- 能力结论以留出评测和六能力矩阵为准，不以训练 loss、格式合法率或单个总分代替。

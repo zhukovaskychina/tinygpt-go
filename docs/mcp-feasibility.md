@@ -2,6 +2,8 @@
 
 日期：2026-11-27。编码层已经实现；真实 MCP 客户端和模型工具使用训练尚未实现。本版 Gin 文本服务与网页不依赖工具调用，按已确认范围先交付。
 
+**2026-12-08 架构更新**：训练主路径已切到 Python/PyTorch（`tools/torch_train.py`）；本文中“训练核心保持纯 Go”保留为当时方案，Go 推理/协议层仍为纯 Go。Go 的 `train`/`train-chat` 仅保留为 legacy 教学/兼容。
+
 可以接入：由 Go 宿主实现协议客户端，TinyGPT 生成“回答或调用某工具”的动作及参数；工具结果再回到模型。官方 Go SDK 同时提供客户端和服务器 API，兼容表中 v1.7.0+ 覆盖 2026-07-28 规范。协议层可作为独立适配模块，模型与训练核心保持纯 Go。[官方 Go SDK](https://github.com/modelcontextprotocol/go-sdk)
 
 ## 必须区分的三层
