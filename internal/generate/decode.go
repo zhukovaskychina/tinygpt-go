@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"slices"
 
 	"tinygpt/internal/autograd"
 	"tinygpt/internal/model"
@@ -14,6 +15,11 @@ import (
 
 // Generate 逐个生成 token；融合模型使用 KV Cache，滚动窗口时重建绝对位置。
 func Generate(m *model.GPT, tok *tokenizer.Tokenizer, prompt string, count int, temperature float64, seed int64) (string, error) {
+	return GenerateWithPenalty(m, tok, prompt, count, temperature, seed, Penalty{})
+}
+
+// GenerateWithPenalty is Generate with the evaluator's decoding guards.
+func GenerateWithPenalty(m *model.GPT, tok *tokenizer.Tokenizer, prompt string, count int, temperature float64, seed int64, penalty Penalty) (string, error) {
 	if tok.Size() != m.Config.VocabSize {
 		return "", fmt.Errorf("tokenizer and model vocabulary sizes differ")
 	}
@@ -25,7 +31,7 @@ func Generate(m *model.GPT, tok *tokenizer.Tokenizer, prompt string, count int, 
 		return "", err
 	}
 	ids := append([]int{tokenizer.BOS}, prefix...)
-	ids, err = DecodeWithTokenizer(m, ids, count, temperature, seed, -1, false, nil, tok)
+	ids, err = DecodeRun(context.Background(), m, ids, count, temperature, seed, -1, false, nil, tok, penalty, nil)
 	if err != nil {
 		return "", err
 	}
@@ -53,12 +59,71 @@ func DecodeIDsStatus(m *model.GPT, ids []int, count int, temperature float64, se
 }
 
 func DecodeWithTokenizer(m *model.GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *DecodeStatus, tok *tokenizer.Tokenizer) ([]int, error) {
-	return DecodeRun(context.Background(), m, ids, count, temperature, seed, stop, greedy, status, tok, nil)
+	return DecodeRun(context.Background(), m, ids, count, temperature, seed, stop, greedy, status, tok, Penalty{}, nil)
+}
+
+// Penalty mirrors the evaluator's decoding guards: an OpenAI-style repetition
+// penalty over the last Window generated tokens, and a no-repeat n-gram ban.
+// Zero values disable both, so existing callers keep plain greedy decoding.
+type Penalty struct {
+	Repetition float64
+	NoRepeatN  int
+	Window     int
+}
+
+func (p Penalty) active() bool {
+	return p.Repetition > 1 || p.NoRepeatN > 1
+}
+
+func (p Penalty) apply(logits []float64, produced []int) {
+	if p.Repetition > 1 && len(produced) > 0 {
+		start := 0
+		if p.Window > 0 && len(produced) > p.Window {
+			start = len(produced) - p.Window
+		}
+		seen := make(map[int]struct{}, len(produced)-start)
+		for _, id := range produced[start:] {
+			if _, ok := seen[id]; ok {
+				continue
+			}
+			seen[id] = struct{}{}
+			if id <= 0 || id >= len(logits) {
+				continue
+			}
+			if logits[id] > 0 {
+				logits[id] /= p.Repetition
+			} else {
+				logits[id] *= p.Repetition
+			}
+		}
+	}
+	n := p.NoRepeatN
+	if n < 2 || len(produced) < n-1 {
+		return
+	}
+	for j := 0; j+n <= len(produced); j++ {
+		match := true
+		for k := 0; k < n-1; k++ {
+			if produced[j+k] != produced[len(produced)-(n-1)+k] {
+				match = false
+				break
+			}
+		}
+		if match {
+			if ban := produced[j+n-1]; ban > 0 && ban < len(logits) {
+				logits[ban] = math.Inf(-1)
+			}
+		}
+	}
 }
 
 // DecodeRun is shared by CLI and HTTP. onToken is synchronous: a failed write or
 // cancellation stops computation before the next model step.
-func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *DecodeStatus, tok *tokenizer.Tokenizer, onToken func(int) error) ([]int, error) {
+func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *DecodeStatus, tok *tokenizer.Tokenizer, penalty Penalty, onToken func(int) error) ([]int, error) {
+	return decodeRun(ctx, m, ids, count, temperature, seed, stop, greedy, status, tok, penalty, nil, 0, nil, onToken)
+}
+
+func decodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperature float64, seed int64, stop int, greedy bool, status *DecodeStatus, tok *tokenizer.Tokenizer, penalty Penalty, startCache *model.Decoder, startLen int, onPrefill func(*model.Decoder), onToken func(int) error) ([]int, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -90,6 +155,12 @@ func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperat
 	rng := rand.New(rand.NewSource(seed))
 	cache := model.NewDecoder(m)
 	processed := 0
+	if startCache != nil && startLen > 0 && startLen <= len(ids) && startLen == len(startCache.Tokens()) && slices.Equal(startCache.Tokens(), ids[:startLen]) {
+		cache = startCache.Clone()
+		processed = startLen
+	}
+	produced := make([]int, 0, count)
+	prefilled := false
 	for step := 0; step < count; step++ {
 		if err := ctx.Err(); err != nil {
 			return nil, err
@@ -115,6 +186,10 @@ func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperat
 				last = values
 				processed++
 			}
+			if onPrefill != nil && !prefilled {
+				onPrefill(cache.Clone())
+				prefilled = true
+			}
 		} else {
 			mask := make([]bool, len(window))
 			mask[len(mask)-1] = true
@@ -136,6 +211,14 @@ func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperat
 					return nil, fmt.Errorf("non-finite decoding logit")
 				}
 			}
+		}
+		if penalty.active() && len(produced) > 0 {
+			scaled := make([]float64, len(last))
+			copy(scaled, last)
+			penalty.apply(scaled, produced)
+			last = scaled
+		}
+		if greedy {
 			next := -1
 			for id := 1; id < len(last); id++ {
 				if allowed(id) && (next < 0 || last[id] > last[next]) {
@@ -158,6 +241,7 @@ func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperat
 				break
 			}
 			ids = append(ids, next)
+			produced = append(produced, next)
 			if filter != nil {
 				filter.advance(next)
 			}
@@ -210,6 +294,7 @@ func DecodeRun(ctx context.Context, m *model.GPT, ids []int, count int, temperat
 			break
 		}
 		ids = append(ids, next)
+		produced = append(produced, next)
 		if filter != nil {
 			filter.advance(next)
 		}

@@ -5,6 +5,7 @@ import (
 	"math"
 	"math/bits"
 	"math/rand"
+	"sync"
 	"tinygpt/internal/autograd"
 	"tinygpt/internal/optim"
 )
@@ -35,6 +36,12 @@ type GPT struct {
 	Token, Position, Head autograd.Matrix
 	Blocks                []Block
 	FinalGamma, FinalBeta []*autograd.Value
+
+	// inferOnce/inferW hold a flat row-major copy of the weight matrices used by
+	// the inference decoder (see inference.go). Built on first use; never mutated
+	// after training finishes so it cannot drift from the gradients' weights.
+	inferOnce sync.Once
+	inferW    *inferWeights
 }
 
 // parameterCount 检查正维度及整数溢出；checkpoint 在分配内存之前复用此检查。

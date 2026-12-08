@@ -154,6 +154,7 @@ func TestDebugEveryGeneratedTokenCanBeInspected(t *testing.T) {
 		}
 		row[m.tokenizer.ID('你')].Data = 1
 	}
+	m.model.ResetInferenceWeights()
 	s.models["test-rabbit"] = m
 	body := strings.TrimSuffix(validChatBody, "}") + `,"step":2}`
 	rec := debugRequest(s, "POST", "/v1/debug/trace", body)
@@ -172,6 +173,8 @@ func TestDebugEveryGeneratedTokenCanBeInspected(t *testing.T) {
 		row[m.tokenizer.ID('你')].Data = 0
 		row[tokenizer.EOS].Data = 1
 	}
+	m.model.ResetInferenceWeights()
+	s.models["test-rabbit"] = m
 	rec = debugRequest(s, "POST", "/v1/debug/trace", validChatBody)
 	if json.Unmarshal(rec.Body.Bytes(), &response) != nil || len(response.Generation) != 1 || !response.Generation[0].Stops || response.FinishReason != "stop" || response.GeneratedText != "" {
 		t.Fatal("EOS step missing")

@@ -18,6 +18,20 @@ type GenerationOptions struct {
 	Stop        []string
 	StopTokenID int                     // -1 disables the profile boundary
 	OnProgress  func(sampled int) error // actual sampled tokens, including buffered UTF-8/stop prefixes
+
+	// RepetitionPenalty > 1 divides positive logits and multiplies negative
+	// ones for tokens already generated in the last PenaltyWindow steps.
+	// NoRepeatNGram > 1 forbids repeating an n-gram of that size. Both default
+	// to off and mirror the six-ability evaluator's decoding guards.
+	RepetitionPenalty float64
+	NoRepeatNGram     int
+	PenaltyWindow     int
+
+	// PrefixCache is a decoder already advanced through PrefixLen shared tokens.
+	PrefixCache *model.Decoder
+	PrefixLen   int
+	// OnPrefill receives a snapshot after the whole prompt has been consumed.
+	OnPrefill func(*model.Decoder)
 }
 
 type GenerationResult struct {
@@ -50,6 +64,15 @@ func GenerateStream(ctx context.Context, m *model.GPT, tok *tokenizer.Tokenizer,
 	if len(options.Stop) > 4 {
 		return result, fmt.Errorf("at most four stop strings")
 	}
+	if options.RepetitionPenalty != 0 && (options.RepetitionPenalty < 1 || options.RepetitionPenalty > 4) {
+		return result, fmt.Errorf("repetition penalty must be in [1,4] or zero")
+	}
+	if options.NoRepeatNGram < 0 || options.NoRepeatNGram > 8 {
+		return result, fmt.Errorf("no-repeat n-gram must be in [0,8]")
+	}
+	if options.PenaltyWindow < 0 || options.PenaltyWindow > 4096 {
+		return result, fmt.Errorf("penalty window must be in [0,4096]")
+	}
 	for _, stop := range options.Stop {
 		if stop == "" || !utf8.ValidString(stop) {
 			return result, fmt.Errorf("stop must be nonempty UTF-8")
@@ -67,7 +90,9 @@ func GenerateStream(ctx context.Context, m *model.GPT, tok *tokenizer.Tokenizer,
 		temp = 1
 	}
 	var status DecodeStatus
-	_, err := DecodeRun(ctx, m, append([]int{}, prefix...), options.MaxTokens, temp, options.Seed, options.StopTokenID, options.Temperature == 0, &status, tok, func(id int) error {
+	penalty := Penalty{Repetition: options.RepetitionPenalty,
+		NoRepeatN: options.NoRepeatNGram, Window: options.PenaltyWindow}
+	_, err := decodeRun(ctx, m, append([]int{}, prefix...), options.MaxTokens, temp, options.Seed, options.StopTokenID, options.Temperature == 0, &status, tok, penalty, options.PrefixCache, options.PrefixLen, options.OnPrefill, func(id int) error {
 		if options.OnProgress != nil {
 			if err := options.OnProgress(status.Sampled); err != nil {
 				return err

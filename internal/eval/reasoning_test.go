@@ -186,6 +186,7 @@ func TestDecoderReportsRealStopOrLimit(t *testing.T) {
 			m.Head[i][3].Data = 100
 			m.Head[i][tokenizer.EOS].Data = 0
 		}
+		m.ResetInferenceWeights()
 		var status generate.DecodeStatus
 		ids, err := generate.DecodeIDsStatus(m, []int{tokenizer.BOS}, 4, 1, 42, -1, greedy, &status)
 		if err != nil || status.Reason != "limit" || status.Generated != 4 || len(ids) != 5 {
@@ -195,6 +196,7 @@ func TestDecoderReportsRealStopOrLimit(t *testing.T) {
 			m.Head[i][3].Data = 0
 			m.Head[i][tokenizer.EOS].Data = 100
 		}
+		m.ResetInferenceWeights()
 		ids, err = generate.DecodeIDsStatus(m, []int{tokenizer.BOS}, 4, 1, 42, -1, greedy, &status)
 		if err != nil || status.Reason != "stop" || status.Generated != 0 || len(ids) != 1 {
 			t.Fatalf("stop: %v %+v %v", ids, status, err)

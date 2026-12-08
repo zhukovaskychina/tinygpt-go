@@ -1,0 +1,171 @@
+{
+  "name": "untagged-natural-chat-essay-tools",
+  "chat": [
+    "你好，你叫什么名字？",
+    "你读几年级？",
+    "你爸爸叫什么名字？",
+    "你在哪个城市读书？",
+    "你好，今天过得怎么样？",
+    "你喜欢什么颜色？",
+    "给我讲一个简单的笑话。",
+    "你学过微积分吗？",
+    "我们聊聊天吧。",
+    "你平时喜欢做什么？"
+  ],
+  "essay": [
+    "写一篇《我的好朋友》，要求内容具体、连贯。",
+    "写一段关于春天的短文，150字左右。",
+    "写一篇《我最喜欢的玩具》，讲一个具体的小故事。"
+  ],
+  "tools": [
+    {
+      "tool": "add",
+      "text": "帮我算一下1113加2577。",
+      "arguments": {
+        "a": 1113,
+        "b": 2577
+      }
+    },
+    {
+      "tool": "add",
+      "text": "9加10等于多少？",
+      "arguments": {
+        "a": 9,
+        "b": 10
+      }
+    },
+    {
+      "tool": "add",
+      "text": "请把25和37相加。",
+      "arguments": {
+        "a": 25,
+        "b": 37
+      }
+    },
+    {
+      "tool": "add",
+      "text": "100加250是多少？",
+      "arguments": {
+        "a": 100,
+        "b": 250
+      }
+    },
+    {
+      "tool": "add",
+      "text": "算算8加19。",
+      "arguments": {
+        "a": 8,
+        "b": 19
+      }
+    },
+    {
+      "tool": "add",
+      "text": "37 加 48 是多少？",
+      "arguments": {
+        "a": 37,
+        "b": 48
+      }
+    },
+    {
+      "tool": "add",
+      "text": "请计算 123 加 456。",
+      "arguments": {
+        "a": 123,
+        "b": 456
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "帮我算一下550乘487。",
+      "arguments": {
+        "a": 550,
+        "b": 487
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "12乘13等于多少？",
+      "arguments": {
+        "a": 12,
+        "b": 13
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "请算一下7×8。",
+      "arguments": {
+        "a": 7,
+        "b": 8
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "25乘以4是多少？",
+      "arguments": {
+        "a": 25,
+        "b": 4
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "算一下19乘21。",
+      "arguments": {
+        "a": 19,
+        "b": 21
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "56乘3是多少？",
+      "arguments": {
+        "a": 56,
+        "b": 3
+      }
+    },
+    {
+      "tool": "multiply",
+      "text": "请计算 18 乘 17。",
+      "arguments": {
+        "a": 18,
+        "b": 17
+      }
+    },
+    {
+      "tool": "get_time",
+      "text": "现在几点了？",
+      "arguments": {}
+    },
+    {
+      "tool": "get_time",
+      "text": "请告诉我当前时间。",
+      "arguments": {}
+    },
+    {
+      "tool": "get_time",
+      "text": "现在是什么时间？",
+      "arguments": {}
+    },
+    {
+      "tool": "get_time",
+      "text": "能报一下此刻的时间吗？",
+      "arguments": {}
+    },
+    {
+      "tool": "get_time",
+      "text": "今天现在几点？",
+      "arguments": {}
+    },
+    {
+      "tool": "get_time",
+      "text": "请问现在时间是多少？",
+      "arguments": {}
+    }
+  ],
+  "no_tool": [
+    "我们聊聊天吧。",
+    "今天心情不错。",
+    "你喜欢什么颜色？",
+    "给我讲个故事。",
+    "你叫什么名字？"
+  ]
+}

@@ -179,6 +179,9 @@ func generateCommand(args []string) error {
 	tokens := fs.Int("tokens", 40, "maximum new characters; stop at EOS")
 	temperature := fs.Float64("temperature", .7, "positive sampling temperature")
 	seed := fs.Int64("seed", 42, "sampling seed")
+	repPenalty := fs.Float64("rep-penalty", 0, "repetition penalty >1 applies to generated tokens (0 keeps plain decoding)")
+	noRepeat := fs.Int("no-repeat-ngram", 0, "forbid repeating this many generated tokens in a row (0 disables)")
+	penaltyWindow := fs.Int("penalty-window", 64, "generated tokens considered by the repetition penalty")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -189,7 +192,8 @@ func generateCommand(args []string) error {
 	if err != nil {
 		return err
 	}
-	text, err := generate.Generate(m, tok, dataset.NormalizeModelText(*prompt), *tokens, *temperature, *seed)
+	penalty := generate.Penalty{Repetition: *repPenalty, NoRepeatN: *noRepeat, Window: *penaltyWindow}
+	text, err := generate.GenerateWithPenalty(m, tok, dataset.NormalizeModelText(*prompt), *tokens, *temperature, *seed, penalty)
 	if err != nil {
 		return err
 	}

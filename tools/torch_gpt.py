@@ -22,9 +22,30 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import torch.utils.checkpoint as cp
 
 BOS, EOS = 0, 1
 LN_EPS = 1e-5
+
+
+def alibi_slopes(heads):
+    """Port of model.ALiBiSlopes; identical slopes are required for Go parity."""
+    power = 1
+    while power <= heads // 2:
+        power *= 2
+
+    def powers(n):
+        start = 2 ** (-(2 ** -(math.log2(n) - 3)))
+        return [start ** (i + 1) for i in range(n)]
+
+    result = powers(power)
+    if power != heads:
+        extra = powers(2 * power)
+        i = 0
+        while len(result) < heads:
+            result.append(extra[i])
+            i += 2
+    return result
 
 
 def read_checkpoint(path):
@@ -100,12 +121,18 @@ class GPT(nn.Module):
         d, v = cfg["dim"], cfg["vocab_size"]
         self.token = nn.Embedding(v, d)
         self.position = nn.Embedding(cfg["context"], d)
+        self.heads = cfg["heads"]
+        self.register_buffer("alibi", torch.tensor(alibi_slopes(self.heads), dtype=torch.float32),
+                             persistent=False)
         self.blocks = nn.ModuleList(
             [Block(d, cfg["heads"], cfg.get("gelu", False)) for _ in range(cfg["layers"])]
         )
         self.final_gamma = nn.Parameter(torch.ones(d))
         self.final_beta = nn.Parameter(torch.zeros(d))
         self.head = nn.Linear(d, v, bias=False)
+        # 训练长序列时逐块重算激活：ALiBi 的 (B,H,T,T) 掩码让 SDPA 走 math
+        # 后端，每层分数都留到反传，8k 序列在 18 层下会超 80 GB。
+        self.grad_checkpoint = False
 
     def forward(self, ids, positions=None, pad_mask=None):
         b, t = ids.shape
@@ -119,9 +146,45 @@ class GPT(nn.Module):
             mask = mask[None, None] + torch.where(
                 pad_mask[:, None, None, :], torch.zeros((), device=ids.device, dtype=x.dtype),
                 torch.full((), float("-inf"), device=ids.device, dtype=x.dtype))
+        if self.cfg.get("alibi", False):
+            # Same formula as autograd.FusedCausalAttention: score -= slope * (i - j).
+            distances = (pos[:, :, None] - pos[:, None, :]).clamp(min=0).to(x.dtype)
+            bias = -self.alibi.view(1, self.heads, 1, 1) * distances.unsqueeze(1)
+            mask = mask + bias
+        for block in self.blocks:
+            if self.grad_checkpoint and self.training:
+                x = cp.checkpoint(block, x, mask, use_reentrant=False)
+            else:
+                x = block(x, mask)
+        x = F.layer_norm(x, (d,), self.final_gamma, self.final_beta, LN_EPS)
+        return self.head(x)
+
+    def forward_last(self, ids, positions=None, pad_mask=None):
+        """Only the last position's logits; same math as forward(...)[:, -1].
+
+        Decoding needs one row, but computing the head over every position
+        makes each step allocate a (B, T, vocab) tensor, which fragments the
+        caching allocator badly during long generations.
+        """
+        b, t = ids.shape
+        d = self.cfg["dim"]
+        pos = positions if positions is not None else torch.arange(t, device=ids.device)[None].expand(b, t)
+        x = self.token(ids)
+        if not self.cfg.get("alibi", False):
+            x = x + self.position(pos)
+        mask = torch.triu(torch.full((t, t), float("-inf"), device=ids.device, dtype=x.dtype), 1)
+        if pad_mask is not None:
+            mask = mask[None, None] + torch.where(
+                pad_mask[:, None, None, :], torch.zeros((), device=ids.device, dtype=x.dtype),
+                torch.full((), float("-inf"), device=ids.device, dtype=x.dtype))
+        if self.cfg.get("alibi", False):
+            # Same formula as autograd.FusedCausalAttention: score -= slope * (i - j).
+            distances = (pos[:, :, None] - pos[:, None, :]).clamp(min=0).to(x.dtype)
+            bias = -self.alibi.view(1, self.heads, 1, 1) * distances.unsqueeze(1)
+            mask = mask + bias
         for block in self.blocks:
             x = block(x, mask)
-        x = F.layer_norm(x, (d,), self.final_gamma, self.final_beta, LN_EPS)
+        x = F.layer_norm(x[:, -1], (d,), self.final_gamma, self.final_beta, LN_EPS)
         return self.head(x)
 
     # ---- 与 Go checkpoint 互转 ----
@@ -210,26 +273,44 @@ class Encoder:
 
 
 @torch.no_grad()
-def generate(model, enc, prompt_ids, limit, stop_ids, device):
+def generate(model, enc, prompt_ids, limit, stop_ids, device,
+             repetition_penalty=0.0, no_repeat_ngram=0, penalty_window=64):
     ids = list(prompt_ids)
+    produced = []
     for _ in range(limit):
         x = torch.tensor([ids], device=device)
-        logits = model(x)[0, -1]
+        logits = model.forward_last(x)[0]
+        if repetition_penalty > 1.0 and produced:
+            for tok in set(produced[-penalty_window:]):
+                logits[tok] = logits[tok] / repetition_penalty if logits[tok] > 0 \
+                    else logits[tok] * repetition_penalty
+        if no_repeat_ngram > 0 and len(produced) >= no_repeat_ngram - 1:
+            tail = tuple(produced[-(no_repeat_ngram - 1):])
+            for j in range(len(produced) - no_repeat_ngram + 1):
+                if tuple(produced[j:j + no_repeat_ngram - 1]) == tail:
+                    logits[produced[j + no_repeat_ngram - 1]] = float("-inf")
         nxt = int(torch.argmax(logits).item())
         if nxt == EOS or nxt in stop_ids:
             break
+        produced.append(nxt)
         ids.append(nxt)
     return ids
 
 
 @torch.no_grad()
-def generate_batch(model, enc, prompts, limit, stop_ids, device, batch_size=32):
-    """Greedy decode for a list of prompts; left-padded, positions from the mask.
+def generate_batch(model, enc, prompts, limit, stop_ids, device, batch_size=32,
+                   repetition_penalty=0.0, no_repeat_ngram=0, penalty_window=64,
+                   temperature=0.0, top_p=0.0, return_stop=False):
+    """Decode for a list of prompts; left-padded, positions from the mask.
 
-    Same token-level result as calling generate() per prompt, but one forward
-    pass per step per batch instead of one per prompt.
+    Greedy by default. temperature > 0 switches to per-row sampling (with
+    optional nucleus top_p), used to collect on-policy DPO negatives.
+    return_stop also reports whether each row ended on EOS/stop_ids rather
+    than hitting the token limit.
     """
-    results = []
+    penalise = repetition_penalty > 1.0 or no_repeat_ngram > 0
+    per_row = penalise or temperature > 0
+    results, all_stops = [], []
     for start in range(0, len(prompts), batch_size):
         chunk = prompts[start:start + batch_size]
         b = len(chunk)
@@ -242,23 +323,89 @@ def generate_batch(model, enc, prompts, limit, stop_ids, device, batch_size=32):
             pad[i, t - len(p):] = True
             seqs.append(list(p))
         finished = [False] * b
+        stopped = [False] * b
         for _ in range(limit):
             pos = (torch.cumsum(pad.long(), dim=1) - 1).clamp(min=0)
-            logits = model(ids, positions=pos, pad_mask=pad)[:, -1]
-            nxt = torch.argmax(logits, dim=-1).tolist()
+            logits = model.forward_last(ids, positions=pos, pad_mask=pad)
             if all(finished):
                 break
             col = []
-            for i, n in enumerate(nxt):
-                if finished[i] or n == EOS or n in stop_ids:
-                    finished[i] = True
-                    col.append(EOS)
-                else:
-                    seqs[i].append(n)
-                    col.append(n)
+            if temperature > 0 and not penalise:
+                # Vectorized sampling: one multinomial for the whole batch.
+                scaled = logits / max(temperature, 1e-6)
+                if 0 < top_p < 1:
+                    ordered, order = torch.sort(scaled, dim=-1, descending=True)
+                    probs = torch.softmax(ordered, dim=-1)
+                    cum = torch.cumsum(probs, dim=-1)
+                    drop = cum > top_p
+                    drop[:, 1:] = drop[:, :-1].clone()
+                    drop[:, 0] = False
+                    ordered = ordered.masked_fill(drop, float("-inf"))
+                    scaled = torch.full_like(scaled, float("-inf")).scatter(1, order, ordered)
+                probs = torch.softmax(scaled, dim=-1)
+                nxt = torch.multinomial(probs, 1).squeeze(1).tolist()
+                for i, n in enumerate(nxt):
+                    if finished[i] or n == EOS or n in stop_ids:
+                        finished[i] = True
+                        stopped[i] = True
+                        col.append(EOS)
+                    else:
+                        seqs[i].append(n)
+                        col.append(n)
+            elif per_row:
+                for i in range(b):
+                    if finished[i]:
+                        col.append(EOS)
+                        continue
+                    produced = seqs[i][len(chunk[i]):]
+                    row = logits[i]
+                    if repetition_penalty > 1.0 and produced:
+                        for tok in set(produced[-penalty_window:]):
+                            row[tok] = row[tok] / repetition_penalty if row[tok] > 0 \
+                                else row[tok] * repetition_penalty
+                    if no_repeat_ngram > 0 and len(produced) >= no_repeat_ngram - 1:
+                        tail = tuple(produced[-(no_repeat_ngram - 1):])
+                        for j in range(len(produced) - no_repeat_ngram + 1):
+                            if tuple(produced[j:j + no_repeat_ngram - 1]) == tail:
+                                row[produced[j + no_repeat_ngram - 1]] = float("-inf")
+                    if temperature > 0:
+                        row = row / max(temperature, 1e-6)
+                        if 0 < top_p < 1:
+                            ordered, order = torch.sort(row, descending=True)
+                            probs = torch.softmax(ordered, dim=-1)
+                            cum = torch.cumsum(probs, dim=-1)
+                            drop = cum > top_p
+                            drop[1:] = drop[:-1].clone()
+                            drop[0] = False
+                            ordered = ordered.masked_fill(drop, float("-inf"))
+                            row = torch.full_like(row, float("-inf")).scatter(0, order, ordered)
+                        probs = torch.softmax(row, dim=-1)
+                        n = int(torch.multinomial(probs, 1).item())
+                    else:
+                        n = int(torch.argmax(row).item())
+                    if n == EOS or n in stop_ids:
+                        finished[i] = True
+                        stopped[i] = True
+                        col.append(EOS)
+                    else:
+                        seqs[i].append(n)
+                        col.append(n)
+            else:
+                nxt = torch.argmax(logits, dim=-1).tolist()
+                for i, n in enumerate(nxt):
+                    if finished[i] or n == EOS or n in stop_ids:
+                        finished[i] = True
+                        stopped[i] = True
+                        col.append(EOS)
+                    else:
+                        seqs[i].append(n)
+                        col.append(n)
             ids = torch.cat([ids, torch.tensor(col, device=device).view(b, 1)], dim=1)
             pad = torch.cat([pad, torch.ones((b, 1), dtype=torch.bool, device=device)], dim=1)
         results.extend(seqs)
+        all_stops.extend(stopped)
+    if return_stop:
+        return results, all_stops
     return results
 
 

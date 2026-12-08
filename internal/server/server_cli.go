@@ -14,6 +14,7 @@ import (
 	"syscall"
 	"time"
 	"tinygpt/internal/data"
+	"tinygpt/internal/model"
 	"tinygpt/internal/training"
 
 	"github.com/gin-gonic/gin"
@@ -117,7 +118,7 @@ func LoadServerModel(path, personaPath string) (serverModel, error) {
 	if err != nil {
 		return serverModel{}, fmt.Errorf("load chat persona: %w", err)
 	}
-	model, tok, err := training.LoadCheckpoint(path)
+	gpt, tok, err := training.LoadCheckpoint(path)
 	if err != nil {
 		return serverModel{}, fmt.Errorf("load chat checkpoint: %w", err)
 	}
@@ -125,15 +126,29 @@ func LoadServerModel(path, personaPath string) (serverModel, error) {
 	if !ok {
 		return serverModel{}, errors.New("chat checkpoint requires a newline token for the reply boundary")
 	}
-	if model.Config.Context > serverMaxContext {
-		return serverModel{}, fmt.Errorf("chat checkpoint context exceeds %d tokens", serverMaxContext)
+	// Requests stay capped at serverMaxContext; this only widens which checkpoints may be loaded.
+	if gpt.Config.Context > serverModelMaxContext {
+		return serverModel{}, fmt.Errorf("chat checkpoint context exceeds %d tokens", serverModelMaxContext)
 	}
 	prefix, err := data.BuildChatPrefix(tok, persona, []data.Message{{Role: "user", Content: "问"}})
 	if err != nil {
 		return serverModel{}, fmt.Errorf("encode chat template: %w", err)
 	}
-	if len(prefix) >= model.Config.Context {
+	if len(prefix) >= gpt.Config.Context {
 		return serverModel{}, errors.New("chat checkpoint context has no room for an answer using this persona")
 	}
-	return serverModel{model: model, tokenizer: tok, persona: persona, stopToken: line, created: time.Now().Unix()}, nil
+	personaPrefix, err := data.BuildChatPersonaPrefix(tok, persona)
+	if err != nil {
+		return serverModel{}, fmt.Errorf("encode chat persona: %w", err)
+	}
+	personaCache := model.NewDecoder(gpt)
+	for _, id := range personaPrefix {
+		if _, err := personaCache.Next(id); err != nil {
+			return serverModel{}, fmt.Errorf("prefill chat persona: %w", err)
+		}
+	}
+	return serverModel{
+		model: gpt, tokenizer: tok, persona: persona, stopToken: line, created: time.Now().Unix(),
+		personaPrefix: personaPrefix, personaCache: personaCache, conversation: &conversationCache{},
+	}, nil
 }

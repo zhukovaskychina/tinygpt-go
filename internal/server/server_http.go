@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"tinygpt/internal/data"
 	"tinygpt/internal/generate"
@@ -59,11 +60,43 @@ var serverNeuralNetwork []byte
 type serverGenerate func(context.Context, *model.GPT, *tokenizer.Tokenizer, []int, generate.GenerationOptions, func(string) error) (generate.GenerationResult, error)
 
 type serverModel struct {
-	model     *model.GPT
-	tokenizer *tokenizer.Tokenizer
-	persona   data.Persona
-	stopToken int
-	created   int64
+	model         *model.GPT
+	tokenizer     *tokenizer.Tokenizer
+	persona       data.Persona
+	stopToken     int
+	created       int64
+	personaPrefix []int
+	personaCache  *model.Decoder
+	conversation  *conversationCache
+}
+
+type conversationCache struct {
+	mu      sync.Mutex
+	tokens  []int
+	decoder *model.Decoder
+}
+
+func (c *conversationCache) get(prefix []int) (*model.Decoder, int) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.decoder == nil || len(prefix) <= len(c.tokens) || !slices.Equal(prefix[:len(c.tokens)], c.tokens) {
+		return nil, 0
+	}
+	return c.decoder, len(c.tokens)
+}
+
+func (c *conversationCache) set(tokens []int, decoder *model.Decoder) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.tokens = slices.Clone(tokens)
+	c.decoder = decoder
+}
+
+func (m serverModel) prefillCallback(prefix []int) func(*model.Decoder) {
+	if m.conversation == nil {
+		return nil
+	}
+	return func(d *model.Decoder) { m.conversation.set(prefix, d) }
 }
 
 type chatServer struct {
@@ -242,6 +275,17 @@ func (s *chatServer) complete(c *gin.Context) {
 		return
 	}
 	result.PromptTokens = len(prefix)
+	if model.conversation != nil {
+		if cache, n := model.conversation.get(prefix); cache != nil {
+			request.options.PrefixCache = cache
+			request.options.PrefixLen = n
+		}
+		request.options.OnPrefill = model.prefillCallback(prefix)
+	}
+	if request.options.PrefixCache == nil && model.personaCache != nil && len(model.personaPrefix) > 0 && len(prefix) >= len(model.personaPrefix) && slices.Equal(prefix[:len(model.personaPrefix)], model.personaPrefix) {
+		request.options.PrefixCache = model.personaCache
+		request.options.PrefixLen = len(model.personaPrefix)
+	}
 	if len(prefix) > model.model.Config.Context-request.options.MaxTokens {
 		fail(apiProblem(http.StatusBadRequest, "context_length_exceeded", "The message history and requested output exceed this model's context.", "messages"))
 		return

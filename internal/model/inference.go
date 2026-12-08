@@ -3,7 +3,9 @@ package model
 import (
 	"fmt"
 	"math"
+	"runtime"
 	"slices"
+	"sync"
 	"tinygpt/internal/autograd"
 )
 
@@ -14,20 +16,127 @@ type Decoder struct {
 	model    *GPT
 	layers   []kvLayer
 	position int
+	tokens   []int
 }
 
 func NewDecoder(m *GPT) *Decoder {
 	return &Decoder{model: m, layers: make([]kvLayer, len(m.Blocks))}
 }
 
-func inferLinear(x []float64, w autograd.Matrix) []float64 {
-	y := make([]float64, len(w[0]))
-	for j := range y {
-		for i, a := range x {
-			y[j] += a * w[i][j].Data
+// Clone copies the KV cache so a request can continue from a shared prefix.
+func (s *Decoder) Clone() *Decoder {
+	clone := &Decoder{model: s.model, position: s.position, tokens: slices.Clone(s.tokens), layers: make([]kvLayer, len(s.layers))}
+	for i, layer := range s.layers {
+		clone.layers[i].keys = cloneRows(layer.keys)
+		clone.layers[i].values = cloneRows(layer.values)
+	}
+	return clone
+}
+
+func (s *Decoder) Tokens() []int { return s.tokens }
+
+func cloneRows(rows [][]float64) [][]float64 {
+	out := make([][]float64, len(rows))
+	for i, row := range rows {
+		out[i] = slices.Clone(row)
+	}
+	return out
+}
+
+const parallelLinearMin = 1 << 18
+
+// flatMatrix is a row-major []float64 copy of a weight matrix. The teaching
+// graph stores one *Value per weight, so the decoder paid a pointer chase and a
+// scattered cache line per multiply; the flat copy keeps the same accumulation
+// order, which makes its output identical for a given input.
+type flatMatrix struct {
+	out int
+	w   []float64
+}
+
+func flattenMatrix(m autograd.Matrix) *flatMatrix {
+	if len(m) == 0 || len(m[0]) == 0 {
+		return &flatMatrix{}
+	}
+	out := len(m[0])
+	w := make([]float64, len(m)*out)
+	for i, row := range m {
+		base := i * out
+		for j, v := range row {
+			w[base+j] = v.Data
 		}
 	}
+	return &flatMatrix{out: out, w: w}
+}
+
+func (f *flatMatrix) apply(x []float64) []float64 {
+	y := make([]float64, f.out)
+	procs := runtime.GOMAXPROCS(0)
+	if procs < 2 || f.out*len(x) < parallelLinearMin {
+		applyRange(x, f.w, f.out, y, 0, f.out)
+		return y
+	}
+	chunk := (f.out + procs - 1) / procs
+	var wg sync.WaitGroup
+	for start := 0; start < f.out; start += chunk {
+		end := start + chunk
+		if end > f.out {
+			end = f.out
+		}
+		wg.Add(1)
+		go func(start, end int) {
+			defer wg.Done()
+			applyRange(x, f.w, f.out, y, start, end)
+		}(start, end)
+	}
+	wg.Wait()
 	return y
+}
+
+func applyRange(x, w []float64, stride int, y []float64, start, end int) {
+	dst := y[start:end]
+	for i, a := range x {
+		if a == 0 {
+			continue
+		}
+		row := w[i*stride+start : i*stride+end]
+		for j, weight := range row {
+			dst[j] += a * weight
+		}
+	}
+}
+
+type inferBlock struct{ q, k, v, out, fc, proj *flatMatrix }
+
+type inferWeights struct {
+	head   *flatMatrix
+	blocks []inferBlock
+}
+
+// ResetInferenceWeights drops the flat snapshot after the weights change, so the
+// next decoder sees the new values. Callers must not decode concurrently.
+func (m *GPT) ResetInferenceWeights() {
+	m.inferOnce = sync.Once{}
+	m.inferW = nil
+}
+
+// inferenceWeights builds the flat copy once per model. Like the KV cache it
+// assumes weights do not change while a decoder is in use.
+func (m *GPT) inferenceWeights() *inferWeights {
+	m.inferOnce.Do(func() {
+		iw := &inferWeights{
+			head:   flattenMatrix(m.Head),
+			blocks: make([]inferBlock, len(m.Blocks)),
+		}
+		for i, b := range m.Blocks {
+			iw.blocks[i] = inferBlock{
+				q: flattenMatrix(b.Q), k: flattenMatrix(b.K), v: flattenMatrix(b.V),
+				out: flattenMatrix(b.Out), fc: flattenMatrix(b.FC), proj: flattenMatrix(b.Proj),
+			}
+		}
+		m.inferW = iw
+	})
+	return m.inferW
 }
 func inferNorm(x []float64, gamma, beta []*autograd.Value) []float64 {
 	mean := 0.0
@@ -58,6 +167,7 @@ func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 	if id < 0 || id >= c.VocabSize || s.position >= c.Context {
 		return nil, fmt.Errorf("invalid inference token/position")
 	}
+	iw := m.inferenceWeights()
 	x := make([]float64, c.Dim)
 	for i := range x {
 		x[i] = m.Token[id][i].Data
@@ -82,7 +192,8 @@ func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 			snapshot.Attention = make([][]float64, c.Heads)
 		}
 		normal := inferNorm(x, b.Gamma1, b.Beta1)
-		q, k, v := inferLinear(normal, b.Q), inferLinear(normal, b.K), inferLinear(normal, b.V)
+		w := &iw.blocks[layer]
+		q, k, v := w.q.apply(normal), w.k.apply(normal), w.v.apply(normal)
 		if snapshot != nil {
 			snapshot.Normalized, snapshot.Q, snapshot.K, snapshot.V = slices.Clone(normal), slices.Clone(q), slices.Clone(k), slices.Clone(v)
 		}
@@ -122,12 +233,12 @@ func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 				snapshot.Attention[h] = slices.Clone(prob)
 			}
 		}
-		attention := inferLinear(combined, b.Out)
+		attention := w.out.apply(combined)
 		for i := range x {
 			x[i] += attention[i]
 		}
 		ffnNorm := inferNorm(x, b.Gamma2, b.Beta2)
-		hidden := inferLinear(ffnNorm, b.FC)
+		hidden := w.fc.apply(ffnNorm)
 		if snapshot != nil {
 			snapshot.Combined, snapshot.AttentionProjected = slices.Clone(combined), slices.Clone(attention)
 			snapshot.AfterAttention, snapshot.FFNNorm = slices.Clone(x), slices.Clone(ffnNorm)
@@ -140,7 +251,7 @@ func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 				hidden[i] = 0
 			}
 		}
-		ffn := inferLinear(hidden, b.Proj)
+		ffn := w.proj.apply(hidden)
 		for i := range x {
 			x[i] += ffn[i]
 		}
@@ -149,9 +260,10 @@ func (s *Decoder) next(id int, trace *TokenTrace) ([]float64, error) {
 		}
 	}
 	s.position++
+	s.tokens = append(s.tokens, id)
 	final := inferNorm(x, m.FinalGamma, m.FinalBeta)
 	if trace != nil {
 		trace.FinalNorm = slices.Clone(final)
 	}
-	return inferLinear(final, m.Head), nil
+	return iw.head.apply(final), nil
 }

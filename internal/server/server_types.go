@@ -13,9 +13,10 @@ import (
 )
 
 const (
-	serverMaxBody     = 1 << 20
-	serverMaxMessages = 128
-	serverMaxContext  = 4096
+	serverMaxBody         = 1 << 20
+	serverMaxMessages     = 128
+	serverMaxContext      = 4096
+	serverModelMaxContext = 8192
 )
 
 type serverError struct {
@@ -162,7 +163,10 @@ func parseServerRequest(payload []byte) (serverRequest, *serverProblem) {
 	if raw.MaxTokens != nil && raw.MaxCompletionTokens != nil {
 		return request, invalidRequest("Supply max_completion_tokens or max_tokens, with a single token limit.", "max_completion_tokens")
 	}
-	options := generate.GenerationOptions{MaxTokens: 128, Temperature: 0.2, Seed: 42}
+	options := generate.GenerationOptions{
+		MaxTokens: 128, Temperature: 0.2, Seed: 42,
+		RepetitionPenalty: 1.3, NoRepeatNGram: 4, PenaltyWindow: 64,
+	}
 	tokenField := "max_completion_tokens"
 	if raw.MaxCompletionTokens != nil {
 		options.MaxTokens = *raw.MaxCompletionTokens

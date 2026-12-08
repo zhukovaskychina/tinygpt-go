@@ -173,7 +173,7 @@ func (s *chatServer) debugTrace(c *gin.Context) {
 	response := debugTraceResponse{Model: request.model, OutputIndex: raw.Step}
 	response.SamplingBudget = min(128, m.model.Config.Context-len(prefix))
 	var status generate.DecodeStatus
-	output, err := generate.DecodeRun(ctx, m.model, slices.Clone(prefix), response.SamplingBudget, 1, 0, m.stopToken, true, &status, m.tokenizer, func(int) error { return nil })
+	output, err := generate.DecodeRun(ctx, m.model, slices.Clone(prefix), response.SamplingBudget, 1, 0, m.stopToken, true, &status, m.tokenizer, generate.Penalty{}, func(int) error { return nil })
 	if err != nil {
 		writeServerProblem(c, s.generationProblem(err))
 		return

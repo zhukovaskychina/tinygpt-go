@@ -8,6 +8,15 @@ import (
 	"tinygpt/internal/tokenizer"
 )
 
+// BuildChatPersonaPrefix returns the stable prefix shared by every chat request.
+func BuildChatPersonaPrefix(tok *tokenizer.Tokenizer, p Persona) ([]int, error) {
+	ids, err := tok.EncodeUnknown(NormalizeModelText(p.Prefix()))
+	if err != nil {
+		return nil, err
+	}
+	return append([]int{tokenizer.BOS}, ids...), nil
+}
+
 // BuildChatPrefix uses the trained CLI template and retains every supplied
 // message. HTTP performs an explicit budget check instead of trimming history.
 func BuildChatPrefix(tok *tokenizer.Tokenizer, p Persona, messages []Message) ([]int, error) {

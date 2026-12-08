@@ -18,7 +18,7 @@ func TestDecodeTraceStreamMatchesGreedyDecode(t *testing.T) {
 	count := 8
 	stop := tokenizer.EOS
 
-	greedy, err := DecodeRun(context.Background(), m, append([]int{}, prefix...), count, 1, 0, stop, true, nil, tok, nil)
+	greedy, err := DecodeRun(context.Background(), m, append([]int{}, prefix...), count, 1, 0, stop, true, nil, tok, Penalty{}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

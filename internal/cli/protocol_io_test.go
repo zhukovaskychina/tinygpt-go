@@ -168,6 +168,7 @@ func TestByteGenerationFiltersInvalidUTF8WithoutReplacement(t *testing.T) {
 		m.Head[i][tok.ByteBase()+0xb8].Data = 2
 		m.Head[i][tok.ID('A')].Data = 1
 	}
+	m.ResetInferenceWeights()
 	got, err = GenerateProtocol(m, tok, "", 3, 1, 42, true)
 	if err != nil || !utf8.ValidString(got.Text) || got.Text != "丸" {
 		t.Fatalf("valid byte sequence failed: %q %v", got.Text, err)
