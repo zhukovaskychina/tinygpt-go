@@ -153,9 +153,27 @@ final_mean_loss=0.409847
 
 看懂标量路径后再读 `internal/autograd/fused.go`：它按同样的链式法则一次反传一组数字，避免为 4K 注意力的每个乘加分配一个图节点；没有调用外部数学库。
 
-## 技术博客：训练踩坑系列
+## 技术博客：训练踩坑系列（11 篇）
 
-11 篇从真实训练日志出发的复盘，记录这个项目在拟合、数据规模、答案位损失、评测口径、能力遗忘、性能、Go/PyTorch 移植、长上下文和 MCP 上的失败与定位。入口：[训练踩坑系列](docs/blog/training-pitfalls/README.md)。它适合有 Transformer 基础、想了解小模型训练“为什么会错”的读者，不是能力达标声明。
+11 篇从真实训练日志出发的复盘，记录这个项目在拟合、数据规模、答案位损失、评测口径、能力遗忘、性能、Go/PyTorch 移植、长上下文和 MCP 上的失败与定位。适合有 Transformer 基础、想了解小模型训练“为什么会错”的读者；它是解释性复盘，不是能力达标声明。
+
+| # | 文章 | 主题与关键证据 |
+|---|---|---|
+| 01 | [卡在 33%：一次「模型学不会」的完整误诊](docs/blog/training-pitfalls/01-stuck-at-33-percent.md) | 33% 不是随机猜，而是单类塌缩；大小 176/528、信息 272/816，混淆矩阵先排除误诊 |
+| 02 | [所有干预都无效？先算清楚 epoch](docs/blog/training-pitfalls/02-all-interventions-ineffective.md) | 192 题需 166.7 epoch；4032 题 32 epoch 仅 61.4%；`steps` 是更新次数，不是 epoch |
+| 03 | [能背下 192 题，不等于学会规则](docs/blog/training-pitfalls/03-memorization-is-not-a-rule.md) | 15k 行 ×128 epoch 新题 33%；600k 行 ×1 epoch 新题 92%；训练行升、官方面板不动 |
+| 04 | [长度归一化怎样把「无法确定」吃掉了](docs/blog/training-pitfalls/04-length-normalization-eats-unknown.md) | unknown CE 1.320、argmax 0/100；答案位等权后总分 50.6%→78.0%、unknown 0%→54.7% |
+| 05 | [15k 行训 128 遍，不如 600k 行训 1 遍](docs/blog/training-pitfalls/05-scale-beats-repetition.md) | 15k×128 vs 600k×1：新题 33% vs 92%；唯一内容预算应达参数量 2–3 倍 |
+| 06 | [格式全对、总分不错，为什么不能算学会](docs/blog/training-pitfalls/06-format-total-score-not-learning.md) | 大小 528/528、信息 815/816 字段合法，内容仍 176/528、272/816；整组全对 0/32、0/44、0/68 |
+| 07 | [同一权重里的能力战争](docs/blog/training-pitfalls/07-capability-forgetting.md) | size-step2 97→60；copy 诊断 90.5% 只证明可学，正式混训/纯复制均把六能力打崩；600 次更新安全却学不会 copy |
+| 08 | [性能天花板不在调参：从标量计算图到扁平内核](docs/blog/training-pitfalls/08-performance-flat-kernel.md) | 64→128 维 0.57→3.92 秒/步（6.9×）；扁平内核 5.6×/8.2×；第 100 步 answer_loss 0.757186 |
+| 09 | [Go 与 PyTorch 对不上？四个转写坑与逐字验证](docs/blog/training-pitfalls/09-go-pytorch-parity.md) | 权重转置、注意力缩放、4 头 reshape、版本门；已知错误也逐字复现；200 步→138/384 |
+| 10 | [8K 上下文只是容量，不是有效上下文](docs/blog/training-pitfalls/10-long-context.md) | 8192 容量 / 约 800 覆盖；受控四桶阅读 3/64、记忆 1/64、工具 0/8；Stage L 被污染，干净 needle 待实测 |
+| 11 | [协议读得懂，工具名写不出：一次 MCP 负结果复盘](docs/blog/training-pitfalls/11-mcp-negative-result.md) | 读返回 99.0%、读错误 94.9%；选工具 0/600、重试 0/200、json/kv/template 各 0/50；copy 诊断 90.5%（六能力未评），测过六能力的配置回退 16–85 |
+
+**怎么读**：想先看结论，按 01 → 05 → 07 → 10 → 11；按训练流程，从 01 顺序读到 11；只关心工程看 08–09，只关心评测看 01 / 04 / 06 / 07，只关心能力边界看 05 / 07 / 10 / 11。
+
+完整索引、每篇的边界说明、图表来源和复现命令见 [训练踩坑系列 README](docs/blog/training-pitfalls/README.md)；图表数据在 `docs/blog/training-pitfalls/data/`，生成脚本在 `scripts/blog_charts/`。
 
 ## 训练样本如何构造
 
