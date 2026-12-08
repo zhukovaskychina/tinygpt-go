@@ -1,0 +1,16 @@
+category,weight,group
+math.p0,17,core
+reasoning.p0,15,core
+tools.p0,9,core
+cot.p1,7,core
+essay.p1,7,generation
+chat.p1,6,generation
+chat.mt,15,generation
+dialogue.old,2,replay
+dialogue.new,2,replay
+essay.old,3,replay
+cot.old,4,replay
+knowledge.new,7,replay
+poetry.new,2,replay
+reading.new,2,replay
+user_state.new,2,replay

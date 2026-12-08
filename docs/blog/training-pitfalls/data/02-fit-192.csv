@@ -1,0 +1,5 @@
+epoch,steps,accuracy_percent,groups_correct,groups_total
+0,0,33.9,0,16
+41.7,1000,67.7,0,16
+83.3,2000,87.0,6,16
+166.7,4000,97.4,14,16

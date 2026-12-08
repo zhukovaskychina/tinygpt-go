@@ -1,0 +1,5 @@
+set,question_correct,question_total,groups_correct,groups_total,best_group_correct,best_group_total
+192 train fit,187,192,14,16,12,12
+4032 train 127 epoch,3670,4032,175,336,12,12
+size dev 127 epoch,142,384,0,32,9,12
+info dev 127 epoch,279,384,0,32,11,12

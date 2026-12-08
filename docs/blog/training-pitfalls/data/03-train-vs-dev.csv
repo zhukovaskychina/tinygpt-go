@@ -1,0 +1,4 @@
+stage,label,training,size_dev,information_dev
+192 rows,166.7 epochs,97.4,31.8,42.4
+4032 rows,31.7 epochs,61.4,34.4,51.8
+4032 rows,127 epochs,91.0,37.0,72.7

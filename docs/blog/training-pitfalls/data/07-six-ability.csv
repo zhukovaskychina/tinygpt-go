@@ -1,0 +1,8 @@
+ability,baseline,copy_mix_15k,replay_only_3k
+math,64,56,21
+reasoning,85,73,77
+chat,49,40,28
+chat_mt,51.3,,49.8
+essay,91.7,69.6,58.6
+tools,67,63,57
+cot,52,32,27

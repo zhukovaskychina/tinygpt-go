@@ -1,0 +1,14 @@
+stage,subset,correct,total
+192 rows train,all,14,16
+192 rows dev,size,0,32
+192 rows dev,information,0,32
+4032 rows 32 epochs,train_all,0,336
+4032 rows 32 epochs,train_information,0,168
+4032 rows 32 epochs,train_size,0,168
+4032 rows 32 epochs,dev_information,0,32
+4032 rows 32 epochs,dev_size,0,32
+4032 rows 127 epochs,train_all,175,336
+4032 rows 127 epochs,train_information,144,168
+4032 rows 127 epochs,train_size,31,168
+4032 rows 127 epochs,dev_information,0,32
+4032 rows 127 epochs,dev_size,0,32

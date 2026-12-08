@@ -1,0 +1,11 @@
+ability,cap,kind
+Poetry,5,memory
+Essay,4,language
+Chat,4,language
+Knowledge,4,language
+Math,2,rule
+Reasoning,2,rule
+CoT,2,rule
+Reading,2,context
+Multiturn,2,context
+Tools,2,context

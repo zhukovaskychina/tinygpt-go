@@ -1,0 +1,10 @@
+method,class,ce,argmax_correct,argmax_total
+baseline,yes,0.846,66,100
+baseline,no,0.783,73,100
+baseline,unknown,1.320,0,100
+fixed_divisor_7,yes,0.917,43,100
+fixed_divisor_7,no,0.910,38,100
+fixed_divisor_7,unknown,1.103,46,100
+answer_equal_weight,yes,0.387,87,100
+answer_equal_weight,no,0.434,87,100
+answer_equal_weight,unknown,0.608,55,100

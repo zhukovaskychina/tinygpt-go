@@ -1,0 +1,9 @@
+run,label,copy_select,name_copy,param_copy,max_drop,measured
+1,Balanced mix 28% copy,0,0,22-26,22.1,true
+2,KL anchor beta=1.0,0,0,29-38,16.0,true
+3,Replay only (mix pool),0,,,21.3,true
+4,Replay only (fixed recipe),0,,,31.0,true
+5,Replay only (full lineage),0,,,43.0,true
+6,Freeze lower 4 blocks,0,,,85.0,true
+7,Full-parameter diagnostic,90.5,91.5,99.1,,false
+8,Gradient projection,5.9,7.2,82.2,32.0,true

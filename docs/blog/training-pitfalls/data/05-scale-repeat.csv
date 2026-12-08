@@ -1,0 +1,6 @@
+setup,split,accuracy,detail
+15k rows x 128 epochs,train,100,—
+15k rows x 128 epochs,new,33,—
+600k rows x 1 epoch,train,87.3,262/300
+600k rows x 1 epoch,new familiar,92.3,277/300
+600k rows x 1 epoch,new novel,90.7,272/300

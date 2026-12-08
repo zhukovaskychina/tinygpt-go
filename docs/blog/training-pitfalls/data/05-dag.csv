@@ -1,0 +1,3 @@
+training,train,new familiar,new novel,official
+1 epoch,64.3,66.3,63.0,33.6
+3 epochs,72.3,69.0,63.3,33.3

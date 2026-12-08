@@ -1,0 +1,6 @@
+panel,config,seconds,sec_per_step,speedup
+64d,Value 4w,87.3,0.873,
+64d,Flat 4w,15.6,0.156,5.6
+64d,Flat 8w,11.5,0.115,
+128d,Value 4w,392,3.92,
+128d,Flat 4w,47.7,0.477,8.2

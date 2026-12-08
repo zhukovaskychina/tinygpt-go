@@ -1,0 +1,9 @@
+config,updates,max_drop,copy_select,copy_status
+Stage P baseline,600,0,0,measured
+Gradient projection,2000,32,5.9,measured
+Replay-only lineage,3000,43,,not_evaluated
+Replay-only fixed,4000,31,,not_evaluated
+Frozen lower blocks,10000,85,0,measured
+Copy mix 15k,15000,22.1,0,measured
+KL anchor 15k,15000,16,0,measured
+Replay-only pool 15k,15000,21.3,,not_evaluated

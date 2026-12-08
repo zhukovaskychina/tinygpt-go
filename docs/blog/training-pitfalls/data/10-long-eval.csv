@@ -1,0 +1,5 @@
+bucket,reading_correct,reading_total,memory_correct,memory_total
+2048,1,16,0,16
+4096,0,16,1,16
+6144,1,16,0,16
+8192,1,16,0,16

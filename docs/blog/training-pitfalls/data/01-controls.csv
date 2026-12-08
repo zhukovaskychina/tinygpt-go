@@ -1,0 +1,9 @@
+probe,task,correct,total,accuracy
+original_training,size,94,96,0.9792
+original_training,information,91,96,0.9479
+renamed_entities,size,35,96,0.3646
+renamed_entities,information,43,96,0.4479
+neutral_prefix,size,33,96,0.3438
+neutral_prefix,information,35,96,0.3646
+public_holdout,size,176,528,0.3333
+public_holdout,information,272,816,0.3333

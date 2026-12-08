@@ -1,0 +1,6 @@
+metric,label,correct,total,rate
+read_return,Read MCP return,297,300,99.0
+read_error,Read error envelope,92,97,94.9
+select,Select tool / fill args,0,600,0.0
+retry,Retry after error,0,200,0.0
+format,json / kv / template (each 0/50),0,150,0.0

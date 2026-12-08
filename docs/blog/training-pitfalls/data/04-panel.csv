@@ -1,0 +1,5 @@
+metric,baseline,answer_equal_weight
+total,50.6,78.0
+yes,74.1,88.1
+no,77.8,91.1
+unknown,0.0,54.7
