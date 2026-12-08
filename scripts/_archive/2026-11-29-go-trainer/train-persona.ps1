@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-Push-Location (Split-Path -Parent $PSScriptRoot)
+Push-Location (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
 try {
     # Included data; each initialization restores weights and restarts Adam.
     & ./run.ps1 train-chat -data data/persona/train-v2.jsonl -steps 6000 -save-every 1500 -out out/rabbit-v2-4k.json

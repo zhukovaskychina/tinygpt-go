@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $previousGc = [Environment]::GetEnvironmentVariable('GOGC', 'Process')
-Push-Location (Split-Path -Parent $PSScriptRoot)
+Push-Location (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
 function Invoke-TinyGpt {
     & ./run.ps1 @args
     if ($LASTEXITCODE -ne 0) { throw 'TinyGPT command failed' }

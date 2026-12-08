@@ -1,4 +1,4 @@
-param([string]$Runner=(Join-Path $PSScriptRoot 'train-reasoning-fixed-stage.ps1'))
+param([string]$Runner=(Join-Path $PSScriptRoot '_archive/2026-11-29-go-trainer/train-reasoning-fixed-stage.ps1'))
 $ErrorActionPreference='Stop'
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile([IO.Path]::GetFullPath($Runner),[ref]$tokens,[ref]$errors)

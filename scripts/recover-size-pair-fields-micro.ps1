@@ -49,7 +49,7 @@ $expected=@{
     'out/reasoning-expansion/gelu-control-v1/relu/size-direct-s42/step001000.json'='1f878456a764ce626e1fb0583d64cf610f6e0e159f314c850b505f369b9eed1c'
     $scorer='5cb9840df69834c2a96a093448db44b71469c78c69ecf1d1b941b202bed596e2'
     'scripts/test_score_size_pair_fields.py'='6da4ee941586a18daeb8fa2876825ece0c57da56449e7412f3f130c210ff108d'
-    'scripts/train-size-pair-fields-micro.ps1'='57c8ae4b4cdd868904ace2bc b44f3ba e20f017aafe8fdb324bc69b125caa628c'.Replace(' ','')
+    'scripts/_archive/2026-11-29-go-trainer/train-size-pair-fields-micro.ps1'='9ae186d7bf6cb97041c4f8e348d64ee472717c26a2d9011c6271cb120af6df2d'.Replace(' ','')
 }
 foreach($path in $expected.Keys) {
     if(-not (Test-Path -LiteralPath $path)) { throw "Missing pinned artifact: $path" }
@@ -68,7 +68,7 @@ $contract=[ordered]@{
     utc=[DateTime]::UtcNow.ToString('o')
     purpose='Recover the interrupted micro diagnostic without repeating any model training or generation before step 500.'
     root_runner_hash_before='336255395c53956140f87379be3ef071dc02296d992298efe29251d3a988ec4a'
-    root_runner_hash_after=(Digest 'scripts/train-size-pair-fields-micro.ps1')
+    root_runner_hash_after=(Digest 'scripts/_archive/2026-11-29-go-trainer/train-size-pair-fields-micro.ps1')
     old_scorer_hash_archived='d7c29bb7b6c9a9584dd8066fd607d7f58d69f51d940ea193e708e1cafe102089'
     current_scorer_hash=(Digest $scorer)
     scorer_tests_hash=(Digest 'scripts/test_score_size_pair_fields.py')

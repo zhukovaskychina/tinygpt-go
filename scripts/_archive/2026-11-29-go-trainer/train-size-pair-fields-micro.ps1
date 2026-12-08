@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$OutRoot)
 $ErrorActionPreference='Stop'
-$projectRoot=Split-Path -Parent $PSScriptRoot
+$projectRoot=Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 Set-Location -LiteralPath $projectRoot
 function Digest([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
 function SaveJson($Value,[string]$Path) {

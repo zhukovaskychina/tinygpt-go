@@ -24,11 +24,11 @@ import (
 )
 
 const executable = "out/tinygpt-v3-loss.exe"
-const runner = "scripts/train-reasoning-fixed-stage.ps1"
+const runner = "scripts/_archive/2026-11-29-go-trainer/train-reasoning-fixed-stage.ps1"
 
 var pinned = map[string]string{
 	executable: "c7a13719102ad0cfffd3ee281bbe47bb78b23b5c69d0543cc16050d6fd578cd5",
-	runner:     "b3929d755ac3c612ccc488e55fac28764cdcd50d45fc02aa246e3adebedad715",
+	runner:     "f86ed3510ef4b281d7e1b8fcb3586b46ad7c9ef00bd0a9d1a03546fa76814874",
 	".superpowers/sdd/reasoning-v3/before-alibi/chat_cli.go": "424510c3f883e905d404d71d55bf78159a7b41d811ed4c003bafe089d85e1bf5",
 	"chat_cli.go":       "a3c9eb6a511887f090c0b738064afcc9b3da28dafee6fc0323a07a340b6b194c",
 	"training_state.go": "49933e28c948fbce0797e5553ec077e867ae386ca2408a76a768ebdeb4169971",

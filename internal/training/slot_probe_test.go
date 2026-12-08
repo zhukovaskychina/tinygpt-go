@@ -745,7 +745,7 @@ func TestDecisionSlotLinearProbe(t *testing.T) {
 		{slotProbeSourceRoot + "manifest.json", "818ef15e862ed48244de338e48fca2beb64e203a963a2ae03df8cb5ae512c414"},
 		{"scripts/prepare_cohort_balance.py", "93dddc5768036701bb38b898d23c2296d295abfd77278672a0534b6e9a3d798b"},
 		{"scripts/prepare_semantic_contrast.py", "c3fdafb63f766e086617efebf0e894cb7e48ad5c460bca327012a916758234b6"},
-		{"scripts/train-reasoning-semantic-stage.ps1", "1088aad7491b8ab1821d6f65b14455d53e31babba92c210160761c8604757bca"},
+		{"scripts/_archive/2026-11-29-go-trainer/train-reasoning-semantic-stage.ps1", "bc179aa63706a717f6cd5ce82940fb802f08758088043dacd9b3655868972e66"},
 		{"inference.go", "315a730c8e249125da40f615f058764b6434e0a17230d8cf2ede1b35dd49b5d4"},
 		{"gpt.go", "e23a5a58d7ed688c89e348b8fa6d8143efdcb65d7b9340069d4a8bf471f5cf98"},
 		{"checkpoint.go", "f38784b1eefce244d08e24103803f19bc31ddfcc92433d1a304f0fe3b906b50d"},

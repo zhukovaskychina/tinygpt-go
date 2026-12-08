@@ -36,7 +36,7 @@ cd D:\workspaces\GolandProjects\tinygpt-go
 
 回答由模型生成，推理不查问答表、不按微积分等关键词返回固定话术。训练只监督助手回答，统一加入角色资料，保留多轮历史。新检查点完整支持可打印 ASCII、换行/制表及 UTF-8 字节回退，输入不会因缺字静默变成 `�`；旧版检查点继续沿用其原有编码规则。字符可表示不代表已经理解英文或 MCP。
 
-当前新问法检查为 16/20 内容命中，未见多轮问法 0/3；仍会串话、重复或乱答。它演示训练怎样改变应答倾向，尚不能可靠判断所有超纲内容。实际样例、失败及训练记录见 `docs/persona-results.md`；前向/反传机制见 `docs/persona-learning.md`。完整复现执行 `.\scripts\train-persona.ps1`，各阶段初始化恢复权重并重置 Adam。
+当前新问法检查为 16/20 内容命中，未见多轮问法 0/3；仍会串话、重复或乱答。它演示训练怎样改变应答倾向，尚不能可靠判断所有超纲内容。实际样例、失败及训练记录见 `docs/persona-results.md`；前向/反传机制见 `docs/persona-learning.md`。完整复现执行 `.\scripts\_archive\2026-11-29-go-trainer\train-persona.ps1`，各阶段初始化恢复权重并重置 Adam。
 
 ## 三类简单推理实验（独立检查点）
 
@@ -47,7 +47,7 @@ cd D:\workspaces\GolandProjects\tinygpt-go
 
 已完成纯 Go 训练与独立严格测评，3 层、64 维、493,568 参数，最大上下文 4096。封存检查 **674/1200（56.17%）**：位置基础 96%、两步 98%，大小关系仍接近机会水平，整体能力目标未达标。**格式正确不代表推理正确**，当前推导字段也主要是模板化依据。完整成绩、基线、配对检查与失败原文见 `docs/reasoning-results.md`。
 
-生成最终语料：`go run ./cmd/reasoning-data`；重走实验：`.\scripts\train-reasoning.ps1`。规则仅在离线造题/判分中使用，聊天没有题型路由或规则求解。推理模型未与角色模型混训，默认 `chat` 继续使用小学生角色模型。
+生成最终语料：`go run ./cmd/reasoning-data`；重走实验：`.\scripts\_archive\2026-11-29-go-trainer\train-reasoning.ps1`。规则仅在离线造题/判分中使用，聊天没有题型路由或规则求解。推理模型未与角色模型混训，默认 `chat` 继续使用小学生角色模型。
 
 ## 后续推理诊断：结果未达标
 

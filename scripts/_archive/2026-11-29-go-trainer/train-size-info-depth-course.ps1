@@ -1,6 +1,6 @@
 param()
 $ErrorActionPreference='Stop'
-$root=Split-Path -Parent $PSScriptRoot
+$root=Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 Set-Location -LiteralPath $root
 function Digest([string]$Path){(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()}
 function SaveJson($Value,[string]$Path){if(Test-Path -LiteralPath $Path){throw "Preserve existing artifact: $Path"};$Value|ConvertTo-Json -Depth 18|Set-Content -LiteralPath $Path -Encoding utf8}

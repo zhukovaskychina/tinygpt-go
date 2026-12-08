@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把各能力单独训练模型的评测结果汇总成阶段 3 验收用的基线文件。
 
-`scripts/train-unified-resume.ps1 -Baselines <file>` 需要一份形如
+`scripts/_archive/2026-11-29-go-trainer/train-unified-resume.ps1 -Baselines <file>` 需要一份形如
 {"reasoning-size": 0.37, "reasoning-information": 0.72, "elementary": 0.9, "persona": 1.0}
 的 JSON，用它算"不低于单独训练基线 90%"的地板。仓库里此前没有这份文件，
 阶段 3.3 的验收因此跑不起来。
