@@ -31,7 +31,7 @@ TinyGPT 是一个字符级的小型 GPT 教学项目：从随机初始化开始�
 
 ## 发布模型
 
-当前发布（2026-12-09）：[`v2026.12.09`](../../releases/tag/v2026.12.09) 附带 `math-proof-stageP` 权重。
+当前发布（2026-12-09）：[`v2026.12.09`](https://github.com/zhukovaskychina/tinygpt-go/releases/tag/v2026.12.09) 附带 `math-proof-stageP` 权重。
 
 发布包 `tinygpt-2026-12-09-math-proof-stageP-win64.zip` 内含：
 
