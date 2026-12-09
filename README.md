@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
+  <a href="#发布模型">发布模型</a> ·
   <a href="#架构">架构</a> ·
   <a href="#python-训练">Python 训练</a> ·
   <a href="#go-推理">Go 推理</a> ·
@@ -27,6 +28,64 @@
 ---
 
 TinyGPT 是一个字符级的小型 GPT 教学项目：从随机初始化开始，训练、保存 checkpoint、加载、生成，再把模型放进 CLI 和 HTTP 服务。它保留 GPT 的核心计算机制，但不复刻 GPT-2 的配置，也不是大规模训练框架。
+
+## 发布模型
+
+当前发布（2026-12-09）：[`v2026.12.09`](../../releases/tag/v2026.12.09) 附带 `math-proof-stageP` 权重。
+
+发布包 `tinygpt-2026-12-09-math-proof-stageP-win64.zip` 内含：
+
+| 文件 | 说明 |
+|---|---|
+| `tinygpt.exe` | Windows x64 单二进制推理服务 |
+| `models/math-proof-stageP.tgpt` | 模型权重（156 MB） |
+| `data/persona/rabbit.json` | 默认角色 |
+| `start.bat` | 一键启动（8080 端口） |
+
+### 模型规格（math-proof-stageP）
+
+| 项 | 值 |
+|---|---|
+| 参数量 | 39,010,560（约 39M） |
+| 结构 | `dim=384`，18 层，12 头，词表 5190，上下文 8192 |
+| 位置/激活 | 学习式位置编码，GELU（checkpoint version 4） |
+| 权重格式 | `.tgpt`（TGPT v1，dtype=f32，带 CRC32 校验） |
+| 训练 | PyTorch GPU；从 stageM 初始化，`stageP.train.jsonl`，600 步 × batch 128，lr 2e-5，final loss 0.308 |
+| 状态 | `deployment=false`——研究用发布，不是生产部署 |
+
+### 特点
+
+1. **数学计算可用**：冒烟测试「1+2等于几？」→「1加2等于3。」；训练评测内 `3323+5082` → `8405`。
+2. **单权重覆盖六能力**：聊天、作文、工具、数学、推理、思维链由同一份权重承担，不做题型路由。
+3. **六能力回归门全部通过**（相对 v11 基线的回归判定，不是绝对能力达标）：
+
+   | 能力 | v11 基线 | Stage P | 变化 |
+   |---|---:|---:|---:|
+   | math | 63 | 64 | +1 |
+   | reasoning | 87 | 85 | −2 |
+   | chat | 49 | 49 | 0 |
+   | chat_mt | 51.45 | 51.3 | −0.15 |
+   | essay | 81.44 | 91.69（截断 42） | +10.25 |
+   | tools | 70 | 67（final 68） | −3 |
+   | cot | 50 | 52 | +2 |
+
+   闸门 `failed: []`。
+
+4. **纯 Go CPU 推理**：行主序权重访问 + 大矩阵多核并行 + 固定 persona 前缀 KV cache；i5-13500H 上短对话约 **5.1 token/s**（13 token / 2.55s），无需 GPU、Python 或云端 API。
+
+### 使用边界
+
+- `chat` 49 属演示级，会答非所问、重复或串话；`essay` 分数含「截断 42」口径，不能当通用写作能力。
+- 8192 是位置表容量，不等于有效上下文；HTTP 请求 token 上限仍是 4096。
+- 研究/教学项目，不承诺通用语言理解，不是生产级推理框架。
+
+### 运行
+
+```powershell
+tinygpt.exe serve -addr 127.0.0.1:8080 -model models\math-proof-stageP.tgpt -persona data\persona\rabbit.json
+```
+
+或直接双击 `start.bat`，浏览器打开 **http://127.0.0.1:8080**。服务还提供 `POST /v1/debug/trace` 与 `POST /v1/debug/trace/stream`（SSE），可查看每次前向的每层 QKV、注意力、FFN 激活与词表 logits。
 
 项目现在的分工是明确的：
 
@@ -78,15 +137,11 @@ python -u tools/torch_train.py `
 
 ## 架构
 
-```mermaid
-flowchart LR
-    D["课程 / 对话 JSONL"] --> T["Python + PyTorch<br/>训练与实验"]
-    T --> C["checkpoint JSON<br/>config · vocabulary · weights · version"]
-    C --> G["Go 推理<br/>前向 / 解码 / 流式"]
-    G --> CLI["Go CLI<br/>chat / generate / eval"]
-    G --> HTTP["HTTP 服务<br/>网页聊天 / OpenAI 风格 API"]
-    L["Go legacy trainer<br/>仅教学 / 兼容"] -. 不参与主流程 .-> C
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="TinyGPT 架构：Python 训练，Go 推理" width="100%">
+</p>
+
+Python/PyTorch 负责训练并导出 checkpoint JSON；Go 加载同一个 checkpoint，负责前向、解码、评测和 HTTP 服务。Go legacy trainer 仅保留教学与兼容，不参与主流程。
 
 | 层 | 主实现 | 入口 | 说明 |
 |---|---|---|---|
@@ -159,7 +214,7 @@ go run . inspect-protocol -input data/protocol/mcp-tools-call.json
 | 作文 | 演示级；容易复述训练文，未训练标题会跑题，不把背诵当通用写作 |
 | 长上下文 | 8K 是位置表容量；训练覆盖约 800 字，干净 needle 曲线尚未建立 |
 | MCP / 工具调用 | 不支持；能读 MCP 返回 99.0%，但选工具 0/600、重试 0/200 |
-| 单一权重六能力 | 尚未交付；六能力矩阵未同时达标 |
+| 单一权重六能力 | `math-proof-stageP` 六能力回归门通过（相对基线不降超 5 点），但绝对值仍属演示级：chat 49、tools 67；详见[发布模型](#发布模型) |
 
 研究主线与失败证据见 [`docs/reasoning-diagnosis-summary.md`](docs/reasoning-diagnosis-summary.md)、[`docs/long-context-plan.md`](docs/long-context-plan.md)、[`docs/mcp-feasibility-summary.md`](docs/mcp-feasibility-summary.md)。下面的博客系列把每一次误诊、负结果和边界写成了可复现的记录。
 
